@@ -1,0 +1,9 @@
+{
+ "infrasa2": {
+  "status": "ok",
+  "rod_federais": {
+   "erro": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='geo.infrasa.gov.br', port=443): Read timed out. (read timeout=300)\"))"
+  },
+  "segundos": 2481
+ }
+}
