@@ -1,0 +1,493 @@
+trimestre,setor,valor
+199601,Agropecuária - total,10054
+199601,Indústria - total,41474
+199601,Serviços - total,112836
+199601,PIB a preços de mercado,189323
+199602,Agropecuária - total,10703
+199602,Indústria - total,45839
+199602,Serviços - total,121690
+199602,PIB a preços de mercado,204611
+199603,Agropecuária - total,11096
+199603,Indústria - total,49011
+199603,Serviços - total,134057
+199603,PIB a preços de mercado,221513
+199604,Agropecuária - total,8906
+199604,Indústria - total,54631
+199604,Serviços - total,147001
+199604,PIB a preços de mercado,239316
+199701,Agropecuária - total,12338
+199701,Indústria - total,49072
+199701,Serviços - total,130715
+199701,PIB a preços de mercado,219117
+199702,Agropecuária - total,11625
+199702,Indústria - total,55636
+199702,Serviços - total,137028
+199702,PIB a preços de mercado,232890
+199703,Agropecuária - total,10871
+199703,Indústria - total,57089
+199703,Serviços - total,148662
+199703,PIB a preços de mercado,246178
+199704,Agropecuária - total,9771
+199704,Indústria - total,53320
+199704,Serviços - total,160615
+199704,PIB a preços de mercado,253904
+199801,Agropecuária - total,11869
+199801,Indústria - total,52455
+199801,Serviços - total,142118
+199801,PIB a preços de mercado,235701
+199802,Agropecuária - total,14202
+199802,Indústria - total,58383
+199802,Serviços - total,148554
+199802,PIB a preços de mercado,251936
+199803,Agropecuária - total,13143
+199803,Indústria - total,58112
+199803,Serviços - total,156762
+199803,PIB a preços de mercado,258043
+199804,Agropecuária - total,8399
+199804,Indústria - total,52759
+199804,Serviços - total,165189
+199804,PIB a preços de mercado,256671
+199901,Agropecuária - total,14190
+199901,Indústria - total,51004
+199901,Serviços - total,151486
+199901,PIB a preços de mercado,250668
+199902,Agropecuária - total,13487
+199902,Indústria - total,62478
+199902,Serviços - total,157083
+199902,PIB a preços de mercado,268709
+199903,Agropecuária - total,11736
+199903,Indústria - total,61145
+199903,Serviços - total,164335
+199903,PIB a preços de mercado,274126
+199904,Agropecuária - total,11121
+199904,Indústria - total,61915
+199904,Serviços - total,181938
+199904,PIB a preços de mercado,294208
+200001,Agropecuária - total,16347
+200001,Indústria - total,62386
+200001,Serviços - total,160044
+200001,PIB a preços de mercado,276927
+200002,Agropecuária - total,15218
+200002,Indústria - total,70463
+200002,Serviços - total,166882
+200002,PIB a preços de mercado,292789
+200003,Agropecuária - total,15178
+200003,Indústria - total,71089
+200003,Serviços - total,178914
+200003,PIB a preços de mercado,308896
+200004,Agropecuária - total,10220
+200004,Indústria - total,71932
+200004,Serviços - total,192653
+200004,PIB a preços de mercado,320481
+200101,Agropecuária - total,17485
+200101,Indústria - total,74965
+200101,Serviços - total,173002
+200101,PIB a preços de mercado,312470
+200102,Agropecuária - total,17314
+200102,Indústria - total,73981
+200102,Serviços - total,182907
+200102,PIB a preços de mercado,323724
+200103,Agropecuária - total,14694
+200103,Indústria - total,75782
+200103,Serviços - total,192740
+200103,PIB a preços de mercado,332524
+200104,Agropecuária - total,13676
+200104,Indústria - total,73153
+200104,Serviços - total,210722
+200104,PIB a preços de mercado,347038
+200201,Agropecuária - total,22074
+200201,Indústria - total,73585
+200201,Serviços - total,195721
+200201,PIB a preços de mercado,342297
+200202,Agropecuária - total,21534
+200202,Indústria - total,84313
+200202,Serviços - total,208326
+200202,PIB a preços de mercado,367363
+200203,Agropecuária - total,21463
+200203,Indústria - total,85894
+200203,Serviços - total,217429
+200203,PIB a preços de mercado,379795
+200204,Agropecuária - total,16444
+200204,Indústria - total,91116
+200204,Serviços - total,232315
+200204,PIB a preços de mercado,399333
+200301,Agropecuária - total,30850
+200301,Indústria - total,88506
+200301,Serviços - total,217385
+200301,PIB a preços de mercado,397242
+200302,Agropecuária - total,29205
+200302,Indústria - total,96082
+200302,Serviços - total,232389
+200302,PIB a preços de mercado,418987
+200303,Agropecuária - total,25418
+200303,Indústria - total,105419
+200303,Serviços - total,247311
+200303,PIB a preços de mercado,439350
+200304,Agropecuária - total,20477
+200304,Indústria - total,106561
+200304,Serviços - total,271114
+200304,PIB a preços de mercado,462372
+200401,Agropecuária - total,34343
+200401,Indústria - total,102779
+200401,Serviços - total,242776
+200401,PIB a preços de mercado,444783
+200402,Agropecuária - total,34585
+200402,Indústria - total,117825
+200402,Serviços - total,257771
+200402,PIB a preços de mercado,481795
+200403,Agropecuária - total,25124
+200403,Indústria - total,127076
+200403,Serviços - total,274301
+200403,PIB a preços de mercado,505252
+200404,Agropecuária - total,16860
+200404,Indústria - total,128183
+200404,Serviços - total,300358
+200404,PIB a preços de mercado,525920
+200501,Agropecuária - total,27589
+200501,Indústria - total,119602
+200501,Serviços - total,275247
+200501,PIB a preços de mercado,499710
+200502,Agropecuária - total,27174
+200502,Indústria - total,133729
+200502,Serviços - total,294768
+200502,PIB a preços de mercado,535557
+200503,Agropecuária - total,26472
+200503,Indústria - total,135196
+200503,Serviços - total,308829
+200503,PIB a preços de mercado,552859
+200504,Agropecuária - total,19723
+200504,Indústria - total,136160
+200504,Serviços - total,338331
+200504,PIB a preços de mercado,582458
+200601,Agropecuária - total,28065
+200601,Indústria - total,128090
+200601,Serviços - total,313132
+200601,PIB a preços de mercado,554270
+200602,Agropecuária - total,26201
+200602,Indústria - total,139270
+200602,Serviços - total,330663
+200602,PIB a preços de mercado,581977
+200603,Agropecuária - total,28662
+200603,Indústria - total,149671
+200603,Serviços - total,349557
+200603,PIB a preços de mercado,617848
+200604,Agropecuária - total,22366
+200604,Indústria - total,150251
+200604,Serviços - total,383363
+200604,PIB a preços de mercado,655355
+200701,Agropecuária - total,34346
+200701,Indústria - total,141044
+200701,Serviços - total,363472
+200701,PIB a preços de mercado,631423
+200702,Agropecuária - total,32718
+200702,Indústria - total,155432
+200702,Serviços - total,385915
+200702,PIB a preços de mercado,670655
+200703,Agropecuária - total,29821
+200703,Indústria - total,166712
+200703,Serviços - total,392991
+200703,PIB a preços de mercado,691846
+200704,Agropecuária - total,23267
+200704,Indústria - total,165884
+200704,Serviços - total,427928
+200704,PIB a preços de mercado,726339
+200801,Agropecuária - total,42413
+200801,Indústria - total,151286
+200801,Serviços - total,405964
+200801,PIB a preços de mercado,712055
+200802,Agropecuária - total,43289
+200802,Indústria - total,176613
+200802,Serviços - total,431586
+200802,PIB a preços de mercado,769525
+200803,Agropecuária - total,34035
+200803,Indústria - total,204856
+200803,Serviços - total,448852
+200803,PIB a preços de mercado,812603
+200804,Agropecuária - total,22315
+200804,Indústria - total,185152
+200804,Serviços - total,480117
+200804,PIB a preços de mercado,815620
+200901,Agropecuária - total,41178
+200901,Indústria - total,152809
+200901,Serviços - total,453119
+200901,PIB a preços de mercado,756127
+200902,Agropecuária - total,40931
+200902,Indústria - total,173009
+200902,Serviços - total,475784
+200902,PIB a preços de mercado,803577
+200903,Agropecuária - total,37986
+200903,Indústria - total,192928
+200903,Serviços - total,500473
+200903,PIB a preços de mercado,852843
+200904,Agropecuária - total,29117
+200904,Indústria - total,210476
+200904,Serviços - total,541953
+200904,PIB a preços de mercado,920492
+201001,Agropecuária - total,43763
+201001,Indústria - total,192711
+201001,Serviços - total,516585
+201001,PIB a preços de mercado,886397
+201002,Agropecuária - total,40362
+201002,Indústria - total,221147
+201002,Serviços - total,540506
+201002,PIB a preços de mercado,944145
+201003,Agropecuária - total,41884
+201003,Indústria - total,245530
+201003,Serviços - total,562515
+201003,PIB a preços de mercado,997935
+201004,Agropecuária - total,33923
+201004,Indústria - total,244769
+201004,Serviços - total,619144
+201004,PIB a preços de mercado,1057370
+201101,Agropecuária - total,53738
+201101,Indústria - total,228636
+201101,Serviços - total,578819
+201101,PIB a preços de mercado,1016531
+201102,Agropecuária - total,53828
+201102,Indústria - total,250398
+201102,Serviços - total,621996
+201102,PIB a preços de mercado,1086712
+201103,Agropecuária - total,48551
+201103,Indústria - total,263385
+201103,Serviços - total,633878
+201103,PIB a preços de mercado,1112334
+201104,Agropecuária - total,33907
+201104,Indústria - total,268615
+201104,Serviços - total,684710
+201104,PIB a preços de mercado,1160805
+201201,Agropecuária - total,54310
+201201,Indústria - total,248133
+201201,Serviços - total,659567
+201201,PIB a preços de mercado,1129474
+201202,Agropecuária - total,55518
+201202,Indústria - total,263934
+201202,Serviços - total,688921
+201202,PIB a preços de mercado,1183126
+201203,Agropecuária - total,51699
+201203,Indústria - total,280234
+201203,Serviços - total,710283
+201203,PIB a preços de mercado,1230449
+201204,Agropecuária - total,39168
+201204,Indústria - total,273380
+201204,Serviços - total,769112
+201204,PIB a preços de mercado,1271711
+201301,Agropecuária - total,70383
+201301,Indústria - total,259834
+201301,Serviços - total,731039
+201301,PIB a preços de mercado,1241614
+201302,Agropecuária - total,65606
+201302,Indústria - total,281661
+201302,Serviços - total,782556
+201302,PIB a preços de mercado,1322580
+201303,Agropecuária - total,58678
+201303,Indústria - total,301155
+201303,Serviços - total,803744
+201303,PIB a preços de mercado,1354134
+201304,Agropecuária - total,45623
+201304,Indústria - total,288976
+201304,Serviços - total,864505
+201304,PIB a preços de mercado,1413291
+201401,Agropecuária - total,74134
+201401,Indústria - total,283279
+201401,Serviços - total,831458
+201401,PIB a preços de mercado,1385981
+201402,Agropecuária - total,72795
+201402,Indústria - total,285801
+201402,Serviços - total,867583
+201402,PIB a preços de mercado,1422322
+201403,Agropecuária - total,58876
+201403,Indústria - total,315402
+201403,Serviços - total,893395
+201403,PIB a preços de mercado,1462125
+201404,Agropecuária - total,44171
+201404,Indústria - total,298612
+201404,Serviços - total,947229
+201404,PIB a preços de mercado,1508525
+201501,Agropecuária - total,78592
+201501,Indústria - total,278514
+201501,Serviços - total,892866
+201501,PIB a preços de mercado,1456659
+201502,Agropecuária - total,72124
+201502,Indústria - total,283634
+201502,Serviços - total,917899
+201502,PIB a preços de mercado,1479970
+201503,Agropecuária - total,61128
+201503,Indústria - total,307138
+201503,Serviços - total,929429
+201503,PIB a preços de mercado,1508228
+201504,Agropecuária - total,47123
+201504,Indústria - total,291501
+201504,Serviços - total,995653
+201504,PIB a preços de mercado,1550930
+201601,Agropecuária - total,87710
+201601,Indústria - total,262129
+201601,Serviços - total,937657
+201601,PIB a preços de mercado,1500299
+201602,Agropecuária - total,88587
+201602,Indústria - total,286431
+201602,Serviços - total,972896
+201602,PIB a preços de mercado,1559050
+201603,Agropecuária - total,76306
+201603,Indústria - total,302914
+201603,Serviços - total,988851
+201603,PIB a preços de mercado,1577170
+201604,Agropecuária - total,54051
+201604,Indústria - total,299246
+201604,Serviços - total,1063042
+201604,PIB a preços de mercado,1632808
+201701,Agropecuária - total,97889
+201701,Indústria - total,281511
+201701,Serviços - total,991802
+201701,PIB a preços de mercado,1585673
+201702,Agropecuária - total,84391
+201702,Indústria - total,292266
+201702,Serviços - total,1037951
+201702,PIB a preços de mercado,1630730
+201703,Agropecuária - total,70396
+201703,Indústria - total,311513
+201703,Serviços - total,1039350
+201703,PIB a preços de mercado,1648635
+201704,Agropecuária - total,50296
+201704,Indústria - total,312510
+201704,Serviços - total,1102052
+201704,PIB a preços de mercado,1720441
+201801,Agropecuária - total,97742
+201801,Indústria - total,300093
+201801,Serviços - total,1044747
+201801,PIB a preços de mercado,1682083
+201802,Agropecuária - total,95160
+201802,Indústria - total,320865
+201802,Serviços - total,1077749
+201802,PIB a preços de mercado,1734099
+201803,Agropecuária - total,66423
+201803,Indústria - total,348407
+201803,Serviços - total,1099336
+201803,PIB a preços de mercado,1767856
+201804,Agropecuária - total,50287
+201804,Indústria - total,343844
+201804,Serviços - total,1166497
+201804,PIB a preços de mercado,1820103
+201901,Agropecuária - total,94821
+201901,Indústria - total,306190
+201901,Serviços - total,1105719
+201901,PIB a preços de mercado,1757554
+201902,Agropecuária - total,83473
+201902,Indústria - total,343377
+201902,Serviços - total,1149985
+201902,PIB a preços de mercado,1826761
+201903,Agropecuária - total,75480
+201903,Indústria - total,376960
+201903,Serviços - total,1169820
+201903,PIB a preços de mercado,1880610
+201904,Agropecuária - total,56940
+201904,Indústria - total,359277
+201904,Serviços - total,1234642
+201904,PIB a preços de mercado,1924206
+202001,Agropecuária - total,128729
+202001,Indústria - total,336572
+202001,Serviços - total,1141341
+202001,PIB a preços de mercado,1868095
+202002,Agropecuária - total,128444
+202002,Indústria - total,343114
+202002,Serviços - total,1106257
+202002,PIB a preços de mercado,1752724
+202003,Agropecuária - total,100483
+202003,Indústria - total,405248
+202003,Serviços - total,1155306
+202003,PIB a preços de mercado,1929323
+202004,Agropecuária - total,76965
+202004,Indústria - total,399403
+202004,Serviços - total,1273075
+202004,PIB a preços de mercado,2059455
+202101,Agropecuária - total,244068
+202101,Indústria - total,426822
+202101,Serviços - total,1184303
+202101,PIB a preços de mercado,2156670
+202102,Agropecuária - total,169064
+202102,Indústria - total,493040
+202102,Serviços - total,1243949
+202102,PIB a preços de mercado,2203639
+202103,Agropecuária - total,106886
+202103,Indústria - total,555769
+202103,Serviços - total,1293682
+202103,PIB a preços de mercado,2295851
+202104,Agropecuária - total,71067
+202104,Indústria - total,518168
+202104,Serviços - total,1407180
+202104,PIB a preços de mercado,2355982
+202201,Agropecuária - total,170408
+202201,Indústria - total,494170
+202201,Serviços - total,1318603
+202201,PIB a preços de mercado,2319528
+202202,Agropecuária - total,162485
+202202,Indústria - total,594970
+202202,Serviços - total,1428022
+202202,PIB a preços de mercado,2517481
+202203,Agropecuária - total,145705
+202203,Indústria - total,617098
+202203,Serviços - total,1496717
+202203,PIB a preços de mercado,2601182
+202204,Agropecuária - total,102745
+202204,Indústria - total,593889
+202204,Serviços - total,1611663
+202204,PIB a preços de mercado,2641485
+202301,Agropecuária - total,196486
+202301,Indústria - total,562977
+202301,Serviços - total,1501240
+202301,PIB a preços de mercado,2581018
+202302,Agropecuária - total,194327
+202302,Indústria - total,603144
+202302,Serviços - total,1592737
+202302,PIB a preços de mercado,2727580
+202303,Agropecuária - total,157149
+202303,Indústria - total,620226
+202303,Serviços - total,1629060
+202303,PIB a preços de mercado,2769445
+202304,Agropecuária - total,111162
+202304,Indústria - total,636966
+202304,Serviços - total,1753118
+202304,PIB a preços de mercado,2865301
+202401,Agropecuária - total,190749
+202401,Indústria - total,572315
+202401,Serviços - total,1619175
+202401,PIB a preços de mercado,2764833
+202402,Agropecuária - total,203684
+202402,Indústria - total,619057
+202402,Serviços - total,1708117
+202402,PIB a preços de mercado,2934759
+202403,Agropecuária - total,170874
+202403,Indústria - total,643971
+202403,Serviços - total,1767211
+202403,PIB a preços de mercado,3015936
+202404,Agropecuária - total,112268
+202404,Indústria - total,631313
+202404,Serviços - total,1875368
+202404,PIB a preços de mercado,3063723
+202501,Agropecuária - total,256948
+202501,Indústria - total,597940
+202501,Serviços - total,1766271
+202501,PIB a preços de mercado,3048524
+202502,Agropecuária - total,251531
+202502,Indústria - total,641330
+202502,Serviços - total,1883910
+202502,PIB a preços de mercado,3207935
+202503,Agropecuária - total,181319
+202503,Indústria - total,688375
+202503,Serviços - total,1937966
+202503,PIB a preços de mercado,3259843
+202504,Agropecuária - total,101788
+202504,Indústria - total,661723
+202504,Serviços - total,2051065
+202504,PIB a preços de mercado,3301231
+202601,Agropecuária - total,239024
+202601,Indústria - total,640013
+202601,Serviços - total,1939372
+202601,PIB a preços de mercado,3279874
+202602,Agropecuária - total,212881
+202602,Indústria - total,707185
+202602,Serviços - total,2033759
+202602,PIB a preços de mercado,3442542
+202603,Agropecuária - total,163682
+202603,Indústria - total,730812
+202603,Serviços - total,2058998
+202603,PIB a preços de mercado,3453734
