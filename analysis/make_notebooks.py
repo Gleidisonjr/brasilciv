@@ -146,11 +146,73 @@ for r, g in d.groupby("regiao"):
     rows.append({"região": r, "β": m.params["ly0"], "erro-padrão": m.bse["ly0"], "n": len(g)})
 pd.DataFrame(rows).set_index("região")"""),
 ],
+"05_previsao_pib.ipynb": [
+("md", """# 5. Previsão (nowcast) do PIB municipal 2024–2026
+
+O IBGE publica o PIB dos Municípios com dois anos de atraso: em dez/2026 o dado mais novo ainda é 2023. Este notebook mostra
+o modelo do passo `pipeline_br/previsao_br.py`, que estima 2024, 2025 e 2026 para os 5.570 municípios.
+
+**Como funciona.** O alvo é o crescimento real do PIB do município entre um ano t e t+h (h = 1, 2, 3) *menos* o crescimento do
+Brasil no mesmo período. O crescimento do país vem das Contas Nacionais Trimestrais (2024 e 2025 fechados; 2026 pelo acumulado até
+o 3º trimestre), então o modelo só precisa explicar o desvio local, com a trajetória recente do município, a estrutura setorial,
+a variação da população (estimativas do IBGE) e um termo *shift-share* (peso de cada setor × crescimento do setor no país).
+No fim, os municípios são reconciliados para somar o PIB do Brasil.
+
+**Validação temporal.** Para cada ano-origem T, o modelo treina só com pares que terminam até T e prevê T+1..T+3. O fator de
+encolhimento (quanto confiar no modelo versus "cresce igual ao Brasil") é escolhido nas origens 2012–2016; as métricas abaixo
+são só das origens 2017–2020, que ficaram de fora dessa escolha.
+
+**É estimativa, não dado oficial.** O ganho sobre o modelo ingênuo é real mas modesto: o PIB de municípios pequenos oscila muito
+(safra, royalties, uma usina que entra em operação) e nenhum indicador anual disponível antecipa bem esses saltos."""),
+("code", SETUP + """
+import json
+M = json.load(open(lib.DATA / "previsao_metricas.json"))
+prev = pd.read_csv(lib.DATA / "previsao_pib_2024_2026.csv", dtype={"cod": str})
+print("modelo escolhido:", M["modelo"], "| encolhimento:", M["encolhimento"], "| cobertura do intervalo de 80%:", M["cobertura_intervalo_80"])"""),
+("code", """# erro no teste (origens 2017–2020): mediana do erro % do PIB e erro ponderado pelo PIB (WAPE)
+nomes = {"naive_brasil": "ingênuo: cresce igual ao Brasil", "naive_tendencia": "ingênuo: metade da tendência",
+         "ridge": "Ridge", "gradient_boosting": "Gradient boosting"}
+tab = pd.DataFrame({nomes[n]: {f"{k} {m}": M["metricas"][n][k][m] for k in ("h1", "h2", "h3", "geral") for m in ("mdape", "wape")}
+                    for n in nomes}).T
+tab.style.format("{:.1%}")"""),
+("code", """fig, ax = plt.subplots(figsize=(7.5, 3.4))
+cores = {"naive_brasil": "#9a9a9a", "naive_tendencia": "#c9c9c9", "ridge": "#c9a45c", "gradient_boosting": "#b8781f"}
+for j, n in enumerate(nomes):
+    v = [M["metricas"][n][f"h{h}"]["wape"] * 100 for h in (1, 2, 3)]
+    ax.bar(np.arange(3) + j * 0.2 - 0.3, v, 0.2, label=nomes[n], color=cores[n])
+ax.set_xticks(range(3), ["1 ano", "2 anos", "3 anos"]); ax.set_ylabel("erro ponderado pelo PIB (%)")
+ax.set_title("Erro da previsão por horizonte (teste 2017–2020)"); ax.legend(frameon=False, fontsize=8)
+fig.tight_layout(); fig.savefig(lib.FIG / "05_erro_horizonte.png")"""),
+("code", """# o que o modelo usa: importância por permutação (queda do erro absoluto quando a variável é embaralhada)
+pd.DataFrame(M["importancia"], columns=["variável", "importância"]).set_index("variável")"""),
+("code", """# PIB do Brasil em R$ de 2025: série municipal até 2023, Contas Nacionais Trimestrais em 2024–2026
+nat = pd.Series(M["brasil_pib_real_tri"]).astype(float)
+fig, ax = plt.subplots(figsize=(7.5, 3.2))
+ax.plot(nat.index[:5], nat.values[:5], "o-", color="#555", label="IBGE, PIB dos Municípios (soma)")
+ax.plot(nat.index[4:], nat.values[4:], "o--", color="#b8781f", label="2024–2026: Contas Nacionais Trimestrais")
+ax.set_ylabel("R$ trilhões de 2025"); ax.legend(frameon=False, fontsize=8); ax.set_title("PIB do Brasil usado na reconciliação")
+fig.tight_layout(); fig.savefig(lib.FIG / "05_pib_brasil.png")
+print(f"crescimento real do Brasil 2023→2026: {M['crescimento_brasil_2023_2026']:+.1%}")"""),
+("code", """# maiores crescimentos previstos 2023–2026 entre municípios com mais de 100 mil habitantes, com o intervalo de 80%
+g = prev[prev.pop_2026 > 100_000].assign(
+    cresc=lambda d: d.pib_prev_2026 / d.pib_real_2023 - 1,
+    p10=lambda d: d.pib_prev_2026_p10 / d.pib_real_2023 - 1, p90=lambda d: d.pib_prev_2026_p90 / d.pib_real_2023 - 1)
+g.sort_values("cresc", ascending=False).head(10)[["nome", "uf", "cresc", "p10", "p90"]].style.format({"cresc": "{:+.1%}", "p10": "{:+.1%}", "p90": "{:+.1%}"})"""),
+("code", """# por UF: crescimento previsto 2023–2026 (soma dos municípios)
+uf = prev.groupby("uf")[["pib_real_2023", "pib_prev_2026"]].sum()
+uf = (uf.pib_prev_2026 / uf.pib_real_2023 - 1).sort_values()
+fig, ax = plt.subplots(figsize=(7.5, 5.5))
+ax.barh(uf.index, uf.values * 100, color=["#2f9e5b" if v > M["crescimento_brasil_2023_2026"] else "#c9a45c" for v in uf.values])
+ax.axvline(M["crescimento_brasil_2023_2026"] * 100, color="#555", ls=":")
+ax.set_title("Crescimento real previsto do PIB por UF, 2023–2026 (%)"); fig.tight_layout(); fig.savefig(lib.FIG / "05_previsao_uf.png")"""),
+],
 }
 
 
-def build():
+def build(only=None):
     for name, cells in NB.items():
+        if only and name not in only:
+            continue
         nb = nbf.v4.new_notebook()
         nb.metadata["kernelspec"] = {"name": "python3", "display_name": "Python 3", "language": "python"}
         nb.cells = [nbf.v4.new_markdown_cell(src) if kind == "md" else nbf.v4.new_code_cell(src) for kind, src in cells]
@@ -162,4 +224,5 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    import sys
+    build(sys.argv[1:] or None)

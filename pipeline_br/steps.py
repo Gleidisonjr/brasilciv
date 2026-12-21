@@ -34,4 +34,6 @@ STEPS: list[Step] = [
     Step("analysis", "analysis_br.py", ("lenses.json", "timeseries.json", "sources.json"),
          "lentes de análise (tipos de município, LISA, crescimento) e linha do tempo"),
     # Novos passos: acrescente abaixo, na ordem de dependência.
+    Step("previsao", "previsao_br.py", ("lenses.json", "counties.json", "sources.json", "previsao.json"),
+         "previsão (nowcast) do PIB municipal 2024–2026 com validação temporal (precisa de series e raw_ia/)"),
 ]
