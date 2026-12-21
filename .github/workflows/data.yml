@@ -66,6 +66,14 @@ jobs:
       - name: 1. Baixar fontes (raw/)
         run: python -m pipeline_br fetch ${{ inputs.official && '--official' || '' }}
 
+      - name: 1b. Reduzir o SIGA da ANEEL (o espelho entrega o CSV bruto; o econ e o warehouse leem o formato reduzido)
+        continue-on-error: true
+        run: |
+          if ! head -c 20 raw/aneel_siga.txt | grep -q '^#'; then
+            python -c "import sys; sys.path.insert(0, 'pipeline_br'); import sources, pathlib; p = pathlib.Path('raw/aneel_siga.txt'); sources.reduce_siga(p.read_bytes(), p)"
+          fi
+          head -3 raw/aneel_siga.txt
+
       - name: 2. Série do PIB municipal (raw_analysis/)
         continue-on-error: true
         run: |
