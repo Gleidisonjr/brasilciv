@@ -1,0 +1,20 @@
+{
+ "_queimadas_total": 149131,
+ "queimadas": {
+  "ok": true,
+  "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/ (+ diario/Brasil/)",
+  "linhas": 3750,
+  "edicao": "2026 até 202612 (satélite de referência AQUA_M-T)",
+  "seg": 61.8
+ },
+ "ti": {
+  "ok": false,
+  "erro": "https://geoserver.funai.gov.br/geoserver/Funai/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=Funai%3Atis_poligonais&outputFormat=application%2Fjson: https://geoserver.funai.gov.br/geoserver/Funai/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=Funai%3Atis_poligonais&outputForma | https://geoserver.funai.gov.br/geoserver/Funai/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=Funai%3Atis_poligonais&outputFormat=SHAPE-ZIP: https://geoserver.funai.gov.br/geoserver/Funai/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=Funai%3Atis_poligonais&outputFormat=SHAPE-Z",
+  "seg": 38.9
+ },
+ "uc": {
+  "ok": false,
+  "erro": "https://mmabr-my.sharepoint.com/:u:/g/personal/22240033827_mma_gov_br/IQA_H_defiIaTopQL4a9kpEbAVNDVERFn8ubT9z6dLxgPtQ?e=UWATZs: File is not a zip file | https://dados.mma.gov.br/dataset/44b6dc8a-dc82-4a84-8d95-1b0da7c85dac/resource/6ba9a557-87e8-4882-acb7-b3e0f0ea192d/download/shp_cnuc_2025_08.zip: 'utf-8' codec can't decode byte 0xef in position 253: unexpected end of data | https://dados.mma.gov.br/dataset/44b6dc8a-dc82-4a84-8d95-1b0da7c85dac/resource/20327e02-d4fe-4a1b-bd12-e381ab461d97/download/shp_cnuc_2025_03.zip: 'utf-8' codec can't decode byte 0xef in position 253: unexpected end of data | https://dados.mma.gov.br/dataset/44b6dc8a-dc82-4a84-8d95-1b0da7c85dac/resource/7a142cc0-dae9-4a0b-8180-3016994d2932/download/shp_cnuc_2024_10.zip: 'utf-8' codec can't decode byte 0xc3 in position 253: unexpected end of data | https://dados.mma.gov.br/dataset/44b6dc8a-dc82-4a84-8d95-1b0da7c85dac/resource/9ec98f66-44ad-4397-8583-a1d9cc3a9835/download/shp_cnuc_2024_02.zip: 'utf-8' codec can't decode byte 0xef in position 253: unexpected end of data | https://dados.mma.gov.br/dataset/44b6dc8a-dc82-4a84-8d95-1b0da7c85dac/resource/9ec98f66-44ad-4397-8583-a1d9cc3a9835/download/shp_cnuc_2025_03.zip: 'utf-8' codec can't decode byte 0xef in position 253: unexpected end of data | https://www.gov.br/icmbio/pt-br/assuntos/dados_geoespaciais/mapa-tematico-e-dados-geoestatisticos-das-unidades-de-conservacao-federais/limiteucsfederais_a.zip: https://www.gov.br/icmbio/pt-br/assuntos/dados_geoespacia",
+  "seg": 226.6
+ }
+}
