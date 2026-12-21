@@ -13,3 +13,5 @@ usaciv.zip
 raw/
 pipeline_br/_cache/
 __pycache__/
+raw_analysis/
+analysis/data/*.parquet

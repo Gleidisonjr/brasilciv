@@ -1,0 +1,13 @@
+# Resultados das análises (brasilciv)
+
+Dados: PIB dos Municípios do IBGE, **2002–2023**. 2023 é o ano mais recente publicado, na divulgação de dez/2025. Os valores estão em **reais médios de 2025**, corrigidos pelo IPCA (SIDRA 1737, série até set/2026). Para 2022 e 2023 o IBGE divulgou só o PIB e o PIB per capita, sem os setores (nota técnica 02/2024 do SCN). A população é a que o IBGE usa no PIB per capita: Censo 2022 em 2022 e 2023. O IDHM é o de 2010 (Atlas do Desenvolvimento Humano).
+
+1. **O PIB per capita do Brasil cresceu 82% em termos reais em duas décadas.** Foi de R$ 32,5 mil (2002) para R$ 59,1 mil (2023), em reais de 2025. O PIB total cresceu 109%. Pelo IPCA isso mede o poder de compra do PIB, não o crescimento em volume das Contas Nacionais. A série mostra a recessão de 2015–16: o PIB per capita só voltou ao nível de 2014 em 2021.
+2. **A produção se desconcentrou, mas continua concentrada.** Os 10 maiores municípios faziam 31% do PIB em 2002 e fazem 24,5% em 2023; os 100 maiores, 60% e 53%. O PIB real de Mato Grosso cresceu 305% (o maior entre as UFs); o de Sergipe, 68% (o menor). Maricá (RJ), com os royalties do petróleo, tem o maior PIB per capita entre os grandes municípios: R$ 680 mil.
+3. **A riqueza tem geografia.** O I de Moran do log do PIB per capita é 0,642; o do IDHM, 0,784 (p = 0,001, 999 permutações, 8 vizinhos mais próximos). O LISA mostra **1.353 municípios em polos ricos** (67 milhões de habitantes), num cinturão do Centro-Oeste ao Sul e ao interior paulista. Mostra também **1.752 em bolsões de pobreza** (34 milhões), no Norte e no Nordeste.
+4. **Seis tipos de município.** Um k-means com 10 variáveis padronizadas escolhe k = 6 pela maior silhueta (0,27) entre 4 e 8 grupos. O maior grupo é *Pobres e dependentes do setor público*: 1.815 municípios, com PIB per capita mediano de R$ 16 mil. O dos *Polos industriais e extrativos* (518 municípios) é de R$ 78 mil.
+5. **Há convergência de renda, mas lenta.** Municípios mais pobres em 2002 cresceram mais rápido: β = −0,0095 ao ano (erro-padrão 0,0004, robusto; R² 0,12; n = 5.560). Comparando dentro de cada UF, β = −0,0129. A meia-vida implícita é de **66 anos**. A dispersão σ do log do PIB per capita caiu só de 0,726 para 0,698, com um pico em 2021 (boom das commodities). A convergência é mais forte no Sul (β = −0,017) e no Nordeste (−0,016) que no Norte (−0,009).
+
+Notebooks: `01_serie_temporal`, `02_tipos_de_municipio`, `03_analise_espacial`, `04_convergencia` (figuras em `figures/`).
+
+Não alcançado daqui: PIB dos Municípios **2024** (previsto para dez/2026), estimativas de população de 2024 e 2025, setores de 2022–2023 e IDHM com o Censo 2022. Os sites do IBGE (ibge.gov.br, sidra.ibge.gov.br) estão bloqueados neste ambiente.

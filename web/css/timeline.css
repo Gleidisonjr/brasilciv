@@ -1,0 +1,29 @@
+/* Linha do tempo (web/js/ext/timeline) */
+.tl-panel {
+  position: fixed; z-index: 30; top: 52px; left: 50%; transform: translateX(-50%); width: min(460px, calc(100vw - 16px));
+  padding: 10px 14px 12px; border-radius: 6px;
+}
+.tl-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tl-title { display: flex; align-items: center; gap: 6px; font-family: var(--serif); color: var(--gold-bright); letter-spacing: .06em; font-size: 14px; }
+.tl-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.tl-year { font-family: var(--serif); font-size: 30px; line-height: 1; color: var(--gold-bright); min-width: 72px; font-variant-numeric: tabular-nums; }
+.tl-play { min-width: 34px; justify-content: center; }
+.tl-seg { margin-left: auto; display: flex; border: 1px solid rgba(201,164,92,.5); border-radius: 4px; overflow: hidden; }
+.tl-seg button { background: rgba(0,0,0,.25); border: 0; color: var(--ink-dim); font: 12px var(--sans); padding: 5px 8px; cursor: pointer; }
+.tl-seg button[aria-pressed="true"] { background: linear-gradient(180deg, #5a4a24, #3a2f15); color: var(--gold-bright); }
+.tl-range { width: 100%; margin: 10px 0 2px; accent-color: #c9a45c; height: 22px; }
+.tl-ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-dim); }
+.tl-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.tl-stats div { background: rgba(0,0,0,.22); border: 1px solid rgba(201,164,92,.25); border-radius: 4px; padding: 5px 7px; }
+.tl-stats span { display: block; font-size: 11px; color: var(--ink-dim); }
+.tl-stats b { font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tl-stats small { display: block; font-size: 11px; }
+.tl-stats .good { color: #9fd76a; } .tl-stats .bad { color: #f08a6a; }
+.tl-spark { display: block; width: 100%; height: 40px; margin-top: 6px; }
+.tl-note { margin: 6px 0 0; font-size: 11px; color: var(--ink-dim); line-height: 1.4; }
+@media (max-width: 700px) {
+  .tl-panel { top: auto; bottom: 64px; }
+  .tl-seg button { padding: 5px 6px; font-size: 11px; }
+  .tl-year { font-size: 24px; min-width: 56px; }
+}
+@media (prefers-reduced-motion: reduce) { .tl-panel * { transition: none !important; } }
