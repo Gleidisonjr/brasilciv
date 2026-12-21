@@ -134,6 +134,7 @@ def cadunico():
             raise RuntimeError("vazio")
         return df
     url, df = first_ok(urls, fn)
+    df = df.dropna(subset=["cadunico_tot_fam"])
     last = df["anomes_s"].astype(str).max()
     df = df[df["anomes_s"].astype(str) == last]
     df.to_csv(OUT / "cadunico.csv", index=False)
