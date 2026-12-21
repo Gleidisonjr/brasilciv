@@ -60,17 +60,25 @@ def download(url, dest: Path, timeout=1800):
 # ---------------------------------------------------------------- FTP DATASUS
 
 def ftp_list(d):
-    ftp = ftplib.FTP(FTP_HOST, timeout=120)
-    ftp.login()
-    try:
-        names = ftp.nlst(d)
-    finally:
-        ftp.quit()
-    return [n.rsplit("/", 1)[-1] for n in names]
+    for i in range(6):
+        try:
+            ftp = ftplib.FTP(FTP_HOST, timeout=120)
+            ftp.login()
+            try:
+                names = ftp.nlst(d)
+            finally:
+                ftp.quit()
+            return [n.rsplit("/", 1)[-1] for n in names]
+        except ftplib.error_perm:
+            raise
+        except Exception as e:  # noqa: BLE001
+            log("ftp nlst retry", d, e)
+            time.sleep(20 * (i + 1))
+    raise RuntimeError(f"ftp indisponível: {d}")
 
 
 def ftp_get(path, dest: Path):
-    for i in range(3):
+    for i in range(5):
         try:
             ftp = ftplib.FTP(FTP_HOST, timeout=300)
             ftp.login()
@@ -82,7 +90,7 @@ def ftp_get(path, dest: Path):
             raise
         except Exception as e:  # noqa: BLE001
             log("ftp retry", path, e)
-            time.sleep(10)
+            time.sleep(30 * (i + 1))
     raise RuntimeError(f"ftp falhou: {path}")
 
 
