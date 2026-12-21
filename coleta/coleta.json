@@ -1,0 +1,21 @@
+{
+ "banda_larga": {
+  "ok": false,
+  "erro": "list index out of range",
+  "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta_social.py\", line 315, in <module>\n    url, n, vint = TARGETS[name]()\n                   ^^^^^^^^^^^^^^^\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta_social.py\", line 247, in banda_larga\n    last = months[-1]\n           ~~~~~~^^^^\nIndexError: list index out of range\n",
+  "seg": 21.7
+ },
+ "cadunico": {
+  "ok": true,
+  "url": "https://aplicacoes.mds.gov.br/sagi/servicos/misocial?fl=codigo_ibge,anomes_s,cadun_qtde_fam_sit_extrema_pobreza_s,cadun_qtd_familias_atualizadas_i,vl_total_credito_efet_acat_extracad_aux_emergencial_p3_f,cadunico_tot_pes_rpc_ate_meio_sm_pbf_i,vl_total_credito_efet_acat_extracad_aux_emergencial_p1_f,cadun_qtd_familias_cadastradas_i,cadun_qtd_pessoas_cadastradas_i,cadun_qtd_familias_cadastradas_rfpc_acima_meio_sm_i,pbf_qtd_benef_renda_cidadania_i,familias_pbf_pobreza_i,cadun_qtd_familias_cadastradas_baixa_renda_i,cadun_qtd_pessoas_cadastradas_rfpc_ate_meio_sm_i,vl_total_credito_efet_acat_extracad_aux_emergencial_p5_f,cadun_qtd_familias_atualizadas_rfpc_acima_meio_sm_i,cadun_taxa_atualizacao_cadastral_rfpc_ate_meio_sm_d,vl_total_credito_efet_acat_cadnpbf_aux_emergencial_p3_f,cadun_qtd_pessoas_cadastradas_rfpc_acima_meio_sm_i,vl_total_credito_efet_acat_cadnpbf_aux_emergencial_p5_f,cadun_qtd_pessoas_cadastradas_pobreza_pbf_i,qtd_estimada_familia_pobres_bolsa_familia_censo2010_i,cadun_qtde_fam_sit_pobreza_s,vl_total_credito_efet_acat_cadnpbf_aux_emergencial_p1_f,cadunico_tot_pes_pob_e_ext_pob_pbf_i,pbf_vl_repasse_benef_renda_cidadania_f,vl_total_credito_efet_acat_extracad_aux_emergencial_p2_f,cadun_taxa_atualizacao_cadastral_d,cadun_qtd_familias_atualizadas_baixa_renda_i,qtd_pes_total_cadunico_sexo_masculino_i,cadunico_qtd_fam_1_integrante_benef_pabpbf_i,cadun_qtd_familias_cadastradas_pobreza_pbf_i,qtd_pes_total_cadunico_idade_0_a_15_i,cadun_qtd_pessoas_cadastradas_baixa_renda_i,vl_total_credito_efet_acat_extracad_aux_emergencial_p4_f,qtd_pes_total_cadunico_sexo_feminino_i,familias_pbf_extrema_pobreza_i,suas_repasse_mun_vl_gestao_pbf_cadun_f,vl_total_credito_efet_acat_cadnpbf_aux_emergencial_p4_f,cadun_qtd_familias_atualizadas_renda_zero_i,cadunico_qtd_fam_1_integrante_i,cadun_qtd_familias_atualizadas_rfpc_ate_meio_sm_i,cadun_qtd_familias_cadastradas_rfpc_ate_meio_sm_i,cadun_qtd_familias_atualizadas_pobreza_pbf_i,vl_total_credito_efet_acat_cadnpbf_aux_emergencial_p2_f&fq=anomes_s:202612&q=*:*&rows=200000&wt=csv",
+  "linhas": 5571,
+  "edicao": "202612",
+  "seg": 7.3
+ },
+ "vacinacao": {
+  "ok": false,
+  "erro": "exploração apenas: ",
+  "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta_social.py\", line 315, in <module>\n    url, n, vint = TARGETS[name]()\n                   ^^^^^^^^^^^^^^^\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta_social.py\", line 305, in vacinacao\n    raise RuntimeError(\"exploração apenas: \" + \", \".join(tried))\nRuntimeError: exploração apenas: \n",
+  "seg": 58.9
+ }
+}
