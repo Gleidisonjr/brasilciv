@@ -1,7 +1,9 @@
 {
  "caged": {
-  "status": "erro",
-  "erro": "TimeoutError(110, 'Connection timed out')",
-  "seg": 136
+  "status": "ok",
+  "url": "ftp://ftp.mtps.gov.br/pdet/microdados/NOVO CAGED/2026",
+  "linhas": 5568,
+  "edicao": "jan–10/2026",
+  "seg": 714
  }
 }
