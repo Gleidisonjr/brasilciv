@@ -509,6 +509,38 @@ and `faa_airports` (both in `pipeline/sources/transport_hubs.py`). About 200 kB.
   port's may be on water). `county`/`cbsa` come from that cell's centre county (OMB delineation, cities.json ids only).
   Tons and pounds are as published (short tons, landed lbs).
 
+**Brasil (pipeline_br/infra_br.py, passo `infra`)** — mesmo formato, estendido de forma retrocompatível; cada camada cai
+para a Natural Earth 1:10m quando o arquivo oficial de `raw_infra/` (coletado por `tools/coleta_infra.py` no Actions)
+não existe, e `vintage`/`rules`/`sources` dizem qual fonte valeu:
+
+* `roads`: SNV do DNIT (camada Rodovias_Federais da Infra S.A.) + estaduais pavimentadas (Rodovias_Estaduais).
+  `road_classes` ganha um terceiro item: 0 = duplicada, 1 = pavimentada (ou em obras de duplicação), 2 = federal
+  implantada / leito natural / em obras de pavimentação (`id` "minor", desenhada só de perto). Nome: `BR-116`, `SP-330`.
+* `rail`: `[a, b, tier, nome, operadora]` (os dois últimos podem ser null); `rail_tiers` com 3 itens: 0 em operação,
+  1 tráfego baixo, 2 sem operação regular (tracejada).
+* `ports`: terminais da ANTAQ (Infra S.A.) com toneladas do Estatístico Aquaviário (`tons` em toneladas métricas,
+  `exports`/`imports` = embarque/desembarque, `foreign` = longo curso, `domestic` = cabotagem + interior), mais
+  `kind` ("organizado" | "tup") e `city`; `rank` pela tonelagem.
+* `airports`: passageiros embarcados da ANAC (`enplanements`, `enplanements_prev` = ano anterior, `deplanements`,
+  `cargo_kg`; `cargo_lbs` fica null), `icao`, e o ano corrente parcial em `enplanements_next`/`year_next`/`months_next`.
+  `hub` pela fatia nacional de embarques (≥ 1% L, ≥ 0,25% M, ≥ 0,05% S, senão N); posição pelo ICAO (OurAirports).
+
+### power.json (lazy, brasilciv)
+
+Linhas de transmissão e subestações existentes (≥ 230 kV) do WebMap da EPE, para a camada opcional "Energia" (desligada
+por padrão; o arquivo só é baixado quando a camada é ligada). Construído no passo `infra`. Cerca de 200 kB.
+
+```jsonc
+{
+  "version": 1, "vintage": "EPE, WebMap …", "sources": ["epe_webmap"], "rule": "…",
+  "tiers": [{"id": "ehv", "name": "≥ 500 kV"}, {"id": "hv", "name": "230 a 499 kV"}],
+  "links": [[3721, 3722, 0, 500, 12]],   // [a, b, tier, kV, índice em lines]; a < b, vizinhos, par único
+  "lines": [{"name": "LT 500 kV …", "owner": "CHESF", "kv": 500, "since": 2014 | null}],
+  "substations": [{"id": "se0", "name": "SE …", "kv": 800, "kv_label": "800/500", "owner": "…", "since": 2019 | null,
+                   "x": …, "y": …, "cell": …, "state": "RJ"}]   // ordenadas por kV, desc
+}
+```
+
 ### trade.json (eager)
 
 Freight "trade routes" between FAF5 zones (`faf5`), domestic flows only (`trade_type` 1), newest FAF year. Built by

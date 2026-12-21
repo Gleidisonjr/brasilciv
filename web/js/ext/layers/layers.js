@@ -77,12 +77,12 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
   // brasilciv: energia (linhas de transmissão + subestações), camada opcional
   const power = {
     id: "power", z: 54, minRpx: POWER_MIN_RPX,
-    visible: () => !!on.power && !!m.net && (m.net.counts.power > 0 || m.substations.length > 0),
+    visible: () => !!on.power && !!m.power,
     sig: ver,
     list: (Rpx) => visibleSites(m, "power", m.substations, Rpx),
     draw(ctx, vp, w, o) {
       ctx.globalAlpha = o.lens ? 0.7 : 1;
-      drawPower(ctx, m.net, vp, o);
+      drawPower(ctx, m.power, vp, o);
       ctx.globalAlpha = 1;
       drawSites(ctx, vp, o, power.list(o.Rpx), (it, size) => drawSubstation(ctx, it.x, it.y, size, { tier: it.tier }));
     },
@@ -90,7 +90,7 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
       const sub = hitSites(power.list(Rpx), x, y, Rpx, grid());
       if (sub) return sub;
       if (Rpx < LINK_HIT_RPX) return null;
-      const row = hitLink(grid(), m.net?.powerRows, x, y, 0.1);
+      const row = hitLink(grid(), m.power?.powerRows, x, y, 0.1);
       return row ? { kind: "power", data: row } : null;
     },
     tooltip: (it) => (it.kind === "substation" ? tips.substation?.(it.data, m) : tips.power?.(it.data, m)) ?? null,

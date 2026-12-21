@@ -45,7 +45,7 @@ export const tips = {
       let ln = `<b>${num(a.enplanements)}</b> passageiros embarcados em ${esc(a.year)}`;
       if (a.enplanements_prev) {
         const g = a.enplanements / a.enplanements_prev - 1;
-        ln += muted(` (${sign(g)}${Math.abs(g * 100).toFixed(1)}% sobre ${esc(a.year - 1)})`);
+        ln += muted(` (${sign(g)}${Math.abs(g * 100).toFixed(1).replace(".", ",")}% sobre ${esc(a.year - 1)})`);
       }
       lines.push(ln);
     }
@@ -72,18 +72,20 @@ export const tips = {
     return lines.join("<br>");
   },
   power(row, m) {
-    const infra = m?.data?.infrastructure || {};
-    const lines = [`<b>${esc(row[4] || "Linha de transmissão")}</b>`, `${esc(row[3] ?? "")} kV · ${esc(infra.power_tiers?.[row[2]]?.name || "")}`];
-    if (row[5]) lines.push(esc(row[5]));
-    lines.push(muted(esc(infra.vintage?.power || "")));
+    const doc = m?.data?.power || {};
+    const ln = doc.lines?.[row[4]] || {};
+    const lines = [`<b>${esc(ln.name || "Linha de transmissão")}</b>`, `${esc(row[3] ?? ln.kv ?? "")} kV · ${esc(doc.tiers?.[row[2]]?.name || "")}`];
+    if (ln.owner) lines.push(esc(ln.owner));
+    if (ln.since) lines.push(`Em operação desde ${esc(ln.since)}`);
+    lines.push(muted(esc(doc.vintage || "")));
     return lines.join("<br>");
   },
   substation(x, m) {
-    const infra = m?.data?.infrastructure || {};
+    const doc = m?.data?.power || {};
     const lines = [`<b>${esc(x.name || "Subestação")}</b> ${muted(esc(x.state || ""))}`, `Subestação · ${esc(x.kv_label || x.kv || "")} kV`];
     if (x.owner) lines.push(esc(x.owner));
     if (x.since) lines.push(`Em operação desde ${esc(x.since)}`);
-    lines.push(muted(esc(infra.vintage?.power || "")));
+    lines.push(muted(esc(doc.vintage || "")));
     return lines.join("<br>");
   },
   fort(f, m) {

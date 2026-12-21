@@ -106,21 +106,28 @@ export function prepareNetwork(w, infra) {
   const R = w.grid.R;
   // Rail on a road link runs alongside it (a fifth of a hex to the side); elsewhere on the centre line.
   const railOff = (a, b) => (roadLinks.has(a < b ? `${a},${b}` : `${b},${a}`) ? 0.2 * R : 0);
-  // brasilciv: linhas de transmissão (infra.power, opcional) correm um terço de hex para o outro lado
-  const power = Array.isArray(infra?.power) ? infra.power : [];
-  const powerOff = (a, b) => (roadLinks.has(a < b ? `${a},${b}` : `${b},${a}`) ? -0.3 * R : 0);
   const key = (a, b) => (a < b ? `${a},${b}` : `${b},${a}`);
   return {
     roads: buildPieces(w, roads, [2, 1, 0]),
     rail: buildPieces(w, rail, [2, 1, 0], railOff),
-    power: buildPieces(w, power, [1, 0], powerOff),
     roadLinks,
-    // link → linha do JSON, para as dicas ao passar o mouse
+    // link → linha do JSON, para as dicas ao passar o mouse (brasilciv)
     roadRows: new Map(roads.map((r) => [key(r[0], r[1]), r])),
     railRows: new Map(rail.map((r) => [key(r[0], r[1]), r])),
-    powerRows: new Map(power.map((r) => [key(r[0], r[1]), r])),
-    counts: { roads: roads.length, rail: rail.length, power: power.length },
+    counts: { roads: roads.length, rail: rail.length },
   };
+}
+
+/**
+ * brasilciv: power.json (linhas de transmissão, opcional) → {power: tiles, powerRows, count}. Where a road shares the
+ * link the wire runs a third of a hex to the other side of it. roadLinks: net.roadLinks (or null).
+ */
+export function preparePower(w, doc, roadLinks = null) {
+  const links = Array.isArray(doc?.links) ? doc.links : [];
+  const R = w.grid.R;
+  const key = (a, b) => (a < b ? `${a},${b}` : `${b},${a}`);
+  const off = (a, b) => (roadLinks?.has(key(a, b)) ? -0.3 * R : 0);
+  return { power: buildPieces(w, links, [1, 0], off), powerRows: new Map(links.map((r) => [key(r[0], r[1]), r])), count: links.length };
 }
 
 /**
@@ -286,7 +293,7 @@ export function drawRail(ctx, net, vp, o) {
 
 /** brasilciv: transmission lines: a thin dark wire with pylon ticks (0: ≥ 500 kV, 1: 230–499 kV). */
 export function drawPower(ctx, net, vp, o) {
-  if (!net || !net.power?.length || o.Rpx < POWER_MIN_RPX) return;
+  if (!net || !net.power?.length || o.Rpx < POWER_MIN_RPX) return; // net: preparePower()
   const s = vp.s, Rpx = o.Rpx;
   const tiles = visibleTiles(net.power, vp, 2 * (Rpx / s));
   if (!tiles.length) return;

@@ -11,7 +11,7 @@
 // Sites whose true hex is a city tile (or a big metro's spill tile, or the hexes its banner covers) are drawn on the
 // nearest free hex one ring out, leaning toward their true point; item.cell stays the true hex and item.drawCell is
 // where the glyph stands (item.nudged = true). Tooltips always describe the true site.
-import { prepareNetwork, prepareRoutes, portTier, airportTier } from "../../render/art/improvements.js";
+import { prepareNetwork, prepareRoutes, portTier, airportTier, preparePower } from "../../render/art/improvements.js";
 import { prepareCellSet, fortKind, isAirfieldName } from "../../render/art/sites.js";
 import { metroSpill } from "../../render/art/city.js";
 
@@ -79,7 +79,7 @@ export const SITE_RULES = {
 export function createModel(w) {
   const m = {
     w, version: 0, data: {},
-    net: null, ports: [], airports: [], substations: [], installations: [], ranges: [], parks: [], wonders: [], routes: [],
+    net: null, power: null, ports: [], airports: [], substations: [], installations: [], ranges: [], parks: [], wonders: [], routes: [],
     rangeById: new Map(),
     _vis: new Map(),
   };
@@ -95,7 +95,11 @@ export function createModel(w) {
         const tier = airportTier(a);
         return { kind: "airport", data: a, cell: a.cell, tier, prio: 400 + tier * 1000 + k, minRpx: SITE_RULES.airport.minRpx(tier), pref: towards(w, a, 30) };
       });
-      // brasilciv: subestações ficam fora do place() (não disputam hex com portos e cidades): ponto real
+      if (m.data.power) m.power = preparePower(w, m.data.power, m.net?.roadLinks); // a linha desvia das rodovias
+    } else if (name === "power") {
+      // brasilciv: energia (power.json, carregado só quando a camada é ligada)
+      m.power = data ? preparePower(w, data, m.net?.roadLinks) : null;
+      // subestações ficam fora do place() (não disputam hex com portos e cidades): ponto real
       m.substations = (data?.substations || []).filter(okCell(w)).filter((x) => Number.isFinite(x.x) && Number.isFinite(x.y))
         .map((x, k) => {
           const tier = x.kv >= 500 ? 0 : 1;

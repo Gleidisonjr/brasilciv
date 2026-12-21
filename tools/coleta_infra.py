@@ -23,7 +23,7 @@ import requests
 
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "coleta")
 OUT.mkdir(parents=True, exist_ok=True)
-ALVOS = sys.argv[2:] or ["snv", "infrasa", "energia", "antaq", "anac"]
+ALVOS = sys.argv[2:3] or ["snv", "infrasa", "energia", "antaq", "anac"]  # 3º argumento em diante: sub-alvos
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"}
 S = requests.Session()
 S.headers.update(UA)
@@ -37,7 +37,7 @@ def log(*a):
 def get(url, **kw):
     kw.setdefault("timeout", 180)
     last = None
-    for k in range(3):
+    for k in range(4):
         try:
             r = S.get(url, **kw)
             r.raise_for_status()
@@ -116,7 +116,7 @@ def reduce_gdf(gdf, keep_re, tol=0.004, name="x"):
 
 def arcgis_json(url, **params):
     params.setdefault("f", "json")
-    return get(url, params=params, timeout=120).json()
+    return get(url, params=params, timeout=300).json()
 
 
 def arcgis_walk(base, max_services=400):
@@ -157,11 +157,27 @@ def arcgis_download(layer_url, where="1=1", page=1000, max_feat=200000):
     import geopandas as gpd
     meta = arcgis_json(layer_url)
     oid = meta.get("objectIdField") or next((f["name"] for f in meta.get("fields", []) if f.get("type") == "esriFieldTypeOID"), "OBJECTID")
-    ids = arcgis_json(layer_url + "/query", where=where, returnIdsOnly="true").get("objectIds") or []
+    jid = arcgis_json(layer_url + "/query", where=where, returnIdsOnly="true")
+    ids = jid.get("objectIds") or []
     ids = sorted(ids)[:max_feat]
-    log(f"  {layer_url}: {len(ids)} ids (oid {oid})")
+    log(f"  {layer_url}: {len(ids)} ids (oid {oid}); resposta {str(jid)[:200] if not ids else ''}")
     page = min(page, meta.get("maxRecordCount") or page)
     frames = []
+    if not ids:
+        # paginação por deslocamento (servidores que não devolvem a lista de ids)
+        off = 0
+        while off < max_feat:
+            r = get(layer_url + "/query", params={"where": where, "outFields": "*", "f": "geojson", "outSR": 4326,
+                                                  "maxAllowableOffset": 0.002, "resultOffset": off,
+                                                  "resultRecordCount": page, "orderByFields": oid}, timeout=300)
+            g = gpd.read_file(io.BytesIO(r.content)) if r.content.strip() else gpd.GeoDataFrame()
+            log(f"    offset {off}: {len(g)}")
+            if g.empty:
+                break
+            frames.append(g)
+            if len(g) < page:
+                break
+            off += len(g)
     for k in range(0, len(ids), page):
         chunk = ids[k:k + page]
         w = f"{oid} >= {chunk[0]} AND {oid} <= {chunk[-1]}"
@@ -544,7 +560,10 @@ def infrasa2():
     except Exception as e:  # noqa: BLE001
         log("  Base_Ferroviaria falhou", e)
     info = {}
+    so = [a for a in sys.argv[3:]]
     for nome, (u, keep, tol) in alvos.items():
+        if so and nome not in so:
+            continue
         try:
             meta = arcgis_json(u)
             log(f"  {nome}: {meta.get('name')} :: {(meta.get('description') or '')[:400]}")
