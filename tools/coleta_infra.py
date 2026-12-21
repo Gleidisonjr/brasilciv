@@ -424,7 +424,17 @@ def antaq():
             log("  página falhou", pg, e)
     bases = [f"https://{h}/ea/txt/{{ano}}.zip" for h in ("web3.antaq.gov.br", "web.antaq.gov.br", "ea.antaq.gov.br", "www.antaq.gov.br")]
     bases += [f"http://web3.antaq.gov.br/ea/txt/{{ano}}.zip"]
-    for ano in (2024, 2025, 2026):
+    # cópias do Internet Archive (o servidor da ANTAQ está fora do ar para fora do Brasil)
+    bases += ["https://web.archive.org/web/2026id_/https://web3.antaq.gov.br/ea/txt/{ano}.zip",
+              "https://web.archive.org/web/2025id_/https://web3.antaq.gov.br/ea/txt/{ano}.zip",
+              "https://web.archive.org/web/2026id_/http://web3.antaq.gov.br/ea/txt/{ano}.zip"]
+    try:
+        cdx = S.get("https://web.archive.org/cdx/search/cdx", params={"url": "web3.antaq.gov.br/ea/txt/*", "output": "json", "limit": 200}, timeout=120).json()
+        for row in cdx[1:]:
+            log("  wayback", row)
+    except Exception as e:  # noqa: BLE001
+        log("  cdx falhou", e)
+    for ano in (2025, 2024, 2026):
         r = None
         for b in bases:
             url = b.format(ano=ano)

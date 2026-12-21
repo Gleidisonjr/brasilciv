@@ -11,9 +11,10 @@ import { makeLayers } from "./layers.js";
 import { tips } from "./tips.js";
 
 const TOGGLES = [
-  { id: "roads", label: "Rodovias", icon: "t-road", def: true, title: "Rodovias principais e secundárias (Natural Earth, como arte de mapa)", layers: ["roads"] },
-  { id: "rail", label: "Ferrovias", icon: "t-rail", def: true, title: "Linhas férreas principais e secundárias (Natural Earth, como arte de mapa)", layers: ["rail"] },
-  { id: "hubs", label: "Portos e aeroportos", icon: "d-harbor", def: true, title: "Portos e aeroportos civis da Natural Earth", layers: ["hubs"] },
+  { id: "roads", label: "Rodovias", icon: "t-road", def: true, title: "Rodovias federais do SNV/DNIT: duplicadas, pavimentadas e não pavimentadas", layers: ["roads"] },
+  { id: "rail", label: "Ferrovias", icon: "t-rail", def: true, title: "Ferrovias do Ministério dos Transportes / Infra S.A., por situação de operação", layers: ["rail"] },
+  { id: "hubs", label: "Portos e aeroportos", icon: "d-harbor", def: true, title: "Portos (movimentação ANTAQ) e aeroportos (passageiros ANAC)", layers: ["hubs"] },
+  { id: "power", label: "Energia", icon: "i-utilities", def: false, title: "Linhas de transmissão e subestações do Sistema Interligado Nacional (EPE)", layers: ["power"] },
   { id: "wonders", label: "Maravilhas", icon: "w-landmark", def: true, title: "Parques nacionais mais visitados, melhores universidades e patrimônios mundiais da UNESCO", layers: ["wonders", "protected", "plates"] },
   // Militar e rotas de comércio do usaciv ainda não têm dados do Brasil.
 ];
