@@ -1,0 +1,49 @@
+# Coleta genérica: roda um script de coleta de qualquer branch e grava a saída numa branch própria.
+# Uso: dispatch com ref=<branch do script>, inputs script=tools/coleta_x.py, saida=coleta-x, pip="pacotes extras"
+name: coleta-agente
+
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "Script de coleta (recebe a pasta de saída como 1º argumento)"
+        required: true
+      saida:
+        description: "Branch onde gravar a pasta coleta/"
+        required: true
+      pip:
+        description: "Pacotes pip extras"
+        required: false
+        default: ""
+      args:
+        description: "Argumentos extras para o script"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas requests pyarrow ${{ inputs.pip }}
+      - name: Coletar
+        run: python ${{ inputs.script }} coleta ${{ inputs.args }}
+      - name: Gravar na branch de saída
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p coleta && mv coleta /tmp/coleta
+          git fetch origin "${{ inputs.saida }}" || true
+          if git rev-parse --verify "origin/${{ inputs.saida }}" >/dev/null 2>&1; then git checkout -B "${{ inputs.saida }}" "origin/${{ inputs.saida }}"; else git checkout --orphan "${{ inputs.saida }}"; git rm -rf . -q; fi
+          mkdir -p coleta && cp -r /tmp/coleta/. coleta/
+          git add coleta
+          git commit -m "coleta ${{ inputs.script }} #${{ github.run_number }}" || echo "sem mudanças"
+          git push origin "${{ inputs.saida }}"
