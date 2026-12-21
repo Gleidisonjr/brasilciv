@@ -1,0 +1,16 @@
+{
+ "sim": {
+  "ok": true,
+  "url": "ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/PRELIM/DORES/DOBR2026.dbc",
+  "linhas": 11185,
+  "edicao": "2026 (PRELIM),2025 (CID10)",
+  "seg": 191.7
+ },
+ "sinasc": {
+  "ok": true,
+  "url": "ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/PRELIM/DNRES/DNBR2026.dbc",
+  "linhas": 5578,
+  "edicao": "2026",
+  "seg": 72.9
+ }
+}
