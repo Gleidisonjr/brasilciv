@@ -151,6 +151,12 @@ def banda_larga():
         for ch in pd.read_csv(f, sep=";", chunksize=500_000, dtype=str, encoding="utf-8"):
             parts.append(ch)
     df = pd.concat(parts)
+    print("colunas banda larga:", list(df.columns), flush=True)
+    def col(*keys):
+        return next(c for c in df.columns if all(k in c.lower() for k in keys))
+    df = df.rename(columns={col("ano"): "Ano", col("acess"): "Acessos", col("ibge"): "Código IBGE Município",
+                            col("meio"): "Meio de Acesso",
+                            next(c for c in df.columns if c.lower().startswith(("mês", "mes"))): "Mês"})
     df["per"] = df["Ano"].astype(int) * 100 + df["Mês"].astype(int)
     last = df["per"].max()
     df = df[df["per"] == last].copy()
@@ -171,6 +177,14 @@ def sim():
         urls += [f"https://diaad.s3.sa-east-1.amazonaws.com/sim/Mortalidade_Geral_{a}.csv",
                  f"https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/DO{yy}OPEN.csv",
                  f"https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/Mortalidade_Geral_{a}.csv"]
+    try:
+        pk = get("https://opendatasus.saude.gov.br/api/3/action/package_show?id=sim", timeout=60).json()
+        res = [r["url"] for r in pk["result"]["resources"] if r.get("url", "").lower().endswith(".csv")]
+        print("SIM recursos:", res[-8:], flush=True)
+        res.sort(key=lambda u: max([int(x) for x in __import__("re").findall(r"20\d\d", u)] or [0]), reverse=True)
+        urls = res[:4] + urls
+    except Exception as e:  # noqa: BLE001
+        print("ckan sim falhou", e, flush=True)
     dest = OUT.parent / "_sim.csv"
     url, _ = first_ok(urls, lambda u: download(u, dest, timeout=1800))
     agg = {}
@@ -201,6 +215,9 @@ def leitos():
     if df.shape[1] < 3:
         df = pd.read_csv(dest, sep=";", dtype=str, encoding="latin-1", low_memory=False)
     df.columns = [c.upper() for c in df.columns]
+    print("colunas leitos:", list(df.columns), flush=True)
+    ibge = next(c for c in df.columns if "IBGE" in c or c in ("CO_MUNICIPIO", "MUNICIPIO_CODIGO", "CODUFMUN"))
+    df = df.rename(columns={ibge: "CO_IBGE"})
     comp = "COMP" if "COMP" in df.columns else df.columns[0]
     last = df[comp].max()
     df = df[df[comp] == last]
