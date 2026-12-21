@@ -419,7 +419,44 @@ def uc():
     return url, len(g), ed.group(1) if ed else time.strftime("%Y-%m-%d")
 
 
-TARGETS = {f.__name__: f for f in (malha, queimadas, ti, uc, deter, prodes)}
+def sonda():
+    """Lista camadas WFS do TerraBrasilis ligadas a PRODES e os campos de yearly_deforestation."""
+    names = []
+    for ws in ("", "prodes-legal-amz/", "prodes-cerrado-nb/", "prodes-amazon-nb/", "prodes-brasil-nb/"):
+        try:
+            caps = get(f"{TB}/geoserver/{ws}ows?service=WFS&version=1.1.0&request=GetCapabilities", timeout=180, tries=1).text
+            nm = re.findall(r"<(?:wfs:)?Name>([^<]+)</(?:wfs:)?Name>", caps)
+            log(f"  {ws or 'global'}: {len(nm)} camadas")
+            log("   ", [n for n in nm if any(k in n.lower() for k in ("prodes", "yearly", "accum", "munic", "increment"))][:300])
+            names += nm
+        except Exception as e:  # noqa: BLE001
+            log(f"  caps {ws}:", e)
+    for lay in sorted({n for n in names if n.endswith("yearly_deforestation") or "accumulated" in n or "munic" in n.lower()}):
+        try:
+            d = get(f"{TB}/geoserver/ows?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames={lay}&outputFormat=application/json", timeout=60, tries=1).json()
+            log(f"  {lay}:", [(p['name'], p.get('localType')) for p in d['featureTypes'][0]['properties']])
+            h = get(f"{TB}/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames={lay}&resultType=hits", timeout=120, tries=1).text
+            log("    hits:", re.findall(r'numberMatched="(\d+)"', h))
+            f1 = get(f"{TB}/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames={lay}&count=2&outputFormat=application/json", timeout=120, tries=1).json()
+            log("    exemplo:", [x["properties"] for x in f1["features"]])
+        except Exception as e:  # noqa: BLE001
+            log(f"  {lay}:", e)
+    for u in ("https://terrabrasilis.dpi.inpe.br/app/dashboard/deforestation/biomes/legal_amazon/rates",
+              "https://terrabrasilis.dpi.inpe.br/dashboard/api/v1/redis-cli/config/prodes-legal-amz",
+              "https://terrabrasilis.dpi.inpe.br/dashboard/api/v1/redis-cli/datasets",
+              "https://terrabrasilis.dpi.inpe.br/file-delivery/download/prodes-legal-amz/shape",
+              "https://terrabrasilis.dpi.inpe.br/file-delivery/download/prodes-cerrado-nb/shape",
+              "https://terrabrasilis.dpi.inpe.br/download/dataset/legal-amz-prodes/vector/",
+              "https://terrabrasilis.dpi.inpe.br/download/dataset/cerrado-prodes/vector/"):
+        try:
+            r = requests.get(u, headers=UA, timeout=60, stream=True)
+            log(f"  {u}: {r.status_code} {r.headers.get('content-type')} {r.headers.get('content-length')} {next(r.iter_content(400), b'')[:400]!r}")
+        except Exception as e:  # noqa: BLE001
+            log(f"  {u}:", e)
+    return "sonda", len(names), "-"
+
+
+TARGETS = {f.__name__: f for f in (malha, queimadas, ti, uc, deter, prodes, sonda)}
 
 if __name__ == "__main__":
     names = sys.argv[2:] or list(TARGETS)
