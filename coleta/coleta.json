@@ -1,0 +1,9 @@
+{
+ "prodes_cerrado": {
+  "ok": true,
+  "url": "https://terrabrasilis.dpi.inpe.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-cerrado-nb:yearly_deforestation",
+  "linhas": 24362,
+  "edicao": "2026",
+  "seg": 586.7
+ }
+}
