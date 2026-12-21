@@ -184,34 +184,36 @@ def _sim_year(d, nm, a):
 
 
 def sim():
-    dirs = ["/dissemin/publicos/SIM/PRELIM/DORES", "/dissemin/publicos/SIM/CID10/DORES"]
-    d, nm, a = datasus_file(dirs, r"DOBR(?P<ano>\d{4})\.dbc")
-    parts = [_sim_year(d, nm, a)]
-    # também o ano anterior (casa com os nascidos vivos de 2024 já no projeto)
-    try:
-        d2, nm2, a2 = datasus_file(dirs, rf"DOBR(?P<ano>{a - 1})\.dbc")
-        parts.append(_sim_year(d2, nm2, a2))
-    except Exception as e:  # noqa: BLE001
-        log("SIM ano anterior falhou", e)
+    """Óbitos por residência: arquivos fechados (CID10/DORES) dos dois últimos anos e, se houver, o preliminar."""
+    d = "/dissemin/publicos/SIM/CID10/DORES"
+    names = ftp_list(d)
+    anos = sorted(int(m.group(1)) for n in names if (m := re.fullmatch(r"DOBR(\d{4})\.dbc", n, re.I)))[-2:]
+    parts = [_sim_year(d, f"DOBR{a}.dbc", a) for a in anos]
     g = pd.concat(parts)
+    log(g.groupby("ano")[["obitos", "obitos_infantis", "homicidios"]].sum())
     g.to_csv(OUT / "sim_obitos.csv", index=False)
-    return f"ftp://{FTP_HOST}{d}/{nm}", len(g), ",".join(f"{r.ano} ({r.base})" for r in g[["ano", "base"]].drop_duplicates().itertuples())
+    return f"ftp://{FTP_HOST}{d}/DOBR{anos[-1]}.dbc", len(g), ",".join(map(str, anos))
 
 
 def sinasc():
-    dirs = ["/dissemin/publicos/SINASC/PRELIM/DNRES", "/dissemin/publicos/SINASC/1996_/Dados/DNRES",
-            "/dissemin/publicos/SINASC/NOV/DNRES"]
-    d, nm, a = datasus_file(dirs, r"DNBR(?P<ano>\d{4})\.dbc")
-    dbf = dbc_to_dbf(ftp_get(f"{d}/{nm}", TMP / nm))
-    agg = None
-    for ch in dbf_chunks(dbf, ["CODMUNRES"]):
-        t = ch["CODMUNRES"].str[:6].value_counts()
-        agg = t if agg is None else agg.add(t, fill_value=0)
-    dbf.unlink()
-    g = agg.astype(int).rename_axis("cod6").reset_index(name="nascidos")
-    g["ano"] = a
+    d = "/dissemin/publicos/SINASC/1996_/Dados/DNRES"
+    names = ftp_list(d)
+    anos = sorted(int(m.group(1)) for n in names if (m := re.fullmatch(r"DNBR(\d{4})\.dbc", n, re.I)))[-2:]
+    parts = []
+    for a in anos:
+        dbf = dbc_to_dbf(ftp_get(f"{d}/DNBR{a}.dbc", TMP / f"DNBR{a}.dbc"))
+        agg = None
+        for ch in dbf_chunks(dbf, ["CODMUNRES"]):
+            t = ch["CODMUNRES"].str[:6].value_counts()
+            agg = t if agg is None else agg.add(t, fill_value=0)
+        dbf.unlink()
+        g = agg.astype(int).rename_axis("cod6").reset_index(name="nascidos")
+        g["ano"] = a
+        parts.append(g)
+    g = pd.concat(parts)
+    log(g.groupby("ano")["nascidos"].sum())
     g.to_csv(OUT / "sinasc_nascidos.csv", index=False)
-    return f"ftp://{FTP_HOST}{d}/{nm}", len(g), str(a)
+    return f"ftp://{FTP_HOST}{d}/DNBR{anos[-1]}.dbc", len(g), ",".join(map(str, anos))
 
 
 def dengue():
