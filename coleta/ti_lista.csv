@@ -1,0 +1,729 @@
+id,terrai_cod,terrai_nom,etnia_nome,fase_ti
+2,201,Acimã,Apurinã,Regularizada
+62,401,Água Preta/Inari,Apurinã,Regularizada
+18,1401,Alto Tarauacá,Isolados,Regularizada
+15,1101,Alto Rio Negro,"Arapáso,Karapanã,Barasána,Baré,Wanana",Regularizada
+16,1201,Alto Rio Purus,"Kaxinawá,Kulina Páno",Regularizada
+17,1301,Alto Sepatini,Apurinã,Regularizada
+332,6201,Betania,Tikúna,Regularizada
+1211,5301,Balaio,"Tukano,Tariana,Desána",Regularizada
+1212,5402,Banawá,Banawa,Regularizada
+12,52601,Apurinã do Igarapé Mucuim,Apurinã,Regularizada
+1269,10901,Deni,Dení,Regularizada
+440,59601,Cué Cué/ Marabitanas,Baré,Declarada
+1280,12101,Évare I,Tikúna,Regularizada
+335,11601,Espírito Santo,Kokama,Regularizada
+1310,15201,Hi Merimã,Himarimã,Regularizada
+1315,15601,Igarapé Capana,Jamamadí,Regularizada
+432,15701,Igarapé do Caucho,Kaxinawá,Regularizada
+1727,67601,Igarapé Taboca do Alto Tarauacá,Isolados,Em Estudo
+338,16901,Inauini/Teuini,Jamamadí,Regularizada
+1353,19601,Juma,Juma,Regularizada
+118,67401,Jurubaxi-téa,"Desána,Kuripako,Tikúna,Tariana,Arapáso,Piratapuya,Nadëb,Baniwa,Baré,Tukano",Declarada
+1723,65901,Jacareúba/Katauixi (restrição uso),Isolados,Em Estudo
+1339,18301,Jaminaua/Envira,Kulina Madijá,Regularizada
+182,18401,Jaminawa Arara do Rio Bagé,"Yaminawa,Arara do Acre",Regularizada
+1341,18501,Jaminawa do Igarapé Preto,Yaminawa,Regularizada
+1347,19001,Jarawara/Jamamadi/Kanamati,"Yaminawa,Jamamadí,Kanamarí",Regularizada
+449,22001,Kaxarari,Kaxarari,Regularizada
+1378,22101,Kaxinawá Ashaninka do Rio Breu,"Kaxinawá,Ashaninka",Regularizada
+1379,22201,Kaxinawá Colônia Vinte e Sete,Kaxinawá,Regularizada
+1380,22301,Kaxinawá da Praia do Carapanã,Kaxinawá,Regularizada
+1381,22401,Kaxinawá do Baixo Rio Jordão,Kaxinawá,Regularizada
+343,22501,Kaxinawá do Rio Humaitá,Kaxinawá,Regularizada
+1383,22601,Kaxinawá do Rio Jordão,Kaxinawá,Regularizada
+147,22701,Kaxinawá Nova Olinda,Kaxinawá,Regularizada
+1385,22801,Kaxinawá Seringal Independência,Kaxinawá,Encaminhada RI
+1415,25901,Macarrão,Tikúna,Regularizada
+1418,26201,Mamoadate,"Machineri,Yaminawa",Regularizada
+1422,26601,Mapari,Kaixana,Regularizada
+347,26801,Maraitá,Tikúna,Regularizada
+349,28101,Matintin,Tikúna,Regularizada
+1436,28201,Mawetek,Kanamarí,Regularizada
+350,28501,Médio Rio Negro I,"Tukano,Makú,Tariana,Baré,Baniwa",Regularizada
+284,28601,Médio Rio Negro II,"Tukano,Makú,Tariana,Desána,Baré,Baniwa",Regularizada
+1525,36801,Porto Praia,Tikúna,Regularizada
+1444,28901,Meria,Miránha,Regularizada
+1471,31601,Pacaas Novas,Pakaa Nova,Regularizada
+1464,31001,Nova Esperança do Rio Jandiatuba,Tikúna,Regularizada
+1467,31301,Nukini,Nukiní,Regularizada
+1692,57101,Porto Limoeiro,Tikúna,Regularizada
+1529,37201,Poyanawa,Poyanáwa,Regularizada
+363,53401,Prosperidade,Kokama,Regularizada
+364,53601,Santa Cruz da Nova Aliança,Kokama,Regularizada
+1556,40002,Rio Negro Ocaia,Pakaa Nova,Declarada
+1555,40001,Rio Negro Ocaia,Pakaa Nova,Regularizada
+106,40401,Rio Téa,"Tukano,Makú,Piratapuya,Desána,Baré",Regularizada
+84,53501,Riozinho,"Kokama,Tikúna",Declarada
+1668,51301,Riozinho do Alto Envira,Isolados,Homologada
+1695,58201,São Domingos do Jacapari e Estação,Kokama,Regularizada
+1681,53901,Sururuá,Kokama,Declarada
+111,48101,Uneiuxi,"Tukano,Makú",Regularizada
+110,48102,Uneiuxi,"Tukano,Makú",Declarada
+358,47101,Tumiã,Apurinã,Regularizada
+1628,47201,Tupã-Supé,Tikúna,Regularizada
+1643,48701,Vale do Javari,"Matsés,Matís,Kulina Páno",Regularizada
+1632,47701,Uati-Paraná,Tikúna,Regularizada
+98,48201,Uru-Eu-Wau-Wau,Uru-Eu-Wau-Wau,Regularizada
+1649,49301,Vui-Uata-In,Tikúna,Regularizada
+44,4801,Awa,Guajá,Regularizada
+45,4901,Bacurizinho,Guajá,Regularizada
+46,4902,Bacurizinho,Guajá,Declarada
+9,2401,Apinayé,Apinayé,Regularizada
+330,58801,Barreirinha,Amanayé,Regularizada
+285,8701,Cana Brava/Guajajara,Tenetehara,Regularizada
+431,9701,Caru,Tenetehara,Regularizada
+413,13201,Funil,Xerente,Regularizada
+1294,13501,Geralda Toco Preto,Timbira,Regularizada
+448,13601,Governador,"Tenetehara,Gavião Pukobiê",Regularizada
+154,23301,Kraolandia,Krahô,Regularizada
+374,20702,Kanela Memortumré,Kanela,Delimitada
+412,23501,Krikati,Krikati,Regularizada
+230,26001,Mãe Maria,Gavião Parkatejê,Regularizada
+193,29501,Morro Branco,Tenetehara,Regularizada
+1562,40601,Rodeador,Tenetehara,Regularizada
+433,31101,Nova Jacundá,Guarani Mbya,Regularizada
+1521,36601,Porquinhos,Kanela,Regularizada
+241,36602,Porquinhos dos Canela-Apãnjekra,Kanela,Delimitada
+92,40301,Rio Pindaré,Tenetehara,Regularizada
+1702,58901,Sarauá,Amanayé,Regularizada
+1602,44601,Tembé,Tembé,Regularizada
+273,47301,Turé/Mariquita,Tembé,Regularizada
+1220,6101,Baú,Kayapó,Regularizada
+32,1901,Ananás,Makuxí,Regularizada
+33,51601,Anaro,Wapixana,Regularizada
+64,2001,Andirá-Marau,Sateré-Mawé,Regularizada
+48,5001,Badjonkore,Kayapó,Regularizada
+51,5101,Baía dos Guató,Guató,Homologada
+178,5201,Bakairi,Bakairí,Regularizada
+8,68301,Apiaká do Pontal e Isolados,"Isolados,Apiaká",Delimitada
+7,2301,Apiaka/Kayabi,"Apiaká,Kaiabi",Regularizada
+10,2501,Apipica,Múra,Regularizada
+20,2701,Apurinã do Igarapé São João,Apurinã,Regularizada
+23,2801,Apurinã Igarapé Tauamirim,Apurinã,Regularizada
+127,3002,Apyterewa,Parakanã,Regularizada
+26,3101,Araçá,Wapixana,Regularizada
+123,3201,Arara,Arara do Pará,Regularizada
+31,60001,Arara da Volta Grande do Xingu,Arara do Pará,Regularizada
+29,3301,Arara do Rio Branco,Arara do Acre,Regularizada
+274,34801,Pequizal,Nambikwára,Regularizada
+261,6601,Bom Jesus,Makuxí,Regularizada
+142,7601,Cachoeira Seca,Arara do Pará,Regularizada
+366,58301,São Domingos - MT,Karajá,Regularizada
+1712,62501,Bragança-Marituba,Mundurukú,Declarada
+368,58701,Cacique Fontoura,Karajá,Declarada
+333,8301,Cajuhiri Atravessado,"Kambéba,Miránha,Tikúna",Regularizada
+79,9201,Capoto/Jarina,Kayapó,Regularizada
+1262,10101,Coata-Laranjal,Mundurukú,Regularizada
+1266,10601,Cuia,Múra,Regularizada
+1268,10801,Cunhã-Sapucaia,Múra,Regularizada
+1270,11001,Diahui,Diahói,Regularizada
+190,11201,Enawenê-Nawê,Enawenê-Nawê,Regularizada
+1274,11401,Erikpatsá,Rikbaktsa,Regularizada
+302,11501,Escondido,Rikbaktsa,Regularizada
+1277,11801,Estação Parecis,Paresí,Declarada
+1278,11901,Estivadinho,Paresí,Regularizada
+1288,12901,Fortaleza do Castanho,Múra,Regularizada
+1289,13001,Fortaleza do Patauá,Apurinã,Regularizada
+336,15001,Guató,Guató,Regularizada
+128,16201,Igarapé Lourdes,Gavião de Rondônia,Regularizada
+1322,16601,Ilha do Camaleão,Tikúna,Regularizada
+339,17001,Inawebohona,"Javaé,Karajá",Regularizada
+1349,19201,Jatuarana,Apurinã,Regularizada
+1350,19301,Jauary,Múra,Delimitada
+166,19501,Juininha,Paresí,Regularizada
+1327,17201,Ipixuna,Diahói,Regularizada
+306,17301,Irantxe,Irántxe,Regularizada
+1331,17501,Itaitinga,Múra,Regularizada
+1607,45103,Itixi Mitari,Apurinã,Regularizada
+212,72601,Ituna/Itatá (restrição de uso),Isolados,Em Estudo
+194,17801,Jabuti,"Makuxí,Wapixana",Regularizada
+1335,17901,Jacamim,"Jaricuna,Wapixana",Regularizada
+125,23201,Koatinemo,Asurini do Xingu,Regularizada
+252,18601,Japuira,Rikbaktsa,Regularizada
+207,62301,Krahó-Kanela,Krahô-Kanela,Regularizada
+267,65801,Krenrehé,Krenák,Regularizada
+1544,38902,Kuruáya,Kuruáya,Regularizada
+126,21501,Kararaô,Kayapó,Regularizada
+242,61401,Kawahiva do Rio Pardo,Isolados,Declarada
+89,68101,Kaxuyana-Tunayana,Kaxuyana,Declarada
+281,22902,Kayabi,Kaiabi,Regularizada
+153,23001,Kayapó,Kayapó,Regularizada
+1401,24201,Lago Aiapua,Múra,Regularizada
+346,24301,Lago Capanã,Múra,Regularizada
+1403,24401,Lago do Beruri,Tikúna,Regularizada
+1405,24701,Lago Jauari,Múra,Regularizada
+1404,24501,Lago do Limão,Múra,Declarada
+264,26101,Malacacheta,Wapixana,Regularizada
+255,26501,Manoa/Pium,"Makuxí,Wapixana",Regularizada
+251,17302,Manoki,Irántxe,Declarada
+348,27101,Maranduba,Karajá,Regularizada
+380,27201,Marechal Rondon,Xavante,Regularizada
+325,26901,Maraiwatsede,Xavante,Regularizada
+1432,27701,Massaco,Isolados,Regularizada
+351,28701,Menkragnoti,Kayapó,Regularizada
+225,28802,Menkü,Mynky,Delimitada
+80,29001,Merure,Boróro,Regularizada
+1455,30101,Murutinga/Tracaja,Múra,Declarada
+90,30201,Nambikwara,Nambikwára,Regularizada
+256,29701,Moskow,Wapixana,Regularizada
+1473,31901,Padre,Múra,Regularizada
+1453,29801,Munduruku,Mundurukú,Regularizada
+1459,30501,Nhamundá/Mapuera,"Hixkaryána,Wai Wai",Regularizada
+1466,31201,Nove de Janeiro,Diahói,Regularizada
+56,40701,Roosevelt,Cinta Larga,Regularizada
+1480,32602,Paquiçamba,Yudjá,Declarada
+307,33401,Paresi,Paresí,Regularizada
+376,33501,Parque do Araguaia,"Tapirapé,Javaé,Karajá,Ava-Canoeiro",Regularizada
+189,33601,Parque do Aripuanã,Cinta Larga,Regularizada
+352,33701,Parque do Tumucumaque,"Wayana,Apalaí",Regularizada
+1481,32701,Parabubure,Xavante,Regularizada
+196,32901,Parakanã,Parakanã,Regularizada
+438,33001,Paraná do Arauató,Múra,Regularizada
+211,33801,Parque do Xingu,"Wauja, Trumái, Yawalapití, Mehináku, Aweti, Yudjá, Kisêdjê, Ikpeng, Matipú, Kuikuro, Nahukuá, Tapayuna, Kaiabi, Kamayrurá, Kalapalo",Regularizada
+1493,33901,Patauá,Múra,Regularizada
+227,41101,Sangradouro/Volta Grande,"Xavante,Boróro",Regularizada
+331,35301,Pimentel Barbosa,Xavante,Regularizada
+1512,35701,Pirahã,"Múra,Pirahã",Regularizada
+326,36101,Pirineus de Souza,Nambikwára,Regularizada
+1726,66901,Piripkura ( restrição de uso ),Isolados,Em Estudo
+105,73708,Pirititi,Isolados,Em Estudo
+246,36401,Ponta da Serra,Makuxí,Regularizada
+1520,36501,Ponte de Pedra,Paresí,Declarada
+203,59001,Portal do Encantado,Chiquitáno,Declarada
+76,37401,Praia do Mangue,Mundurukú,Encaminhada RI
+1536,37901,Raposa Serra do Sol,"Taulipáng,Makuxí,Ingarikó,Wapixana",Regularizada
+324,39301,Rio Formoso,Paresí,Regularizada
+442,39601,Rio Jumas,Múra,Regularizada
+254,41201,Santa Inez,Makuxí,Regularizada
+1569,41301,Santana,Bakairí,Regularizada
+150,39801,Rio Mequens,Sakurabiat,Regularizada
+387,40101,Rio Omerê,"Akuntsú,Kanoé",Homologada
+354,40201,Rio Paru DEste,"Wayana,Apalaí",Regularizada
+1561,40501,Rio Urubu,Múra,Regularizada
+81,58101,São Marcos - MT,Xavante,Regularizada
+188,58401,São Marcos - RR,"Makuxí,Wapixana",Regularizada
+303,42101,Sararé,Nambikwára,Regularizada
+100,56701,Sawré Muybu (Pimental),Mundurukú,Delimitada
+371,42301,Sepoti,Tenharim,Regularizada
+245,42401,Serra da Moça,Wapixana,Regularizada
+329,66301,Tanaru ( restrição de uso ),Isolados,Em Estudo
+1591,43601,Tabocal,Múra,Regularizada
+198,73301,Taego Ãwa,Ava-Canoeiro,Declarada
+1654,49801,Wawi,Kisêdjê,Regularizada
+133,73601,Wedezé,Xavante,Delimitada
+253,44801,Tenharim Marmelos,Tenharim,Regularizada
+369,62901,Tenharim Marmelos (Gleba B),Tenharim,Regularizada
+1605,44901,Terena Gleba Iriri,Terena,Regularizada
+381,45001,Tereza Cristina,Boróro,Regularizada
+168,45501,Tirecatinga,Halotesu,Regularizada
+192,45901,Torá,"Torá,Apurinã",Regularizada
+179,44701,Tenharim do Igarapé Preto,Tenharim,Regularizada
+1618,46302,Trocará - Doação,Asurini do Tocantins,Regularizada
+1619,46401,Trombetas/Mapuera,"Katuena,Xereu,Wai Wai,Tunayana,Sikiyana,Hixkaryána,Isolados,Karafawyana,Katuena,Waimiri Atroari",Regularizada
+260,46501,Truaru,"Makuxí,Wapixana",Regularizada
+298,46201,Trincheira Bacaja,"Araweté,Asurini do Xingu",Regularizada
+224,48001,Umutina,Umutina,Regularizada
+209,46701,Tubarão Latunde,"Laiana,Aikanã",Regularizada
+304,48301,Urubu Branco,Tapirapé,Regularizada
+1,101,Acapuri de Cima,Kokama,Declarada
+361,52201,Barro Alto,Kokama,Regularizada
+24,2901,Apurinã Km 124 BR-317,Apurinã,Regularizada
+30,3401,Arara do Igarapé Humaitá,Arara do Acre,Regularizada
+63,51801,Arara do Rio Amônia,Arara do Acre,Declarada
+1218,5901,Barreira da Missão,"Kambéba,Kokama",Regularizada
+1499,34501,Paumari do Lago Paricá,Paumarí,Regularizada
+353,34601,Paumari do Rio Ituxi,Paumarí,Regularizada
+1501,34701,Peneri/Tacaquiri,Apurinã,Regularizada
+1224,6401,Boca do Acre,Apurinã,Regularizada
+300,6501,Bom Intento,Tikúna,Regularizada
+1233,7301,Cabeceira do Rio Acre,Yaminawa,Regularizada
+1234,7401,Cacau do Tarauaca,Kulina Páno,Regularizada
+223,8101,Caititu,Apurinã,Regularizada
+1246,8401,Camadeni,Jamamadí,Regularizada
+249,8501,Camicua,Apurinã,Regularizada
+280,8601,Campinas/Katukina,Katukina,Regularizada
+1570,41501,São Francisco do Canimari,Tikúna,Regularizada
+1259,9801,Catipari/Mamoria,Apurinã,Regularizada
+1279,12001,Estrela da Paz,Tikúna,Regularizada
+1267,10701,Cuiu-Cuiu,Miránha,Regularizada
+1281,12201,Évare II,Tikúna,Regularizada
+1297,13801,Guajahã,Apurinã,Regularizada
+60,16101,Igarapé Lage,Pakaa Nova,Regularizada
+1676,52801,Guanabara,Kokama,Declarada
+1317,15801,Igarapé Grande,Kambéba,Regularizada
+59,16301,Igarapé Ribeirão,Pakaa Nova,Regularizada
+1343,18701,Jaquiri,Kambéba,Regularizada
+181,20301,Kampa do Igarapé Primavera,Ashaninka,Regularizada
+1359,20401,Kampa do Rio Amônia,Ashaninka,Regularizada
+1360,20501,Kampa e Isolados do Rio Envira,Ashaninka,Regularizada
+340,20601,Kanamari do Rio Juruá,Kanamarí,Regularizada
+344,23701,Kulina do Medio Jurua,Kulina Páno,Regularizada
+375,23801,Kulina do Rio Envira,"Kaxinawá,Kulina Páno",Regularizada
+345,23901,Kulina Igarapé do Pau,Kulina Páno,Regularizada
+1399,24001,Kumaru do Lago Ualá,Kulina Páno,Regularizada
+195,21601,Karipuna,Karipuna,Regularizada
+1376,21901,Katukina/Kaxinawá,"Kaxinawá,Katukina",Regularizada
+1375,21801,Karitiana,Karitiana,Regularizada
+1426,27001,Marajai,Matsés,Regularizada
+362,52701,Lago do Correio,"Kokama,Tikúna",Regularizada
+1572,41701,São Leopoldo,Tikúna,Regularizada
+1574,41901,São Pedro do Sepatini,Apurinã,Regularizada
+355,42001,São Sebastião,"Kokama,Kaixana",Regularizada
+1669,51501,Sapotal,Kokama,Regularizada
+356,42801,Seruini/Mariene,Apurinã,Regularizada
+1411,25401,Lauro Sodré,Tikúna,Regularizada
+108,26701,Maraã Urubaxi,"Makú,Kanamarí",Regularizada
+1447,29201,Miratu,Miránha,Regularizada
+434,40801,Sagarana,Pakaa Nova,Regularizada
+109,33101,Parana do Boa Boa,Makú,Regularizada
+1486,33201,Parana do Paricá,Kanamarí,Regularizada
+1496,34201,Paumari do Cuniua,Paumarí,Regularizada
+1497,34302,Paumari do Lago Manissuã,Paumarí,Regularizada
+1498,34402,Paumari do Lago Marahã,Apurinã,Regularizada
+1625,46901,Tukuna Porto Espiritual,Tikúna,Regularizada
+1539,38201,Rio Apaporis,"Tukano,Makú,Desána,Tuyúca",Regularizada
+1541,38501,Rio Biá,Katukina,Regularizada
+322,39401,Rio Gregório,"Katukina,Yawanawá",Regularizada
+174,39402,Rio Gregório,"Katukina,Yawanawá",Declarada
+1551,39501,Rio Guaporé,Makuráp,Regularizada
+373,45301,Tikúna de Feijoal,"Kokama,Tikúna",Regularizada
+1624,46801,Tikuna de Santo Antonio,Tikúna,Regularizada
+268,73718,Krenyê,"Timbira,Krenyê",Regularizada
+425,47001,Tukuna Umariaçu,Tikúna,Regularizada
+308,50901,Yanomami,Yanomámi,Regularizada
+1667,51201,Zuruahã,Zuruahã,Regularizada
+19,1501,Alto Turiaçu,Ka´apor,Regularizada
+38,3601,Arariboia,Guajá,Regularizada
+14,1001,Alto Rio Guamá,"Timbira,Tembé",Regularizada
+445,1701,Amanayé,Amanayé,Encaminhada RI
+1720,65401,Maracaxi,Tembé,Declarada
+28,1801,Anambé,Anambé,Regularizada
+446,24801,Lagoa Comprida,Tenetehara,Regularizada
+272,47401,Turé/Mariquita II,Tembé,Encaminhada RI
+341,20701,Kanela,Kanela,Regularizada
+1292,13301,Galibi,Galibi do Oiapoque,Regularizada
+377,43201,Sororó,Suruí do Pará,Regularizada
+1714,63901,Tuwa Apekuokawera,Suruí de Rondônia,Delimitada
+1354,19701,Jumina,"Karipuna,Galibi do Oiapoque",Regularizada
+414,48401,Urucu/Juruá,Tenetehara,Regularizada
+397,50101,Xambioá,"Guaraní,Karajá",Regularizada
+82,50301,Xerente,Xerente,Regularizada
+286,52401,Batelão,Kaiabi,Delimitada
+1219,6001,Batovi,Wauja,Regularizada
+67,3701,Arary,Múra,Regularizada
+124,3801,Araweté Igarapé Ipixuna,Araweté,Regularizada
+69,3901,Areões,Xavante,Regularizada
+70,4201,Aripuanã,Cinta Larga,Regularizada
+39,4301,Ariramba,Múra,Regularizada
+35,2101,Aningal,Makuxí,Regularizada
+257,5601,Barata Livramento,"Makuxí,Wapixana",Regularizada
+367,58502,Boa Vista - AM,Múra,Regularizada
+36,2201,Anta,Wapixana,Regularizada
+1367,21101,Karajá de Aruanã II,Karajá,Regularizada
+259,6701,Boqueirão,"Makuxí,Wapixana",Regularizada
+1369,21301,Karajá Santana do Araguaia,Karajá,Regularizada
+1244,8201,Cajueiro,Makuxí,Regularizada
+1408,25001,Lagoa dos Brincos,Negarotê,Regularizada
+266,8801,Canauanim,"Makuxí,Wapixana",Regularizada
+1429,27401,Lago do Marinheiro,Múra,Regularizada
+1261,10001,Chão Preto,Xavante,Regularizada
+1690,56801,Las Casas,Kayapó,Regularizada
+87,59401,Cobra Grande,Arapiun,Delimitada
+406,12801,Figueiras,Paresí,Regularizada
+1293,13401,Gavião,Múra,Regularizada
+1400,24101,Kwazá do Rio São Pedro,"Kwazá,Aikanã",Regularizada
+1348,19101,Jarudore,Boróro,Regularizada
+199,62001,Juruna do Km 17,Yudjá,Encaminhada RI
+258,26301,Mangueira,Makuxí,Regularizada
+309,55101,Maró,Arapiun,Delimitada
+379,28801,Menkü,Mynky,Regularizada
+1454,30001,Muriru,Wapixana,Regularizada
+1446,29101,Miguel/Josefa,Múra,Regularizada
+1693,58001,Munduruku-Taquara,Mundurukú,Declarada
+1458,30401,Natal/Felicidade,Múra,Regularizada
+265,31501,Ouro,Makuxí,Regularizada
+1565,40901,Sai-Cinza,Mundurukú,Regularizada
+1476,32201,Panará,Panará,Regularizada
+1479,32601,Paquiçamba,Yudjá,Regularizada
+1482,32801,Paracuhuba,Múra,Regularizada
+262,37701,Raimundão,"Makuxí,Wapixana",Regularizada
+1576,34101,Paukalirajausu,Nambikwára,Delimitada
+201,55201,Pequizal do Naruvôtu,Naravute,Regularizada
+1508,35401,Pinatuba,Múra,Regularizada
+1537,38001,Recreio/São Félix,Múra,Regularizada
+1503,34901,Perigara,Boróro,Regularizada
+1542,38601,Rio Branco,"Tupaiu,Makuráp",Regularizada
+263,36301,Pium,Wapixana,Regularizada
+1677,53201,Ponciano,Múra,Declarada
+75,37301,Praia do Índio,Mundurukú,Encaminhada RI
+1553,39701,Rio Manicoré,Múra,Regularizada
+1573,41801,São Pedro,Múra,Regularizada
+58,42601,Serra Morena,Cinta Larga,Regularizada
+140,43001,Sete de Setembro,Suruí de Rondônia,Regularizada
+357,43101,Setemã,Múra,Regularizada
+394,69001,Sissaíma,Múra,Declarada
+399,43801,Taihantesu,Wasusu,Regularizada
+228,43301,Sucuba,Makuxí,Regularizada
+398,43501,Tabalascada,Wapixana,Regularizada
+162,73745,Uty-Xunaty,Terena,Encaminhada RI
+61,48601,Vale do Guaporé,Nambikwára,Regularizada
+386,43701,Tadarimana,Boróro,Regularizada
+1631,47601,Uaçá,Karipuna,Regularizada
+1633,47801,Ubawawe,Xavante,Regularizada
+165,47901,Uirapuru,Paresí,Declarada
+1711,62401,Utaria Wyhyna/Iròdu Iràna,"Javaé,Karajá",Declarada
+167,48501,Utiariti,Paresí,Regularizada
+1683,54101,Vista Alegre,Múra,Delimitada
+427,49401,Waiãpi,Waiãpy,Regularizada
+1651,49501,Waimiri-Atroari,Waimiri Atroari,Regularizada
+359,49601,WaiWái,Mawayána,Regularizada
+1595,44001,Tapirapé/Karajá,"Tapirapé,Karajá",Regularizada
+408,46301,Trocará,Asurini do Tocantins,Regularizada
+378,50501,Xikrin do Rio Catete,Kayapó,Regularizada
+360,50601,Xipaya,"Xipáya,Kuruáya",Regularizada
+1665,51001,Zoe,Zo´é,Regularizada
+139,51101,Zoró,Zoró,Regularizada
+297,46101,Trincheira,Múra,Regularizada
+88,4401,Arroio-Korá,Guarani Kaiowá,Homologada
+290,7001,Buriti,Terena,Regularizada
+49,7002,Buriti,Terena,Declarada
+1231,7101,Buritizinho,Guarani Kaiowá,Regularizada
+77,20001,Kadiwéu,"Terena,Kadiwéu",Regularizada
+271,30301,Ñande Ru Marangatu,Guarani Kaiowá,Declarada
+45,4901,Bacurizinho,Guajá,Regularizada
+46,4902,Bacurizinho,Guajá,Declarada
+9,2401,Apinayé,Apinayé,Regularizada
+285,8701,Cana Brava/Guajajara,Tenetehara,Regularizada
+413,13201,Funil,Xerente,Regularizada
+317,73709,Muã Mimatxi (Fazenda Modelo Diniz),Pataxó,Regularizada
+61,48601,Vale do Guaporé,Nambikwára,Regularizada
+1633,47801,Ubawawe,Xavante,Regularizada
+165,47901,Uirapuru,Paresí,Declarada
+372,49901,Xacriabá,Xacriabá,Regularizada
+1595,44001,Tapirapé/Karajá,"Tapirapé,Karajá",Regularizada
+168,45501,Tirecatinga,Halotesu,Regularizada
+304,48301,Urubu Branco,Tapirapé,Regularizada
+374,20702,Kanela Memortumré,Kanela,Delimitada
+193,29501,Morro Branco,Tenetehara,Regularizada
+241,36602,Porquinhos dos Canela-Apãnjekra,Kanela,Delimitada
+71,49902,Xacriabá,Xacriabá,Delimitada
+207,62301,Krahó-Kanela,Krahô-Kanela,Regularizada
+38,3601,Arariboia,Guajá,Regularizada
+250,4602,Avá-Canoeiro,Ava-Canoeiro,Declarada
+133,73601,Wedezé,Xavante,Delimitada
+381,45001,Tereza Cristina,Boróro,Regularizada
+189,33601,Parque do Aripuanã,Cinta Larga,Regularizada
+1481,32701,Parabubure,Xavante,Regularizada
+227,41101,Sangradouro/Volta Grande,"Xavante,Boróro",Regularizada
+331,35301,Pimentel Barbosa,Xavante,Regularizada
+326,36101,Pirineus de Souza,Nambikwára,Regularizada
+327,7702,Cachoeirinha,Terena,Declarada
+6,801,Aldeia Limão Verde,Guarani Kaiowá,Regularizada
+1584,42901,Sete Cerros,"Guarani Nhandeva,Guarani Kaiowá",Homologada
+154,23301,Kraolandia,Krahô,Regularizada
+312,43901,Takuaraty/Yvykuarusu,Guarani Kaiowá,Homologada
+296,44101,Taquaperi,Guarani Kaiowá,Regularizada
+311,44402,Taunay/Ipegue,Terena,Declarada
+99,73722,Ypoi/Triunfo,Guarani Nhandeva,Delimitada
+401,7701,Cachoeirinha,Terena,Regularizada
+1742,60701,Caxixó,Kaxixó,Delimitada
+412,23501,Krikati,Krikati,Regularizada
+82,50301,Xerente,Xerente,Regularizada
+69,3901,Areões,Xavante,Regularizada
+178,5201,Bakairi,Bakairí,Regularizada
+366,58301,São Domingos - MT,Karajá,Regularizada
+368,58701,Cacique Fontoura,Karajá,Declarada
+190,11201,Enawenê-Nawê,Enawenê-Nawê,Regularizada
+339,17001,Inawebohona,"Javaé,Karajá",Regularizada
+166,19501,Juininha,Paresí,Regularizada
+306,17301,Irantxe,Irántxe,Regularizada
+267,65801,Krenrehé,Krenák,Regularizada
+53,11101,Dourados,"Guarani Nhandeva,Terena",Regularizada
+114,67101,Dourados-Amambaipeguá I,Guaraní,Delimitada
+1368,21201,Karajá de Aruanã III,Karajá,Regularizada
+1463,30901,Nossa Senhora de Fátima,Terena,Regularizada
+1468,31401,Ofayé-Xavante,Ofayé,Declarada
+251,17302,Manoki,Irántxe,Declarada
+380,27201,Marechal Rondon,Xavante,Regularizada
+422,18201,Jaguari,Guarani Kaiowá,Regularizada
+21,1601,Amambai,Guarani Kaiowá,Regularizada
+176,7201,Caarapó,Guarani Kaiowá,Regularizada
+225,28802,Menkü,Mynky,Delimitada
+80,29001,Merure,Boróro,Regularizada
+90,30201,Nambikwara,Nambikwára,Regularizada
+307,33401,Paresi,Paresí,Regularizada
+376,33501,Parque do Araguaia,"Tapirapé,Javaé,Karajá,Ava-Canoeiro",Regularizada
+324,39301,Rio Formoso,Paresí,Regularizada
+1569,41301,Santana,Bakairí,Regularizada
+81,58101,São Marcos - MT,Xavante,Regularizada
+446,24801,Lagoa Comprida,Tenetehara,Regularizada
+231,13701,Guaimbé,Guarani Kaiowá,Regularizada
+443,14901,Guasuti,Guarani Kaiowá,Regularizada
+206,73702,Iguatemipegua I,Guarani Kaiowá,Delimitada
+1469,31402,Ofayé-Xavante,Ofayé,Regularizada
+1506,35201,Pilad Rebuá,Terena,Regularizada
+390,50001,Xakriabá Rancharia,Xacriabá,Regularizada
+1711,62401,Utaria Wyhyna/Iròdu Iràna,"Javaé,Karajá",Declarada
+167,48501,Utiariti,Paresí,Regularizada
+421,37101,Potrero Guaçu,Guarani Nhandeva,Declarada
+243,25601,Jatayvari,Guarani Kaiowá,Declarada
+162,73745,Uty-Xunaty,Terena,Encaminhada RI
+122,35901,Pirajuí,Guarani Nhandeva,Regularizada
+391,37801,Rancho Jacaré,Guarani Kaiowá,Regularizada
+164,43401,Sucuriy,Guarani Kaiowá,Regularizada
+420,44401,Taunay/Ipegue,Terena,Regularizada
+215,25701,Limão Verde,Terena,Regularizada
+1294,13501,Geralda Toco Preto,Timbira,Regularizada
+1366,21001,Karajá de Aruanã I,Karajá,Homologada
+197,25101,Lalima,"Terena,Kinikinau",Regularizada
+159,30601,Nioaque,Terena,Regularizada
+283,36001,Pirakua,Guarani Kaiowá,Regularizada
+448,13601,Governador,"Tenetehara,Gavião Pukobiê",Regularizada
+224,48001,Umutina,Umutina,Regularizada
+341,20701,Kanela,Kanela,Regularizada
+268,73718,Krenyê,"Timbira,Krenyê",Regularizada
+1562,40601,Rodeador,Tenetehara,Regularizada
+1521,36601,Porquinhos,Kanela,Regularizada
+305,9401,Carretão I,Tapuia,Regularizada
+414,48401,Urucu/Juruá,Tenetehara,Regularizada
+288,9501,Carretão II,Tapuia,Regularizada
+1261,10001,Chão Preto,Xavante,Regularizada
+1277,11801,Estação Parecis,Paresí,Declarada
+1278,11901,Estivadinho,Paresí,Regularizada
+325,26901,Maraiwatsede,Xavante,Regularizada
+406,12801,Figueiras,Paresí,Regularizada
+1348,19101,Jarudore,Boróro,Regularizada
+1367,21101,Karajá de Aruanã II,Karajá,Regularizada
+1369,21301,Karajá Santana do Araguaia,Karajá,Regularizada
+1690,56801,Las Casas,Kayapó,Regularizada
+348,27101,Maranduba,Karajá,Regularizada
+399,43801,Taihantesu,Wasusu,Regularizada
+379,28801,Menkü,Mynky,Regularizada
+1520,36501,Ponte de Pedra,Paresí,Declarada
+386,43701,Tadarimana,Boróro,Regularizada
+198,73301,Taego Ãwa,Ava-Canoeiro,Declarada
+41,4501,Atikum,Atikum,Regularizada
+1284,12501,Fazenda Canto,Xucuru - Kariri,Regularizada
+121,54601,Tapeba,Tapeba,Declarada
+222,21702,Kariri-Xocó,Kariri - Xocó,Declarada
+396,24901,Lagoa  Encantada,Kanindé,Declarada
+1290,13101,Fulni-ô,Fulni-ô,Regularizada
+315,73717,Fazenda Jenipapeiro,Atikum,Encaminhada RI
+400,70201,Xukuru de Cimbres,Xucuru,Regularizada
+57,601,Aconã,Tingui-Botó,Regularizada
+137,48901,Vargem Alegre,Pankararú,Regularizada
+1364,20801,Kantaruré,Kantaruré,Regularizada
+1389,23101,Kiriri,Kiriri,Regularizada
+1373,21701,Kariri-Xocó,Kariri - Xocó,Regularizada
+1431,27601,Massacara,Kaimbé,Regularizada
+410,19402,Geripancó,Jeripancó,Regularizada
+71,49902,Xacriabá,Xacriabá,Delimitada
+372,49901,Xacriabá,Xacriabá,Regularizada
+1265,10401,Córrego João Pereira,Tremembé,Regularizada
+1273,11301,Entre Serras,Pankararú,Regularizada
+301,46602,Truká-Reestudo,Truká,Declarada
+1704,59201,Tumbalalá,Tumbalalá,Delimitada
+1285,12601,Tuxá de Inajá,Tuxá,Encaminhada RI
+1228,6901,Brejo do Burgo,Pankararé,Regularizada
+1240,7901,Caiçara/Ilha de São Pedro,Xocó,Regularizada
+234,62201,Fazenda Cristo Rei,Pankararú,Encaminhada RI
+1732,69901,Fazenda Sítio,Tuxá,Regularizada
+316,67501,Ilhas da Tapera/São Félix/Porto,Truká,Encaminhada RI
+389,20201,Kambiwá,Kambiwá,Regularizada
+34,73714,Taba dos Anacé,Anacé,Encaminhada RI
+1477,32301,Pankararé,Pankararé,Regularizada
+1478,32401,Pankararu,Pankararú,Regularizada
+402,45402,Tingui Botó,Tingui-Botó,Regularizada
+1365,20901,Kapinawá,Kapinawá,Regularizada
+320,37601,Quixaba,Xucuru - Kariri,Encaminhada RI
+409,73774,Kariri de Serra Grande,Kariri,Encaminhada RI
+218,71001,Pankará da Serra do Arapuá,Pankará,Delimitada
+342,21401,Karapotó,Karapotó,Regularizada
+187,36201,Pitaguary,Pitaguari,Declarada
+390,50001,Xakriabá Rancharia,Xacriabá,Regularizada
+186,62801,Pipipã,Aimore,Delimitada
+423,69801,Fazenda Remanso,Tuxá,Regularizada
+319,73742,Fazenda Sempre Verde,Pankararú,Regularizada
+444,15401,Ibotirama,Tuxá,Regularizada
+395,64601,Tremembé de Queimadas,Tremembé,Declarada
+270,70601,Tremembé da Barra do Mundaú,Tremembé,Declarada
+232,46001,Tremembé de Almofala,Tremembé,Delimitada
+210,50701,Xukuru-Kariri,Xucuru - Kariri,Declarada
+424,5701,Barra,"Kiriri,Atikum",Regularizada
+299,46601,Truká,Truká,Regularizada
+403,50801,Xukuru,Xucuru,Regularizada
+74,65101,Comexatibá,Pataxó,Delimitada
+1283,12401,Fazenda Bahiana,Pataxó,Regularizada
+342,21401,Karapotó,Karapotó,Regularizada
+1526,36901,Potiguara,Potiguara,Regularizada
+1527,37001,Potiguara de Monte-Mor,Potiguara,Declarada
+11,2601,Apucarana,Kaingang,Regularizada
+1705,59301,Caieiras Velha II,"Guarani Mbya,Tupiniquim",Regularizada
+5,701,Aldeia Kondá,Kaingang,Encaminhada RI
+37,3501,Araribá,"Terena,Guarani Kaiowá",Regularizada
+1223,6302,Boa Vista Sertão do Promirim,Guaraní,Delimitada
+112,71801,Peguaoty,Guarani Mbya,Delimitada
+1336,18001,Jacaré de São Domingos,Potiguara,Regularizada
+148,50201,Xapecó,"Guaraní,Kaingang",Regularizada
+85,72701,Canelinha,Guarani Mbya,Regularizada
+1433,27901,Mata da Cafurna,Xucuru - Kariri,Regularizada
+143,71601,Djaiko-Aty,Guarani Nhandeva,Delimitada
+53,11101,Dourados,"Guarani Nhandeva,Terena",Regularizada
+114,67101,Dourados-Amambaipeguá I,Guaraní,Delimitada
+337,16501,Ilha da Cotinga,Guaraní,Regularizada
+1729,68901,Tupinambá de Belmonte,Tupinambá,Delimitada
+429,55501,Tupinambá de Olivença,Tupinambá,Delimitada
+323,38101,Guarani do Ribeirão Silveira,Guaraní,Regularizada
+202,14801,Guarita,"Guaraní,Kaingang",Regularizada
+1304,14601,Guarani de Araçai,Guaraní,Declarada
+292,14501,Guarani do Aguapeu,Guaraní,Regularizada
+50,50401,Herarekã Xetá,Xetá,Delimitada
+293,17601,Itaóca,Guarani Mbya,Declarada
+388,17701,Ivai,Kaingang,Regularizada
+183,72001,Ka´aguy Hovy,Guaraní,Delimitada
+435,25501,Ligeiro,Kaingang,Regularizada
+146,26401,Mangueirinha,"Guaraní,Kaingang",Regularizada
+214,27501,Marrecas,Kaingang,Regularizada
+149,68601,Mato Castelhano,Kaingang,Delimitada
+294,53801,Mato Preto,Guaraní,Delimitada
+411,30701,Nonoai,"Guaraní,Kaingang",Delimitada
+404,30801,Nonoai/Rio da Várzea,Kaingang,Regularizada
+289,18901,Jarara,Guarani Kaiowá,Homologada
+47,37501,Queimadas,Kaingang,Regularizada
+86,39001,Rio das Cobras,"Guaraní,Kaingang",Regularizada
+1546,39101,Rio dos Índios,Kaingang,Declarada
+278,42701,Serrinha,Kaingang,Declarada
+1686,55001,Sombrerito,Guarani Nhandeva,Declarada
+384,42201,Sassoró,Guarani Kaiowá,Regularizada
+151,44501,Tekohá Añetete,Guaraní,Regularizada
+175,66101,Tekoha Jevy (Rio Pequeno),Guaraní,Delimitada
+1395,23602,Tenondé Porã,Guaraní,Declarada
+115,44201,Taquara,Guarani Kaiowá,Declarada
+54,45801,Toldo Imbu,Kaingang,Declarada
+1510,35502,Toldo Pinhal,Kaingang,Declarada
+1682,49201,Votouro,Kaingang,Regularizada
+365,54001,Votouro/Kandóia,Kaingang,Delimitada
+141,59101,Tarumã,Guarani Mbya,Declarada
+3,501,Águas Belas,Pataxó,Regularizada
+22,72901,Amaral/Tekoá Kuriy,Guarani Mbya,Encaminhada RI
+144,71701,Amba Porã,Guarani Mbya,Delimitada
+43,4701,Avá-Guarani do Ocoí,Guarani Kaiowá,Regularizada
+269,65701,Hãm Yîxux,Maxakali,Regularizada
+247,58601,Boa Vista - PR,Kaingang,Declarada
+291,29401,Morro Alto,Guarani Mbya,Declarada
+222,21702,Kariri-Xocó,Kariri - Xocó,Declarada
+157,72301,Campo Bonito,Guarani Mbya,Regularizada
+13,901,Aldeia Velha,Pataxó,Declarada
+1217,5801,Barra Velha,Pataxó,Regularizada
+208,5802,Barra Velha do Monte Pascoal,Pataxó,Delimitada
+233,9301,Caramuru/Paraguassu,Pataxo Há-Há-Há,Regularizada
+1235,7501,Cachoeira dos Inácios,Guarani Mbya,Regularizada
+1434,28001,Mata Medonha,Pataxó,Regularizada
+172,10202,Comboios,"Guaraní,Tupiniquim",Regularizada
+391,37801,Rancho Jacaré,Guarani Kaiowá,Regularizada
+334,10301,Coroa Vermelha,Pataxó,Regularizada
+1284,12501,Fazenda Canto,Xucuru - Kariri,Regularizada
+1323,16803,Imbiriba,Pataxó,Regularizada
+383,23401,Krenak,Krenák,Regularizada
+1373,21701,Kariri-Xocó,Kariri - Xocó,Regularizada
+385,73770,Wassu Cocal,Wassú,Regularizada
+276,49701,Wassu-Cocal Reestudo,Wassú,Delimitada
+426,28301,Maxacali,Maxakali,Regularizada
+407,66001,Mundo Verde/Cachoeirinha,Maxakali,Regularizada
+447,15501,Icatu,"Terena,Kaingang",Regularizada
+206,73702,Iguatemipegua I,Guarani Kaiowá,Delimitada
+173,8003,Tupiniquim,Tupiniquim,Regularizada
+210,50701,Xukuru-Kariri,Xucuru - Kariri,Declarada
+4,72801,Águas Claras,Guarani Mbya,Regularizada
+88,4401,Arroio-Korá,Guarani Kaiowá,Homologada
+219,18801,Jaraguá,Guaraní,Regularizada
+1305,14701,Guarani Votouro,Guaraní,Regularizada
+277,73756,Barragem Norte,Xokléng,Encaminhada RI
+73,73001,Morro da Palha,Guarani Mbya,Encaminhada RI
+21,1601,Amambai,Guarani Kaiowá,Regularizada
+393,18101,Jaguapiré,Guarani Kaiowá,Regularizada
+83,5501,Barão de Antonina,Kaingang,Regularizada
+1222,6301,Boa Vista Sertão do Promirim,Guaraní,Regularizada
+405,9601,Carreteiro,Kaingang,Regularizada
+437,7801,Cacique Doble,"Guaraní,Kaingang",Regularizada
+419,9602,Carreteiro,Kaingang,Em Estudo
+217,67701,Cerco Grande,Guaraní,Delimitada
+430,9901,Cerrito,Guarani Nhandeva,Regularizada
+1298,14001,Guarani Araponga,Guaraní,Regularizada
+279,12301,Faxinal,Kaingang,Regularizada
+171,73711,Fazenda Boa Vista - MG,Xucuru - Kariri,Regularizada
+1286,12701,Fazenda Guarani,"Pataxó,Krenák",Regularizada
+1300,14201,Guarani da Barragem,Guarani Kaiowá,Regularizada
+1299,14101,Guarani Barra do Ouro,Guaraní,Regularizada
+101,67801,Sambaqui,Guaraní,Delimitada
+184,71401,Guaviraty,Guarani Mbya,Delimitada
+1523,36701,Porto Lindo,Guarani Nhandeva,Regularizada
+287,28401,Mbiguaçu,"Guarani Nhandeva,Guarani Mbya",Regularizada
+1302,14401,Guarani de Bracui,Guaraní,Regularizada
+310,15101,Guyraroká,Guarani Kaiowá,Declarada
+1311,15301,Ibirama,"Xokléng,Guaraní,Kaingang",Regularizada
+1312,15302,Ibirama-La Klãnô,"Xokléng,Guaraní,Kaingang",Declarada
+415,17101,Inhacorá,Kaingang,Regularizada
+295,32101,Panambizinho,Guarani Kaiowá,Regularizada
+1487,33301,Parati-Mirim,Guaraní,Regularizada
+1719,65301,Passo Grande do Rio Forquilha,Kaingang,Declarada
+422,18201,Jaguari,Guarani Kaiowá,Regularizada
+1504,35001,Peruíbe,Guaraní,Regularizada
+170,73720,Takuari,Guaraní,Encaminhada RI
+220,18802,Jaraguá,Guaraní,Declarada
+392,45201,Tibagy/Mococa,Kaingang,Regularizada
+145,71501,Ka´aguy Mirim,Guarani Mbya,Delimitada
+191,20101,Kaingang de Iraí,Kaingang,Regularizada
+1394,23601,Krukutu,Guaraní,Regularizada
+314,25301,Laranjinha,"Guaraní,Kaingang",Regularizada
+417,29301,Monte Caseros,Kaingang,Regularizada
+275,73755,Tekoa Gwyra Pepo,Guarani Mbya,Regularizada
+229,29601,Morro dos Cavalos,Guaraní,Declarada
+113,71901,Pakurity,Guarani Mbya,Delimitada
+216,32002,Palmas,Kaingang,Regularizada
+418,35501,Pinhal,Kaingang,Regularizada
+317,73709,Muã Mimatxi (Fazenda Modelo Diniz),Pataxó,Regularizada
+321,72501,Riozinho - RS,Guarani Mbya,Regularizada
+328,64801,Panambi - Lagoa Rica,Guarani Kaiowá,Delimitada
+93,35101,Piaçaguera,Guarani Nhandeva,Regularizada
+135,44301,Pindoty,Guarani Mbya,Declarada
+122,35901,Pirajuí,Guarani Nhandeva,Regularizada
+160,71201,Pindoty/Araçá-Mirim,Guarani Mbya,Delimitada
+382,35601,Pinhalzinho,Guaraní,Regularizada
+117,35801,Pirai,Guarani Mbya,Declarada
+1538,38102,Ribeirão Silveira,Guaraní,Declarada
+169,38301,Rio Areia,Guaraní,Regularizada
+1543,38701,Rio Branco Itanhaém,Guaraní,Regularizada
+235,39201,Rio dos Pardos,Xokléng,Regularizada
+1580,42501,Serra do Itatins,Guaraní,Regularizada
+416,41601,São Jeronimo,"Xetá,Guaraní,Kaingang",Regularizada
+1750,65601,Tekoha Itamarã,"Guarani Nhandeva,Guarani Mbya",Regularizada
+221,48801,Vanuire,Kaingang,Regularizada
+312,43901,Takuaraty/Yvykuarusu,Guarani Kaiowá,Homologada
+1646,49001,Varzinha,Guarani Mbya,Regularizada
+185,71301,Tapyi/Rio Branquinho,Guarani Mbya,Delimitada
+1715,64001,Yvyporã Laranjinha,Guarani Nhandeva,Declarada
+155,45601,Toldo Chimbangue,Kaingang,Regularizada
+156,45701,Toldo Chimbangue II,Kaingang,Regularizada
+441,49101,Ventarra,Kaingang,Regularizada
+95,64901,Xapecó (Pinhalzinho-Canhadão),"Guaraní,Kaingang",Declarada
+313,36702,Yvy-katu,Guarani Nhandeva,Declarada
+1251,8901,Cantagalo,Guarani Mbya,Regularizada
+1252,9101,Capivari,Guarani Mbya,Regularizada
+248,31701,Pacheca,Guaraní,Regularizada
+1566,41001,Salto Grande do Jacuí,Guaraní,Regularizada
+278,42701,Serrinha,Kaingang,Declarada
+78,72401,Estrada do Mar,Guarani Mbya,Regularizada
+1301,14301,Guarani de Águas Brancas,Guaraní,Declarada
+415,17101,Inhacorá,Kaingang,Regularizada
+1330,17401,Irapuá,Guaraní,Declarada
+441,49101,Ventarra,Kaingang,Regularizada
+327,7702,Cachoeirinha,Terena,Declarada
+77,20001,Kadiwéu,"Terena,Kadiwéu",Regularizada
+51,5101,Baía dos Guató,Guató,Homologada
+336,15001,Guató,Guató,Regularizada
+420,44401,Taunay/Ipegue,Terena,Regularizada
+381,45001,Tereza Cristina,Boróro,Regularizada
+311,44402,Taunay/Ipegue,Terena,Declarada
+1503,34901,Perigara,Boróro,Regularizada
