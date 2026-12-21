@@ -1,0 +1,7 @@
+{
+ "antaq": {
+  "status": "erro",
+  "erro": "RuntimeError('ANTAQ indisponível')",
+  "segundos": 64
+ }
+}
