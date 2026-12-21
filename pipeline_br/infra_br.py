@@ -154,26 +154,39 @@ def name_pt(s):
     return s
 
 
+UF_OF_CODE = {"11": "RO", "12": "AC", "13": "AM", "14": "RR", "15": "PA", "16": "AP", "17": "TO", "21": "MA", "22": "PI",
+              "23": "CE", "24": "RN", "25": "PB", "26": "PE", "27": "AL", "28": "SE", "29": "BA", "31": "MG", "32": "ES",
+              "33": "RJ", "35": "SP", "41": "PR", "42": "SC", "43": "RS", "50": "MS", "51": "MT", "52": "GO", "53": "DF"}
+
 vintage, rules, sources = {}, {}, []
 
 # ------------------------------------------------------------------ rodovias
-SUP_CLASS = {"DUP": 0, "PAV": 1, "EOD": 1, "EOP": 2, "IMP": 2, "LEN": 2}
-fed = features(RI / "rod_federais.geojson")
+SUP_CLASS = {"DUP": 0, "PAV": 1, "EOD": 1, "EOP": 2, "EOI": 2, "IMP": 2, "LEN": 2}
+SNV_FILES = sorted(RI.glob("snv_*.geojson"))  # cópia do arquivo oficial do SNV (ex.: snv_202604A.geojson)
+fed = features(RI / "rod_federais.geojson") or (features(SNV_FILES[-1]) if SNV_FILES else None)
+SNV_SRC = "rod_federais.geojson" if (RI / "rod_federais.geojson").exists() else (SNV_FILES[-1].name if SNV_FILES else None)
 if fed:
     rr = Raster()
     versoes = Counter()
     km = Counter()
+    n_coinc = 0
     for f in fed:
         p = f["properties"]
-        sup = (p.get("ds_superfi") or "").strip().upper()
-        cls = SUP_CLASS.get(sup)
-        if cls is None:
-            continue
+        sup = (p.get("sg_legenda") or p.get("ds_sup_fed") or p.get("ds_superfi") or "").strip().upper()
         br = p.get("vl_br")
         try:
             name = f"BR-{int(float(br)):03d}" if br not in (None, "") else None
         except ValueError:
             name = f"BR-{br}"
+        cls = SUP_CLASS.get(sup)
+        if cls is None and sup == "PLA":
+            # BR planejada sobre uma rodovia estadual existente: vale a superfície e o nome da estadual
+            cls = SUP_CLASS.get((p.get("sup_est_co") or "").strip().upper())
+            if cls is not None:
+                n_coinc += 1
+                name = (p.get("est_coinc") or "").split(";")[0].strip() or name
+        if cls is None:
+            continue
         versoes[str(p.get("versao_snv") or "")] += 1
         try:
             km[cls] += float(p.get("vl_extensa") or 0)
@@ -198,13 +211,14 @@ if fed:
     roads = rr.rows()
     vintage["roads"] = f"SNV/DNIT {snv}".strip() + (" + rodovias estaduais (Infra S.A.)" if n_est else "")
     rules["roads"] = ("Rodovias do Sistema Nacional de Viação (DNIT), pela superfície: duplicada = classe 0; pavimentada ou em "
-                      "obras de duplicação = 1; implantada, leito natural ou em obras de pavimentação = 2 (planejadas e "
-                      "travessias ficam fora)." + (" Rodovias estaduais pavimentadas e duplicadas da base da Infra S.A. entram "
+                      "obras de duplicação = 1; implantada, leito natural ou em obras de pavimentação = 2 (travessias ficam "
+                      "fora). BRs planejadas que coincidem com uma rodovia estadual existente entram com a superfície e a "
+                      "sigla da estadual; as demais planejadas ficam fora." + (" Rodovias estaduais pavimentadas e duplicadas da base da Infra S.A. entram "
                                                    "nas classes 1 e 0; onde coincidem com uma BR, vale o nome federal." if n_est else ""))
     road_classes = [{"id": "interstate", "name": "Rodovia duplicada"}, {"id": "major", "name": "Rodovia pavimentada"},
                     {"id": "minor", "name": "Rodovia não pavimentada"}]
     sources.append("dnit_snv")
-    print(f"SNV {snv}: {len(fed)} trechos; km por classe {dict((k, round(v)) for k, v in km.items())}; {n_est} trechos estaduais")
+    print(f"SNV {snv}: {len(fed)} trechos; km por classe {dict((k, round(v)) for k, v in km.items())}; {n_coinc} estaduais coincidentes; {n_est} trechos estaduais")
 else:
     rr = Raster()
     for f in json.load(open(RAW / "ne_10m_roads.json"))["features"]:
@@ -222,6 +236,33 @@ else:
     sources.append("natural_earth_infra")
 
 # ------------------------------------------------------------------ ferrovias
+def _field(props, pat):
+    for k, v in props.items():
+        if re.search(pat, k, re.I) and v not in (None, "", " "):
+            return str(v).strip()
+    return None
+
+
+RAIL_STATUS = Counter()
+
+
+def rail_class(src_name, props):
+    """(tier, nome, operadora) de um trecho, ou None para trechos planejados/em projeto."""
+    st = (_field(props, r"situa|status|fase|etapa") or "").lower()
+    RAIL_STATUS[(src_name, st)] += 1
+    if re.search(r"planej|projet|estud|propost|previst", st):
+        return None
+    if re.search(r"sem (tr[aá]fego|opera)|desativ|inativ|abandon|n[aã]o opera|obra|constru|erradic|suspens", st):
+        tier = 2
+    elif re.search(r"baix|eventual|tur[ií]st|espor", st):
+        tier = 1
+    else:
+        tier = 0
+    name = _field(props, r"^(ferrovia|nome|nm_|sigla|nome_ferr|ds_ferr)") or _field(props, r"ferrov|nome|name")
+    oper = _field(props, r"concess|operad|empresa|gest")
+    return tier, name, oper
+
+
 ferro_op = features(RI / "ferrovias_operacao.geojson")
 if ferro_op:
     rr = Raster()
@@ -234,6 +275,7 @@ if ferro_op:
             for line in lines_of(f["geometry"]):
                 rr.add(line, tier, name, oper)
     rail = rr.rows(with_extra=True)
+    print("situações das ferrovias:", dict(RAIL_STATUS))
     vintage["rail"] = "Ferrovias concedidas em operação e malha da VALEC (Infra S.A./ANTT, 2025)"
     rules["rail"] = ("Ferrovias da base da Infra S.A. (ANTT): tier 0 = em operação, 1 = em operação com tráfego baixo ou "
                      "eventual, 2 = sem operação regular (desativada, sem tráfego ou em obras).")
@@ -388,16 +430,12 @@ if lt:
     print(f"energia: {len(power)} ligações de LT ({len(power_lines)} linhas), {len(substations)} subestações")
 
 # ------------------------------------------------------------------ portos
-ports = []
-term = features(RI / "terminais_portuarios.geojson")
-mov = RI / "antaq_portos_2025.csv"
-if term and mov.exists():
-    from infra_ports import build_ports  # noqa: E402
+NE_PT = {"Belem": "Belém", "Ilheus": "Ilhéus", "Maceio": "Maceió", "Macapa": "Macapá", "Sao Francisco do Sul": "São Francisco do Sul",
+         "Vitoria": "Vitória", "Sao Luis": "São Luís", "Paranagua": "Paranaguá", "Itajai": "Itajaí"}
 
-    ports, vport, rport = build_ports(term, mov, site, COLETA)
-    vintage["ports"], rules["ports"] = vport, rport
-    sources.append("antaq_estatistico")
-else:
+
+def ne_ports():
+    out = []
     for f in json.load(open(RAW / "ne_10m_ports.json"))["features"]:
         lon, lat = f["geometry"]["coordinates"][:2]
         if not (-76 < lon < -33 and -35 < lat < 7):
@@ -406,17 +444,74 @@ else:
         if not s or s["state"] is None:
             continue
         p = f["properties"]
-        ports.append({"id": str(p.get("ne_id")), "name": p.get("name"), "type": "coastal", "sr": p.get("scalerank") or 9,
-                      "natl": p.get("natlscale") or 0, "tons": None, "domestic": None, "foreign": None, "imports": None,
-                      "exports": None, "year": None, **s})
-    ports.sort(key=lambda p: (p["sr"], -p["natl"], p["name"]))
+        nm = NE_PT.get(p.get("name"), p.get("name"))
+        out.append({"id": str(p.get("ne_id")), "name": f"Porto de {nm}" if nm else None, "type": "coastal", "sr": p.get("scalerank") or 9,
+                    "natl": p.get("natlscale") or 0, "tons": None, "domestic": None, "foreign": None, "imports": None,
+                    "exports": None, "year": None, **s})
+    out.sort(key=lambda p: (p["sr"], -p["natl"], p["name"]))
+    for p in out:
+        del p["sr"], p["natl"]
+    return out
+
+
+ports = []
+mov = RI / "antaq_portos_2025.csv"
+if mov.exists():
+    # Ranking das 15 maiores instalações portuárias de 2025 (ANTAQ, "Desempenho Aquaviário 2025", p. 5, milhões de t),
+    # transcrito para raw_infra/antaq_portos_2025.csv; posição: ponto do terminal na base da Infra S.A. quando houver,
+    # senão a sede do município (raw/mun.csv). Os demais portos da Natural Earth entram depois, sem tonelagem.
+    mun = {r["codigo_ibge"]: r for r in csv.DictReader(open(RAW / "mun.csv", encoding="utf-8"))}
+    term = features(RI / "terminais_portuarios.geojson") or []
+
+    def norm(t):
+        import unicodedata
+        t = unicodedata.normalize("NFKD", str(t or "")).encode("ascii", "ignore").decode().lower()
+        return re.sub(r"[^a-z0-9]+", " ", t).strip()
+
+    tpts = [(norm(f["properties"].get("nome")), f["geometry"]["coordinates"][:2]) for f in term
+            if f.get("geometry") and f["geometry"]["type"] == "Point"]
+    for r in csv.DictReader(open(mov, encoding="utf-8")):
+        m = mun[r["municipio_ibge"]]
+        lon, lat = float(m["longitude"]), float(m["latitude"])
+        key = norm(r["nome"]).replace("t ", "terminal ", 1) if norm(r["nome"]).startswith("t ") else norm(r["nome"])
+        hit = next((c for n, c in tpts if key and key in n), None)
+        if hit:
+            lon, lat = hit
+        s = site(lon, lat)
+        if not s:
+            continue
+        s["state"] = UF_OF_CODE[r["municipio_ibge"][:2]]  # a UF do município, não a do dono do hex
+        s["county"] = r["municipio_ibge"]
+        s["cbsa"] = city_of.get(r["municipio_ibge"])
+        tons = float(r["milhoes_t"]) * 1e6
+        var = float(r["var_2024_25"]) / 100
+        ports.append({"id": f"antaq{int(r['rank']):02d}", "name": r["nome"] if r["tipo"] == "tup" else f"Porto de {r['nome']}",
+                      "type": "coastal", "kind": r["tipo"], "city": m["nome"], "rank": int(r["rank"]),
+                      "tons": int(round(tons)), "tons_prev": int(round(tons / (1 + var))), "domestic": None, "foreign": None,
+                      "imports": None, "exports": None, "year": 2025, **s})
+    taken = {p["cell"] for p in ports}
+    k = len(ports)
+    for p in ne_ports():
+        if p["cell"] in taken:
+            continue  # o mesmo porto (mesmo hex) já está no ranking da ANTAQ
+        taken.add(p["cell"])
+        k += 1
+        p["rank"] = k
+        ports.append(p)
+    vintage["ports"] = "ANTAQ, Estatístico Aquaviário 2025 (ranking das 15 maiores instalações); demais portos: Natural Earth"
+    rules["ports"] = ("As 15 instalações portuárias que mais movimentaram carga em 2025 (ANTAQ, apresentação 'Desempenho "
+                      "Aquaviário 2025', em milhões de toneladas, com a variação sobre 2024), na ordem do ranking; os demais "
+                      "portos da Natural Earth 1:10m aparecem depois, sem tonelagem (a base bruta da ANTAQ estava fora do ar).")
+    sources += ["antaq_estatistico", "natural_earth_infra"]
+else:
+    ports = ne_ports()
     for k, p in enumerate(ports, 1):
         p["rank"] = k
-        del p["sr"], p["natl"]
     vintage["ports"] = "Natural Earth 1:10m"
     rules["ports"] = "Portos da Natural Earth 1:10m no Brasil, ordenados pela escala do mapa (sem dados de carga)."
 
 # ------------------------------------------------------------------ saída
+sources = list(dict.fromkeys(sources))
 if "natural_earth_infra" not in sources and (vintage.get("rail") == "Natural Earth 1:10m" or vintage.get("ports") == "Natural Earth 1:10m"
                                              or vintage.get("airports") == "Natural Earth 1:10m"):
     sources.append("natural_earth_infra")
@@ -454,20 +549,22 @@ def fileinfo(name, url):
 
 WF = "https://github.com/Gleidisonjr/brasilciv/blob/main/tools/coleta_infra.py"
 CAT = {
-    "dnit_snv": {"title": f"Sistema Nacional de Viação (SNV) — {vintage.get('roads', '')}", "publisher": "DNIT, via Infra S.A. (ONTL)",
+    "dnit_snv": {"title": f"Sistema Nacional de Viação (SNV) — {vintage.get('roads', '')}",
+                 "publisher": "DNIT (arquivo SNV em GeoJSON; o servidor do DNIT não responde fora do Brasil, então a cópia vem do espelho lucaasmeiraf/snv-geojson)" if SNV_SRC and SNV_SRC.startswith("snv_") else "DNIT, via Infra S.A. (ONTL)",
                  "homepage": "https://www.gov.br/dnit/pt-br/assuntos/atlas-e-mapas/pnv-e-snv", "license": "Dados públicos",
                  "vintage": vintage.get("roads"), "description": rules.get("roads"), "used_for": ["Rodovias no mapa"],
                  "files": [fileinfo("rod_federais.geojson", "https://geo.infrasa.gov.br/server/rest/services/Rodovias_Federais/MapServer/0"),
+                           fileinfo(SNV_SRC or "-", "https://github.com/lucaasmeiraf/snv-geojson/blob/b36d16beaa85a001523f29c035407913507f52a3/GeoJSON%20-%20SNV_202604A.json"),
                            fileinfo("rod_estaduais.geojson", "https://geo.infrasa.gov.br/server/rest/services/Rodovias_Estaduais/MapServer/0")]},
     "infrasa_ferrovias": {"title": "Ferrovias concedidas em operação e malha da VALEC", "publisher": "Infra S.A. (ONTL), dados da ANTT",
                           "homepage": "https://geo.infrasa.gov.br/server/rest/services", "license": "Dados públicos",
                           "vintage": vintage.get("rail"), "description": rules.get("rail"), "used_for": ["Ferrovias no mapa"],
                           "files": [fileinfo("ferrovias_operacao.geojson", "https://geo.infrasa.gov.br/server/rest/services/Ferrovias_Concedidas_em_opera%C3%A7%C3%A3o/MapServer/0"),
                                     fileinfo("ferrovias_valec.geojson", "https://geo.infrasa.gov.br/server/rest/services/FERROVIAS_VALEC_NOME/MapServer/0")]},
-    "antaq_estatistico": {"title": "Estatístico Aquaviário da ANTAQ (movimentação por instalação)", "publisher": "ANTAQ; posições pela base de terminais da Infra S.A.",
+    "antaq_estatistico": {"title": "Estatístico Aquaviário da ANTAQ 2025 (ranking das instalações portuárias)", "publisher": "ANTAQ (apresentação Desempenho Aquaviário 2025, p. 5)",
                           "homepage": "https://www.gov.br/antaq/pt-br/central-de-conteudos/publicacoes-da-antaq/estatisticos-aquaviarios",
                           "license": "Dados públicos", "vintage": vintage.get("ports"), "description": rules.get("ports"), "used_for": ["Portos no mapa"],
-                          "files": [fileinfo("antaq_portos_2025.csv", "https://www.gov.br/antaq/pt-br/central-de-conteudos/publicacoes-da-antaq/estatisticos-aquaviarios"),
+                          "files": [fileinfo("antaq_portos_2025.csv", "https://www.gov.br/antaq/pt-br/central-de-conteudos/publicacoes-da-antaq/arquivos-plone-4-0-publicacoes-da-antaq/Anuario2025.pdf/@@display-file/file"),
                                     fileinfo("terminais_portuarios.geojson", "https://geo.infrasa.gov.br/server/rest/services/Terminais_Portu%C3%A1rias/MapServer/0")]},
     "anac_estatisticos": {"title": "Dados Estatísticos do Transporte Aéreo", "publisher": "ANAC (dados abertos)",
                           "homepage": "https://www.gov.br/anac/pt-br/assuntos/dados-e-estatisticas/dados-estatisticos",

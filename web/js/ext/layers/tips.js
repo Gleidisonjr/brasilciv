@@ -28,7 +28,13 @@ export const tips = {
     const head = [TYPE[p.type] || "Porto", KIND[p.kind]].filter(Boolean).join(" · ");
     const lines = [`<b>${esc(p.name)}</b> ${muted(esc([p.city, p.state].filter(Boolean).join(", ")))}`, esc(head)];
     if (p.tons != null) {
-      lines.push(`<b>${num(p.tons)}</b> toneladas movimentadas em ${esc(p.year ?? "")}${p.rank ? ` · ${esc(p.rank)}º do país` : ""}`);
+      let ln = `<b>${num(p.tons)}</b> toneladas movimentadas em ${esc(p.year ?? "")}`;
+      if (p.tons_prev) {
+        const g = p.tons / p.tons_prev - 1;
+        ln += muted(` (${sign(g)}${Math.abs(g * 100).toFixed(1).replace(".", ",")}% sobre ${esc(p.year - 1)})`);
+      }
+      lines.push(ln);
+      if (p.rank) lines.push(`${esc(p.rank)}ª instalação portuária do país em carga`);
       if (p.exports != null || p.imports != null) lines.push(`Embarque ${num(p.exports)} t · desembarque ${num(p.imports)} t`);
       if (p.foreign != null || p.domestic != null) lines.push(`Longo curso ${num(p.foreign)} t · cabotagem e interior ${num(p.domestic)} t`);
       if (p.tons_next != null) lines.push(muted(`${esc(p.year_next)} (${esc(p.months_next)} meses): ${num(p.tons_next)} t`));
