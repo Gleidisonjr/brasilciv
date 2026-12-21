@@ -28,6 +28,8 @@ STEPS: list[Step] = [
          "lavouras (PAM), petróleo e etanol (ANP), MapBiomas e maravilhas"),
     Step("more", "more_br.py", ("lenses.json", "counties.json", "sources.json"),
          "dados recentes: IDEB 2023, SINISA 2024, frota out/2026, RAIS 2025, eleitorado 2026, idade 2025, fecundidade 2024"),
+    Step("coleta", "coleta_br.py", ("lenses.json", "counties.json", "sources.json"),
+         "coleta oficial via GitHub Actions: Bolsa Família 2026, pecuária e PEVS 2025, leitos (CNES)"),
     Step("series", "../analysis/build_dataset.py", (), "série do PIB municipal 2002–2023 em analysis/data/"),
     Step("analysis", "analysis_br.py", ("lenses.json", "timeseries.json", "sources.json"),
          "lentes de análise (tipos de município, LISA, crescimento) e linha do tempo"),
