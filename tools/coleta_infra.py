@@ -586,7 +586,11 @@ def ibgerail():
     fer = [n for n in names if re.search(r"ferrov", n, re.I)]
     log("  camadas com 'ferrov':", fer)
     log("  camadas BC250:", [n for n in names if "BC250" in n][:80])
-    cand = sorted(fer, key=lambda n: (0 if "BC250" in n and "Trecho" in n else 1, n))
+    def year(n):
+        m = re.search(r"BC250_(\d{4})", n)
+        return int(m.group(1)) if m else 0
+    cand = sorted([n for n in fer if "BC250" in n and re.search(r"trecho", n, re.I)], key=year, reverse=True)
+    log("  ordem:", cand)
     info = {}
     for n in cand[:3]:
         try:
