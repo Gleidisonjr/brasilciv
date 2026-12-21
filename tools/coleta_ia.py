@@ -5,6 +5,7 @@
 Alvos independentes (um erro não derruba os outros); cada um grava um CSV compacto em <saida>/ e o relatório
 <saida>/coleta.json (status, URL, linhas, edição):
   pib_trimestral   Contas Nacionais Trimestrais, índice de volume encadeado (tabela 1620): PIB, agro, indústria, serviços
+  pib_trimestral_nominal  idem, a preços correntes (tabela 1846)
   pib_mun_recente  PIB dos Municípios do ano mais recente publicado (tabela 5938): se já saiu 2024, serve de validação
   populacao        Estimativas de população 2024–2025 (tabela 6579)
   ipca             IPCA, número-índice mensal (tabela 1737)
@@ -53,16 +54,19 @@ def pib_trimestral():
     return url, len(out), out["trimestre"].max()
 
 
+def pib_trimestral_nominal():
+    # valores correntes (R$ milhões), para o PIB nacional em reais de 2025 pelo IPCA (mesma régua da série municipal)
+    url, d = sidra("t/1846/n1/all/v/585/p/all/c11255/90687,90691,90696,90707")
+    out = pd.DataFrame({"trimestre": d["Trimestre (Código)"], "setor": d["Setores e subsetores"],
+                        "valor": pd.to_numeric(d["Valor"], errors="coerce")})
+    out.to_csv(OUT / "pib_trimestral_nominal.csv", index=False)
+    return url, len(out), out["trimestre"].max()
+
+
 def pib_mun_recente():
-    errs = []
-    for per in ("2024", "last"):
-        try:
-            url, d = sidra(f"t/5938/n6/all/v/37,513,517,6575,525/p/{per}")
-            break
-        except Exception as e:  # noqa: BLE001
-            errs.append(str(e)[:300])
-    else:
-        raise RuntimeError(" | ".join(errs))
+    url, d = sidra("t/5938/n6/all/v/37,513,517,6575,525/p/2024")
+    if d.empty:
+        raise RuntimeError("PIB dos Municípios 2024 ainda não publicado no SIDRA (tabela 5938)")
     print("colunas:", list(d.columns))
     d = d.rename(columns={"Município (Código)": "cod", "Ano": "ano", "Variável (Código)": "var", "Valor": "valor"})
     w = d.pivot_table(index=["cod", "ano"], columns="var", values="valor", aggfunc="first").reset_index()
@@ -89,7 +93,7 @@ def ipca():
     return url, len(d), d["mes"].max()
 
 
-TARGETS = {f.__name__: f for f in (pib_trimestral, pib_mun_recente, populacao, ipca)}
+TARGETS = {f.__name__: f for f in (pib_trimestral, pib_trimestral_nominal, pib_mun_recente, populacao, ipca)}
 
 if __name__ == "__main__":
     for name in sys.argv[2:] or list(TARGETS):
