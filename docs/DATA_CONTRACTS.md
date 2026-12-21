@@ -513,14 +513,14 @@ and `faa_airports` (both in `pipeline/sources/transport_hubs.py`). About 200 kB.
 para a Natural Earth 1:10m quando o arquivo oficial de `raw_infra/` (coletado por `tools/coleta_infra.py` no Actions)
 não existe, e `vintage`/`rules`/`sources` dizem qual fonte valeu:
 
-* `roads`: SNV do DNIT (camada Rodovias_Federais da Infra S.A.) + estaduais pavimentadas (Rodovias_Estaduais).
-  `road_classes` ganha um terceiro item: 0 = duplicada, 1 = pavimentada (ou em obras de duplicação), 2 = federal
-  implantada / leito natural / em obras de pavimentação (`id` "minor", desenhada só de perto). Nome: `BR-116`, `SP-330`.
-* `rail`: `[a, b, tier, nome, operadora]` (os dois últimos podem ser null); `rail_tiers` com 3 itens: 0 em operação,
-  1 tráfego baixo, 2 sem operação regular (tracejada).
-* `ports`: terminais da ANTAQ (Infra S.A.) com toneladas do Estatístico Aquaviário (`tons` em toneladas métricas,
-  `exports`/`imports` = embarque/desembarque, `foreign` = longo curso, `domestic` = cabotagem + interior), mais
-  `kind` ("organizado" | "tup") e `city`; `rank` pela tonelagem.
+* `roads`: SNV do DNIT (edição 202604A; BRs planejadas sobre estaduais existentes entram com a sigla da estadual).
+  `road_classes` ganha um terceiro item: 0 = duplicada, 1 = pavimentada (ou em obras de duplicação), 2 = implantada /
+  leito natural / em obras de pavimentação (`id` "minor", desenhada só de perto). Nome: `BR-116`, `SP-330`.
+* `rail`: `[a, b, tier, nome, operadora]` (os dois últimos podem ser null); trechos da BC250 2025 do IBGE;
+  `rail_tiers` com 3 itens: 0 operacional, 1 operação não informada, 2 sem operação (tracejada). Nome: `EF-151`.
+* `ports`: as 15 maiores instalações de 2025 (ANTAQ, `tons` em toneladas métricas, `tons_prev` = 2024 pela variação
+  publicada, `kind` "organizado" | "tup", `city`, `rank` 1–15), depois os demais portos da Natural Earth sem tonelagem.
+  `domestic`/`foreign`/`imports`/`exports` ficam null (a base bruta da ANTAQ estava fora do ar).
 * `airports`: passageiros embarcados da ANAC (`enplanements`, `enplanements_prev` = ano anterior, `deplanements`,
   `cargo_kg`; `cargo_lbs` fica null), `icao`, e o ano corrente parcial em `enplanements_next`/`year_next`/`months_next`.
   `hub` pela fatia nacional de embarques (≥ 1% L, ≥ 0,25% M, ≥ 0,05% S, senão N); posição pelo ICAO (OurAirports).
