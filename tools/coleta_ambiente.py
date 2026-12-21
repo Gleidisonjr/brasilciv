@@ -204,13 +204,30 @@ def wfs_page(layer, cql, start, count):
     return gpd.GeoDataFrame.from_features(j["features"], crs=4674)
 
 
+def assign_exact(g, mun_ea, by_year=True):
+    """Área exata (km², no Albers) de cada polígono dentro de cada município: máscaras acumuladas têm multipolígonos
+    enormes que atravessam dezenas de municípios, então o ponto interno não serve."""
+    import geopandas as gpd
+    import shapely
+    g = g.to_crs(EA)
+    g["geometry"] = shapely.make_valid(g.geometry.values)
+    j = gpd.sjoin(g, mun_ea, how="inner", predicate="intersects")
+    inter = shapely.intersection(j.geometry.values, mun_ea.geometry.values[j["index_right"].to_numpy()])
+    j = pd.DataFrame({"CD_MUN": j["CD_MUN"].to_numpy(), "year": j["year"].astype(int).to_numpy() if by_year else 0,
+                      "km2": shapely.area(inter) / 1e6})
+    return j.groupby(["CD_MUN", "year"])["km2"].sum().to_dict()
+
+
+def mun_ea_index():
+    mun, _ = malha_gdf()
+    return mun[["CD_MUN", "geometry"]].reset_index(drop=True)
+
+
 def prodes_layer(layer, tag, y_from, y_to, page=40000):
-    """Soma area_km por município e ano; cada polígono vai ao município do seu ponto interno (polígonos do PRODES
-    são pequenos: mediana < 0,1 km²)."""
+    """Área desmatada por município e ano (sobreposição exata com a malha)."""
     import geopandas as gpd
     from concurrent.futures import ThreadPoolExecutor
-    mun, _ = malha_gdf()
-    mun4674 = mun[["CD_MUN", "geometry"]].to_crs(4674)
+    mun_ea = mun_ea_index()
     sums: dict = {}
     jobs = []
     for y in range(y_from, y_to + 1):
@@ -224,11 +241,7 @@ def prodes_layer(layer, tag, y_from, y_to, page=40000):
         g = wfs_page(layer, cql, st, page)
         if g is None:
             return {}
-        pts = gpd.GeoDataFrame({"year": g["year"].astype(int), "km2": g["area_km"].astype(float)},
-                               geometry=g.geometry.representative_point(), crs=4674)
-        j = gpd.sjoin(pts, mun4674, how="left", predicate="within")
-        j["CD_MUN"] = j["CD_MUN"].fillna("0000000")
-        return j.groupby(["CD_MUN", "year"])["km2"].sum().to_dict()
+        return assign_exact(g, mun_ea)
     with ThreadPoolExecutor(6) as ex:
         for k, d in enumerate(ex.map(work, jobs)):
             for key, v in d.items():
@@ -259,21 +272,17 @@ def prodes_biome(tag, layer, acc_layer):
 def prodes_layer_cql(layer, tag, cql, n, page=40000):
     import geopandas as gpd
     from concurrent.futures import ThreadPoolExecutor
-    mun, _ = malha_gdf()
-    mun4674 = mun[["CD_MUN", "geometry"]].to_crs(4674)
+    mun_ea = mun_ea_index()
 
     def work(st):
-        g = wfs_page(layer, cql, st, page)
+        g = wfs_page(layer, cql, st, page // 4)
         if g is None:
             return {}
-        pts = gpd.GeoDataFrame({"km2": g["area_km"].astype(float)}, geometry=g.geometry.representative_point(), crs=4674)
-        j = gpd.sjoin(pts, mun4674, how="left", predicate="within")
-        j["CD_MUN"] = j["CD_MUN"].fillna("0000000")
-        return j.groupby("CD_MUN")["km2"].sum().to_dict()
+        return assign_exact(g, mun_ea, by_year=False)
     sums: dict = {}
-    with ThreadPoolExecutor(6) as ex:
-        for d in ex.map(work, range(0, n, page)):
-            for c, v in d.items():
+    with ThreadPoolExecutor(4) as ex:
+        for d in ex.map(work, range(0, n, page // 4)):
+            for (c, _y), v in d.items():
                 sums[c] = sums.get(c, 0.0) + v
     df = pd.DataFrame([(c, 0, round(v, 4)) for c, v in sums.items()], columns=["cod", "ano", "km2"])  # ano 0 = máscara inicial
     df["bioma"] = tag
