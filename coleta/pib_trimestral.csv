@@ -1,0 +1,493 @@
+trimestre,setor,indice
+199601,Agropecuária - total,105.32
+199601,Indústria - total,93.19
+199601,Serviços - total,98.31
+199601,PIB a preços de mercado,96.84
+199602,Agropecuária - total,105.5
+199602,Indústria - total,97.9
+199602,Serviços - total,100.58
+199602,PIB a preços de mercado,100.12
+199603,Agropecuária - total,108.1
+199603,Indústria - total,111.62
+199603,Serviços - total,105.75
+199603,PIB a preços de mercado,107.56
+199604,Agropecuária - total,92.89
+199604,Indústria - total,101.19
+199604,Serviços - total,104.55
+199604,PIB a preços de mercado,104.31
+199701,Agropecuária - total,112.67
+199701,Indústria - total,96.25
+199701,Serviços - total,100.2
+199701,PIB a preços de mercado,100.13
+199702,Agropecuária - total,110.16
+199702,Indústria - total,105.77
+199702,Serviços - total,102.85
+199702,PIB a preços de mercado,104.88
+199703,Agropecuária - total,109.69
+199703,Indústria - total,111.85
+199703,Serviços - total,107.1
+199703,PIB a preços de mercado,109.49
+199704,Agropecuária - total,82.64
+199704,Indústria - total,107.7
+199704,Serviços - total,109.43
+199704,PIB a preços de mercado,108.21
+199801,Agropecuária - total,111.07
+199801,Indústria - total,96.31
+199801,Serviços - total,101.6
+199801,PIB a preços de mercado,101.14
+199802,Agropecuária - total,124.57
+199802,Indústria - total,105.47
+199802,Serviços - total,104.76
+199802,PIB a preços de mercado,106.46
+199803,Agropecuária - total,115.41
+199803,Indústria - total,108.83
+199803,Serviços - total,109.02
+199803,PIB a preços de mercado,109.88
+199804,Agropecuária - total,78.27
+199804,Indústria - total,102.15
+199804,Serviços - total,110.15
+199804,PIB a preços de mercado,106.66
+199901,Agropecuária - total,125.05
+199901,Indústria - total,92.23
+199901,Serviços - total,104.41
+199901,PIB a preços de mercado,101.92
+199902,Agropecuária - total,126.56
+199902,Indústria - total,100.81
+199902,Serviços - total,106.51
+199902,PIB a preços de mercado,106.04
+199903,Agropecuária - total,119.43
+199903,Indústria - total,105.0
+199903,Serviços - total,109.99
+199903,PIB a preços de mercado,109.2
+199904,Agropecuária - total,86.29
+199904,Indústria - total,103.95
+199904,Serviços - total,112.37
+199904,PIB a preços de mercado,108.97
+200001,Agropecuária - total,132.75
+200001,Indústria - total,96.45
+200001,Serviços - total,107.68
+200001,PIB a preços de mercado,106.4
+200002,Agropecuária - total,130.92
+200002,Indústria - total,104.78
+200002,Serviços - total,110.04
+200002,PIB a preços de mercado,110.25
+200003,Agropecuária - total,121.22
+200003,Indústria - total,109.67
+200003,Serviços - total,114.74
+200003,PIB a preços de mercado,114.19
+200004,Agropecuária - total,84.88
+200004,Indústria - total,108.83
+200004,Serviços - total,117.48
+200004,PIB a preços de mercado,113.98
+200101,Agropecuária - total,136.59
+200101,Indústria - total,100.42
+200101,Serviços - total,110.29
+200101,PIB a preços de mercado,110.1
+200102,Agropecuária - total,134.9
+200102,Indústria - total,105.23
+200102,Serviços - total,113.54
+200102,PIB a preços de mercado,112.82
+200103,Agropecuária - total,128.45
+200103,Indústria - total,106.79
+200103,Serviços - total,116.73
+200103,PIB a preços de mercado,114.71
+200104,Agropecuária - total,94.27
+200104,Indústria - total,104.59
+200104,Serviços - total,118.66
+200104,PIB a preços de mercado,113.38
+200201,Agropecuária - total,143.03
+200201,Indústria - total,98.08
+200201,Serviços - total,113.53
+200201,PIB a preços de mercado,110.63
+200202,Agropecuária - total,144.8
+200202,Indústria - total,107.66
+200202,Serviços - total,116.37
+200202,PIB a preços de mercado,115.41
+200203,Agropecuária - total,143.46
+200203,Indústria - total,112.93
+200203,Serviços - total,120.69
+200203,PIB a preços de mercado,119.5
+200204,Agropecuária - total,102.56
+200204,Indústria - total,114.21
+200204,Serviços - total,122.97
+200204,PIB a preços de mercado,119.24
+200301,Agropecuária - total,165.01
+200301,Indústria - total,98.15
+200301,Serviços - total,115.61
+200301,PIB a preços de mercado,113.58
+200302,Agropecuária - total,164.26
+200302,Indústria - total,105.52
+200302,Serviços - total,117.4
+200302,PIB a preços de mercado,116.31
+200303,Agropecuária - total,145.57
+200303,Indústria - total,115.09
+200303,Serviços - total,121.26
+200303,PIB a preços de mercado,120.25
+200304,Agropecuária - total,103.35
+200304,Indústria - total,114.59
+200304,Serviços - total,123.99
+200304,PIB a preços de mercado,119.94
+200401,Agropecuária - total,165.03
+200401,Indústria - total,105.39
+200401,Serviços - total,119.45
+200401,PIB a preços de mercado,117.98
+200402,Agropecuária - total,167.55
+200402,Indústria - total,114.92
+200402,Serviços - total,123.94
+200402,PIB a preços de mercado,123.65
+200403,Agropecuária - total,152.2
+200403,Indústria - total,125.25
+200403,Serviços - total,127.59
+200403,PIB a preços de mercado,128.14
+200404,Agropecuária - total,104.95
+200404,Indústria - total,123.38
+200404,Serviços - total,131.24
+200404,PIB a preços de mercado,127.39
+200501,Agropecuária - total,170.28
+200501,Indústria - total,109.82
+200501,Serviços - total,124.87
+200501,PIB a preços de mercado,122.92
+200502,Agropecuária - total,171.54
+200502,Indústria - total,120.94
+200502,Serviços - total,129.18
+200502,PIB a preços de mercado,129.18
+200503,Agropecuária - total,149.15
+200503,Indústria - total,123.86
+200503,Serviços - total,132.1
+200503,PIB a preços de mercado,130.85
+200504,Agropecuária - total,105.37
+200504,Indústria - total,123.68
+200504,Serviços - total,134.46
+200504,PIB a preços de mercado,130.13
+200601,Agropecuária - total,171.13
+200601,Indústria - total,113.45
+200601,Serviços - total,130.62
+200601,PIB a preços de mercado,128.18
+200602,Agropecuária - total,170.97
+200602,Indústria - total,118.69
+200602,Serviços - total,134.21
+200602,PIB a preços de mercado,132.13
+200603,Agropecuária - total,165.72
+200603,Indústria - total,127.01
+200603,Serviços - total,137.86
+200603,PIB a preços de mercado,136.72
+200604,Agropecuária - total,116.18
+200604,Indústria - total,128.74
+200604,Serviços - total,140.46
+200604,PIB a preços de mercado,136.37
+200701,Agropecuária - total,177.74
+200701,Indústria - total,118.14
+200701,Serviços - total,138.04
+200701,PIB a preços de mercado,134.84
+200702,Agropecuária - total,171.99
+200702,Indústria - total,129.07
+200702,Serviços - total,142.25
+200702,PIB a preços de mercado,140.77
+200703,Agropecuária - total,173.48
+200703,Indústria - total,135.84
+200703,Serviços - total,145.27
+200703,PIB a preços de mercado,144.75
+200704,Agropecuária - total,121.05
+200704,Indústria - total,135.12
+200704,Serviços - total,149.24
+200704,PIB a preços de mercado,145.43
+200801,Agropecuária - total,186.2
+200801,Indústria - total,126.58
+200801,Serviços - total,145.34
+200801,PIB a preços de mercado,143.14
+200802,Agropecuária - total,191.02
+200802,Indústria - total,135.83
+200802,Serviços - total,150.48
+200802,PIB a preços de mercado,149.69
+200803,Agropecuária - total,182.18
+200803,Indústria - total,145.04
+200803,Serviços - total,154.29
+200803,PIB a preços de mercado,154.86
+200804,Agropecuária - total,122.05
+200804,Indústria - total,131.97
+200804,Serviços - total,152.43
+200804,PIB a preços de mercado,146.92
+200901,Agropecuária - total,183.59
+200901,Indústria - total,112.91
+200901,Serviços - total,146.77
+200901,PIB a preços de mercado,139.67
+200902,Agropecuária - total,180.49
+200902,Indústria - total,125.01
+200902,Serviços - total,151.51
+200902,PIB a preços de mercado,146.39
+200903,Agropecuária - total,168.51
+200903,Indústria - total,136.69
+200903,Serviços - total,156.47
+200903,PIB a preços de mercado,153.06
+200904,Agropecuária - total,123.44
+200904,Indústria - total,139.44
+200904,Serviços - total,160.24
+200904,PIB a preços de mercado,154.75
+201001,Agropecuária - total,196.2
+201001,Indústria - total,130.2
+201001,Serviços - total,155.88
+201001,PIB a preços de mercado,152.53
+201002,Agropecuária - total,198.64
+201002,Indústria - total,141.25
+201002,Serviços - total,160.64
+201002,PIB a preços de mercado,158.86
+201003,Agropecuária - total,177.85
+201003,Indústria - total,148.05
+201003,Serviços - total,165.43
+201003,PIB a preços de mercado,163.63
+201004,Agropecuária - total,127.28
+201004,Indústria - total,146.99
+201004,Serviços - total,168.73
+201004,PIB a preços de mercado,163.55
+201101,Agropecuária - total,206.74
+201101,Indústria - total,137.68
+201101,Serviços - total,163.22
+201101,PIB a preços de mercado,160.45
+201102,Agropecuária - total,200.08
+201102,Indústria - total,148.49
+201102,Serviços - total,167.63
+201102,PIB a preços de mercado,166.33
+201103,Agropecuária - total,191.49
+201103,Indústria - total,153.92
+201103,Serviços - total,170.09
+201103,PIB a preços de mercado,169.41
+201104,Agropecuária - total,141.13
+201104,Indústria - total,149.71
+201104,Serviços - total,172.24
+201104,PIB a preços de mercado,167.75
+201201,Agropecuária - total,183.52
+201201,Indústria - total,140.97
+201201,Serviços - total,166.76
+201201,PIB a preços de mercado,163.19
+201202,Agropecuária - total,199.76
+201202,Indústria - total,143.75
+201202,Serviços - total,171.66
+201202,PIB a preços de mercado,167.97
+201203,Agropecuária - total,200.56
+201203,Indústria - total,153.21
+201203,Serviços - total,175.68
+201203,PIB a preços de mercado,173.63
+201204,Agropecuária - total,132.8
+201204,Indústria - total,147.6
+201204,Serviços - total,178.62
+201204,PIB a preços de mercado,171.91
+201301,Agropecuária - total,223.0
+201301,Indústria - total,138.96
+201301,Serviços - total,171.4
+201301,PIB a preços de mercado,167.63
+201302,Agropecuária - total,220.04
+201302,Indústria - total,150.15
+201302,Serviços - total,176.97
+201302,PIB a preços de mercado,174.73
+201303,Agropecuária - total,195.19
+201303,Indústria - total,157.6
+201303,Serviços - total,180.49
+201303,PIB a preços de mercado,178.42
+201304,Agropecuária - total,138.33
+201304,Indústria - total,151.52
+201304,Serviços - total,182.92
+201304,PIB a preços de mercado,176.26
+201401,Agropecuária - total,238.38
+201401,Indústria - total,144.36
+201401,Serviços - total,176.22
+201401,PIB a preços de mercado,173.45
+201402,Agropecuária - total,220.45
+201402,Indústria - total,144.84
+201402,Serviços - total,178.14
+201402,PIB a preços de mercado,173.97
+201403,Agropecuária - total,197.24
+201403,Indústria - total,152.0
+201403,Serviços - total,181.2
+201403,PIB a preços de mercado,177.28
+201404,Agropecuária - total,142.16
+201404,Indústria - total,148.0
+201404,Serviços - total,183.25
+201404,PIB a preços de mercado,175.86
+201501,Agropecuária - total,255.39
+201501,Indústria - total,138.38
+201501,Serviços - total,174.09
+201501,PIB a preços de mercado,170.64
+201502,Agropecuária - total,230.36
+201502,Indústria - total,137.94
+201502,Serviços - total,174.2
+201502,PIB a preços de mercado,169.2
+201503,Agropecuária - total,196.81
+201503,Indústria - total,143.26
+201503,Serviços - total,175.04
+201503,PIB a preços de mercado,169.72
+201504,Agropecuária - total,142.13
+201504,Indústria - total,135.68
+201504,Serviços - total,175.83
+201504,PIB a preços de mercado,166.15
+201601,Agropecuária - total,235.89
+201601,Indústria - total,128.1
+201601,Serviços - total,168.49
+201601,PIB a preços de mercado,161.87
+201602,Agropecuária - total,218.13
+201602,Indústria - total,132.56
+201602,Serviços - total,170.45
+201602,PIB a preços de mercado,163.75
+201603,Agropecuária - total,188.11
+201603,Indústria - total,138.34
+201603,Serviços - total,172.2
+201603,PIB a preços de mercado,165.55
+201604,Agropecuária - total,139.47
+201604,Indústria - total,130.91
+201604,Serviços - total,172.48
+201604,PIB a preços de mercado,162.39
+201701,Agropecuária - total,283.97
+201701,Indústria - total,125.62
+201701,Serviços - total,166.43
+201701,PIB a preços de mercado,162.33
+201702,Agropecuária - total,253.24
+201702,Indústria - total,129.54
+201702,Serviços - total,170.94
+201702,PIB a preços de mercado,165.04
+201703,Agropecuária - total,207.74
+201703,Indústria - total,137.84
+201703,Serviços - total,174.76
+201703,PIB a preços de mercado,168.27
+201704,Agropecuária - total,147.28
+201704,Indústria - total,134.25
+201704,Serviços - total,176.74
+201704,PIB a preços de mercado,166.58
+201801,Agropecuária - total,276.45
+201801,Indústria - total,127.28
+201801,Serviços - total,170.95
+201801,PIB a preços de mercado,165.42
+201802,Agropecuária - total,255.26
+201802,Indústria - total,131.05
+201802,Serviços - total,174.38
+201802,PIB a preços de mercado,167.71
+201803,Agropecuária - total,217.7
+201803,Indústria - total,139.23
+201803,Serviços - total,178.38
+201803,PIB a preços de mercado,171.73
+201804,Agropecuária - total,154.48
+201804,Indústria - total,133.47
+201804,Serviços - total,179.52
+201804,PIB a preços de mercado,169.17
+201901,Agropecuária - total,277.82
+201901,Indústria - total,125.4
+201901,Serviços - total,173.7
+201901,PIB a preços de mercado,166.91
+201902,Agropecuária - total,257.28
+201902,Indústria - total,130.57
+201902,Serviços - total,176.64
+201902,PIB a preços de mercado,169.68
+201903,Agropecuária - total,219.76
+201903,Indústria - total,138.23
+201903,Serviços - total,180.5
+201903,PIB a preços de mercado,173.64
+201904,Agropecuária - total,152.78
+201904,Indústria - total,133.27
+201904,Serviços - total,183.02
+201904,PIB a preços de mercado,172.03
+202001,Agropecuária - total,297.62
+202001,Indústria - total,123.87
+202001,Serviços - total,174.26
+202001,PIB a preços de mercado,167.6
+202002,Agropecuária - total,271.38
+202002,Indústria - total,113.39
+202002,Serviços - total,159.41
+202002,PIB a preços de mercado,152.48
+202003,Agropecuária - total,223.52
+202003,Indústria - total,138.3
+202003,Serviços - total,173.13
+202003,PIB a preços de mercado,168.37
+202004,Agropecuária - total,153.01
+202004,Indústria - total,136.24
+202004,Serviços - total,180.39
+202004,PIB a preços de mercado,171.46
+202101,Agropecuária - total,309.43
+202101,Indústria - total,131.58
+202101,Serviços - total,173.37
+202101,PIB a preços de mercado,170.53
+202102,Agropecuária - total,266.28
+202102,Indústria - total,134.64
+202102,Serviços - total,176.62
+202102,PIB a preços de mercado,171.38
+202103,Agropecuária - total,208.28
+202103,Indústria - total,140.27
+202103,Serviços - total,183.12
+202103,PIB a preços de mercado,175.46
+202104,Agropecuária - total,161.57
+202104,Indústria - total,131.08
+202104,Serviços - total,187.08
+202104,PIB a preços de mercado,173.96
+202201,Agropecuária - total,288.89
+202201,Indústria - total,128.55
+202201,Serviços - total,179.87
+202201,PIB a preços de mercado,173.05
+202202,Agropecuária - total,263.83
+202202,Indústria - total,136.1
+202202,Serviços - total,184.98
+202202,PIB a preços de mercado,177.45
+202203,Agropecuária - total,226.66
+202203,Indústria - total,143.97
+202203,Serviços - total,192.22
+202203,PIB a preços de mercado,183.04
+202204,Agropecuária - total,155.54
+202204,Indústria - total,137.12
+202204,Serviços - total,193.78
+202204,PIB a preços de mercado,178.65
+202301,Agropecuária - total,359.09
+202301,Indústria - total,130.6
+202301,Serviços - total,186.1
+202301,PIB a preços de mercado,180.74
+202302,Agropecuária - total,323.39
+202302,Indústria - total,137.37
+202302,Serviços - total,190.85
+202302,PIB a preços de mercado,184.28
+202303,Agropecuária - total,248.43
+202303,Indústria - total,145.65
+202303,Serviços - total,196.61
+202303,PIB a preços de mercado,187.35
+202304,Agropecuária - total,156.39
+202304,Indústria - total,141.29
+202304,Serviços - total,198.14
+202304,PIB a preços de mercado,182.9
+202401,Agropecuária - total,334.28
+202401,Indústria - total,134.47
+202401,Serviços - total,192.65
+202401,PIB a preços de mercado,185.18
+202402,Agropecuária - total,311.67
+202402,Indústria - total,142.81
+202402,Serviços - total,198.16
+202402,PIB a preços de mercado,190.68
+202403,Agropecuária - total,247.07
+202403,Indústria - total,150.41
+202403,Serviços - total,205.03
+202403,PIB a preços de mercado,195.1
+202404,Agropecuária - total,153.6
+202404,Indústria - total,144.34
+202404,Serviços - total,205.03
+202404,PIB a preços de mercado,189.45
+202501,Agropecuária - total,370.37
+202501,Indústria - total,137.69
+202501,Serviços - total,197.11
+202501,PIB a preços de mercado,190.98
+202502,Agropecuária - total,344.77
+202502,Indústria - total,143.76
+202502,Serviços - total,202.44
+202502,PIB a preços de mercado,195.17
+202503,Agropecuária - total,272.85
+202503,Indústria - total,154.1
+202503,Serviços - total,208.85
+202503,PIB a preços de mercado,199.75
+202504,Agropecuária - total,167.8
+202504,Indústria - total,146.37
+202504,Serviços - total,210.16
+202504,PIB a preços de mercado,193.64
+202601,Agropecuária - total,383.43
+202601,Indústria - total,139.85
+202601,Serviços - total,202.04
+202601,PIB a preços de mercado,195.48
+202602,Agropecuária - total,371.18
+202602,Indústria - total,146.35
+202602,Serviços - total,206.15
+202602,PIB a preços de mercado,199.83
+202603,Agropecuária - total,290.45
+202603,Indústria - total,156.26
+202603,Serviços - total,209.92
+202603,PIB a preços de mercado,201.88

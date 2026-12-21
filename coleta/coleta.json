@@ -1,0 +1,29 @@
+{
+ "pib_trimestral": {
+  "ok": true,
+  "url": "https://apisidra.ibge.gov.br/values/t/1620/n1/all/v/583/p/all/c11255/90687,90691,90696,90707?formato=json",
+  "linhas": 492,
+  "edicao": "202603",
+  "seg": 0.7
+ },
+ "pib_mun_recente": {
+  "ok": false,
+  "erro": "'valor'",
+  "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta_ia.py\", line 98, in <module>\n    url, n, vint = TARGETS[name]()\n                   ^^^^^^^^^^^^^^^\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta_ia.py\", line 68, in pib_mun_recente\n    w = d.pivot_table(index=[\"cod\", \"ano\"], columns=\"var\", values=\"valor\", aggfunc=\"first\").reset_index()\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/frame.py\", line 14162, in pivot_table\n    return pivot_table(\n           ^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/reshape/pivot.py\", line 276, in pivot_table\n    table = __internal_pivot_table(\n            ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/reshape/pivot.py\", line 324, in __internal_pivot_table\n    raise KeyError(i)\nKeyError: 'valor'\n",
+  "seg": 0.7
+ },
+ "populacao": {
+  "ok": true,
+  "url": "https://apisidra.ibge.gov.br/values/t/6579/n6/all/v/9324/p/2024,2025?formato=json",
+  "linhas": 11142,
+  "edicao": "2025",
+  "seg": 1.7
+ },
+ "ipca": {
+  "ok": true,
+  "url": "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/2266/p/all?formato=json",
+  "linhas": 564,
+  "edicao": "202611",
+  "seg": 1.0
+ }
+}
