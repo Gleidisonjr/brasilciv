@@ -270,6 +270,20 @@ for sh, code_col, name_col in ((0, 6, 7), (1, 6, 7)):
         key = ("RM" if sh == 0 else "AU") + gid
         g = groups.setdefault(key, {"name": gname, "members": set()})
         g["members"].add(cod)
+# [rm2025] composição atualizada para 2025 (IBGE, 29/07/2026): aplica a diferença em relação a 2021
+for line in open(RAW / "rm_2025_diff.txt", encoding="utf-8"):
+    if line.startswith("#") or not line.strip():
+        continue
+    f = line.rstrip("\n").split("|")
+    if f[0] == "DEL":
+        groups.pop(f[1], None)
+    elif f[0] == "NEW":
+        groups[f[1]] = {"name": f[2].strip(), "members": {c for c in f[3].split(",") if c in M}}
+    elif f[0] == "CHG" and f[1] in groups:
+        g = groups[f[1]]
+        g["name"] = f[2].strip()
+        g["members"] |= {c for c in f[3][1:].split(",") if c in M}
+        g["members"] -= set(f[4][1:].split(","))
 grouped = {}
 cities_src = []
 for key, g in sorted(groups.items(), key=lambda kv: -sum(M[c]["pop"] for c in kv[1]["members"])):
@@ -577,11 +591,12 @@ sources = [
      "used_for": ["Rendimentos Comida, Produção, Ciência e Cultura", "Empregos por setor", "Lente de emprego formal"],
      "files": [fileinfo_new("rais_mun_2024.bin.gz", f"{GH}/rafapolo/rais/52d5eb1a0c9bacf7a7d5acf983bb39fb4dedab29/docs/data/mun/2024.bin.gz"),
                fileinfo_new("rais_municipios.json.gz", f"{GH}/rafapolo/rais/52d5eb1a0c9bacf7a7d5acf983bb39fb4dedab29/docs/data/municipios.json.gz")]},
-    {"id": "ibge_rm", "title": "Composição das Regiões Metropolitanas, RIDEs e Aglomerações Urbanas (2021)", "publisher": "IBGE",
+    {"id": "ibge_rm", "title": "Composição das Regiões Metropolitanas, RIDEs e Aglomerações Urbanas (2025)", "publisher": "IBGE",
      "homepage": "https://www.ibge.gov.br/geociencias/organizacao-do-territorio/divisao-regional/18354-regioes-metropolitanas-aglomeracoes-urbanas-e-regioes-integradas-de-desenvolvimento.html",
-     "license": "Dados públicos do IBGE", "vintage": "2021",
-     "description": "Quais municípios formam cada região metropolitana, RIDE e aglomeração urbana. Uma região com 150 mil habitantes ou mais vira uma cidade do mapa; municípios fora delas com 80 mil ou mais (ou capitais) também.",
-     "used_for": ["Cidades do mapa"], "files": [fileinfo("Composicao_RMs_RIDEs_AglomUrbanas_2021_v2.xls", f"{GH}/PedroHM45/composicao-pib-brasil/main/data/raw/recortes/Composicao_RMs_RIDEs_AglomUrbanas_2021_v2.xls")]},
+     "license": "Dados públicos do IBGE", "vintage": "2025 (publicada em 29/07/2026)",
+     "description": "Quais municípios formam cada região metropolitana, RIDE e aglomeração urbana: a base de 2021 mais a diferença para a composição de 2025 (Composicao_RM_2025.xlsx), calculada no navegador do usuário. Uma região com 150 mil habitantes ou mais vira uma cidade do mapa; municípios fora delas com 80 mil ou mais (ou capitais) também.",
+     "used_for": ["Cidades do mapa"], "files": [fileinfo("Composicao_RMs_RIDEs_AglomUrbanas_2021_v2.xls", f"{GH}/PedroHM45/composicao-pib-brasil/main/data/raw/recortes/Composicao_RMs_RIDEs_AglomUrbanas_2021_v2.xls"),
+               fileinfo("rm_2025_diff.txt", "https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/municipios_por_regioes_metropolitanas/Situacao_2020a2029/Composicao_RM_2025.xlsx")]},
     {"id": "ibge_malha", "title": "Malha municipal (GeoJSON)", "publisher": "IBGE, via tbrugz/geodata-br", "homepage": "https://github.com/tbrugz/geodata-br",
      "license": "Dados públicos do IBGE", "vintage": "malha de 2010 (5.564 municípios)",
      "description": "Limites dos municípios: terra, estados, município de cada hex. Os 6 municípios criados depois de 2010 entram pela sede.",
