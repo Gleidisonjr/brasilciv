@@ -1,0 +1,14 @@
+{
+ "ti": {
+  "ok": false,
+  "erro": "https://geoserver.funai.gov.br/geoserver/Funai/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=Funai%3Atis_pol: S&version=1.0.0&request=GetFeature&typeName=Funai%3Atis_poligonais&outputFormat=application%2Fjson: SSLError(MaxRetryError(\"HTTPSConnectionPool(host='geoserver.funai.gov.br', port=443): Max retries exceeded with url: /geoserver/Funai/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=Funai%3A | https://geoserver.funai.gov.br/geoserver/Funai/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=Funai%3Atis_pol: ervice=WFS&version=1.0.0&request=GetFeature&typeName=Funai%3Atis_poligonais&outputFormat=SHAPE-ZIP: SSLError(MaxRetryError(\"HTTPSConnectionPool(host='geoserver.funai.gov.br', port=443): Max retries exceeded with url: /geoserver/Funai/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=Funai%3A | http://geoserver.funai.gov.br/geoserver/Funai/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=Funai%3Atis_poli: S&version=1.0.0&request=GetFeature&typeName=Funai%3Atis_poligonais&outputFormat=application%2Fjson: SSLError(MaxRetryError(\"HTTPSConnectionPool(host='geoserver.funai.gov.br', port=443): Max retries exceeded with url: /geoserver/Funai/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=Funai%3A | https://geo.infrasa.gov.br/server/rest/services/Terras_Ind%C3%ADgenas/MapServer/0: https://geo.infrasa.gov.br/server/rest/services/Terras_Ind%C3%ADgenas/MapServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson&resultOff",
+  "seg": 264.7
+ },
+ "uc": {
+  "ok": true,
+  "url": "https://dados.mma.gov.br/dataset/44b6dc8a-dc82-4a84-8d95-1b0da7c85dac/resource/6ba9a557-87e8-4882-acb7-b3e0f0ea192d/download/shp_cnuc_2025_08.zip",
+  "linhas": 3122,
+  "edicao": "2025_08",
+  "seg": 530.1
+ }
+}
