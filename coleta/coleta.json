@@ -1,7 +1,21 @@
 {
  "antaq": {
-  "status": "erro",
-  "erro": "RuntimeError('ANTAQ indisponível')",
-  "segundos": 70
+  "status": "ok",
+  "anos": {
+   "2024": "indisponível",
+   "2025": "indisponível",
+   "2026": "indisponível",
+   "anuario2025": {
+    "arquivo": "antaq_anuario2025.txt",
+    "url": "https://www.gov.br/antaq/pt-br/central-de-conteudos/publicacoes-da-antaq/arquivos-plone-4-0-publicacoes-da-antaq/Anuario2025.pdf/@@display-file/file",
+    "paginas": 24
+   },
+   "anuario2024": {
+    "arquivo": "antaq_anuario2024.txt",
+    "url": "https://www.gov.br/antaq/pt-br/central-de-conteudos/publicacoes-da-antaq/arquivos-plone-4-0-publicacoes-da-antaq/Anurio2024.pdf/@@display-file/file",
+    "paginas": 22
+   }
+  },
+  "segundos": 111
  }
 }
