@@ -1,0 +1,7 @@
+{
+ "prodes_cerrado": {
+  "ok": false,
+  "erro": "TopologyException: unable to assign free hole to a shell at 754567.97045594966 -562791.49417930632",
+  "seg": 172.7
+ }
+}
