@@ -1,0 +1,25 @@
+{
+ "ibgerail": {
+  "status": "ok",
+  "CCAR:BC250_2017_Trecho_Ferroviario_L": {
+   "arquivo": "ferrovias_ibge.geojson",
+   "feicoes": 2353,
+   "colunas": [
+    "nome",
+    "nomeabrev",
+    "posicaorelativa",
+    "tipotrechoferrov",
+    "bitola",
+    "eletrificada",
+    "nrlinhas",
+    "jurisdicao",
+    "administracao",
+    "concessionaria",
+    "operacional",
+    "situacaofisica"
+   ],
+   "camada": "CCAR:BC250_2017_Trecho_Ferroviario_L"
+  },
+  "segundos": 4
+ }
+}
