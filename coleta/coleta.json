@@ -6,6 +6,7 @@
    "feicoes": 500,
    "colunas": [
     "nome",
+    "codtrechoferrov",
     "posicaorelativa",
     "tipotrechoferrov",
     "bitola",
