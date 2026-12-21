@@ -1,0 +1,7 @@
+{
+ "antaqimg": {
+  "status": "erro",
+  "erro": "RuntimeError('sem PDFs')",
+  "segundos": 1289
+ }
+}
