@@ -1,0 +1,33 @@
+{
+ "energia": {
+  "status": "ok",
+  "linhas": {
+   "url": "https://gisepeprd2.epe.gov.br/arcgis/rest/services/SEE/EolicaOffshore_DB1/MapServer/5",
+   "servico": "SEE/EolicaOffshore_DB1",
+   "camada": "Linhas de Transmissão - Existente",
+   "arquivo": "linhas_transmissao.geojson",
+   "feicoes": 1695,
+   "colunas": [
+    "Nome",
+    "Concession",
+    "Tensao",
+    "Extensao",
+    "Ano_Opera"
+   ]
+  },
+  "subestacoes": {
+   "url": "https://gisepeprd2.epe.gov.br/arcgis/rest/services/SEE/EolicaOffshore_DB1/MapServer/3",
+   "servico": "SEE/EolicaOffshore_DB1",
+   "camada": "Subestações - Existente",
+   "arquivo": "subestacoes.geojson",
+   "feicoes": 774,
+   "colunas": [
+    "Nome",
+    "Concession",
+    "Ano_Opera",
+    "Tensao"
+   ]
+  },
+  "segundos": 438
+ }
+}
