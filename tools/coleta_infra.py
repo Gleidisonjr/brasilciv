@@ -604,13 +604,13 @@ def ibgerail():
                 if g.empty:
                     break
                 frames.append(g)
-                if len(g) < page:
+                start += len(g)  # o servidor limita cada página (500), então segue até vir vazio
+                if start > 200000:
                     break
-                start += page
             if not frames:
                 continue
             gdf = gpd.GeoDataFrame(pd.concat(frames, ignore_index=True), crs=frames[0].crs)
-            info[n] = reduce_gdf(gdf, r"nome|situa|operac|bitola|eletri|nrlinhas|jurisd|administ|concess|posicao|tipo|sigla",
+            info[n] = reduce_gdf(gdf, r"nome|situa|operac|bitola|eletri|nrlinhas|jurisd|administ|concess|posicao|tipo|sigla|codtrecho",
                                  tol=0.003, name="ferrovias_ibge")
             info[n]["camada"] = n
             break
