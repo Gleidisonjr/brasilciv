@@ -1,18 +1,17 @@
-"""Brasil: melhorias dos hexes (rodovias, ferrovias, portos, aeroportos e energia) → infrastructure.json.
+"""Brasil: melhorias dos hexes (rodovias, ferrovias, portos, aeroportos e energia) → infrastructure.json e power.json.
 
 Fontes oficiais, coletadas pelo GitHub Actions (tools/coleta_infra.py) em raw_infra/; cada camada cai para a Natural
 Earth 1:10m (raw/ne_10m_*.json) quando o arquivo oficial não existe:
 
-* Rodovias: SNV do DNIT (camada Rodovias_Federais da Infra S.A., a versão do SNV vem no campo versao_snv) + rodovias
-  estaduais pavimentadas (Rodovias_Estaduais, Infra S.A.). Classe 0 = duplicada, 1 = pavimentada (inclui obras de
-  duplicação), 2 = federal implantada / leito natural / em obras de pavimentação. Planejadas e travessias ficam fora.
-* Ferrovias: ferrovias concedidas em operação (Infra S.A./ANTT) + malha da VALEC; tier 0 = em operação com carga
-  relevante, 1 = em operação (demais), 2 = sem operação regular.
-* Portos: terminais portuários da Infra S.A. (ANTAQ) com a movimentação de 2025 do Estatístico Aquaviário quando
-  disponível (raw_infra/antaq_portos_2025.csv).
+* Rodovias: SNV do DNIT (raw_infra/snv_<edição>.geojson ou rod_federais.geojson da Infra S.A.). Classe 0 = duplicada,
+  1 = pavimentada (inclui obras de duplicação), 2 = implantada / leito natural / em obras de pavimentação. BRs
+  planejadas sobre estaduais existentes entram com a superfície e a sigla da estadual; travessias ficam fora.
+* Ferrovias: trechos da BC250 do IBGE (situação física e operacional): tier 0 operacional, 1 sem informação,
+  2 sem operação (tracejado).
+* Portos: ranking das 15 maiores instalações de 2025 (ANTAQ) + demais portos da Natural Earth sem tonelagem.
 * Aeroportos: passageiros embarcados de 2025 (ANAC, Dados Estatísticos do Transporte Aéreo), posição pelo código ICAO
   na base OurAirports; porte pela fatia nacional (critério da FAA: ≥ 1% grande, ≥ 0,25% médio, ≥ 0,05% pequeno).
-* Energia (camada opcional): linhas de transmissão e subestações existentes do WebMap da EPE.
+* Energia (camada opcional, power.json): linhas de transmissão e subestações existentes do WebMap da EPE.
 
 Usa a mesma rasterização do usaciv (pipeline/build/infrastructure.py): cada linha é amostrada a cada 4 km e vira
 ligações entre hexes vizinhos.
@@ -236,52 +235,70 @@ else:
     sources.append("natural_earth_infra")
 
 # ------------------------------------------------------------------ ferrovias
-def _field(props, pat):
-    for k, v in props.items():
-        if re.search(pat, k, re.I) and v not in (None, "", " "):
-            return str(v).strip()
+OPER = [  # concessionárias / operadoras, pelo nome ou sigla que aparece no BC250
+    (r"rumo malha norte|\bRMN\b", "Rumo Malha Norte"), (r"rumo malha paulista|\bRMP\b|ferroban|bandeirantes", "Rumo Malha Paulista"),
+    (r"rumo malha sul|\bRMS\b|\bALL\b|am[eé]rica latina", "Rumo Malha Sul"), (r"rumo malha oeste|\bRMO\b|novoeste", "Rumo Malha Oeste"),
+    (r"rumo malha central|\bRMC\b", "Rumo Malha Central"), (r"\bMRS\b", "MRS Logística"),
+    (r"centro[- ]?a[tl]+[aâ]ntica|\bFCA\b", "Ferrovia Centro-Atlântica (VLI)"), (r"transnordestina|\bFTL\b|\bTLSA\b", "Transnordestina"),
+    (r"carajás|carajas|\bEFC\b", "Estrada de Ferro Carajás (Vale)"), (r"vit[oó]ria[- ]a?\s*minas|\bEFVM\b", "Estrada de Ferro Vitória a Minas (Vale)"),
+    (r"norte[- ]sul|\bFNS\b|\bFNSTN\b", "Ferrovia Norte-Sul"), (r"oeste[- ]leste|\bFIOL\b", "Ferrovia de Integração Oeste-Leste"),
+    (r"tereza cristina|\bFTC\b", "Ferrovia Tereza Cristina"), (r"ferroeste|\bFEPASA\b", "Ferroeste"),
+    (r"\bVale\b|CVRD", "Vale"), (r"metr[oô]|\bCBTU\b|trensurb|CPTM|supervia|metropolit", "Trens urbanos"),
+]
+
+
+def operador(*txt):
+    t = " ".join(x for x in txt if x)
+    for pat, nm in OPER:
+        if re.search(pat, t, re.I):
+            return nm
     return None
 
 
 RAIL_STATUS = Counter()
 
 
-def rail_class(src_name, props):
-    """(tier, nome, operadora) de um trecho, ou None para trechos planejados/em projeto."""
-    st = (_field(props, r"situa|status|fase|etapa") or "").lower()
-    RAIL_STATUS[(src_name, st)] += 1
-    if re.search(r"planej|projet|estud|propost|previst", st):
+def rail_bc250(p):
+    """(tier, nome, operadora) de um trecho da BC250 do IBGE, ou None (metrô, aeromóvel)."""
+    tipo = (p.get("tipotrechoferrov") or "").lower()
+    if "metr" in tipo or "aerom" in tipo:
         return None
-    if re.search(r"sem (tr[aá]fego|opera)|desativ|inativ|abandon|n[aã]o opera|obra|constru|erradic|suspens", st):
+    sit = (p.get("situacaofisica") or "").lower()
+    op = (p.get("operacional") or "").lower()
+    RAIL_STATUS[(sit, op)] += 1
+    if op == "não" or re.search(r"abandon|destru|constru[cç][aã]o", sit):
         tier = 2
-    elif re.search(r"baix|eventual|tur[ií]st|espor", st):
-        tier = 1
-    else:
+    elif op == "sim":
         tier = 0
-    name = _field(props, r"^(ferrovia|nome|nm_|sigla|nome_ferr|ds_ferr)") or _field(props, r"ferrov|nome|name")
-    oper = _field(props, r"concess|operad|empresa|gest")
-    return tier, name, oper
+    else:
+        tier = 1
+    cod = (p.get("codtrechoferrov") or "").strip()
+    nome = (p.get("nome") or "").strip()
+    oper = operador(nome, p.get("concessionaria"))
+    label = cod if re.fullmatch(r"EF-\d+", cod) else None
+    return tier, label or oper or (nome or None), oper
 
 
-ferro_op = features(RI / "ferrovias_operacao.geojson")
-if ferro_op:
+ferro = features(RI / "ferrovias_ibge.geojson")
+if ferro:
     rr = Raster()
-    for src_name in ("ferrovias_operacao", "ferrovias_valec"):
-        for f in features(RI / f"{src_name}.geojson") or []:
-            got = rail_class(src_name, f["properties"])
-            if got is None:
-                continue
-            tier, name, oper = got
-            for line in lines_of(f["geometry"]):
-                rr.add(line, tier, name, oper)
+    for f in ferro:
+        got = rail_bc250(f["properties"])
+        if got is None:
+            continue
+        tier, name, oper = got
+        for line in lines_of(f["geometry"]):
+            rr.add(line, tier, name, oper)
     rail = rr.rows(with_extra=True)
-    print("situações das ferrovias:", dict(RAIL_STATUS))
-    vintage["rail"] = "Ferrovias concedidas em operação e malha da VALEC (Infra S.A./ANTT, 2025)"
-    rules["rail"] = ("Ferrovias da base da Infra S.A. (ANTT): tier 0 = em operação, 1 = em operação com tráfego baixo ou "
-                     "eventual, 2 = sem operação regular (desativada, sem tráfego ou em obras).")
-    rail_tiers = [{"id": "main", "name": "Ferrovia em operação"}, {"id": "secondary", "name": "Ferrovia com tráfego baixo"},
-                  {"id": "idle", "name": "Ferrovia sem operação regular"}]
-    sources.append("infrasa_ferrovias")
+    print("ferrovias (situação física, operacional):", dict(RAIL_STATUS))
+    ed = re.search(r"BC250_(\d{4})", json.dumps(COLETA.get("ibgerail", {})))
+    vintage["rail"] = f"IBGE, Base Cartográfica Contínua 1:250.000 (BC250) {ed.group(1) if ed else ''}".strip()
+    rules["rail"] = ("Trechos ferroviários da BC250 do IBGE (sem metrô e aeromóvel): tier 0 = operacional; 1 = operação não "
+                     "informada; 2 = não operacional, abandonado, destruído ou em construção (tracejado). Nome: código da "
+                     "ferrovia (EF-xxx) quando houver; operadora pelo nome ou concessionária do trecho.")
+    rail_tiers = [{"id": "main", "name": "Ferrovia em operação"}, {"id": "secondary", "name": "Ferrovia (operação não informada)"},
+                  {"id": "idle", "name": "Ferrovia sem operação (abandonada, destruída ou em obras)"}]
+    sources.append("ibge_bc250_ferrovias")
 else:
     rr = Raster()
     for f in json.load(open(RAW / "ne_10m_railroads.json"))["features"]:
@@ -294,6 +311,7 @@ else:
     vintage["rail"] = "Natural Earth 1:10m"
     rules["rail"] = "Ferrovias da Natural Earth 1:10m: escala ≤ 5 é linha principal, 6 e 7 secundária."
     rail_tiers = [{"id": "main", "name": "Linha principal"}, {"id": "secondary", "name": "Linha secundária"}]
+    sources.append("natural_earth_infra")
 
 # ------------------------------------------------------------------ aeroportos
 anac = RI / "anac_aeroportos.csv"
@@ -556,11 +574,11 @@ CAT = {
                  "files": [fileinfo("rod_federais.geojson", "https://geo.infrasa.gov.br/server/rest/services/Rodovias_Federais/MapServer/0"),
                            fileinfo(SNV_SRC or "-", "https://github.com/lucaasmeiraf/snv-geojson/blob/b36d16beaa85a001523f29c035407913507f52a3/GeoJSON%20-%20SNV_202604A.json"),
                            fileinfo("rod_estaduais.geojson", "https://geo.infrasa.gov.br/server/rest/services/Rodovias_Estaduais/MapServer/0")]},
-    "infrasa_ferrovias": {"title": "Ferrovias concedidas em operação e malha da VALEC", "publisher": "Infra S.A. (ONTL), dados da ANTT",
-                          "homepage": "https://geo.infrasa.gov.br/server/rest/services", "license": "Dados públicos",
-                          "vintage": vintage.get("rail"), "description": rules.get("rail"), "used_for": ["Ferrovias no mapa"],
-                          "files": [fileinfo("ferrovias_operacao.geojson", "https://geo.infrasa.gov.br/server/rest/services/Ferrovias_Concedidas_em_opera%C3%A7%C3%A3o/MapServer/0"),
-                                    fileinfo("ferrovias_valec.geojson", "https://geo.infrasa.gov.br/server/rest/services/FERROVIAS_VALEC_NOME/MapServer/0")]},
+    "ibge_bc250_ferrovias": {"title": f"Ferrovias da {vintage.get('rail', '')}", "publisher": "IBGE (WFS geoservicos.ibge.gov.br)",
+                             "homepage": "https://www.ibge.gov.br/geociencias/cartas-e-mapas/bases-cartograficas-continuas/15759-brasil.html",
+                             "license": "Dados públicos (IBGE)", "vintage": vintage.get("rail"), "description": rules.get("rail"),
+                             "used_for": ["Ferrovias no mapa"],
+                             "files": [fileinfo("ferrovias_ibge.geojson", "https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR:BC250_2025_fer_trecho_ferroviario_l&outputFormat=application/json")]},
     "antaq_estatistico": {"title": "Estatístico Aquaviário da ANTAQ 2025 (ranking das instalações portuárias)", "publisher": "ANTAQ (apresentação Desempenho Aquaviário 2025, p. 5)",
                           "homepage": "https://www.gov.br/antaq/pt-br/central-de-conteudos/publicacoes-da-antaq/estatisticos-aquaviarios",
                           "license": "Dados públicos", "vintage": vintage.get("ports"), "description": rules.get("ports"), "used_for": ["Portos no mapa"],
