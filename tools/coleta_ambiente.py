@@ -1,0 +1,436 @@
+"""Coleta ambiental e territorial (roda no GitHub Actions, onde os sites do governo respondem).
+
+    python tools/coleta_ambiente.py <saida> [alvo ...]
+
+Alvos independentes (try/except), cada um grava CSV compacto já agregado por município (código IBGE de 7 dígitos)
+ou geometria dissolvida e simplificada, e tudo vai para <saida>/coleta.json (status, URL, edição):
+  malha      malha municipal IBGE mais recente (base das sobreposições)
+  prodes     PRODES Amazônia Legal e Cerrado (INPE/TerraBrasilis): incremento do último ano e acumulado por município
+  deter      alertas DETER (Amazônia e Cerrado) do ano corrente por município
+  queimadas  focos de queimadas do ano corrente, satélite de referência (INPE/BDQueimadas): por município e em grade 0,1°
+  ti         terras indígenas (FUNAI): km² por município + contorno dissolvido simplificado
+  uc         unidades de conservação (MMA/CNUC): km² por município (proteção integral / uso sustentável) + contorno
+"""
+from __future__ import annotations
+
+import io
+import json
+import re
+import sys
+import time
+import traceback
+import zipfile
+from pathlib import Path
+
+import pandas as pd
+import requests
+
+UA = {"User-Agent": "Mozilla/5.0 (brasilciv coleta; +https://github.com/Gleidisonjr/brasilciv)"}
+OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "coleta")
+OUT.mkdir(parents=True, exist_ok=True)
+TMP = OUT.parent / "_tmp_ambiente"
+TMP.mkdir(exist_ok=True)
+REPORT: dict = {}
+YEAR = 2026
+EA = "+proj=aea +lat_1=-2 +lat_2=-22 +lat_0=-12 +lon_0=-54 +x_0=0 +y_0=0 +ellps=GRS80 +units=m +no_defs"  # Albers IBGE
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+def get(url, timeout=180, stream=False, tries=3, **kw):
+    last = ""
+    for i in range(tries):
+        try:
+            r = requests.get(url, headers=UA, timeout=timeout, stream=stream, **kw)
+            if r.status_code == 200:
+                return r
+            last = f"HTTP {r.status_code}"
+        except Exception as e:  # noqa: BLE001
+            last = repr(e)[:200]
+        time.sleep(3 * (i + 1))
+    raise RuntimeError(f"{url}: {last}")
+
+
+def download(url, dest: Path, timeout=1800):
+    with get(url, timeout=timeout, stream=True) as r, open(dest, "wb") as f:
+        for chunk in r.iter_content(1 << 20):
+            f.write(chunk)
+    if dest.stat().st_size < 2000:
+        head = dest.read_bytes()[:300]
+        raise RuntimeError(f"arquivo pequeno demais ({dest.stat().st_size} B): {head!r}")
+    log(f"  baixado {url} → {dest.stat().st_size/1e6:.1f} MB")
+    return dest
+
+
+def first_ok(urls, fn):
+    errs = []
+    for u in urls:
+        try:
+            return u, fn(u)
+        except Exception as e:  # noqa: BLE001
+            errs.append(f"{u}: {e}"[:300])
+            log("  falhou:", errs[-1])
+    raise RuntimeError(" | ".join(errs))
+
+
+def zip_layers(path: Path):
+    names = zipfile.ZipFile(path).namelist()
+    log("  conteúdo do zip:", names[:40])
+    return [n for n in names if n.lower().endswith((".shp", ".gpkg", ".geojson", ".json"))]
+
+
+# ------------------------------------------------------------------ malha municipal (base para as sobreposições)
+_MALHA = None
+
+
+def malha_gdf():
+    global _MALHA
+    if _MALHA is None:
+        import geopandas as gpd
+        urls = [f"https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/"
+                f"municipio_{a}/Brasil/BR_Municipios_{a}.zip" for a in (2025, 2024)]
+        dest = TMP / "malha.zip"
+        url, _ = first_ok(urls, lambda u: download(u, dest))
+        g = gpd.read_file(f"zip://{dest}")
+        g = g[["CD_MUN", "NM_MUN", "SIGLA_UF", "AREA_KM2", "geometry"]].to_crs(EA)
+        g["geometry"] = g.geometry.buffer(0)
+        _MALHA = (g, url)
+    return _MALHA
+
+
+def malha():
+    g, url = malha_gdf()
+    return url, len(g), re.search(r"_(\d{4})\.zip", url).group(1)
+
+
+def per_mun_area(gdf, by=None):
+    """Área (km²) de gdf (já em EA) dentro de cada município, por sobreposição exata. by = coluna de categoria."""
+    import geopandas as gpd
+    mun, _ = malha_gdf()
+    gdf = gdf[~gdf.geometry.is_empty & gdf.geometry.notna()].copy()
+    gdf["geometry"] = gdf.geometry.buffer(0)
+    cols = ["geometry"] + ([by] if by else [])
+    if by:  # dissolve por categoria para não contar sobreposições duas vezes
+        gdf = gdf[cols].dissolve(by=by).reset_index().explode(index_parts=False)
+    else:
+        gdf = gpd.GeoDataFrame(geometry=[gdf.geometry.union_all()], crs=gdf.crs).explode(index_parts=False)
+    inter = gpd.overlay(mun[["CD_MUN", "geometry"]], gdf, how="intersection", keep_geom_type=True)
+    inter["km2"] = inter.geometry.area / 1e6
+    keys = ["CD_MUN"] + ([by] if by else [])
+    return inter.groupby(keys)["km2"].sum().reset_index()
+
+
+def dissolved_geojson(gdf, name, tol_m=800):
+    """União simplificada (contorno) em EPSG:4326, precisão 3 casas (~100 m)."""
+    import geopandas as gpd
+    u = gdf.geometry.buffer(0).union_all().simplify(tol_m, preserve_topology=True)
+    g = gpd.GeoDataFrame(geometry=[u], crs=gdf.crs).explode(index_parts=False)
+    g = g[g.geometry.area > 2e6]  # descarta lascas < 2 km²
+    g = g.to_crs(4326)
+    g.to_file(OUT / name, driver="GeoJSON", COORDINATE_PRECISION=3)
+    log(f"  {name}: {len(g)} polígonos, {(OUT / name).stat().st_size/1e6:.2f} MB")
+
+
+# ------------------------------------------------------------------ PRODES
+TB = "https://terrabrasilis.dpi.inpe.br"
+
+
+def tb_links():
+    """Links .zip da página de downloads do TerraBrasilis (para descobrir as URLs atuais)."""
+    links = set()
+    for page in (f"{TB}/download/", f"{TB}/downloads/", f"{TB}/download/dataset/"):
+        try:
+            html = get(page, timeout=60, tries=1).text
+            for h in re.findall(r'href=["\']([^"\']+)["\']', html):
+                if ".zip" in h or "file-delivery" in h or "dataset" in h:
+                    links.add(h if h.startswith("http") else TB + "/" + h.lstrip("/"))
+        except Exception as e:  # noqa: BLE001
+            log("  página de downloads:", e)
+    log("  links TerraBrasilis:", sorted(links)[:200])
+    return sorted(links)
+
+
+def prodes_biome(tag, cands, links):
+    import pyogrio
+    extra = [l for l in links if tag in l and "yearly_deforestation" in l and l.endswith(".zip")]
+    dest = TMP / f"prodes_{tag}.zip"
+    url, _ = first_ok(extra + cands, lambda u: download(u, dest))
+    lays = zip_layers(dest)
+    shp = [l for l in lays if "yearly" in l.lower()] or lays
+    src = f"zip://{dest}!{shp[0]}" if not shp[0].startswith("/") else f"zip://{dest}{shp[0]}"
+    info = pyogrio.read_info(src)
+    log(f"  {shp[0]}: {info['features']} feições, campos {list(info['fields'])}, crs {info['crs']}")
+    fields = list(info["fields"])
+    ycol = next(c for c in fields if c.lower() in ("year", "ano"))
+    years = pyogrio.read_dataframe(src, columns=[ycol], read_geometry=False)[ycol]
+    years = pd.to_numeric(years, errors="coerce")
+    log(f"  anos: {years.value_counts().sort_index().to_dict()}")
+    mun, _ = malha_gdf()
+    rows = []
+    for y in sorted(int(v) for v in years.dropna().unique()):
+        g = pyogrio.read_dataframe(src, where=f"{ycol} = {y}", columns=[c for c in fields if c.lower() in ("main_class", "class_name")])
+        g = g.to_crs(EA)
+        g["geometry"] = g.geometry.buffer(0)
+        # sobreposição exata com a malha (polígonos que cruzam divisas são cortados)
+        inter = __import__("geopandas").overlay(g[["geometry"]], mun[["CD_MUN", "geometry"]], how="intersection", keep_geom_type=True)
+        inter["km2"] = inter.geometry.area / 1e6
+        s = inter.groupby("CD_MUN")["km2"].sum()
+        rows += [(c, y, round(v, 4)) for c, v in s.items()]
+        log(f"  {tag} {y}: {len(g)} polígonos, {s.sum():.0f} km²")
+    df = pd.DataFrame(rows, columns=["cod", "ano", "km2"])
+    return url, df
+
+
+def prodes():
+    links = tb_links()
+    out, urls, last = [], [], {}
+    biomes = {
+        "amz": [f"{TB}/download/dataset/legal-amz-prodes/vector/yearly_deforestation.zip",
+                f"{TB}/download/dataset/amz-prodes/vector/yearly_deforestation_biome.zip"],
+        "cerrado": [f"{TB}/download/dataset/cerrado-prodes/vector/yearly_deforestation.zip",
+                    f"{TB}/download/dataset/cerrado-prodes/vector/yearly_deforestation_biome.zip"],
+    }
+    errs = []
+    for tag, cands in biomes.items():
+        try:
+            u, df = prodes_biome(tag, cands, links)
+            df["bioma"] = tag
+            out.append(df)
+            urls.append(u)
+            last[tag] = int(df["ano"].max())
+            df.to_csv(OUT / "prodes_municipio_ano.csv", index=False) if len(out) == 1 else None
+        except Exception as e:  # noqa: BLE001
+            errs.append(f"{tag}: {e}"[:400])
+            traceback.print_exc()
+    if not out:
+        raise RuntimeError(" | ".join(errs))
+    df = pd.concat(out)
+    df.to_csv(OUT / "prodes_municipio_ano.csv", index=False)
+    if errs:
+        REPORT.setdefault("_avisos", []).extend(errs)
+    return " ; ".join(urls), len(df), json.dumps(last)
+
+
+# ------------------------------------------------------------------ DETER
+def deter():
+    import pyogrio
+    out, urls = [], []
+    for tag in ("deter-amz", "deter-cerrado-nb"):
+        dest = TMP / f"{tag}.zip"
+        try:
+            u, _ = first_ok([f"{TB}/file-delivery/download/{tag}/shape", f"{TB}/file-delivery/download/{tag}/shp"],
+                            lambda u: download(u, dest))
+        except Exception as e:  # noqa: BLE001
+            REPORT.setdefault("_avisos", []).append(f"deter {tag}: {e}"[:300])
+            continue
+        lays = zip_layers(dest)
+        src = f"zip://{dest}!{lays[0]}"
+        info = pyogrio.read_info(src)
+        log(f"  {tag}: {info['features']} feições, campos {list(info['fields'])}")
+        F = {c.lower(): c for c in info["fields"]}
+        dcol = next(F[c] for c in F if "date" in c and "view" in c) if any("view" in c for c in F) else next(F[c] for c in F if "date" in c)
+        df = pyogrio.read_dataframe(src, read_geometry=False)
+        df.columns = [c.lower() for c in df.columns]
+        dcol = dcol.lower()
+        df["data"] = pd.to_datetime(df[dcol], errors="coerce")
+        df = df[df["data"].dt.year == YEAR]
+        log(f"  {tag} {YEAR}: {len(df)} alertas; classes {df['classname'].value_counts().to_dict() if 'classname' in df else '?'}")
+        gcol = next((c for c in df.columns if "geocod" in c or c in ("geocode", "cod_ibge", "mun_geocod")), None)
+        acol = next((c for c in df.columns if c in ("areamunkm", "areatotalkm", "area_km", "areakm")), None)
+        if gcol is None or acol is None:
+            raise RuntimeError(f"colunas inesperadas: {list(df.columns)}")
+        df["cod"] = df[gcol].astype(str).str.extract(r"(\d{7})")[0]
+        g = df.groupby(["cod", "classname"])[acol].agg(["sum", "count"]).reset_index()
+        g.columns = ["cod", "classe", "km2", "alertas"]
+        g["bioma"] = tag
+        g["ultima_data"] = str(df["data"].max().date())
+        out.append(g)
+        urls.append(u)
+    if not out:
+        raise RuntimeError("nenhum DETER baixado")
+    df = pd.concat(out)
+    df.to_csv(OUT / "deter_municipio.csv", index=False)
+    return " ; ".join(urls), len(df), str(df["ultima_data"].max())
+
+
+# ------------------------------------------------------------------ Queimadas
+QD = "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv"
+
+
+def read_csv_any(url):
+    r = get(url, timeout=600)
+    data = r.content
+    if url.endswith(".zip"):
+        z = zipfile.ZipFile(io.BytesIO(data))
+        data = z.read([n for n in z.namelist() if n.endswith(".csv")][0])
+    return pd.read_csv(io.BytesIO(data), low_memory=False)
+
+
+def queimadas():
+    # satélite de referência: o que aparece no arquivo anual "Brasil_sat_ref" mais recente
+    ref = None
+    for y in (YEAR, YEAR - 1):
+        try:
+            d = read_csv_any(f"{QD}/anual/Brasil_sat_ref/focos_br_ref_{y}.zip")
+            log(f"  anual ref {y}: {len(d)} focos, colunas {list(d.columns)}, satélites {d['satelite'].value_counts().to_dict()}")
+            ref = d["satelite"].mode()[0]
+            if y == YEAR and len(d) > 1000:
+                return finish_queimadas(d, f"{QD}/anual/Brasil_sat_ref/focos_br_ref_{y}.zip", f"{y} (anual, satélite de referência)")
+            break
+        except Exception as e:  # noqa: BLE001
+            log("  anual ref:", e)
+    ref = ref or "AQUA_M-T"
+    parts, last = [], None
+    for m in range(1, 13):
+        ym = f"{YEAR}{m:02d}"
+        try:
+            d = read_csv_any(f"{QD}/mensal/Brasil/focos_mensal_br_{ym}.csv")
+            parts.append(d[d["satelite"] == ref])
+            last = ym
+            log(f"  mensal {ym}: {len(d)} focos, {len(parts[-1])} do {ref}")
+        except Exception as e:  # noqa: BLE001
+            log(f"  mensal {ym}:", e)
+            break
+    # dias do mês corrente ainda sem arquivo mensal
+    if last and int(last[4:]) < 12:
+        nm = int(last[4:]) + 1
+        for dd in range(1, 32):
+            day = f"{YEAR}{nm:02d}{dd:02d}"
+            try:
+                d = read_csv_any(f"{QD}/diario/Brasil/focos_diario_br_{day}.csv")
+                parts.append(d[d["satelite"] == ref])
+                last = day
+            except Exception:  # noqa: BLE001
+                pass
+    if not parts:
+        raise RuntimeError("nenhum arquivo mensal")
+    df = pd.concat(parts)
+    return finish_queimadas(df, f"{QD}/mensal/Brasil/ (+ diario/Brasil/)", f"{YEAR} até {last} (satélite de referência {ref})")
+
+
+def finish_queimadas(df, url, ed):
+    log("  colunas:", list(df.columns))
+    df = df[df.get("pais", pd.Series("Brasil", index=df.index)).astype(str).str.upper().str.startswith("BRASIL")] if "pais" in df else df
+    mcol = next(c for c in df.columns if c in ("municipio_id", "id_municipio", "cod_municipio"))
+    df["cod"] = df[mcol].astype("Int64").astype(str)
+    g = df.groupby("cod").agg(focos=("lat", "size"), frp_medio=("frp", "mean") if "frp" in df else ("lat", "size")).reset_index()
+    g.to_csv(OUT / "queimadas_municipio.csv", index=False)
+    # grade 0,1° de pontos agregados (para distribuir nos hexes sem depender da malha)
+    df["la"] = (df["lat"] * 10).round().astype(int)
+    df["lo"] = (df["lon"] * 10).round().astype(int)
+    p = df.groupby(["la", "lo"]).size().reset_index(name="focos")
+    p["lat"] = p["la"] / 10
+    p["lon"] = p["lo"] / 10
+    p[["lat", "lon", "focos"]].to_csv(OUT / "queimadas_grade01.csv", index=False)
+    if "bioma" in df:
+        df.groupby("bioma").size().to_csv(OUT / "queimadas_bioma.csv")
+    log(f"  queimadas: {len(df)} focos, {len(g)} municípios")
+    REPORT["_queimadas_total"] = int(len(df))
+    return url, len(g), ed
+
+
+# ------------------------------------------------------------------ Terras indígenas
+def ti():
+    import geopandas as gpd
+    base = "https://geoserver.funai.gov.br/geoserver/Funai/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=Funai%3Atis_poligonais"
+    dest = TMP / "ti.json"
+
+    def fn(u):
+        download(u, dest, timeout=600)
+        if u.endswith("SHAPE-ZIP"):
+            dest.rename(TMP / "ti.zip")
+            return gpd.read_file(f"zip://{TMP / 'ti.zip'}")
+        return gpd.read_file(dest)
+    url, g = first_ok([base + "&outputFormat=application%2Fjson", base + "&outputFormat=SHAPE-ZIP"], fn)
+    log(f"  TI: {len(g)} feições, colunas {list(g.columns)}")
+    if g.crs is None:
+        g = g.set_crs(4674)
+    fcol = next((c for c in g.columns if c.lower().startswith("fase")), None)
+    if fcol:
+        log("  fases:", g[fcol].value_counts().to_dict())
+    keep = g.drop(columns="geometry").copy()
+    keep.to_csv(OUT / "ti_lista.csv", index=False)
+    g = g.to_crs(EA)
+    m = per_mun_area(g)
+    m.to_csv(OUT / "ti_municipio.csv", index=False)
+    dissolved_geojson(g, "ti_contorno.geojson")
+    return url, len(g), time.strftime("%Y-%m-%d") + f" ({len(g)} TIs)"
+
+
+# ------------------------------------------------------------------ Unidades de conservação
+def uc():
+    import geopandas as gpd
+    cands = []
+    for pkg in ("unidadesdeconservacao", "unidades-de-conservacao", "cnuc"):
+        try:
+            j = get(f"https://dados.mma.gov.br/api/3/action/package_show?id={pkg}", timeout=60, tries=1).json()
+            for r in j["result"]["resources"]:
+                log("  recurso MMA:", r.get("name"), r.get("format"), r.get("url"), r.get("last_modified") or r.get("created"))
+                if (r.get("format") or "").lower() in ("shp", "zip", "shapefile", "geojson", "gpkg") or r["url"].lower().endswith((".zip", ".shp")):
+                    cands.append((r.get("last_modified") or r.get("created") or "", r["url"]))
+        except Exception as e:  # noqa: BLE001
+            log(f"  CKAN {pkg}:", e)
+    try:
+        j = get("https://dados.mma.gov.br/api/3/action/package_search?q=unidades%20conservacao&rows=20", timeout=60, tries=1).json()
+        for p in j["result"]["results"]:
+            log("  pacote MMA:", p["name"])
+            for r in p["resources"]:
+                if r["url"].lower().endswith(".zip") and ("shp" in r["url"].lower() or "uc" in r["url"].lower()):
+                    cands.append((r.get("last_modified") or r.get("created") or "", r["url"]))
+    except Exception as e:  # noqa: BLE001
+        log("  CKAN busca:", e)
+    urls = [u for _, u in sorted(set(cands), reverse=True)]
+    urls += ["https://dados.mma.gov.br/dataset/44b6dc8a-dc82-4a84-8d95-1b0da7c85dac/resource/9ec98f66-44ad-4397-8583-a1d9cc3a9835/download/shp_cnuc_2025_03.zip",
+             "https://www.gov.br/icmbio/pt-br/assuntos/dados_geoespaciais/mapa-tematico-e-dados-geoestatisticos-das-unidades-de-conservacao-federais/limiteucsfederais_a.zip"]
+    log("  candidatos UC:", urls)
+    dest = TMP / "uc.zip"
+
+    def fn(u):
+        download(u, dest)
+        lays = zip_layers(dest)
+        shp = [l for l in lays if l.lower().endswith(".shp")] or lays
+        return gpd.read_file(f"zip://{dest}!{shp[0]}")
+    url, g = first_ok(urls, fn)
+    log(f"  UC: {len(g)} feições, colunas {list(g.columns)}")
+    if g.crs is None:
+        g = g.set_crs(4674)
+    gcol = next((c for c in g.columns if c.lower() in ("grupo", "group", "grupo_uc")), None)
+    ccol = next((c for c in g.columns if c.lower() in ("categoria", "categori3", "cat_uc", "categoria_")), None)
+    log("  grupos:", g[gcol].value_counts().to_dict() if gcol else None, "categorias:", g[ccol].value_counts().to_dict() if ccol else None)
+    g.drop(columns="geometry").to_csv(OUT / "uc_lista.csv", index=False)
+    g = g.to_crs(EA)
+
+    def grp(row):
+        c = str(row[ccol]).upper() if ccol else ""
+        if "PROTEÇÃO AMBIENTAL" in c or "PROTECAO AMBIENTAL" in c or c.strip() == "APA":
+            return "apa"
+        gv = str(row[gcol]).upper() if gcol else ""
+        return "pi" if ("INTEGRAL" in gv or gv == "PI") else "us"
+    g["grp"] = g.apply(grp, axis=1)
+    log("  grp:", g["grp"].value_counts().to_dict())
+    m = per_mun_area(g, by="grp")
+    m.to_csv(OUT / "uc_municipio.csv", index=False)
+    tot = per_mun_area(g[g["grp"] != "apa"])
+    tot.to_csv(OUT / "uc_sem_apa_municipio.csv", index=False)
+    dissolved_geojson(g[g["grp"] != "apa"], "uc_contorno.geojson")
+    ed = re.search(r"(20\d\d[_-]?\d\d)", url)
+    return url, len(g), ed.group(1) if ed else time.strftime("%Y-%m-%d")
+
+
+TARGETS = {f.__name__: f for f in (malha, queimadas, ti, uc, deter, prodes)}
+
+if __name__ == "__main__":
+    names = sys.argv[2:] or list(TARGETS)
+    for name in names:
+        t0 = time.time()
+        log(f"== {name}")
+        try:
+            url, n, ed = TARGETS[name]()
+            REPORT[name] = {"ok": True, "url": url, "linhas": int(n), "edicao": str(ed), "seg": round(time.time() - t0, 1)}
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            REPORT[name] = {"ok": False, "erro": str(e)[:1500], "seg": round(time.time() - t0, 1)}
+        log(json.dumps(REPORT[name], ensure_ascii=False)[:600])
+        json.dump(REPORT, open(OUT / "coleta.json", "w"), ensure_ascii=False, indent=1)
