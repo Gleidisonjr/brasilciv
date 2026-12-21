@@ -40,7 +40,7 @@ export const WONDER_MOTIF_BY_ID = {
 const UNI_MOTIFS = ["hall", "redhall", "spire"];
 
 export function wonderMotif(x) {
-  const m = WONDER_MOTIF_BY_ID[x?.id];
+  const m = x?.motif || WONDER_MOTIF_BY_ID[x?.id]; // brasilciv: motivo vindo do wonders.json
   if (m) return m;
   if (x?.kind === "university") return UNI_MOTIFS[hashStr(x.id) % 3];
   return null; // drawWonder falls back to a generic motif by kind and variant

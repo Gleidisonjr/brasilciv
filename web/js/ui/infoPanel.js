@@ -46,7 +46,35 @@ export function amenities(o, n) {
   const f3 = (x) => (x == null ? "–" : x.toFixed(3).replace(".", ","));
   return `
     ${statRow("l-income", "💵", "PIB por habitante", pc(o), pc(n), dollars, true)}
-    ${statRow("l-bachelors", "🎓", "IDHM (2010)", o.idhm, n.idhm, f3, true)}`;
+    ${statRow("l-income", "💼", "Rendimento do trabalho (2022)", o.work_income, n.work_income, dollars, true)}
+    ${statRow("unemployment", "😐", "Desocupação (2022)", o.unemployment, n.unemployment, (x) => pct(x), false)}
+    ${statRow("l-bachelors", "🎓", "Ensino superior (2022)", o.bachelors, n.bachelors, (x) => pct(x), true)}
+    ${statRow("l-bachelors", "📈", "IDHM (2010)", o.idhm, n.idhm, f3, true)}`;
+}
+
+// Empregos formais por setor (RAIS), com especialização em relação ao Brasil. limit = máximo de linhas (0 = todas).
+export function jobsByIndustry(o, nation, limit = 0) {
+  const n = nation.nation;
+  const total = o.formal_jobs || Object.values(o.jobs || {}).reduce((a, b) => a + b, 0) || 1;
+  const nTotal = n.formal_jobs || Object.values(n.jobs || {}).reduce((a, b) => a + b, 0) || 1;
+  let rows = Object.entries(o.jobs || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+  if (limit) rows = rows.slice(0, limit);
+  if (!rows.length) return `<p class="muted">Sem dados de emprego formal.</p>`;
+  const maxShare = rows[0][1] / total;
+  const f1 = (x) => x.toFixed(1).replace(".", ",");
+  return `<div class="muted" style="margin-bottom:6px">${int(total)} vínculos formais${o.jobs_year ? ` em 31/12/${o.jobs_year}` : ""}</div>` + rows
+    .map(([k, v]) => {
+      const share = v / total;
+      const nShare = (n.jobs?.[k] || 0) / nTotal;
+      const lq = nShare > 0 ? share / nShare : 1;
+      const tip = `A parcela de empregos deste setor é ${f1(lq)}× a do Brasil`;
+      const badge = lq >= 1.3 ? `<span class="lq hi" title="${tip}">×${f1(lq)}</span>`
+        : lq <= 0.6 ? `<span class="lq lo" title="${tip}">×${f1(lq)}</span>` : "";
+      return `<div class="ind"><span aria-hidden="true">${icon(`i-${k}`, DISTRICT_ICON[k] || "•")}</span>
+        <span>${esc(nation.industries?.[k] || k)}${badge}</span><span class="n">${compact(v)} · ${pct(share, 0)}</span>
+        <div class="bar"><i style="width:${(share / maxShare) * 100}%;background:${lq >= 1.3 ? "#9fd76a" : "#c9a45c"}"></i></div></div>`;
+    })
+    .join("");
 }
 
 // Valor adicionado por setor, com a especialização em relação ao Brasil ("×N" = N vezes a participação nacional).
@@ -96,7 +124,7 @@ export function growthSpan(o, n = null) {
 
 export const popLine = (o, extra = "") =>
   `<div class="cp-pop">${icon("pop", "👥", { size: 16 })} <b>${int(o.population)}</b> habitantes${
-    o.municipalities > 1 ? ` · ${o.municipalities} municípios` : ""}${o.employed != null ? ` · ${int(o.employed)} ocupados` : ""}${extra}</div>`;
+    o.municipalities > 1 ? ` · ${o.municipalities} municípios` : ""}${o.employed != null ? ` · ${int(o.employed)} ocupados (2022)` : ""}${extra}</div>`;
 
 /**
  * Fill and show the panel.

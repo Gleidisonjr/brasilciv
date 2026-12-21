@@ -1,7 +1,7 @@
 import { css } from "../color.js";
 import { esc } from "../format.js";
 import { isCapital } from "../world.js";
-import { yieldGrid, amenities, industries, gdpRow, popLine, growthSpan, showPanel, hidePanel } from "./infoPanel.js";
+import { yieldGrid, amenities, industries, jobsByIndustry, gdpRow, popLine, growthSpan, showPanel, hidePanel } from "./infoPanel.js";
 
 /**
  * ctx: {w, nation, onClose, onPedia, onState(stateIndex)}
@@ -32,9 +32,11 @@ export function openCityPanel(city, ctx) {
     sections: [
       { title: "Rendimentos", html: `<div class="yield-grid">${yieldGrid(nation, city.yields)}</div>` },
       { title: "Desenvolvimento", html: gdpRow(city) + amenities(city, n) },
-      { title: "Economia · valor adicionado por setor", html: industries(city, nation) },
+      { title: "Empregos formais · onde as pessoas trabalham", html: jobsByIndustry(city, nation, 8) },
+      { title: `Economia · valor adicionado por setor${city.gdp_by_industry_year ? ` (${city.gdp_by_industry_year})` : ""}`, html: industries(city, nation) },
     ],
-    foot: `Fonte: ${esc(nation.vintage)}; população estimada de 2021; IDHM do Censo 2010.
+    foot: `Fontes: PIB ${esc(String(city.gdp_year || ""))} e setores ${esc(String(city.gdp_by_industry_year || ""))} (IBGE); empregos: RAIS ${esc(String(city.jobs_year || ""))};
+      população: estimativa ${esc(String(city.population_year || ""))}; desocupação, rendimento e ensino superior: Censo 2022; IDHM: Censo 2010.
       ×N em verde = a participação do setor é N vezes a do Brasil.`,
     onClose: ctx.onClose,
     onPedia: ctx.onPedia,
