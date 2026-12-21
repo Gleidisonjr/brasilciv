@@ -76,13 +76,7 @@ jobs:
 
       - name: 2. Série do PIB municipal (raw_analysis/)
         continue-on-error: true
-        run: |
-          mkdir -p raw_analysis
-          GH=https://raw.githubusercontent.com
-          curl -fsSL -o raw_analysis/pib_2002_2009.xls "$GH/danielnrocha/Convergencia_PIB_Municipios/main/PIB%20dos%20Municipios%20-%20base%20de%20dados%202002-2009.xls"
-          curl -fsSL -o raw_analysis/pib_2010_2023.parquet "$GH/edilton-bs/analise_PIB_municipios/main/pib_municipios.parquet"
-          curl -fsSL -o raw_analysis/ipca_sidra_1737.csv "$GH/santannaf/ipca-sidra-go/main/output/ipca_historico.csv"
-          ls -la raw_analysis
+        run: python tools/baixa_serie.py raw_analysis
 
       - name: 3. Coletas oficiais (tools/coleta.py e tools/coleta_*.py)
         run: |
