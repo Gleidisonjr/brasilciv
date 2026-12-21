@@ -32,6 +32,8 @@ STEPS: list[Step] = [
          "coleta oficial via GitHub Actions: Bolsa Família 2026, pecuária e PEVS 2025, leitos (CNES)"),
     Step("ambiente", "ambiente_br.py", ("lenses.json", "counties.json", "sources.json", "territorios.json"),
          "meio ambiente via GitHub Actions: desmatamento PRODES e DETER, focos de queimadas, terras indígenas e UCs"),
+    Step("social", "social_br.py", ("lenses.json", "counties.json", "sources.json"),
+         "saúde e social via GitHub Actions: SIM/SINASC (mortalidade, homicídios), dengue (SINAN), banda larga (Anatel), CadÚnico"),
     Step("series", "../analysis/build_dataset.py", (), "série do PIB municipal 2002–2023 em analysis/data/"),
     Step("analysis", "analysis_br.py", ("lenses.json", "timeseries.json", "sources.json"),
          "lentes de análise (tipos de município, LISA, crescimento) e linha do tempo"),

@@ -12,21 +12,14 @@ usaciv.zip
 
 raw/
 pipeline_br/_cache/
-__pycache__/
 data/warehouse/
 data/marts/
 raw/manifest.json
 .pytest_cache/
-raw
-pipeline_br/_cache
 raw_new/
 raw_analysis/
 analysis/data/*.parquet
 raw_more/
 raw_coleta/
-raw_new
-raw_analysis
 raw_ambiente/
-raw_more
-raw_coleta
-raw_ambiente
+raw_social/
