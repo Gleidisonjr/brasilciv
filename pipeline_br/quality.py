@@ -28,7 +28,7 @@ REF = {2021: {"pib": 9.012e12, "populacao": 213.3e6}}
 TOL = 0.01
 
 CORE = ["world", "cities", "nation", "states", "lenses", "counties", "resources", "sources"]
-OPTIONAL = ["infrastructure", "military", "wonders", "trade", "citizens", "districts", "disasters"]
+OPTIONAL = ["infrastructure", "power", "military", "wonders", "trade", "citizens", "districts", "disasters"]
 
 
 def _load(name: str, web: Path = WEB):
@@ -216,6 +216,17 @@ def check_infrastructure(doc: dict, w: dict) -> list[tuple[str, str]]:
     return [("FAIL" if bad else "PASS", f"infrastructure: {len(doc.get('roads', []))} rodovias e {len(doc.get('rail', []))} ferrovias ligam hexes vizinhos")]
 
 
+def check_power(doc: dict, w: dict) -> list[tuple[str, str]]:
+    """power.json (camada opcional de energia): ligações entre vizinhos, índices de linha válidos, subestações em hexes."""
+    cols, rows = w["grid"]["cols"], w["grid"]["rows"]
+    links, lines = doc.get("links", []), doc.get("lines", [])
+    bad = [l for l in links if not (l[0] < l[1] and l[1] in _neighbours(cols, rows, l[0])) or not (0 <= l[4] < len(lines))]
+    n = cols * rows
+    bad_se = [x for x in doc.get("substations", []) if not (0 <= x.get("cell", -1) < n)]
+    return [("FAIL" if bad or bad_se else "PASS",
+             f"power: {len(links)} ligações de transmissão entre vizinhos, {len(doc.get('substations', []))} subestações em hexes válidos")]
+
+
 def check_web(web: Path = WEB) -> list[tuple[str, str]]:
     out = []
     data = {n: _load(n, web) for n in CORE}
@@ -239,6 +250,9 @@ def check_web(web: Path = WEB) -> list[tuple[str, str]]:
     infra = _load("infrastructure", web)
     if infra is not None:
         out += check_infrastructure(infra, w)
+    power = _load("power", web)
+    if power is not None:
+        out += check_power(power, w)
     known = set(CORE) | set(OPTIONAL)
     for p in sorted(web.glob("*.json")):
         if p.stem not in known:

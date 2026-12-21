@@ -439,3 +439,67 @@ if power or substations:
 json.dump(doc, open(WEB / "infrastructure.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print(len(roads), "ligações de rodovia;", len(rail), "de ferrovia;", len(ports), "portos;", len(airports), "aeroportos;",
       len(power), "de transmissão;", (WEB / "infrastructure.json").stat().st_size // 1024, "kB")
+
+# ------------------------------------------------------------------ fontes (sources.json)
+import hashlib  # noqa: E402
+
+
+def fileinfo(name, url):
+    p = RI / name
+    if not p.exists():
+        return None
+    return {"file": name, "url": url, "retrieved": "2026-12-21", "bytes": p.stat().st_size,
+            "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+
+
+WF = "https://github.com/Gleidisonjr/brasilciv/blob/main/tools/coleta_infra.py"
+CAT = {
+    "dnit_snv": {"title": f"Sistema Nacional de Viação (SNV) — {vintage.get('roads', '')}", "publisher": "DNIT, via Infra S.A. (ONTL)",
+                 "homepage": "https://www.gov.br/dnit/pt-br/assuntos/atlas-e-mapas/pnv-e-snv", "license": "Dados públicos",
+                 "vintage": vintage.get("roads"), "description": rules.get("roads"), "used_for": ["Rodovias no mapa"],
+                 "files": [fileinfo("rod_federais.geojson", "https://geo.infrasa.gov.br/server/rest/services/Rodovias_Federais/MapServer/0"),
+                           fileinfo("rod_estaduais.geojson", "https://geo.infrasa.gov.br/server/rest/services/Rodovias_Estaduais/MapServer/0")]},
+    "infrasa_ferrovias": {"title": "Ferrovias concedidas em operação e malha da VALEC", "publisher": "Infra S.A. (ONTL), dados da ANTT",
+                          "homepage": "https://geo.infrasa.gov.br/server/rest/services", "license": "Dados públicos",
+                          "vintage": vintage.get("rail"), "description": rules.get("rail"), "used_for": ["Ferrovias no mapa"],
+                          "files": [fileinfo("ferrovias_operacao.geojson", "https://geo.infrasa.gov.br/server/rest/services/Ferrovias_Concedidas_em_opera%C3%A7%C3%A3o/MapServer/0"),
+                                    fileinfo("ferrovias_valec.geojson", "https://geo.infrasa.gov.br/server/rest/services/FERROVIAS_VALEC_NOME/MapServer/0")]},
+    "antaq_estatistico": {"title": "Estatístico Aquaviário da ANTAQ (movimentação por instalação)", "publisher": "ANTAQ; posições pela base de terminais da Infra S.A.",
+                          "homepage": "https://www.gov.br/antaq/pt-br/central-de-conteudos/publicacoes-da-antaq/estatisticos-aquaviarios",
+                          "license": "Dados públicos", "vintage": vintage.get("ports"), "description": rules.get("ports"), "used_for": ["Portos no mapa"],
+                          "files": [fileinfo("antaq_portos_2025.csv", "https://www.gov.br/antaq/pt-br/central-de-conteudos/publicacoes-da-antaq/estatisticos-aquaviarios"),
+                                    fileinfo("terminais_portuarios.geojson", "https://geo.infrasa.gov.br/server/rest/services/Terminais_Portu%C3%A1rias/MapServer/0")]},
+    "anac_estatisticos": {"title": "Dados Estatísticos do Transporte Aéreo", "publisher": "ANAC (dados abertos)",
+                          "homepage": "https://www.gov.br/anac/pt-br/assuntos/dados-e-estatisticas/dados-estatisticos",
+                          "license": "Dados públicos", "vintage": vintage.get("airports"), "description": rules.get("airports"),
+                          "used_for": ["Aeroportos no mapa (tamanho e dica)"],
+                          "files": [fileinfo("anac_aeroportos.csv", "https://sistemas.anac.gov.br/dadosabertos/Voos%20e%20opera%C3%A7%C3%B5es%20a%C3%A9reas/Dados%20Estat%C3%ADsticos%20do%20Transporte%20A%C3%A9reo/Dados_Estatisticos.csv")]},
+    "ourairports": {"title": "OurAirports (posição dos aeroportos pelo código ICAO)", "publisher": "OurAirports (domínio público)",
+                    "homepage": "https://ourairports.com/data/", "license": "Domínio público", "vintage": "dez/2026",
+                    "description": "Latitude e longitude de cada aeroporto brasileiro, casadas pelo código ICAO da ANAC.",
+                    "used_for": ["Posição dos aeroportos"],
+                    "files": [fileinfo("ourairports.csv", "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv")]},
+    "epe_webmap": {"title": "WebMap EPE — Sistema Elétrico Existente", "publisher": "Empresa de Pesquisa Energética (EPE)",
+                   "homepage": "https://gisepeprd2.epe.gov.br/WebMapEPE/", "license": "Dados públicos",
+                   "vintage": "dez/2026", "description": "Linhas de transmissão e subestações existentes (≥ 230 kV), na camada opcional Energia (power.json).",
+                   "used_for": ["Camada Energia"],
+                   "files": [fileinfo("linhas_transmissao.geojson", "https://gisepeprd2.epe.gov.br/arcgis/rest/services/SMA/Webmap_EPE_Sistema_Eletrico_Existente/MapServer/9"),
+                             fileinfo("subestacoes.geojson", "https://gisepeprd2.epe.gov.br/arcgis/rest/services/SMA/Webmap_EPE_Sistema_Eletrico_Existente/MapServer/8")]},
+    "natural_earth_infra": {"title": "Natural Earth 1:10m (rodovias, ferrovias, portos e aeroportos)", "publisher": "Natural Earth",
+                            "homepage": "https://www.naturalearthdata.com/", "license": "Domínio público", "vintage": "v5.1",
+                            "description": "Usada como reserva quando a fonte oficial de uma camada de infraestrutura não está em raw_infra/.",
+                            "used_for": ["Infraestrutura (reserva)"], "files": []},
+}
+used = set(sources) | ({"epe_webmap"} if (power or substations) else set())
+NEW = []
+for sid in used:
+    s = dict(CAT[sid])
+    s["id"] = sid
+    s["files"] = [f for f in s["files"] if f]
+    if s["files"]:
+        s["description"] = (s["description"] or "") + f" Coleta pelo GitHub Actions: {WF}."
+    NEW.append(s)
+src = json.load(open(WEB / "sources.json"))
+src = [s for s in src if s["id"] not in CAT] + sorted(NEW, key=lambda s: s["id"])
+json.dump(src, open(WEB / "sources.json", "w"), ensure_ascii=False, separators=(",", ":"))
+print("fontes:", sorted(used))
