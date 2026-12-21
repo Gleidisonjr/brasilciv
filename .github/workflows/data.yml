@@ -1,5 +1,15 @@
-# Atualiza os dados: todo mês (e sob demanda) baixa as fontes, refaz web/data, roda o warehouse e as
-# verificações de qualidade. Se os dados mudarem, abre um pull request; o web/data sai também como artefato.
+# Atualização mensal dos dados: coleta as fontes oficiais nos servidores do GitHub (onde gov.br e IBGE respondem),
+# refaz o web/data com os passos que têm entrada disponível, roda qualidade e testes e abre um pull request.
+#
+#   1. raw/            fontes geográficas e do IBGE (python -m pipeline_br fetch, espelhos fixos), com cache
+#   2. raw_analysis/   série do PIB municipal 2002–2023 e IPCA (espelhos no GitHub)
+#   3. raw_coleta/     tools/coleta.py (Bolsa Família, PPM, PEVS, leitos...)
+#      raw_<nome>/     cada tools/coleta_<nome>.py (ex.: coleta_ia.py → raw_ia/, PIB trimestral e população)
+#   4. raw_new/ e raw_more/ (insumos montados à mão uma vez) vêm do release "insumos", se existir
+#      (ver tools/insumos.sh); sem ele, os passos que dependem deles são pulados e o web/data versionado continua valendo
+#   5. tools/build_disponivel.py roda os passos possíveis; check, testes, artefato e PR
+#
+# Não mexe no pages.yml: o site só é publicado quando o PR for aceito na main.
 name: data
 
 on:
@@ -8,7 +18,15 @@ on:
   workflow_dispatch:
     inputs:
       official:
-        description: "Tentar antes as APIs oficiais (IBGE, NOAA), edição mais recente"
+        description: "Tentar antes as APIs oficiais (IBGE, NOAA) em raw/; experimental: o ETOPO oficial vem em outra resolução e quebra o passo world"
+        type: boolean
+        default: false
+      coleta_alvos:
+        description: "Alvos do tools/coleta.py (vazio = os que o pipeline usa)"
+        required: false
+        default: ""
+      abrir_pr:
+        description: "Abrir o pull request no fim (desligue para testar)"
         type: boolean
         default: true
 
@@ -16,10 +34,16 @@ permissions:
   contents: write
   pull-requests: write
 
+concurrency:
+  group: data
+  cancel-in-progress: false
+
 jobs:
   pipeline:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
 
@@ -30,7 +54,7 @@ jobs:
           cache-dependency-path: requirements-br.txt
 
       - name: Instalar dependências
-        run: pip install -r requirements-br.txt
+        run: pip install -r requirements-br.txt geopandas pyogrio pyreaddbc dbfread
 
       - name: Cache das fontes brutas
         uses: actions/cache@v4
@@ -39,13 +63,61 @@ jobs:
           key: raw-${{ hashFiles('pipeline_br/sources.py') }}
           restore-keys: raw-
 
-      - name: Baixar fontes
-        run: python -m pipeline_br fetch ${{ (github.event_name == 'schedule' || inputs.official) && '--official' || '' }}
+      - name: 1. Baixar fontes (raw/)
+        run: python -m pipeline_br fetch ${{ inputs.official && '--official' || '' }}
 
-      - name: Build (raw → web/data)
-        run: python -m pipeline_br build
+      - name: 1b. Reduzir o SIGA da ANEEL (o espelho entrega o CSV bruto; o econ e o warehouse leem o formato reduzido)
+        continue-on-error: true
+        run: |
+          if ! head -c 20 raw/aneel_siga.txt | grep -q '^#'; then
+            python -c "import sys; sys.path.insert(0, 'pipeline_br'); import sources, pathlib; p = pathlib.Path('raw/aneel_siga.txt'); sources.reduce_siga(p.read_bytes(), p)"
+          fi
+          head -3 raw/aneel_siga.txt
+
+      - name: 2. Série do PIB municipal (raw_analysis/)
+        continue-on-error: true
+        run: python tools/baixa_serie.py raw_analysis
+
+      - name: 3. Coletas oficiais (tools/coleta.py e tools/coleta_*.py)
+        run: |
+          echo "### Coletas" > coleta-relatorio.md
+          # Cada coleta roda com limite de tempo e de memória: uma coleta que estoure a memória derruba o runner
+          # inteiro ("lost communication"), então ela é morta antes. Alvos pesados do coleta.py (sim, malha,
+          # banda_larga, cadunico, cfem) não entram por padrão porque o pipeline não os usa.
+          ALVOS="${{ inputs.coleta_alvos }}"
+          ALVOS="${ALVOS:-rebanhos silvicultura aquicultura bolsa_familia leitos}"
+          roda() { ( ulimit -v 10000000; timeout "$1" python "${@:2}" ); }
+          roda 60m tools/coleta.py raw_coleta $ALVOS || echo "- tools/coleta.py terminou com erro ou estourou tempo/memória" >> coleta-relatorio.md
+          for f in tools/coleta_*.py; do
+            [ -e "$f" ] || continue
+            nome=$(basename "$f" .py); nome=${nome#coleta_}
+            echo "== $f → raw_$nome"
+            roda 45m "$f" "raw_$nome" || echo "- $f terminou com erro ou estourou tempo/memória" >> coleta-relatorio.md
+          done
+          df -h . | tail -1
+          python - <<'EOF' >> coleta-relatorio.md
+          import json, pathlib
+          for rep in sorted(pathlib.Path(".").glob("raw_*/coleta.json")):
+              for alvo, r in json.loads(rep.read_text()).items():
+                  st = "ok" if r.get("ok") else "falhou: " + str(r.get("erro", ""))[:160].replace("\n", " ")
+                  print(f"- `{rep.parent.name}/{alvo}`: {st} (edição {r.get('edicao', '–')})")
+          EOF
+          cat coleta-relatorio.md
+
+      - name: 4. Insumos manuais (release "insumos", opcional)
+        run: |
+          if gh release download insumos -R "$GITHUB_REPOSITORY" -p 'insumos-*.tar.gz' -D /tmp/insumos 2>/dev/null; then
+            for t in /tmp/insumos/insumos-*.tar.gz; do tar xzf "$t"; done
+            echo "insumos restaurados: $(ls -d raw_new raw_more 2>/dev/null | tr '\n' ' ')"
+          else
+            echo "sem release 'insumos': newdata, econ, extras e more ficam com o web/data versionado"
+          fi
+
+      - name: 5. Build (passos com entrada disponível)
+        run: python tools/build_disponivel.py
 
       - name: Warehouse DuckDB e marts
+        continue-on-error: true
         run: python -m pipeline_br warehouse
 
       - name: Qualidade dos dados
@@ -54,22 +126,46 @@ jobs:
       - name: Testes
         run: python -m pytest -q tests_br
 
-      - name: Publicar web/data e marts como artefato
+      - name: Corpo do PR
+        if: always()
+        run: |
+          {
+            echo "Atualização automática mensal (run ${{ github.run_number }})."
+            echo
+            cat coleta-relatorio.md 2>/dev/null || true
+            echo
+            cat build-plano.md 2>/dev/null || true
+            echo
+            echo "### Qualidade"
+            echo '```'
+            tail -n 60 quality-report.txt 2>/dev/null || true
+            echo '```'
+          } > pr-body.md
+
+      - name: Publicar web/data, marts e coletas como artefato
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: brasilciv-data-${{ github.run_number }}
           path: |
             web/data/
             data/marts/
-            quality-report.txt
+            analysis/data/*.json
+            analysis/data/*.csv
+            raw_*/coleta.json
+            pr-body.md
             raw/manifest.json
 
       - name: Abrir PR se os dados mudaram
+        if: github.event_name == 'schedule' || inputs.abrir_pr
         uses: peter-evans/create-pull-request@v6
         with:
           branch: data/atualizacao-automatica
           commit-message: "dados: atualização automática (${{ github.run_number }})"
           title: "Atualização automática dos dados"
-          body-path: quality-report.txt
-          add-paths: web/data/*.json
+          body-path: pr-body.md
+          add-paths: |
+            web/data/*.json
+            analysis/data/*.json
+            analysis/data/*.csv
           delete-branch: true

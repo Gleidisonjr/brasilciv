@@ -54,9 +54,13 @@ def register_raw(con: duckdb.DuckDBPyConnection) -> None:
             siga.append({"id_usina": f"C{len(siga)}", "nome": f[6], "tipo": {"w": "wind", "s": "solar", "b": "biomass"}[f[1]],
                          "capacidade_mw": float(f[2]), "lat": float(f[3]), "lon": float(f[4]), "ano_inicio": None,
                          "municipios": None, "n_usinas": int(f[5])})
-    con.register("t", _arrow(siga))
-    con.execute("CREATE OR REPLACE TABLE raw_siga AS SELECT * FROM t")
-    con.unregister("t")
+    if siga:
+        con.register("t", _arrow(siga))
+        con.execute("CREATE OR REPLACE TABLE raw_siga AS SELECT * FROM t")
+        con.unregister("t")
+    else:  # arquivo não reduzido (CSV bruto da ANEEL baixado pelo espelho): tabela vazia com o mesmo esquema
+        con.execute("CREATE OR REPLACE TABLE raw_siga (id_usina VARCHAR, nome VARCHAR, tipo VARCHAR, capacidade_mw DOUBLE, "
+                    "lat DOUBLE, lon DOUBLE, ano_inicio BIGINT, municipios VARCHAR, n_usinas BIGINT)")
 
     con.register("t", _arrow([{"cod_uf": c, "sigla": s, "nome": n, "regiao": REGIAO[c[0]]} for c, (s, n) in UF.items()]))
     con.execute("CREATE OR REPLACE TABLE raw_uf AS SELECT * FROM t")
