@@ -236,7 +236,7 @@ S += [
      "description": f"Deflator: valores de cada ano multiplicados pela razão entre a média anual do índice em {lib.PRICE_YEAR} e no ano.",
      "used_for": ["Valores reais da linha do tempo"], "files": [fileinfo(RA / "ipca_sidra_1737.csv", f"{GH}/santannaf/ipca-sidra-go/main/output/ipca_historico.csv")]},
     {"id": "analise_brasilciv", "title": "Análises do brasilciv (k-means, LISA, convergência)", "publisher": "este projeto",
-     "homepage": "https://github.com/", "license": "MIT", "vintage": f"{lib.FIRST}–{lib.LAST}",
+     "homepage": "https://github.com/Gleidisonjr/brasilciv/tree/main/analysis", "license": "MIT", "vintage": f"{lib.FIRST}–{lib.LAST}",
      "description": "Agrupamento k-means (scikit-learn), Moran global e local (PySAL esda) e regressões de convergência (statsmodels); código e notebooks na pasta analysis/.",
      "used_for": ["Lentes de análise"], "files": []},
 ]

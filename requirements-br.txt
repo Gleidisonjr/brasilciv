@@ -7,3 +7,10 @@ xlrd>=2.0
 duckdb>=1.1
 pyarrow>=15
 pytest>=8
+# passos de dados municipais, análises e previsão (coleta_br, analysis_br, previsao_br)
+pandas>=2.1
+scikit-learn>=1.4
+statsmodels>=0.14
+libpysal>=4.10
+esda>=2.5
+requests>=2.31
