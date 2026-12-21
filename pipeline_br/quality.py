@@ -171,7 +171,9 @@ def check_lenses(lenses: dict, w: dict, sources: list | None) -> list[tuple[str,
                 out.append(("FAIL", f"lente {l['id']}: domínio invertido {l['domain']}"))
             if l["scale"] == "log" and d0 <= 0:
                 out.append(("FAIL", f"lente {l['id']}: escala log com domínio ≤ 0"))
-            if l["format"] == "pct" and any(not -1e-9 <= v <= 1 + 1e-9 for v in nums):
+            # variações (crescimento) podem passar de 100% ou ser negativas; participações não
+            growth = "growth" in l["id"] or "cresc" in l.get("name", "").lower()
+            if l["format"] == "pct" and not growth and any(not -1e-9 <= v <= 1 + 1e-9 for v in nums):
                 out.append(("FAIL", f"lente {l['id']}: percentual fora de 0..1"))
         land = sum(1 for o in w["owner"] if o >= 0)
         out.append(("PASS", f"lente {l['id']}: {len(nums)}/{land} hexes com valor"))
@@ -198,8 +200,10 @@ def check_counties(cdoc: dict, w: dict) -> list[tuple[str, str]]:
 
 def check_resources(res: dict, w: dict) -> list[tuple[str, str]]:
     types = {t["id"] for t in res["types"]}
-    bad = [it for it in res["items"] if it["type"] not in types or w["owner"][it["cell"]] < 0]
-    out = [("FAIL" if bad else "PASS", f"resources: {len(res['items'])} itens em hexes brasileiros de tipos conhecidos")]
+    OFFSHORE = {"platform"}  # plataformas de petróleo ficam no mar
+    bad = [it for it in res["items"] if it["type"] not in types or (w["owner"][it["cell"]] < 0 and it["type"] not in OFFSHORE)]
+    off = sum(1 for it in res["items"] if it["type"] in OFFSHORE)
+    out = [("FAIL" if bad else "PASS", f"resources: {len(res['items'])} itens de tipos conhecidos, em terra ou no mar ({off} plataformas)")]
     neg = [it for it in res["items"] if it.get("value") is not None and it["value"] < 0]
     if neg:
         out.append(("FAIL", f"resources: {len(neg)} valores negativos"))

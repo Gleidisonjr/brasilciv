@@ -39,7 +39,7 @@ export function install(app) {
     model.setData(name, data);
     app.requestDraw();
   };
-  for (const name of ["infrastructure", "military", "wonders", "trade"]) {
+  for (const name of ["infrastructure", "wonders"]) { // military e trade: ainda sem dados do Brasil
     if (app.data[name] !== undefined) apply(name, app.data[name]);
     else app.loadData(name).then((d) => apply(name, d), (err) => console.warn(`map layers: ${name} failed to load`, err));
   }

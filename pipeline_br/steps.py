@@ -18,9 +18,16 @@ class Step:
 STEPS: list[Step] = [
     Step("world", "world_br.py", ("world.json",),
          "grade hexagonal, terra/água, relevo, cobertura, municípios por hex, rios"),
+    Step("newdata", "newdata_br.py", (),
+         "prepara PIB 2023, população 2026, RAIS 2024 e indicadores do Censo 2022 em raw_new/ para o econ"),
     Step("econ", "econ_br.py",
          ("lenses.json", "cities.json", "resources.json", "states.json", "nation.json", "counties.json", "sources.json"),
          "municípios, cidades, estados, país, lentes, usinas e fontes"),
     Step("infra", "infra_br.py", ("infrastructure.json",), "rodovias, ferrovias, portos e aeroportos"),
-    # Novos passos (outros agentes/contribuidores): acrescente abaixo, na ordem de dependência.
+    Step("extras", "extras_br.py", ("resources.json", "wonders.json", "lenses.json", "sources.json"),
+         "lavouras (PAM), petróleo e etanol (ANP), MapBiomas e maravilhas"),
+    Step("series", "../analysis/build_dataset.py", (), "série do PIB municipal 2002–2023 em analysis/data/"),
+    Step("analysis", "analysis_br.py", ("lenses.json", "timeseries.json", "sources.json"),
+         "lentes de análise (tipos de município, LISA, crescimento) e linha do tempo"),
+    # Novos passos: acrescente abaixo, na ordem de dependência.
 ]

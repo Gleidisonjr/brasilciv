@@ -463,7 +463,7 @@ export async function install(app) {
     app.requestDraw();
   }
   const wantBadges = (Rpx) => {
-    if (Rpx > BADGE_RPX && app.data.districts === undefined) app.loadData("districts").catch(() => {});
+    // districts.json ainda não existe para o Brasil (o usaciv carregava aqui os distritos da cidade)
   };
   app.on("data", (e) => { if (e?.name === "districts") setBadges(e.data); });
   app.on("camera", (e) => wantBadges(e?.Rpx ?? 0));
