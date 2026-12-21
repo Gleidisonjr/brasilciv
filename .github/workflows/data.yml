@@ -1,7 +1,7 @@
 # Atualização mensal dos dados: coleta as fontes oficiais nos servidores do GitHub (onde gov.br e IBGE respondem),
 # refaz o web/data com os passos que têm entrada disponível, roda qualidade e testes e abre um pull request.
 #
-#   1. raw/            fontes geográficas e do IBGE (python -m pipeline_br fetch --official), com cache
+#   1. raw/            fontes geográficas e do IBGE (python -m pipeline_br fetch, espelhos fixos), com cache
 #   2. raw_analysis/   série do PIB municipal 2002–2023 e IPCA (espelhos no GitHub)
 #   3. raw_coleta/     tools/coleta.py (Bolsa Família, PPM, PEVS, leitos...)
 #      raw_<nome>/     cada tools/coleta_<nome>.py (ex.: coleta_ia.py → raw_ia/, PIB trimestral e população)
@@ -18,9 +18,9 @@ on:
   workflow_dispatch:
     inputs:
       official:
-        description: "Tentar antes as APIs oficiais (IBGE, NOAA), edição mais recente"
+        description: "Tentar antes as APIs oficiais (IBGE, NOAA) em raw/; experimental: o ETOPO oficial vem em outra resolução e quebra o passo world"
         type: boolean
-        default: true
+        default: false
       coleta_alvos:
         description: "Alvos do tools/coleta.py (vazio = os que o pipeline usa)"
         required: false
@@ -64,7 +64,7 @@ jobs:
           restore-keys: raw-
 
       - name: 1. Baixar fontes (raw/)
-        run: python -m pipeline_br fetch ${{ (github.event_name == 'schedule' || inputs.official) && '--official' || '' }}
+        run: python -m pipeline_br fetch ${{ inputs.official && '--official' || '' }}
 
       - name: 2. Série do PIB municipal (raw_analysis/)
         continue-on-error: true
@@ -130,13 +130,13 @@ jobs:
           {
             echo "Atualização automática mensal (run ${{ github.run_number }})."
             echo
-            cat coleta-relatorio.md 2>/dev/null
+            cat coleta-relatorio.md 2>/dev/null || true
             echo
-            cat build-plano.md 2>/dev/null
+            cat build-plano.md 2>/dev/null || true
             echo
             echo "### Qualidade"
             echo '```'
-            tail -n 60 quality-report.txt 2>/dev/null
+            tail -n 60 quality-report.txt 2>/dev/null || true
             echo '```'
           } > pr-body.md
 
