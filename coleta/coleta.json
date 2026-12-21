@@ -1,75 +1,20 @@
 {
- "populacao": {
-  "ok": true,
-  "url": "https://apisidra.ibge.gov.br/values/t/6579",
-  "linhas": 5571,
-  "edicao": "2026",
-  "seg": 1.5
- },
- "rebanhos": {
-  "ok": true,
-  "url": "https://apisidra.ibge.gov.br/values/t/3939",
-  "linhas": 55680,
-  "edicao": "2025",
-  "seg": 3.7
- },
- "silvicultura": {
-  "ok": true,
-  "url": "https://apisidra.ibge.gov.br/values/t/291,289",
-  "linhas": 9100,
-  "edicao": "2025",
-  "seg": 4.2
- },
- "aquicultura": {
-  "ok": true,
-  "url": "https://apisidra.ibge.gov.br/values/t/3940",
-  "linhas": 4280,
-  "edicao": "2025",
-  "seg": 1.3
- },
- "bolsa_familia": {
-  "ok": true,
-  "url": "https://aplicacoes.mds.gov.br/sagi/servicos/misocial?fl=codigo_ibge,anomes_s,qtd_familias_beneficiarias_bolsa_familia_s,valor_repassado_bolsa_familia_s&fq=anomes_s:2026*&q=*:*&rows=200000&sort=anomes_s%20desc&wt=csv",
-  "linhas": 5571,
-  "edicao": "202612",
-  "seg": 2.9
- },
- "cadunico": {
-  "ok": true,
-  "url": "https://aplicacoes.mds.gov.br/sagi/servicos/misocial?fl=codigo_ibge,anomes_s,cadunico_tot_fam,cadunico_tot_pes,cadunico_tot_fam_rpc_ate_meio_sm&fq=anomes_s:2026*&q=*:*&rows=200000&sort=anomes_s%20desc&wt=csv",
-  "linhas": 5571,
-  "edicao": "202612",
-  "seg": 22.5
- },
  "banda_larga": {
   "ok": false,
-  "erro": "'Acessos'",
-  "trace": ":\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexes/base.py\", line 3816, in get_loc\n    return self._engine.get_loc(casted_key)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"pandas/_libs/index.pyx\", line 172, in pandas._libs.index.IndexEngine.get_loc\n  File \"pandas/_libs/index.pyx\", line 201, in pandas._libs.index.IndexEngine.get_loc\n  File \"pandas/_libs/hashtable_class_helper.pxi\", line 7726, in pandas._libs.hashtable.PyObjectHashTable.get_item\n  File \"pandas/_libs/hashtable_class_helper.pxi\", line 7734, in pandas._libs.hashtable.PyObjectHashTable.get_item\nKeyError: 'Acessos'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta.py\", line 260, in <module>\n    url, n, vint = TARGETS[name]()\n                   ^^^^^^^^^^^^^^^\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta.py\", line 157, in banda_larga\n    df[\"Acessos\"] = pd.to_numeric(df[\"Acessos\"], errors=\"coerce\").fillna(0)\n                                  ~~^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/frame.py\", line 4330, in __getitem__\n    indexer = self.columns.get_loc(key)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexes/base.py\", line 3823, in get_loc\n    raise KeyError(key) from err\nKeyError: 'Acessos'\n",
-  "seg": 6.5
+  "erro": "",
+  "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta.py\", line 277, in <module>\n    url, n, vint = TARGETS[name]()\n                   ^^^^^^^^^^^^^^^\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta.py\", line 157, in banda_larga\n    df = df.rename(columns={col(\"ano\"): \"Ano\", col(\"acess\"): \"Acessos\", col(\"ibge\"): \"Código IBGE Município\",\n                                               ^^^^^^^^^^^^\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta.py\", line 156, in col\n    return next(c for c in df.columns if all(k in c.lower() for k in keys))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nStopIteration\n",
+  "seg": 4.4
+ },
+ "leitos": {
+  "ok": false,
+  "erro": "",
+  "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta.py\", line 277, in <module>\n    url, n, vint = TARGETS[name]()\n                   ^^^^^^^^^^^^^^^\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta.py\", line 219, in leitos\n    ibge = next(c for c in df.columns if \"IBGE\" in c or c in (\"CO_MUNICIPIO\", \"MUNICIPIO_CODIGO\", \"CODUFMUN\"))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nStopIteration\n",
+  "seg": 23.6
  },
  "sim": {
   "ok": false,
   "erro": "https://diaad.s3.sa-east-1.amazonaws.com/sim/Mortalidade_Geral_2025.csv: https://diaad.s3.sa-east-1.amazonaws.com/sim/Mortalidade_Geral_2025.csv: HTTP 403 | https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/DO25OPEN.csv: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/DO25OPEN.csv: HTTP 403 | https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/Mortalidade_Geral_2025.csv: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/Mortalidade_Geral_2025.csv: HTTP 403 | https://diaad.s3.sa-east-1.amazonaws.com/sim/Mortalidade_Geral_2024.csv: https://diaad.s3.sa-east-1.amazonaws.com/sim/Mortalidade_Geral_2024.csv: HTTP 403 | https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/DO24OPEN.csv: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/DO24OPEN.csv: HTTP 403 | https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/Mortalidade_Geral_2024.csv: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/Mortalidade_Geral_2024.csv: HTTP 403 | https://diaad.s3.sa-east-1.amazonaws.com/sim/Mortalidade_Geral_2023.csv: https://diaad.s3.sa-east-1.amazonaws.com/sim/Mortalidade_Geral_2023.csv: HTTP 403 | https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/DO23OPEN.csv: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/DO23OPEN.csv: HTTP 403 | https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/Mortalidade_Geral_2023.csv: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/Mortalidade_Geral_2023.csv: HTTP 403",
   "trace": " \".join(errs))\nRuntimeError: https://diaad.s3.sa-east-1.amazonaws.com/sim/Mortalidade_Geral_2025.csv: https://diaad.s3.sa-east-1.amazonaws.com/sim/Mortalidade_Geral_2025.csv: HTTP 403 | https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/DO25OPEN.csv: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/DO25OPEN.csv: HTTP 403 | https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/Mortalidade_Geral_2025.csv: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/Mortalidade_Geral_2025.csv: HTTP 403 | https://diaad.s3.sa-east-1.amazonaws.com/sim/Mortalidade_Geral_2024.csv: https://diaad.s3.sa-east-1.amazonaws.com/sim/Mortalidade_Geral_2024.csv: HTTP 403 | https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/DO24OPEN.csv: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/DO24OPEN.csv: HTTP 403 | https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/Mortalidade_Geral_2024.csv: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/Mortalidade_Geral_2024.csv: HTTP 403 | https://diaad.s3.sa-east-1.amazonaws.com/sim/Mortalidade_Geral_2023.csv: https://diaad.s3.sa-east-1.amazonaws.com/sim/Mortalidade_Geral_2023.csv: HTTP 403 | https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/DO23OPEN.csv: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/DO23OPEN.csv: HTTP 403 | https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/Mortalidade_Geral_2023.csv: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/Mortalidade_Geral_2023.csv: HTTP 403\n",
-  "seg": 175.7
- },
- "leitos": {
-  "ok": false,
-  "erro": "'CO_IBGE'",
-  "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta.py\", line 260, in <module>\n    url, n, vint = TARGETS[name]()\n                   ^^^^^^^^^^^^^^^\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta.py\", line 210, in leitos\n    g = df.groupby(\"CO_IBGE\")[num].sum().reset_index()\n        ^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/util/_decorators.py\", line 335, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/frame.py\", line 13788, in groupby\n    return DataFrameGroupBy(\n           ^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/groupby/groupby.py\", line 849, in __init__\n    grouper, exclusions, obj = get_grouper(\n                               ^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/groupby/grouper.py\", line 925, in get_grouper\n    raise KeyError(gpr)\nKeyError: 'CO_IBGE'\n",
-  "seg": 21.4
- },
- "cfem": {
-  "ok": false,
-  "erro": "https://app.anm.gov.br/dadosabertos/ARRECADACAO/CFEM_Arrecadacao.csv: https://app.anm.gov.br/dadosabertos/ARRECADACAO/CFEM_Arrecadacao.csv: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))) | https://app.anm.gov.br/DadosAbertos/ARRECADACAO/CFEM_Arrecadacao.csv: https://app.anm.gov.br/DadosAbertos/ARRECADACAO/CFEM_Arrecadacao.csv: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))",
-  "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta.py\", line 260, in <module>\n    url, n, vint = TARGETS[name]()\n                   ^^^^^^^^^^^^^^^\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta.py\", line 221, in cfem\n    url, _ = first_ok(urls, lambda u: download(u, dest))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta.py\", line 55, in first_ok\n    raise RuntimeError(\" | \".join(errs))\nRuntimeError: https://app.anm.gov.br/dadosabertos/ARRECADACAO/CFEM_Arrecadacao.csv: https://app.anm.gov.br/dadosabertos/ARRECADACAO/CFEM_Arrecadacao.csv: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))) | https://app.anm.gov.br/DadosAbertos/ARRECADACAO/CFEM_Arrecadacao.csv: https://app.anm.gov.br/DadosAbertos/ARRECADACAO/CFEM_Arrecadacao.csv: ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))\n",
-  "seg": 100.5
- },
- "malha": {
-  "ok": true,
-  "url": "https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2025/Brasil/BR_Municipios_2025.zip",
-  "linhas": 5573,
-  "edicao": "2025",
-  "seg": 30.2
+  "seg": 198.1
  }
 }
