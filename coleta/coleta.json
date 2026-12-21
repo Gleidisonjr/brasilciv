@@ -1,0 +1,7 @@
+{
+ "snv": {
+  "status": "erro",
+  "erro": "RuntimeError('SNV indisponível: [(\\'https://servicos.dnit.gov.br/dnitcloud/index.php/s/29SZGNnkEzY6HiK/download\\', \\'ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host=\\\\\\'servicos.dnit.gov.br\\\\\\', port=443): Max retrie\\'), (\\'http://servicos.dnit.gov.br/dnitcloud/index.php/s/oTpPRmYs5AAdiNr/download\\', \\'ConnectTimeout(MaxRetryError(\"HTTPConnectionPool(host=\\\\\\'servicos.dnit.gov.br\\\\\\', port=80): Max retries \\'), (\\'https://servicos.dnit.gov.br/dnitcloud/index.php/s/oTpPRmYs5AAdiNr/download",
+  "segundos": 1963
+ }
+}
