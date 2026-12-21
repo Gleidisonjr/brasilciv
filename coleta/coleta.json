@@ -1,14 +1,16 @@
 {
  "sim": {
-  "ok": false,
-  "erro": "timed out",
-  "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta_social.py\", line 325, in <module>\n    url, n, vint = TARGETS[name]()\n                   ^^^^^^^^^^^^^^^\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta_social.py\", line 189, in sim\n    names = ftp_list(d)\n            ^^^^^^^^^^^\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta_social.py\", line 63, in ftp_list\n    ftp = ftplib.FTP(FTP_HOST, timeout=120)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/ftplib.py\", line 121, in __init__\n    self.connect(host)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/ftplib.py\", line 158, in connect\n    self.sock = socket.create_connection((self.host, self.port), self.timeout,\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py\", line 865, in create_connection\n    raise exceptions[0]\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py\", line 850, in create_connection\n    sock.connect(sa)\nTimeoutError: timed out\n",
-  "seg": 120.5
+  "ok": true,
+  "url": "ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DORES/DOBR2025.dbc",
+  "linhas": 11188,
+  "edicao": "2024,2025",
+  "seg": 322.6
  },
  "sinasc": {
-  "ok": false,
-  "erro": "timed out",
-  "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta_social.py\", line 325, in <module>\n    url, n, vint = TARGETS[name]()\n                   ^^^^^^^^^^^^^^^\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta_social.py\", line 200, in sinasc\n    names = ftp_list(d)\n            ^^^^^^^^^^^\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta_social.py\", line 63, in ftp_list\n    ftp = ftplib.FTP(FTP_HOST, timeout=120)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/ftplib.py\", line 121, in __init__\n    self.connect(host)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/ftplib.py\", line 158, in connect\n    self.sock = socket.create_connection((self.host, self.port), self.timeout,\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py\", line 865, in create_connection\n    raise exceptions[0]\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py\", line 850, in create_connection\n    sock.connect(sa)\nTimeoutError: timed out\n",
-  "seg": 120.3
+  "ok": true,
+  "url": "ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/1996_/Dados/DNRES/DNBR2025.dbc",
+  "linhas": 11168,
+  "edicao": "2024,2025",
+  "seg": 293.7
  }
 }
