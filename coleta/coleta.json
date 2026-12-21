@@ -1,0 +1,12 @@
+{
+ "infrasa2": {
+  "status": "ok",
+  "terminais_portuarios": {
+   "erro": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='geo.infrasa.gov.br', port=443): Read timed out. (read timeout=300)\"))"
+  },
+  "aeroportos_infrasa": {
+   "erro": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='geo.infrasa.gov.br', port=443): Read timed out. (read timeout=300)\"))"
+  },
+  "segundos": 3065
+ }
+}
