@@ -1,0 +1,9 @@
+{
+ "comex": {
+  "status": "ok",
+  "url": "https://balanca.economia.gov.br/balanca/bd/comexstat-bd/mun/EXP_2025_MUN.csv (cadeia TLS incompleta no servidor: verificação desligada)",
+  "linhas": 3329,
+  "edicao": "2025 e jan–11/2026",
+  "seg": 47
+ }
+}
