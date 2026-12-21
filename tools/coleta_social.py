@@ -238,9 +238,12 @@ def sinasc():
 
 
 def _dengue_agg(chunks):
-    agg, dmax = None, ""
+    agg, dmax, vc = None, "", {}
     for ch in chunks:
         ch = ch.fillna("")
+        for k in ("CLASSI_FIN", "EVOLUCAO"):
+            for v, c in ch[k].value_counts().items():
+                vc[(k, v)] = vc.get((k, v), 0) + int(c)
         prov = ch["CLASSI_FIN"].str.strip() != "5"  # casos prováveis = notificados menos descartados
         grave = ch["CLASSI_FIN"].isin(["11", "12"])
         obito = (ch["EVOLUCAO"].str.strip() == "2") & prov
@@ -248,6 +251,7 @@ def _dengue_agg(chunks):
                           "graves": grave.astype(int), "obitos": obito.astype(int)}).groupby("cod6").sum()
         agg = t if agg is None else agg.add(t, fill_value=0)
         dmax = max(dmax, str(ch["DT_NOTIFIC"].max()).replace("-", ""))
+    log("valores:", sorted(vc.items()))
     return agg.astype(int).reset_index(), dmax
 
 
