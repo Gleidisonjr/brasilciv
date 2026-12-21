@@ -2,8 +2,8 @@
  "antaq": {
   "status": "ok",
   "anos": {
-   "2024": "indisponível",
    "2025": "indisponível",
+   "2024": "indisponível",
    "2026": "indisponível",
    "anuario2025": {
     "arquivo": "antaq_anuario2025.txt",
@@ -16,6 +16,6 @@
     "paginas": 22
    }
   },
-  "segundos": 111
+  "segundos": 156
  }
 }
