@@ -517,6 +517,35 @@ def antaq():
     return info
 
 
+@alvo("antaqimg")
+def antaqimg():
+    """Páginas das apresentações oficiais do Estatístico Aquaviário como PNG (os rankings de portos são imagens)."""
+    import pdfplumber
+    pdfs = {"anuario2025": "https://www.gov.br/antaq/pt-br/central-de-conteudos/publicacoes-da-antaq/arquivos-plone-4-0-publicacoes-da-antaq/Anuario2025.pdf/@@display-file/file",
+            "boletim3t2025": "https://www.gov.br/antaq/pt-br/central-de-conteudos/estudos-e-pesquisas-da-antaq-1/BoletimEstatstico3T2025v1.0.pdf/@@download/file",
+            "ea1s25": "https://www.gov.br/antaq/pt-br/central-de-conteudos/publicacoes-da-antaq/arquivos-plone-4-0-publicacoes-da-antaq/EA1S25.pdf/@@display-file/file"}
+    info = {}
+    for k, u in pdfs.items():
+        try:
+            r = get(u, timeout=600)
+            if r.content[:4] != b"%PDF":
+                log("  não é PDF", k, r.headers.get("content-type"), r.text[:200])
+                continue
+            d = OUT / f"img_{k}"
+            d.mkdir(exist_ok=True)
+            with pdfplumber.open(io.BytesIO(r.content)) as pdf:
+                for i, pg in enumerate(pdf.pages):
+                    pg.to_image(resolution=110).save(d / f"p{i + 1:02d}.png")
+                    (d / f"p{i + 1:02d}.txt").write_text(pg.extract_text() or "")
+                info[k] = {"url": u, "paginas": len(pdf.pages)}
+            log("  ", k, info[k])
+        except Exception as e:  # noqa: BLE001
+            log("  falhou", k, e)
+    if not info:
+        raise RuntimeError("sem PDFs")
+    return info
+
+
 # ---------------------------------------------------------------- ANAC ----------------------------------------------
 
 @alvo("anac")
@@ -604,7 +633,7 @@ def anac():
 
 
 if __name__ == "__main__":
-    for fn in (snv, infrasa, energia, antaq, anac):
+    for fn in (snv, infrasa, energia, antaq, antaqimg, anac):
         fn()
     save_status()
     log(json.dumps(STATUS, ensure_ascii=False, indent=1))
