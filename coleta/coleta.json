@@ -2,19 +2,27 @@
  "banda_larga": {
   "ok": false,
   "erro": "",
-  "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta.py\", line 277, in <module>\n    url, n, vint = TARGETS[name]()\n                   ^^^^^^^^^^^^^^^\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta.py\", line 157, in banda_larga\n    df = df.rename(columns={col(\"ano\"): \"Ano\", col(\"acess\"): \"Acessos\", col(\"ibge\"): \"Código IBGE Município\",\n                                               ^^^^^^^^^^^^\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta.py\", line 156, in col\n    return next(c for c in df.columns if all(k in c.lower() for k in keys))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nStopIteration\n",
-  "seg": 4.4
+  "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta.py\", line 307, in <module>\n    url, n, vint = TARGETS[name]()\n                   ^^^^^^^^^^^^^^^\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta.py\", line 159, in banda_larga\n    df = df.rename(columns={col(\"ano\"): \"Ano\", col(\"acess\"): \"Acessos\", col(\"ibge\"): \"Código IBGE Município\",\n                            ^^^^^^^^^^\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta.py\", line 158, in col\n    return next(c for c in df.columns if all(k in c.lower() for k in keys))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nStopIteration\n",
+  "seg": 8.3
  },
  "leitos": {
-  "ok": false,
-  "erro": "",
-  "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta.py\", line 277, in <module>\n    url, n, vint = TARGETS[name]()\n                   ^^^^^^^^^^^^^^^\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta.py\", line 219, in leitos\n    ibge = next(c for c in df.columns if \"IBGE\" in c or c in (\"CO_MUNICIPIO\", \"MUNICIPIO_CODIGO\", \"CODUFMUN\"))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nStopIteration\n",
-  "seg": 23.6
+  "ok": true,
+  "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/Leitos_SUS/Leitos_2025.csv",
+  "linhas": 3545,
+  "edicao": "202504",
+  "seg": 21.7
  },
  "sim": {
   "ok": false,
-  "erro": "https://diaad.s3.sa-east-1.amazonaws.com/sim/Mortalidade_Geral_2025.csv: https://diaad.s3.sa-east-1.amazonaws.com/sim/Mortalidade_Geral_2025.csv: HTTP 403 | https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/DO25OPEN.csv: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/DO25OPEN.csv: HTTP 403 | https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/Mortalidade_Geral_2025.csv: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/Mortalidade_Geral_2025.csv: HTTP 403 | https://diaad.s3.sa-east-1.amazonaws.com/sim/Mortalidade_Geral_2024.csv: https://diaad.s3.sa-east-1.amazonaws.com/sim/Mortalidade_Geral_2024.csv: HTTP 403 | https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/DO24OPEN.csv: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/DO24OPEN.csv: HTTP 403 | https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/Mortalidade_Geral_2024.csv: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/Mortalidade_Geral_2024.csv: HTTP 403 | https://diaad.s3.sa-east-1.amazonaws.com/sim/Mortalidade_Geral_2023.csv: https://diaad.s3.sa-east-1.amazonaws.com/sim/Mortalidade_Geral_2023.csv: HTTP 403 | https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/DO23OPEN.csv: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/DO23OPEN.csv: HTTP 403 | https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/Mortalidade_Geral_2023.csv: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/Mortalidade_Geral_2023.csv: HTTP 403",
-  "trace": " \".join(errs))\nRuntimeError: https://diaad.s3.sa-east-1.amazonaws.com/sim/Mortalidade_Geral_2025.csv: https://diaad.s3.sa-east-1.amazonaws.com/sim/Mortalidade_Geral_2025.csv: HTTP 403 | https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/DO25OPEN.csv: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/DO25OPEN.csv: HTTP 403 | https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/Mortalidade_Geral_2025.csv: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/Mortalidade_Geral_2025.csv: HTTP 403 | https://diaad.s3.sa-east-1.amazonaws.com/sim/Mortalidade_Geral_2024.csv: https://diaad.s3.sa-east-1.amazonaws.com/sim/Mortalidade_Geral_2024.csv: HTTP 403 | https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/DO24OPEN.csv: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/DO24OPEN.csv: HTTP 403 | https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/Mortalidade_Geral_2024.csv: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/Mortalidade_Geral_2024.csv: HTTP 403 | https://diaad.s3.sa-east-1.amazonaws.com/sim/Mortalidade_Geral_2023.csv: https://diaad.s3.sa-east-1.amazonaws.com/sim/Mortalidade_Geral_2023.csv: HTTP 403 | https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/DO23OPEN.csv: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/DO23OPEN.csv: HTTP 403 | https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/Mortalidade_Geral_2023.csv: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/Mortalidade_Geral_2023.csv: HTTP 403\n",
-  "seg": 198.1
+  "erro": "module 'pyreaddbc' has no attribute 'read_dbc'",
+  "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta.py\", line 307, in <module>\n    url, n, vint = TARGETS[name]()\n                   ^^^^^^^^^^^^^^^\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta.py\", line 189, in sim\n    df = pyreaddbc.read_dbc(str(dbc), encoding=\"iso-8859-1\")\n         ^^^^^^^^^^^^^^^^^^\nAttributeError: module 'pyreaddbc' has no attribute 'read_dbc'. Did you mean: 'readdbc'?\n",
+  "seg": 150.4
+ },
+ "cadunico": {
+  "ok": true,
+  "url": "https://aplicacoes.mds.gov.br/sagi/servicos/misocial?fl=codigo_ibge,anomes_s,cadunico_tot_fam,cadunico_tot_pes,cadunico_tot_fam_rpc_ate_meio_sm&fq=anomes_s:2026*&q=*:*&rows=200000&sort=anomes_s%20desc&wt=csv",
+  "linhas": 0,
+  "edicao": "nan",
+  "seg": 22.5
  }
 }
