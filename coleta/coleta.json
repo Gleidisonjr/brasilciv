@@ -1,0 +1,7 @@
+{
+ "caged": {
+  "status": "erro",
+  "erro": "TimeoutError(110, 'Connection timed out')",
+  "seg": 136
+ }
+}
