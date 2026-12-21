@@ -11,7 +11,7 @@
 // Sites whose true hex is a city tile (or a big metro's spill tile, or the hexes its banner covers) are drawn on the
 // nearest free hex one ring out, leaning toward their true point; item.cell stays the true hex and item.drawCell is
 // where the glyph stands (item.nudged = true). Tooltips always describe the true site.
-import { prepareNetwork, prepareRoutes, portTier, airportTier } from "../../render/art/improvements.js";
+import { prepareNetwork, prepareRoutes, portTier, airportTier, preparePower } from "../../render/art/improvements.js";
 import { prepareCellSet, fortKind, isAirfieldName } from "../../render/art/sites.js";
 import { metroSpill } from "../../render/art/city.js";
 
@@ -66,6 +66,10 @@ export const SITE_RULES = {
     minRpx: (f) => (f.tier === "major" ? 8 : f.tier === "base" ? 22 : 40),
     size: (tier, Rpx) => clamp(Rpx * (tier === "major" ? 1.0 : tier === "base" ? 0.8 : 0.62), 12, tier === "major" ? 66 : 52),
   },
+  substation: { // brasilciv: subestações (camada opcional de energia), desenhadas no ponto real
+    minRpx: (sub) => (sub.tier === 0 ? 14 : 26),
+    size: (tier, Rpx) => clamp(Rpx * (tier === 0 ? 0.42 : 0.34), 8, tier === 0 ? 24 : 18),
+  },
   wonder: {
     minRpx: () => 2.4,
     size: (rank, Rpx) => clamp(Rpx * 1.3, rank <= 5 ? 15 : 13, 88),
@@ -75,7 +79,7 @@ export const SITE_RULES = {
 export function createModel(w) {
   const m = {
     w, version: 0, data: {},
-    net: null, ports: [], airports: [], installations: [], ranges: [], parks: [], wonders: [], routes: [],
+    net: null, power: null, ports: [], airports: [], substations: [], installations: [], ranges: [], parks: [], wonders: [], routes: [],
     rangeById: new Map(),
     _vis: new Map(),
   };
@@ -91,6 +95,17 @@ export function createModel(w) {
         const tier = airportTier(a);
         return { kind: "airport", data: a, cell: a.cell, tier, prio: 400 + tier * 1000 + k, minRpx: SITE_RULES.airport.minRpx(tier), pref: towards(w, a, 30) };
       });
+      if (m.data.power) m.power = preparePower(w, m.data.power, m.net?.roadLinks); // a linha desvia das rodovias
+    } else if (name === "power") {
+      // brasilciv: energia (power.json, carregado só quando a camada é ligada)
+      m.power = data ? preparePower(w, data, m.net?.roadLinks) : null;
+      // subestações ficam fora do place() (não disputam hex com portos e cidades): ponto real
+      m.substations = (data?.substations || []).filter(okCell(w)).filter((x) => Number.isFinite(x.x) && Number.isFinite(x.y))
+        .map((x, k) => {
+          const tier = x.kv >= 500 ? 0 : 1;
+          return { kind: "substation", data: x, cell: x.cell, tier, prio: tier * 1000 - (x.kv || 0) + k * 0.001,
+            minRpx: SITE_RULES.substation.minRpx({ tier }), x: x.x, y: x.y, k: 1, drawCell: x.cell };
+        });
     } else if (name === "military") {
       m.installations = (data?.installations || []).filter(okCell(w)).map((f, k) => ({
         kind: "fort", data: f, cell: f.cell, tier: f.tier, fort: fortKind(f.component), prio: 200 + k,
@@ -258,6 +273,7 @@ export function siteSize(it, Rpx) {
   if (it.kind === "port") return k * SITE_RULES.port.size(it.tier, Rpx);
   if (it.kind === "airport") return k * SITE_RULES.airport.size(it.tier, Rpx);
   if (it.kind === "fort") return k * SITE_RULES.fort.size(it.tier, Rpx);
+  if (it.kind === "substation") return SITE_RULES.substation.size(it.tier, Rpx);
   return k * SITE_RULES.wonder.size(it.data.rank || 99, Rpx);
 }
 

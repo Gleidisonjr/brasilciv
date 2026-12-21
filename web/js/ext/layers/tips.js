@@ -23,17 +23,75 @@ const PORT_TYPE = { coastal: "Coastal port", great_lakes: "Great Lakes port", in
 
 export const tips = {
   port(p, m) {
-    const lines = [`<b>${esc(p.name)}</b> ${muted(`Porto, ${esc(p.state || "")}`)}`];
-    if (p.tons != null) lines.push(`<b>${num(p.tons)}</b> toneladas`);
-    lines.push(muted("Natural Earth 1:10m: posição do porto, sem dados de carga."));
+    const TYPE = { coastal: "Porto marítimo", inland: "Porto fluvial", great_lakes: "Porto lacustre" };
+    const KIND = { organizado: "porto organizado", tup: "terminal de uso privado (TUP)" };
+    const head = [TYPE[p.type] || "Porto", KIND[p.kind]].filter(Boolean).join(" · ");
+    const lines = [`<b>${esc(p.name)}</b> ${muted(esc([p.city, p.state].filter(Boolean).join(", ")))}`, esc(head)];
+    if (p.tons != null) {
+      let ln = `<b>${num(p.tons)}</b> toneladas movimentadas em ${esc(p.year ?? "")}`;
+      if (p.tons_prev) {
+        const g = p.tons / p.tons_prev - 1;
+        ln += muted(` (${sign(g)}${Math.abs(g * 100).toFixed(1).replace(".", ",")}% sobre ${esc(p.year - 1)})`);
+      }
+      lines.push(ln);
+      if (p.rank) lines.push(`${esc(p.rank)}ª instalação portuária do país em carga`);
+      if (p.exports != null || p.imports != null) lines.push(`Embarque ${num(p.exports)} t · desembarque ${num(p.imports)} t`);
+      if (p.foreign != null || p.domestic != null) lines.push(`Longo curso ${num(p.foreign)} t · cabotagem e interior ${num(p.domestic)} t`);
+      if (p.tons_next != null) lines.push(muted(`${esc(p.year_next)} (${esc(p.months_next)} meses): ${num(p.tons_next)} t`));
+    }
+    const v = m?.data?.infrastructure?.vintage?.ports;
+    lines.push(muted(esc(v || "Natural Earth 1:10m: posição do porto, sem dados de carga.")));
     return lines.join("<br>");
   },
-  airport(a) {
-    const HUB = { L: "Aeroporto grande", M: "Aeroporto médio", S: "Aeroporto pequeno", N: "Aeroporto" };
+  airport(a, m) {
+    const HUB = { L: "Aeroporto grande", M: "Aeroporto médio", S: "Aeroporto pequeno", N: "Aeroporto regional" };
     const lines = [`<b>${esc(a.id)} · ${esc(a.name)}</b> ${muted(esc([a.city, a.state].filter(Boolean).join(", ")))}`];
-    lines.push(esc(HUB[a.hub] || "Aeroporto"));
-    if (a.enplanements != null) lines.push(`<b>${num(a.enplanements)}</b> embarques em ${esc(a.year)}`);
-    lines.push(muted("Natural Earth 1:10m; o porte segue a escala do mapa, não o número de passageiros."));
+    lines.push(esc(HUB[a.hub] || "Aeroporto") + (a.icao ? muted(` · ${esc(a.icao)}`) : ""));
+    if (a.enplanements != null) {
+      let ln = `<b>${num(a.enplanements)}</b> passageiros embarcados em ${esc(a.year)}`;
+      if (a.enplanements_prev) {
+        const g = a.enplanements / a.enplanements_prev - 1;
+        ln += muted(` (${sign(g)}${Math.abs(g * 100).toFixed(1).replace(".", ",")}% sobre ${esc(a.year - 1)})`);
+      }
+      lines.push(ln);
+    }
+    if (a.cargo_kg != null && a.cargo_kg > 0) lines.push(`${num(a.cargo_kg / 1000)} t de carga embarcada`);
+    if (a.enplanements_next != null) lines.push(muted(`${esc(a.year_next)} (${esc(a.months_next)} meses): ${num(a.enplanements_next)} embarques`));
+    const v = m?.data?.infrastructure?.vintage?.airports;
+    lines.push(muted(esc(v || "Natural Earth 1:10m; o porte segue a escala do mapa, não o número de passageiros.")));
+    return lines.join("<br>");
+  },
+  // brasilciv: trechos de rodovia, ferrovia e linha de transmissão (linhas do infrastructure.json) e subestações
+  road(row, m) {
+    const infra = m?.data?.infrastructure || {};
+    const cls = infra.road_classes?.[row[2]]?.name || "Rodovia";
+    const lines = [`<b>${esc(row[3] || "Rodovia")}</b>`, esc(cls)];
+    lines.push(muted(esc(infra.vintage?.roads || "")));
+    return lines.join("<br>");
+  },
+  rail(row, m) {
+    const infra = m?.data?.infrastructure || {};
+    const tier = infra.rail_tiers?.[row[2]]?.name || "Ferrovia";
+    const lines = [`<b>${esc(row[3] || "Ferrovia")}</b>`, esc(tier)];
+    if (row[4]) lines.push(esc(row[4]));
+    lines.push(muted(esc(infra.vintage?.rail || "")));
+    return lines.join("<br>");
+  },
+  power(row, m) {
+    const doc = m?.data?.power || {};
+    const ln = doc.lines?.[row[4]] || {};
+    const lines = [`<b>${esc(ln.name || "Linha de transmissão")}</b>`, `${esc(row[3] ?? ln.kv ?? "")} kV · ${esc(doc.tiers?.[row[2]]?.name || "")}`];
+    if (ln.owner) lines.push(esc(ln.owner));
+    if (ln.since) lines.push(`Em operação desde ${esc(ln.since)}`);
+    lines.push(muted(esc(doc.vintage || "")));
+    return lines.join("<br>");
+  },
+  substation(x, m) {
+    const doc = m?.data?.power || {};
+    const lines = [`<b>${esc(x.name || "Subestação")}</b> ${muted(esc(x.state || ""))}`, `Subestação · ${esc(x.kv_label || x.kv || "")} kV`];
+    if (x.owner) lines.push(esc(x.owner));
+    if (x.since) lines.push(`Em operação desde ${esc(x.since)}`);
+    lines.push(muted(esc(doc.vintage || "")));
     return lines.join("<br>");
   },
   fort(f, m) {

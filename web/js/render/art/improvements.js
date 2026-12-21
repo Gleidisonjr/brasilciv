@@ -29,6 +29,8 @@ const DIR_SIN = [0, 1, 2, 3, 4, 5].map((d) => Math.sin((d * Math.PI) / 3));
 export const ROAD_MIN_RPX = 10; // Interstates and main-line rail from the region view ("mid") in
 export const MAJOR_MIN_RPX = 18; // major highways and secondary rail once hexes are big enough to read them
 export const RAIL2_MIN_RPX = 18;
+export const MINOR_MIN_RPX = 26; // brasilciv: rodovias de classe 2 (não pavimentadas / estaduais)
+export const POWER_MIN_RPX = 10; // brasilciv: linhas de transmissão (camada opcional)
 const DETAIL_RPX = 30; // cobbles, centre dashes, sleepers
 
 // --- network geometry ----------------------------------------------------------------------------------------------
@@ -104,12 +106,52 @@ export function prepareNetwork(w, infra) {
   const R = w.grid.R;
   // Rail on a road link runs alongside it (a fifth of a hex to the side); elsewhere on the centre line.
   const railOff = (a, b) => (roadLinks.has(a < b ? `${a},${b}` : `${b},${a}`) ? 0.2 * R : 0);
+  const key = (a, b) => (a < b ? `${a},${b}` : `${b},${a}`);
   return {
-    roads: buildPieces(w, roads, [1, 0]),
-    rail: buildPieces(w, rail, [1, 0], railOff),
+    roads: buildPieces(w, roads, [2, 1, 0]),
+    rail: buildPieces(w, rail, [2, 1, 0], railOff),
     roadLinks,
+    // link → linha do JSON, para as dicas ao passar o mouse (brasilciv)
+    roadRows: new Map(roads.map((r) => [key(r[0], r[1]), r])),
+    railRows: new Map(rail.map((r) => [key(r[0], r[1]), r])),
     counts: { roads: roads.length, rail: rail.length },
   };
+}
+
+/**
+ * brasilciv: power.json (linhas de transmissão, opcional) → {power: tiles, powerRows, count}. Where a road shares the
+ * link the wire runs a third of a hex to the other side of it. roadLinks: net.roadLinks (or null).
+ */
+export function preparePower(w, doc, roadLinks = null) {
+  const links = Array.isArray(doc?.links) ? doc.links : [];
+  const R = w.grid.R;
+  const key = (a, b) => (a < b ? `${a},${b}` : `${b},${a}`);
+  const off = (a, b) => (roadLinks?.has(key(a, b)) ? -0.3 * R : 0);
+  return { power: buildPieces(w, links, [1, 0], off), powerRows: new Map(links.map((r) => [key(r[0], r[1]), r])), count: links.length };
+}
+
+/**
+ * brasilciv: the link (of roads, rail or power) under a point (km), or null: the pointer must be within `tol` hex radii
+ * of the segment between the two hex centres. rows: net.roadRows / railRows / powerRows.
+ */
+export function hitLink(grid, rows, x, y, tol = 0.14) {
+  if (!rows || !rows.size) return null;
+  const c = grid.cellAt(x, y);
+  if (c < 0) return null;
+  const R = grid.R;
+  let best = null, bd = (tol * R) ** 2;
+  for (let d = 0; d < 6; d++) {
+    const n = grid.neighbour(c, d);
+    if (n < 0) continue;
+    const row = rows.get(c < n ? `${c},${n}` : `${n},${c}`);
+    if (!row) continue;
+    const ax = grid.cx(c), ay = grid.cy(c), bx = grid.cx(n), by = grid.cy(n);
+    const vx = bx - ax, vy = by - ay;
+    const t = clamp(((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy), 0, 1);
+    const dd = (ax + t * vx - x) ** 2 + (ay + t * vy - y) ** 2;
+    if (dd < bd) { bd = dd; best = row; }
+  }
+  return best;
 }
 
 function visibleTiles(tiles, vp, pad) {
@@ -144,6 +186,18 @@ export function drawRoads(ctx, net, vp, o) {
   ctx.lineJoin = "round";
   const a0 = ctx.globalAlpha;
   ctx.globalAlpha = a0 * fade;
+  // brasilciv: classe 2 (federal não pavimentada, estaduais): uma trilha fina e tracejada, só de perto.
+  if (Rpx >= MINOR_MIN_RPX) {
+    const minor = major * 0.6;
+    ctx.strokeStyle = "rgba(96,72,44,.5)";
+    ctx.lineWidth = (minor + 0.9) / s;
+    ctx.setLineDash([minor * 2.6 / s, minor * 1.4 / s]);
+    strokeAll(ctx, tiles, 2);
+    ctx.strokeStyle = "#d8c08e";
+    ctx.lineWidth = minor / s;
+    strokeAll(ctx, tiles, 2);
+    ctx.setLineDash([]);
+  }
   // Major highways: a packed-earth track with a darker rut edge.
   if (Rpx >= MAJOR_MIN_RPX) {
     ctx.strokeStyle = "rgba(74,56,34,.55)";
@@ -225,7 +279,63 @@ export function drawRail(ctx, net, vp, o) {
       strokeAll(ctx, tiles, tier);
     }
   }
+  // brasilciv: tier 2 = trecho sem operação regular: só o leito, tracejado e apagado
+  if (Rpx >= RAIL2_MIN_RPX) {
+    ctx.lineCap = "butt";
+    ctx.strokeStyle = "rgba(60,52,46,.45)";
+    ctx.lineWidth = clamp(Rpx * 0.02, 0.8, 2) / s;
+    ctx.setLineDash([clamp(Rpx * 0.12, 3, 10) / s, clamp(Rpx * 0.08, 2, 7) / s]);
+    strokeAll(ctx, tiles, 2);
+    ctx.setLineDash([]);
+  }
   ctx.globalAlpha = a0;
+}
+
+/** brasilciv: transmission lines: a thin dark wire with pylon ticks (0: ≥ 500 kV, 1: 230–499 kV). */
+export function drawPower(ctx, net, vp, o) {
+  if (!net || !net.power?.length || o.Rpx < POWER_MIN_RPX) return; // net: preparePower()
+  const s = vp.s, Rpx = o.Rpx;
+  const tiles = visibleTiles(net.power, vp, 2 * (Rpx / s));
+  if (!tiles.length) return;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  for (const tier of [1, 0]) {
+    const wpx = clamp(Rpx * (tier === 0 ? 0.03 : 0.02), tier === 0 ? 1.1 : 0.8, tier === 0 ? 3 : 2);
+    ctx.strokeStyle = "rgba(255,244,214,.55)";
+    ctx.lineWidth = (wpx + 1.6) / s;
+    strokeAll(ctx, tiles, tier);
+    ctx.strokeStyle = tier === 0 ? "#b5531c" : "#c98a2e";
+    ctx.lineWidth = wpx / s;
+    strokeAll(ctx, tiles, tier);
+    if (Rpx >= 18) {
+      // pylons: short crossing ticks along the wire
+      ctx.lineCap = "butt";
+      ctx.strokeStyle = tier === 0 ? "rgba(90,40,14,.85)" : "rgba(110,70,20,.75)";
+      ctx.lineWidth = (wpx * 3.2) / s;
+      ctx.setLineDash([Math.max(0.8, wpx * 0.8) / s, clamp(Rpx * 0.35, 6, 26) / s]);
+      strokeAll(ctx, tiles, tier);
+      ctx.setLineDash([]);
+      ctx.lineCap = "round";
+    }
+  }
+}
+
+/** brasilciv: a substation: a fenced square with a transformer bolt. tier 0: ≥ 500 kV, 1: lower. */
+export function drawSubstation(ctx, x, y, size, { tier = 1 } = {}) {
+  stamp(ctx, `imp:sub:${tier}`, x, y, size, BOX, (g, upx) => {
+    shadow(g, 0.7, 0.8, 0.18, 0.25);
+    g.beginPath();
+    g.rect(-0.7, -0.55, 1.4, 1.2);
+    g.fillStyle = tier === 0 ? "#e7d3a6" : "#efe3c6";
+    g.fill();
+    inkStroke(g, upx, 1.1);
+    g.beginPath();
+    g.moveTo(0.12, -0.42); g.lineTo(-0.28, 0.08); g.lineTo(0.02, 0.08); g.lineTo(-0.12, 0.52); g.lineTo(0.3, -0.02);
+    g.lineTo(0.02, -0.02); g.closePath();
+    g.fillStyle = tier === 0 ? "#b5531c" : "#c98a2e";
+    g.fill();
+    inkStroke(g, upx, 0.8);
+  });
 }
 
 // --- shared sprite helpers -------------------------------------------------------------------------------------------

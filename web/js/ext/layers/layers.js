@@ -1,13 +1,13 @@
 // Static map layers for the map art, as factories over a model (model.js) and a switch state, so the app
 // (index.js) and the art gallery (web/dev/gallery.js) draw exactly the same thing.
 //
-//   makeLayers(model, on, {tips}) → [layer, …]   on = {roads, rail, hubs, military, wonders, trade} (booleans, read live)
+//   makeLayers(model, on, {tips}) → [layer, …]   on = {roads, rail, hubs, power, military, wonders, trade} (booleans, read live)
 //
 // z slots (render/map.js Z): roads 55 and rail 56 (above rivers and borders, under city tiles), protected land 57 and
 // restricted ground 58 (hatching on hexes), ports & airports 65, forts 66, wonders 67 (above city tiles, under the fog),
 // name plates 68 (forts and wonders laid out together, clear of city banners and City View district plaques), trade
 // routes 85 (above resources, under state names). Everything is drawn into the cached static map; nothing animates.
-import { drawRoads, drawRail, drawPort, drawAirport, drawTradeRoutes, hitRoute, ROAD_MIN_RPX } from "../../render/art/improvements.js";
+import { drawRoads, drawRail, drawPort, drawAirport, drawTradeRoutes, hitRoute, ROAD_MIN_RPX, drawPower, drawSubstation, hitLink, POWER_MIN_RPX } from "../../render/art/improvements.js";
 import { drawFort, drawRestricted, drawProtected, drawWonder, drawPlaque } from "../../render/art/sites.js";
 import { visibleSites, siteSize, hitSites } from "./model.js";
 import { esc } from "../../format.js";
@@ -33,14 +33,16 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
   const moved = (it, html) => {
     if (!html || !it.nudged || typeof html !== "string") return html;
     const city = m.w.cityByCell.get(it.cell);
-    const where = city ? `${esc(city.name)}'s city hex` : "a city hex";
-    return `${html}<br><span class="muted">Drawn on the next hex so it stays visible; its true location falls in ${where}.</span>`;
+    const where = city ? `no hex da cidade de ${esc(city.name)}` : "num hex de cidade";
+    return `${html}<br><span class="muted">Desenhado no hex vizinho para ficar visível; a posição real fica ${where}.</span>`;
   };
   const ver = () => `v${m.version}`;
   const grid = () => m.w.grid;
   // While a lens colours the map, roads and rail fade so the data stays readable.
   const lensAlpha = (o) => (o.lens ? 0.55 : 1);
 
+  // brasilciv: dica ao passar o mouse sobre um trecho (só de perto, e só bem em cima da linha)
+  const LINK_HIT_RPX = 22;
   const roads = {
     id: "roads", z: 55, minRpx: ROAD_MIN_RPX,
     visible: () => !!on.roads && !!m.net,
@@ -49,6 +51,13 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
       ctx.globalAlpha = lensAlpha(o);
       drawRoads(ctx, m.net, vp, o);
     },
+    hit(x, y, Rpx) {
+      if (Rpx < LINK_HIT_RPX) return null;
+      const row = hitLink(grid(), m.net?.roadRows, x, y);
+      if (!row || (row[2] === 2 && Rpx < 26) || (row[2] === 1 && Rpx < 18)) return null;
+      return { kind: "road", data: row };
+    },
+    tooltip: (it) => tips.road?.(it.data, m) ?? null,
   };
   const rail = {
     id: "rail", z: 56, minRpx: ROAD_MIN_RPX,
@@ -58,6 +67,33 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
       ctx.globalAlpha = lensAlpha(o);
       drawRail(ctx, m.net, vp, o);
     },
+    hit(x, y, Rpx) {
+      if (Rpx < LINK_HIT_RPX) return null;
+      const row = hitLink(grid(), m.net?.railRows, x, y, 0.2);
+      return row ? { kind: "rail", data: row } : null;
+    },
+    tooltip: (it) => tips.rail?.(it.data, m) ?? null,
+  };
+  // brasilciv: energia (linhas de transmissão + subestações), camada opcional
+  const power = {
+    id: "power", z: 54, minRpx: POWER_MIN_RPX,
+    visible: () => !!on.power && !!m.power,
+    sig: ver,
+    list: (Rpx) => visibleSites(m, "power", m.substations, Rpx),
+    draw(ctx, vp, w, o) {
+      ctx.globalAlpha = o.lens ? 0.7 : 1;
+      drawPower(ctx, m.power, vp, o);
+      ctx.globalAlpha = 1;
+      drawSites(ctx, vp, o, power.list(o.Rpx), (it, size) => drawSubstation(ctx, it.x, it.y, size, { tier: it.tier }));
+    },
+    hit(x, y, Rpx) {
+      const sub = hitSites(power.list(Rpx), x, y, Rpx, grid());
+      if (sub) return sub;
+      if (Rpx < LINK_HIT_RPX) return null;
+      const row = hitLink(grid(), m.power?.powerRows, x, y, 0.1);
+      return row ? { kind: "power", data: row } : null;
+    },
+    tooltip: (it) => (it.kind === "substation" ? tips.substation?.(it.data, m) : tips.power?.(it.data, m)) ?? null,
   };
   const protectedLand = {
     id: "protected", z: 57, minRpx: 3,
@@ -221,5 +257,5 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
     o.world();
   }
 
-  return [roads, rail, protectedLand, restricted, hubs, forts, wonders, plates, trade];
+  return [power, roads, rail, protectedLand, restricted, hubs, forts, wonders, plates, trade];
 }
