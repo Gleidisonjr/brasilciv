@@ -26,6 +26,8 @@ STEPS: list[Step] = [
     Step("infra", "infra_br.py", ("infrastructure.json",), "rodovias, ferrovias, portos e aeroportos"),
     Step("extras", "extras_br.py", ("resources.json", "wonders.json", "lenses.json", "sources.json"),
          "lavouras (PAM), petróleo e etanol (ANP), MapBiomas e maravilhas"),
+    Step("more", "more_br.py", ("lenses.json", "counties.json", "sources.json"),
+         "dados recentes: IDEB 2023, SINISA 2024, frota out/2026, RAIS 2025, eleitorado 2026, idade 2025, fecundidade 2024"),
     Step("series", "../analysis/build_dataset.py", (), "série do PIB municipal 2002–2023 em analysis/data/"),
     Step("analysis", "analysis_br.py", ("lenses.json", "timeseries.json", "sources.json"),
          "lentes de análise (tipos de município, LISA, crescimento) e linha do tempo"),
