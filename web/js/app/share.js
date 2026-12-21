@@ -25,7 +25,7 @@ export const IMG_H = 900;
 export const CAPTION_H = 118;
 const SERIF = '"Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif';
 const SANS = '-apple-system, "Segoe UI", system-ui, sans-serif';
-const CREDIT = "Dados: IBGE, Ipea/PNUD, NOAA, NASA MODIS, WRI, Natural Earth";
+const CREDIT = "Dados: IBGE, RAIS, ANEEL, ANP, MapBiomas, NOAA, NASA, Natural Earth";
 
 async function copyText(text) {
   try {

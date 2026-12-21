@@ -379,7 +379,7 @@ for c in cities:
     for g in c["counties"]:
         city_of_mun.setdefault(g, c["id"])
 
-# --- recursos: usinas (WRI Global Power Plant Database) ---------------------------------------------------------
+# --- recursos: usinas (ANEEL SIGA) ---------------------------------------------------------
 RT = [
     ("hydro", "Hidrelétrica", "energy", "💧", "r-hydro", "#4fa3e0", 300, "site", "Usinas hidrelétricas de 300 MW ou mais."),
     ("nuclear", "Usina nuclear", "energy", "☢️", "r-nuclear", "#e8d44d", 0, "site", "Todas as usinas nucleares (Angra 1 e 2)."),
@@ -390,32 +390,37 @@ RT = [
     ("wind", "Parque eólico", "energy", "🌬️", "r-wind", "#bfe3f2", 150, "hex", "Parques eólicos somados por hex, com 150 MW ou mais no hex."),
     ("solar", "Usina solar", "energy", "☀️", "r-solar", "#f2c94c", 30, "hex", "Usinas solares somadas por hex, com 30 MW ou mais no hex."),
 ]
-FUEL = {"Hydro": "hydro", "Nuclear": "nuclear", "Gas": "gas_plant", "Coal": "coal_plant", "Oil": "oil_plant",
-        "Biomass": "biomass", "Wind": "wind", "Solar": "solar"}
-plants = [r for r in csv.DictReader(open(RAW / "gppd.csv", encoding="utf-8")) if r["country"] == "BRA"]
+# [aneel] Usinas em operação do SIGA/ANEEL (21/12/2026), já filtradas e somadas no navegador do usuário: usinas
+# grandes como pontos (S) e eólicas, solares e biomassa somadas em células de ~0,45° (C). Ver raw/aneel_siga.txt.
+SIGA = RAW / "aneel_siga.txt"  # gerado por sources.reduce_siga()
+CT = {"w": "wind", "s": "solar", "b": "biomass"}
 items = []
 hexsum = defaultdict(lambda: [0.0, 0, None, 0.0])
 rinfo = {t[0]: t for t in RT}
-for r in plants:
-    t = FUEL.get(r["primary_fuel"])
-    if not t:
+for line in open(SIGA, encoding="utf-8"):
+    if line.startswith("#") or not line.strip():
         continue
-    lon, lat, mw = float(r["longitude"]), float(r["latitude"]), float(r["capacity_mw"])
-    x, y = proj(lon, lat)
-    cell = land_cell_near(float(x), float(y))
-    if rinfo[t][7] == "hex":
+    f = line.rstrip("\n").split("|")
+    if f[0] == "S":
+        _, t, name, mw, lat, lon, yr, muni = f
+        mw, lat, lon = float(mw), float(lat), float(lon)
+        x, y = proj(lon, lat)
+        cell = land_cell_near(float(x), float(y))
+        if mw < rinfo[t][6]:
+            continue
+        items.append({"type": t, "name": name, "x": round(float(x), 1), "y": round(float(y), 1), "cell": cell,
+                      "value": round(mw), "detail": " · ".join(p for p in (f"desde {yr}" if yr else "", muni) if p),
+                      "state": uf_abbr[owner[cell]], "cbsa": city_of_mun.get(mun_ids[W["county"][cell]]) if W["county"][cell] >= 0 else None})
+    else:
+        _, k, mw, lat, lon, n, big = f
+        t, mw, n = CT[k], float(mw), int(n)
+        x, y = proj(float(lon), float(lat))
+        cell = land_cell_near(float(x), float(y))
         h = hexsum[(t, cell)]
         h[0] += mw
-        h[1] += 1
-        if mw > h[3]:
-            h[2], h[3] = r["name"], mw
-        continue
-    if mw < rinfo[t][6]:
-        continue
-    yr = r["commissioning_year"].split(".")[0]
-    items.append({"type": t, "name": r["name"], "x": round(float(x), 1), "y": round(float(y), 1), "cell": cell,
-                  "value": round(mw), "detail": " · ".join(p for p in (f"desde {yr}" if yr else "", r["owner"]) if p),
-                  "state": uf_abbr[owner[cell]], "cbsa": city_of_mun.get(mun_ids[W["county"][cell]]) if W["county"][cell] >= 0 else None})
+        h[1] += n
+        if h[2] is None or mw > h[3]:
+            h[2], h[3] = big, mw
 for (t, cell), (mw, n, big, _) in hexsum.items():
     if mw < rinfo[t][6]:
         continue
@@ -426,7 +431,7 @@ for (t, cell), (mw, n, big, _) in hexsum.items():
 order = {t[0]: k for k, t in enumerate(RT)}
 items.sort(key=lambda it: (order[it["type"]], -it["value"]))
 types = [{"id": t[0], "name": t[1], "category": t[2], "emoji": t[3], "icon": t[4], "color": t[5], "unit": "MW",
-          "description": t[8], "source": "wri_gppd"} for t in RT]
+          "description": t[8], "source": "aneel_siga"} for t in RT]
 summ_n = {t[0]: {"count": 0, "value": 0, "unit": "MW"} for t in RT}
 summ_s = defaultdict(dict)
 for it in items:
@@ -606,9 +611,12 @@ sources = [
      "files": [fileinfo("ne_50m_admin_0_countries.geojson", f"{NE}/ne_50m_admin_0_countries.geojson"),
                fileinfo("ne_10m_lakes.geojson", f"{NE}/ne_10m_lakes.geojson"),
                fileinfo("ne_10m_rivers_lake_centerlines.geojson", f"{NE}/ne_10m_rivers_lake_centerlines.geojson")]},
-    {"id": "wri_gppd", "title": "Global Power Plant Database v1.3", "publisher": "World Resources Institute", "homepage": "https://datasets.wri.org/dataset/globalpowerplantdatabase",
-     "license": "CC BY 4.0", "vintage": "2021 (dados de 2019 para o Brasil, da ANEEL)", "description": "Usinas elétricas com capacidade, combustível e posição.",
-     "used_for": ["Recursos de energia"], "files": [fileinfo("gppd.csv", f"{GH}/wri/global-power-plant-database/master/output_database/global_power_plant_database.csv")]},
+    {"id": "aneel_siga", "title": "SIGA: Sistema de Informações de Geração da ANEEL", "publisher": "ANEEL (dados abertos)",
+     "homepage": "https://dadosabertos.aneel.gov.br/dataset/siga-sistema-de-informacoes-de-geracao-da-aneel",
+     "license": "ODbL", "vintage": "21/12/2026 (atualização diária)",
+     "description": "Usinas em operação com potência fiscalizada e coordenadas. Baixado pelo navegador do usuário e reduzido ali mesmo: usinas grandes como pontos; eólicas, solares e de biomassa somadas em células de cerca de 0,45°. As coordenadas de Maranhão IV e V, que no SIGA apontam para os antigos locais das máquinas (Joinville e João Neiva), foram trocadas pelas do complexo de Santo Antônio dos Lopes.",
+     "used_for": ["Recursos de energia"],
+     "files": [fileinfo("aneel_siga.txt", "https://dadosabertos.aneel.gov.br/dataset/6d90b77c-c5f5-4d81-bdec-7bc619494bb9/resource/2f65a1b0-19b8-4360-8238-b34ab4693d55/download/siga-empreendimentos-geracao-diario.csv")]},
 ]
 json.dump(sources, open(WEB / "sources.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print("ok:", [p.name for p in WEB.glob("*.json")])

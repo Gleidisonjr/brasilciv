@@ -44,7 +44,19 @@ def register_raw(con: duckdb.DuckDBPyConnection) -> None:
     con.execute(f"CREATE OR REPLACE TABLE raw_idhm AS SELECT * FROM read_csv('{RAW / 'ipea_idh.csv'}', all_varchar=true)")
     con.register("raw_sede_csv", csv("mun.csv", all_varchar=True))
     con.execute("CREATE OR REPLACE TABLE raw_sede AS SELECT * FROM raw_sede_csv")
-    con.execute(f"CREATE OR REPLACE TABLE raw_gppd AS SELECT * FROM read_csv('{RAW / 'gppd.csv'}', all_varchar=true)")
+    siga = []
+    for ln in open(RAW / "aneel_siga.txt", encoding="utf-8"):
+        f = ln.rstrip("\n").split("|")
+        if f[0] == "S":
+            siga.append({"id_usina": f"S{len(siga)}", "nome": f[2], "tipo": f[1], "capacidade_mw": float(f[3]), "lat": float(f[4]),
+                         "lon": float(f[5]), "ano_inicio": int(f[6]) if f[6].isdigit() else None, "municipios": f[7], "n_usinas": 1})
+        elif f[0] == "C":
+            siga.append({"id_usina": f"C{len(siga)}", "nome": f[6], "tipo": {"w": "wind", "s": "solar", "b": "biomass"}[f[1]],
+                         "capacidade_mw": float(f[2]), "lat": float(f[3]), "lon": float(f[4]), "ano_inicio": None,
+                         "municipios": None, "n_usinas": int(f[5])})
+    con.register("t", _arrow(siga))
+    con.execute("CREATE OR REPLACE TABLE raw_siga AS SELECT * FROM t")
+    con.unregister("t")
 
     con.register("t", _arrow([{"cod_uf": c, "sigla": s, "nome": n, "regiao": REGIAO[c[0]]} for c, (s, n) in UF.items()]))
     con.execute("CREATE OR REPLACE TABLE raw_uf AS SELECT * FROM t")
@@ -102,7 +114,7 @@ def register_raw(con: duckdb.DuckDBPyConnection) -> None:
 
     # usina → hex/município pela mesma regra do econ_br (hex de terra mais próximo da coordenada)
     from econ_geo import locate_points
-    plants = con.execute("SELECT gppd_idnr, CAST(longitude AS DOUBLE), CAST(latitude AS DOUBLE) FROM raw_gppd WHERE country='BRA'").fetchall()
+    plants = con.execute("SELECT id_usina, lon, lat FROM raw_siga").fetchall()
     loc = locate_points([(lon, lat) for _, lon, lat in plants])
     con.register("t", _arrow([{"id_usina": pid, "cell": cell, "cod_municipio": mun} for (pid, _, _), (cell, mun) in zip(plants, loc)]))
     con.execute("CREATE OR REPLACE TABLE raw_usina_hex AS SELECT * FROM t")

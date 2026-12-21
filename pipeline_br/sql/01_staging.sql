@@ -37,11 +37,9 @@ FROM raw_rm;
 CREATE OR REPLACE TABLE stg_malha AS
 SELECT cod_municipio, nome, area_km2 FROM raw_malha;
 
-CREATE OR REPLACE TABLE stg_usina AS
-SELECT gppd_idnr AS id_usina, name AS nome, CAST(capacity_mw AS DOUBLE) AS capacidade_mw,
-       CAST(latitude AS DOUBLE) AS lat, CAST(longitude AS DOUBLE) AS lon, primary_fuel AS combustivel,
-       TRY_CAST(split_part(CAST(commissioning_year AS VARCHAR), '.', 1) AS INTEGER) AS ano_inicio, owner AS proprietario
-FROM raw_gppd WHERE country = 'BRA';
+CREATE OR REPLACE TABLE stg_usina AS  -- ANEEL SIGA reduzido (raw/aneel_siga.txt): pontos e células somadas
+SELECT id_usina, nome, capacidade_mw, lat, lon, tipo AS combustivel, ano_inicio, municipios AS proprietario, n_usinas
+FROM raw_siga;
 
 CREATE OR REPLACE TABLE stg_municipio_hex AS
 SELECT cod_municipio, cell, n_pontos FROM raw_municipio_hex;

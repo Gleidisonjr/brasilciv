@@ -239,14 +239,62 @@ SOURCES: list[Source] = [
            "Natural Earth", "Domínio público", "geojson", 2023, "c5a5028f5187a5e1b9fe7f0fab99804a8be7482099a2365d404fb7e9dd6b5457"),
     Source("ne_airports", "ne_10m_airports.json", f"{NE}/ne_10m_airports.geojson", "Natural Earth aeroportos 1:10m",
            "Natural Earth", "Domínio público", "geojson", 2023, "28892a892f670f1cf654c62253c6169fdc2504b92c956addb4ac8224f50cebe0"),
-    Source("wri_gppd", "gppd.csv",
-           f"{GH}/wri/global-power-plant-database/master/output_database/global_power_plant_database.csv",
-           "Global Power Plant Database v1.3", "World Resources Institute", "CC BY 4.0", "csv", 2019,
-           "4b1f93e0fd93664f18684d9b05d0a52ed9658c6a8cf0d21ff2520791379ba7fc",
+    Source("aneel_siga", "aneel_siga.txt",
+           "https://dadosabertos.aneel.gov.br/dataset/6d90b77c-c5f5-4d81-bdec-7bc619494bb9/resource/2f65a1b0-19b8-4360-8238-b34ab4693d55/download/siga-empreendimentos-geracao-diario.csv",
+           "SIGA: Sistema de Informações de Geração da ANEEL", "ANEEL", "ODbL", "txt", 2026, None,
            official_url="https://dadosabertos.aneel.gov.br/dataset/siga-sistema-de-informacoes-de-geracao-da-aneel",
-           notes="A ANEEL SIGA é atualizada diariamente e é a substituta natural (a WRI parou em 2021)."),
+           official_fetch=lambda dest: reduce_siga(_get(SIGA_CSV, timeout=300), dest),
+           notes="O CSV diário (~8 MB) é reduzido por reduce_siga(): usinas em operação, as grandes como pontos e eólicas, "
+                 "solares e de biomassa somadas em células de ~0,45°. A versão de 21/12/2026 foi baixada pelo navegador do usuário."),
 ]
 BY_ID = {s.id: s for s in SOURCES}
+
+SIGA_CSV = "https://dadosabertos.aneel.gov.br/dataset/6d90b77c-c5f5-4d81-bdec-7bc619494bb9/resource/2f65a1b0-19b8-4360-8238-b34ab4693d55/download/siga-empreendimentos-geracao-diario.csv"
+SIGA_FIX = {"Maranhão IV": (-4.822, -44.355), "Maranhão V": (-4.822, -44.355)}  # coordenadas antigas das máquinas no SIGA
+
+
+def reduce_siga(data: bytes, dest: Path) -> None:
+    """CSV do SIGA → raw/aneel_siga.txt (o mesmo formato que o econ_br lê). Mesma regra usada no navegador."""
+    import datetime as _dt
+    txt = data.decode("utf-8") if b"\xc3" in data[:200000] else data.decode("latin-1")
+    rows = list(csv.reader(io.StringIO(txt), delimiter=";"))[1:]
+    num = lambda v: float((v or "0").replace(".", "").replace(",", ".") or 0)
+    MIN = {"hydro": 300, "nuclear": 0, "gas_plant": 300, "coal_plant": 200, "oil_plant": 200}
+    CMIN = {"w": 150, "s": 30, "b": 200}
+    sites, grid = [], {}
+    for r in rows:
+        if len(r) < 23 or r[6] != "Operação":
+            continue
+        tipo, orig, fonte = r[5], r[7], r[10] or r[8]
+        mw = num(r[13] or r[12]) / 1000
+        lat, lon = num(r[16]), num(r[17])
+        if not lat or not lon:
+            continue
+        t = {"UHE": "hydro", "UTN": "nuclear"}.get(tipo)
+        cell = {"EOL": "w", "UFV": "s"}.get(tipo)
+        if tipo == "UTE":
+            if "Biomassa" in orig:
+                cell = "b"
+            elif "Gás Natural" in fonte:
+                t = "gas_plant"
+            elif "Carvão" in fonte:
+                t = "coal_plant"
+            elif "Óleo" in fonte or "Diesel" in fonte:
+                t = "oil_plant"
+        if t and mw >= MIN[t]:
+            name = r[1][:45]
+            la, lo = SIGA_FIX.get(name, (lat, lon))
+            sites.append(f"S|{t}|{name}|{round(mw)}|{la:.3f}|{lo:.3f}|{r[11][:4]}|{r[22][:30]}")
+        elif cell:
+            k = (cell, round(lat / 0.45), round(lon / 0.45))
+            g = grid.setdefault(k, [0.0, 0, "", 0.0, 0.0, 0.0])
+            g[0] += mw; g[1] += 1; g[4] += lat * mw; g[5] += lon * mw
+            if mw > g[3]:
+                g[2], g[3] = r[1][:30], mw
+    cells = [f"C|{k[0]}|{round(g[0])}|{g[4] / g[0]:.2f}|{g[5] / g[0]:.2f}|{g[1]}|{g[2]}"
+             for k, g in grid.items() if g[0] >= CMIN[k[0]]]
+    head = f"# ANEEL SIGA, gerado por reduce_siga() em {_dt.date.today()}; só usinas em operação.\n"
+    dest.write_text(head + "\n".join(sites + cells) + "\n", encoding="utf-8")
 # Fontes que só existem pela via oficial (sem espelho próprio): fetch() as pula sem --official.
 OFFICIAL_ONLY = {"ibge_populacao"}
 

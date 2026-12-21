@@ -312,7 +312,7 @@ function compare(m) {
 function footer(m) {
   const nat = m.nation;
   return `<div class="cv-foot">Fontes: ${esc(nat.vintage)}; ${esc(nat.population_vintage || "")}; IDHM do Atlas do Desenvolvimento Humano (Censo 2010); usinas do
-    WRI Global Power Plant Database; plataformas, refinarias e usinas de etanol da ANP; lavouras da PAM 2025. Posições entre as ${m.cityList.length} cidades do mapa.
+    SIGA da ANEEL (dez/2026); plataformas, refinarias e usinas de etanol da ANP; lavouras da PAM 2025. Posições entre as ${m.cityList.length} cidades do mapa.
     <a href="#" data-pedia>Almanaque ›</a></div>`;
 }
 
