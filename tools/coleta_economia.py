@@ -23,6 +23,9 @@ import requests
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "coleta")
 OUT.mkdir(parents=True, exist_ok=True)
 ALVOS = sys.argv[2:] or ["caged", "comex", "siconfi"]
+ARGS = []
+if ALVOS and ALVOS[0] == "siconfi" and len(ALVOS) == 3:  # siconfi <shard> <n>
+    ALVOS, ARGS = ["siconfi"], ALVOS[1:]
 UA = {"User-Agent": "Mozilla/5.0 (brasilciv coleta; +https://github.com/Gleidisonjr/brasilciv)"}
 REPORT: dict = {}
 TMP = Path("/tmp/eco"); TMP.mkdir(exist_ok=True)
@@ -203,18 +206,28 @@ def um_ente(ente):
     return {"cod": ente, "ano": None}
 
 
-def siconfi():
+def siconfi(shard="0", nshard="1"):
+    """Itera as prefeituras (a API exige id_ente). Shard k/N para dividir entre runners; orçamento de tempo com gravação parcial."""
+    k, n = int(shard), int(nshard)
     ents = requests.get(f"{S}/entes", headers=UA, timeout=120).json()["items"]
-    mun = sorted({e["cod_ibge"] for e in ents if e["esfera"] == "M"})
-    print("SICONFI municípios:", len(mun), flush=True)
-    res = []
-    with ThreadPoolExecutor(8) as ex:
-        for i, r in enumerate(ex.map(um_ente, mun)):
-            res.append(r)
-            if i % 500 == 0:
-                print(i, r, flush=True)
-    df = pd.DataFrame(res)
-    df.to_csv(OUT / "siconfi_dca.csv", index=False)
+    mun = sorted({e["cod_ibge"] for e in ents if e["esfera"] == "M"})[k::n]
+    print("SICONFI municípios neste shard:", len(mun), flush=True)
+    res, t0, fim = [], time.time(), time.time() + 150 * 60
+    name = f"siconfi_dca_{k}.csv" if n > 1 else "siconfi_dca.csv"
+
+    def job(e):
+        return {"cod": e, "ano": None} if time.time() > fim else um_ente(e)
+
+    try:
+        with ThreadPoolExecutor(6) as ex:
+            for i, r in enumerate(ex.map(job, mun)):
+                res.append(r)
+                if i % 200 == 0:
+                    print(i, f"{time.time() - t0:.0f}s", r, flush=True)
+                    pd.DataFrame(res).to_csv(OUT / name, index=False)
+    finally:
+        df = pd.DataFrame(res)
+        df.to_csv(OUT / name, index=False)
     print(df.ano.value_counts(dropna=False), flush=True)
     return f"{S}/dca", int(df.ano.notna().sum()), "DCA " + "/".join(str(int(a)) for a in sorted(df.ano.dropna().unique()))
 
@@ -222,11 +235,11 @@ def siconfi():
 for nome in ALVOS:
     t0 = time.time()
     try:
-        url, n, ed = globals()[nome]()
+        url, n, ed = globals()[nome](*ARGS)
         REPORT[nome] = {"status": "ok", "url": url, "linhas": n, "edicao": ed, "seg": round(time.time() - t0)}
     except Exception as e:  # noqa: BLE001
         traceback.print_exc()
         REPORT[nome] = {"status": "erro", "erro": repr(e)[:1000], "seg": round(time.time() - t0)}
     print(nome, REPORT[nome], flush=True)
-    (OUT / f"coleta_{nome}.json").write_text(json.dumps(REPORT[nome], ensure_ascii=False, indent=1))
+    (OUT / f"coleta_{nome}{'_' + ARGS[0] if ARGS else ''}.json").write_text(json.dumps(REPORT[nome], ensure_ascii=False, indent=1))
 (OUT / "coleta.json").write_text(json.dumps(REPORT, ensure_ascii=False, indent=1))
