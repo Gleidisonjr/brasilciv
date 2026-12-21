@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Se usar este projeto, por favor cite-o assim."
+title: "brasilciv: o Brasil como mapa de jogo de estratégia, feito com dados públicos"
+authors:
+  - name: "Gleidison"
+license: MIT
+repository-code: "https://github.com/<seu-usuario>/brasilciv"
+date-released: 2026-12-21
+keywords:
+  - dados abertos
+  - IBGE
+  - geoprocessamento
+  - visualização de dados
+references:
+  - type: software
+    title: "usaciv"
+    authors:
+      - name: "Andrej Karpathy"
+    url: "https://karpathy.ai/usaciv/"
+    license: MIT
