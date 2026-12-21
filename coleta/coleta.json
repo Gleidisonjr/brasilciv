@@ -1,0 +1,7 @@
+{
+ "prodes": {
+  "ok": false,
+  "erro": "amz: https://terrabrasilis.dpi.inpe.br/download/dataset/legal-amz-prodes/vector/yearly_deforestation.zip: https://terrabrasilis.dpi.inpe.br/download/dataset/legal-amz-prodes/vector/yearly_deforestation.zip: HTTP 404 | https://terrabrasilis.dpi.inpe.br/download/dataset/amz-prodes/vector/yearly_deforestation_biome.zip: https://terrabrasilis.dpi.inpe.br/download/dataset/amz-prodes/vector/yearly_defor | cerrado: https://terrabrasilis.dpi.inpe.br/download/dataset/cerrado-prodes/vector/yearly_deforestation.zip: https://terrabrasilis.dpi.inpe.br/download/dataset/cerrado-prodes/vector/yearly_deforestation.zip: HTTP 404 | https://terrabrasilis.dpi.inpe.br/download/dataset/cerrado-prodes/vector/yearly_deforestation_biome.zip: https://terrabrasilis.dpi.inpe.br/download/dataset/cerrado-prodes/vector/year",
+  "seg": 90.9
+ }
+}
