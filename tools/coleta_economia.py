@@ -35,7 +35,14 @@ def norm(s):
 # ------------------------------------------------------------------ Novo CAGED
 def caged():
     base = "/pdet/microdados/NOVO CAGED/2026"
-    f = ftplib.FTP("ftp.mtps.gov.br", timeout=300, encoding="latin-1"); f.login()
+    def conn():
+        for i in range(8):
+            try:
+                c = ftplib.FTP("ftp.mtps.gov.br", timeout=300, encoding="latin-1"); c.login(); return c
+            except Exception as e:  # noqa: BLE001
+                print("FTP conexão falhou", i, e, flush=True); time.sleep(20 * (i + 1))
+        raise RuntimeError("FTP inacessível")
+    f = conn()
     f.cwd(base)
     meses = sorted(m for m in f.nlst() if m.isdigit() and m.startswith("2026"))
     print("CAGED meses:", meses, flush=True)
@@ -49,8 +56,19 @@ def caged():
             if not name:
                 continue
             dest = TMP / name
-            with open(dest, "wb") as fh:
-                f.retrbinary("RETR " + name, fh.write)
+            for i in range(5):
+                try:
+                    f.cwd(f"{base}/{m}")
+                    with open(dest, "wb") as fh:
+                        f.retrbinary("RETR " + name, fh.write)
+                    break
+                except Exception as e:  # noqa: BLE001
+                    print("RETR falhou", name, i, e, flush=True); time.sleep(15 * (i + 1))
+                    try: f.quit()
+                    except Exception: pass  # noqa: E701
+                    f = conn()
+            else:
+                raise RuntimeError(f"não baixou {name}")
             txt = subprocess.run(["7z", "e", "-so", str(dest)], capture_output=True, check=True).stdout
             dest.unlink()
             head = txt[:2000].decode("utf-8", "replace").splitlines()[0]
@@ -70,7 +88,8 @@ def caged():
                 t = tot.setdefault(cod, [0, 0, 0])
                 t[0] += sign * int(r.adm); t[1] += sign * int(r.desl); t[2] += sign * int(r.saldo)
             print(f"  {kind} {name}: {len(df)} linhas 2026, saldo {sign * df['s'].sum():+.0f}", flush=True)
-    f.quit()
+    try: f.quit()
+    except Exception: pass  # noqa: E701
     out = pd.DataFrame([(k, *v) for k, v in tot.items()], columns=["cod6", "admissoes", "desligamentos", "saldo"])
     out.to_csv(OUT / "caged_2026.csv", index=False)
     print("CAGED total saldo", out.saldo.sum(), "adm", out.admissoes.sum(), flush=True)
