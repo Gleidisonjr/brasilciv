@@ -22,3 +22,6 @@ pipeline_br/_cache
 raw_new/
 raw_analysis/
 analysis/data/*.parquet
+raw_more/
+raw_new
+raw_analysis

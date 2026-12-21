@@ -131,6 +131,25 @@ export function initPedia(data) {
       <h4>Lentes desta seção</h4>
       ${ls.map((l) => `<div class="lens-entry"><div class="le-ic">${glyph(l, 26)}</div><div><h4>${esc(l.name)}</h4><p>${esc(l.description)}</p></div></div>`).join("")}`;
     },
+    "Dados recentes": () => {
+      const ls = (data.lenses.lenses || []).filter((l) => l.group === "recent");
+      return `
+      ${h2("layers", "▤", "Dados recentes (2023–2026)")}
+      <p>Lentes com as edições mais novas que encontramos de cada base pública, todas por município e espalhadas pelos
+      hexes como as outras lentes (a lente é a razão das somas, então é uma média ponderada correta). Também viram colunas
+      da tabela de municípios na tela da cidade.</p>
+      <table>
+        <tr><td><b>IDEB 2023</b></td><td>INEP, anos iniciais da rede municipal, ponderado pelas matrículas do 5º ano. O IDEB 2025 ainda não tinha saído por município.</td></tr>
+        <tr><td><b>Coleta de lixo e coleta seletiva</b></td><td>SINISA 2025, ano de referência 2024 (Ministério das Cidades). Só municípios que responderam.</td></tr>
+        <tr><td><b>Veículos e idade da frota</b></td><td>SENATRAN, outubro de 2026: 136 milhões de veículos registrados.</td></tr>
+        <tr><td><b>Empregos formais 2025</b></td><td>RAIS 2025, vínculos ativos em 31/12/2025, contados onde fica o estabelecimento.</td></tr>
+        <tr><td><b>Idosos 65+</b></td><td>População por idade de 2025 (IBGE).</td></tr>
+        <tr><td><b>Fecundidade</b></td><td>Nascidos vivos de 2024 (SINASC/DATASUS) ÷ mulheres de 15 a 49 anos (IBGE).</td></tr>
+        <tr><td><b>Eleitores</b></td><td>TSE, junho de 2026: só a contagem por município, na tabela da cidade. Nada sobre votos.</td></tr>
+      </table>
+      ${ls.map((l) => `<div class="lens-entry"><div class="le-ic">${glyph(l, 26)}</div><div><h4>${esc(l.name)}</h4><p>${esc(l.description)}${
+        l.note ? `<br><span class="muted">${esc(l.note)}</span>` : ""}</p></div></div>`).join("")}`;
+    },
     Recursos: () => {
       const r = data.resources;
       if (!r?.types?.length) return `${h2("resources", "⛏️", "Recursos")}<p class="muted">Este build não tem a camada de recursos.</p>`;
