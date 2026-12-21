@@ -517,6 +517,45 @@ def antaq():
     return info
 
 
+@alvo("infrasa2")
+def infrasa2():
+    """Camadas diretas da Infra S.A. (ONTL): SNV (Rodovias_Federais), estaduais, ferrovias, terminais portuários,
+    aeroportos e linhas de transmissão/subestações da EPE (webmap oficial)."""
+    B = "https://geo.infrasa.gov.br/server/rest/services"
+    alvos = {
+        "rod_federais": (f"{B}/Rodovias_Federais/MapServer/0", r".", 0.004),
+        "rod_estaduais": (f"{B}/Rodovias_Estaduais/MapServer/0", r"uf|via|superficie|tipo|jurisdicao|exte", 0.004),
+        "ferrovias_operacao": (f"{B}/{quote('Ferrovias_Concedidas_em_operação')}/MapServer/0", r".", 0.003),
+        "ferrovias_valec": (f"{B}/FERROVIAS_VALEC_NOME/MapServer/0", r".", 0.003),
+        "terminais_portuarios": (f"{B}/{quote('Terminais_Portuárias')}/MapServer/0", r".", 0),
+        "aeroportos_infrasa": (f"{B}/Aeroportos/MapServer/0", r".", 0),
+        "linhas_transmissao": ("https://gisepeprd2.epe.gov.br/arcgis/rest/services/SMA/Webmap_EPE_Sistema_Eletrico_Existente/MapServer/9",
+                               r"Nome|Ano|Concess|Tens|Exten", 0.004),
+        "subestacoes": ("https://gisepeprd2.epe.gov.br/arcgis/rest/services/SMA/Webmap_EPE_Sistema_Eletrico_Existente/MapServer/8",
+                        r"Nome|Ano|Concess|Tens|CD_MUN", 0),
+    }
+    # camadas da pasta Ferroviario/Base_Ferroviaria (listar e baixar linhas)
+    try:
+        lj = arcgis_json(f"{B}/Ferroviario/Base_Ferroviaria/MapServer/layers")
+        for L in lj.get("layers", []):
+            log("  Base_Ferroviaria", L["id"], L.get("name"), L.get("geometryType"), [f["name"] for f in L.get("fields") or []])
+            if L.get("geometryType") == "esriGeometryPolyline":
+                alvos[f"base_ferroviaria_{L['id']}"] = (f"{B}/Ferroviario/Base_Ferroviaria/MapServer/{L['id']}", r".", 0.003)
+    except Exception as e:  # noqa: BLE001
+        log("  Base_Ferroviaria falhou", e)
+    info = {}
+    for nome, (u, keep, tol) in alvos.items():
+        try:
+            meta = arcgis_json(u)
+            log(f"  {nome}: {meta.get('name')} :: {(meta.get('description') or '')[:400]}")
+            gdf = arcgis_download(u)
+            info[nome] = {"url": u, "camada": meta.get("name"), **reduce_gdf(gdf, keep, tol=tol, name=nome)}
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            info[nome] = {"erro": repr(e)[:300]}
+    return info
+
+
 @alvo("antaqimg")
 def antaqimg():
     """Páginas das apresentações oficiais do Estatístico Aquaviário como PNG (os rankings de portos são imagens)."""
@@ -633,7 +672,7 @@ def anac():
 
 
 if __name__ == "__main__":
-    for fn in (snv, infrasa, energia, antaq, antaqimg, anac):
+    for fn in (snv, infrasa, infrasa2, energia, antaq, antaqimg, anac):
         fn()
     save_status()
     log(json.dumps(STATUS, ensure_ascii=False, indent=1))
