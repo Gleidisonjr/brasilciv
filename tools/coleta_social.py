@@ -242,8 +242,10 @@ def banda_larga():
     names = sorted(n for n in zf.namelist() if re.fullmatch(r"Acessos_Banda_Larga_Fixa_20\d\d\.csv", n))
     name = names[-1]
     with zf.open(name) as f:
-        df = pd.read_csv(f, sep=";", dtype=str, encoding="utf-8")
-    months = sorted(c for c in df.columns if re.fullmatch(r"20\d\d-\d\d", c))
+        df = pd.read_csv(f, sep=";", dtype=str, encoding="utf-8-sig")
+    df.columns = [c.strip() for c in df.columns]
+    log("colunas banda larga:", list(df.columns))
+    months = sorted(c for c in df.columns if re.fullmatch(r"20\d\d[-_/]?\d\d", c))
     last = months[-1]
     log("banda larga:", name, "meses", months, "| meios:", df["Meio de Acesso"].value_counts().to_dict())
     log("faixas:", df["Faixa de Velocidade"].value_counts().to_dict())
