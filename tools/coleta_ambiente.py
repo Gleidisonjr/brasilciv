@@ -70,7 +70,7 @@ def first_ok(urls, fn):
         try:
             return u, fn(u)
         except Exception as e:  # noqa: BLE001
-            errs.append(f"{u}: {e}"[:300])
+            errs.append(f"{u[:120]}: {str(e)[-300:]}")
             log("  falhou:", errs[-1])
     raise RuntimeError(" | ".join(errs))
 
@@ -332,34 +332,61 @@ def finish_queimadas(df, url, ed):
 
 
 # ------------------------------------------------------------------ Terras indígenas
+def arcgis_layer(base):
+    """Todas as feições de uma camada ArcGIS REST (paginado) como GeoDataFrame."""
+    import geopandas as gpd
+    info = get(f"{base}?f=json", timeout=60, tries=2).json()
+    log("  camada ArcGIS:", info.get("name"), [f["name"] for f in info.get("fields", [])])
+    parts, off = [], 0
+    while True:
+        j = get(f"{base}/query?where=1%3D1&outFields=*&outSR=4326&f=geojson&resultOffset={off}&resultRecordCount=500",
+                timeout=300).json()
+        feats = j.get("features", [])
+        if not feats:
+            break
+        parts.append(gpd.GeoDataFrame.from_features(feats, crs=4326))
+        off += len(feats)
+        if len(feats) < 500 and not j.get("exceededTransferLimit") and not j.get("properties", {}).get("exceededTransferLimit"):
+            break
+    if not parts:
+        raise RuntimeError("camada vazia")
+    return pd.concat(parts, ignore_index=True)
+
+
 def ti():
     import geopandas as gpd
-    base = "https://geoserver.funai.gov.br/geoserver/Funai/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=Funai%3Atis_poligonais"
-    dest = TMP / "ti.json"
+    base = "geoserver.funai.gov.br/geoserver/Funai/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=Funai%3Atis_poligonais"
+    dest = TMP / "ti.dat"
 
     def fn(u):
-        download(u, dest, timeout=600)
-        if u.endswith("SHAPE-ZIP"):
-            dest.rename(TMP / "ti.zip")
-            return gpd.read_file(f"zip://{TMP / 'ti.zip'}")
+        if "/MapServer/" in u:
+            return arcgis_layer(u)
+        download(u, dest, timeout=900)
+        if zipfile.is_zipfile(dest):
+            return gpd.read_file(f"zip://{dest}")
         return gpd.read_file(dest)
-    url, g = first_ok([base + "&outputFormat=application%2Fjson", base + "&outputFormat=SHAPE-ZIP"], fn)
+    cands = [f"https://{base}&outputFormat=application%2Fjson", f"https://{base}&outputFormat=SHAPE-ZIP",
+             f"http://{base}&outputFormat=application%2Fjson",
+             "https://geo.infrasa.gov.br/server/rest/services/Terras_Ind%C3%ADgenas/MapServer/0"]
+    url, g = first_ok(cands, fn)
     log(f"  TI: {len(g)} feições, colunas {list(g.columns)}")
     if g.crs is None:
         g = g.set_crs(4674)
     fcol = next((c for c in g.columns if c.lower().startswith("fase")), None)
     if fcol:
         log("  fases:", g[fcol].value_counts().to_dict())
-    keep = g.drop(columns="geometry").copy()
-    keep.to_csv(OUT / "ti_lista.csv", index=False)
+    g.drop(columns="geometry").to_csv(OUT / "ti_lista.csv", index=False)
     g = g.to_crs(EA)
     m = per_mun_area(g)
     m.to_csv(OUT / "ti_municipio.csv", index=False)
     dissolved_geojson(g, "ti_contorno.geojson")
-    return url, len(g), time.strftime("%Y-%m-%d") + f" ({len(g)} TIs)"
+    return url, len(g), time.strftime("%Y-%m-%d") + f" ({len(g)} feições)"
 
 
 # ------------------------------------------------------------------ Unidades de conservação
+NAMES: dict = {}
+
+
 def uc():
     import geopandas as gpd
     cands = []
@@ -368,8 +395,11 @@ def uc():
             j = get(f"https://dados.mma.gov.br/api/3/action/package_show?id={pkg}", timeout=60, tries=1).json()
             for r in j["result"]["resources"]:
                 log("  recurso MMA:", r.get("name"), r.get("format"), r.get("url"), r.get("last_modified") or r.get("created"))
+                if "sharepoint.com" in r["url"]:
+                    r["url"] = r["url"].split("&xsdata")[0] + "&download=1"
                 if (r.get("format") or "").lower() in ("shp", "zip", "shapefile", "geojson", "gpkg") or r["url"].lower().endswith((".zip", ".shp")):
                     cands.append((r.get("last_modified") or r.get("created") or "", r["url"]))
+                    NAMES[r["url"]] = r.get("name") or ""
         except Exception as e:  # noqa: BLE001
             log(f"  CKAN {pkg}:", e)
     try:
@@ -390,8 +420,13 @@ def uc():
     def fn(u):
         download(u, dest)
         lays = zip_layers(dest)
-        shp = [l for l in lays if l.lower().endswith(".shp")] or lays
-        return gpd.read_file(f"zip://{dest}!{shp[0]}")
+        shp = [l for l in lays if l.lower().endswith(".shp") and "pont" not in l.lower() and "_pt" not in l.lower()] or lays
+        for enc in (None, "latin1"):
+            try:
+                return gpd.read_file(f"zip://{dest}!{shp[0]}", engine="pyogrio", **({"encoding": enc} if enc else {}))
+            except Exception as e:  # noqa: BLE001
+                log(f"  leitura {enc}:", repr(e)[:200])
+        raise RuntimeError("não leu o shapefile")
     url, g = first_ok(urls, fn)
     log(f"  UC: {len(g)} feições, colunas {list(g.columns)}")
     if g.crs is None:
@@ -415,7 +450,7 @@ def uc():
     tot = per_mun_area(g[g["grp"] != "apa"])
     tot.to_csv(OUT / "uc_sem_apa_municipio.csv", index=False)
     dissolved_geojson(g[g["grp"] != "apa"], "uc_contorno.geojson")
-    ed = re.search(r"(20\d\d[_-]?\d\d)", url)
+    ed = re.search(r"(20\d\d[_-]?\d\d)", NAMES.get(url, "") + " " + url)
     return url, len(g), ed.group(1) if ed else time.strftime("%Y-%m-%d")
 
 
