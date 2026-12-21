@@ -402,13 +402,45 @@ def read_txt(z, suffix):
 
 @alvo("antaq")
 def antaq():
+    import socket
     info = {"anos": {}}
-    for ano in (2024, 2025, 2026):
-        url = f"https://web3.antaq.gov.br/ea/txt/{ano}.zip"
+    hosts = ["web3.antaq.gov.br", "web.antaq.gov.br", "ea.antaq.gov.br", "estatistico.antaq.gov.br", "portal.antaq.gov.br",
+             "antaq.gov.br", "www.antaq.gov.br", "dados.antaq.gov.br", "web2.antaq.gov.br", "sophia.antaq.gov.br"]
+    for h in hosts:
         try:
-            r = get(url, timeout=900)
+            log("  DNS", h, sorted({a[4][0] for a in socket.getaddrinfo(h, 443)}))
         except Exception as e:  # noqa: BLE001
-            info["anos"][ano] = repr(e)[:200]
+            log("  DNS", h, "falhou", e)
+    # links do portal que apontem para hosts da ANTAQ
+    for pg in ["https://www.gov.br/antaq/pt-br/assuntos/estatistica", "https://www.gov.br/antaq/pt-br/central-de-conteudos/paineis",
+               "https://www.gov.br/antaq/pt-br/acesso-a-informacao/dados-abertos",
+               "https://www.gov.br/antaq/pt-br/central-de-conteudos/publicacoes-da-antaq/estatisticos-aquaviarios",
+               "https://www.gov.br/antaq/pt-br/acesso-a-informacao/dados-abertos/plano-de-dados-abertos"]:
+        try:
+            for u in links_of(pg):
+                if re.search(r"antaq\.gov\.br", u) and not u.startswith("https://www.gov.br") or re.search(r"\.zip|txt|estatistic|painel|qlik|sense|powerbi", u, re.I):
+                    log("  link", pg.rsplit("/", 1)[-1], u)
+        except Exception as e:  # noqa: BLE001
+            log("  página falhou", pg, e)
+    bases = [f"https://{h}/ea/txt/{{ano}}.zip" for h in ("web3.antaq.gov.br", "web.antaq.gov.br", "ea.antaq.gov.br", "www.antaq.gov.br")]
+    bases += [f"http://web3.antaq.gov.br/ea/txt/{{ano}}.zip"]
+    for ano in (2024, 2025, 2026):
+        r = None
+        for b in bases:
+            url = b.format(ano=ano)
+            try:
+                r = S.get(url, timeout=900)
+                r.raise_for_status()
+                if r.content[:2] != b"PK":
+                    log("  não é zip", url)
+                    r = None
+                    continue
+                break
+            except Exception as e:  # noqa: BLE001
+                log("  falhou", url, repr(e)[:120])
+                r = None
+        if r is None:
+            info["anos"][ano] = "indisponível"
             continue
         z = zipfile.ZipFile(io.BytesIO(r.content))
         log("  zip", ano, z.namelist())
