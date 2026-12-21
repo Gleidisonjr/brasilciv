@@ -104,13 +104,14 @@ jobs:
           EOF
           cat coleta-relatorio.md
 
-      - name: 4. Insumos manuais (release "insumos", opcional)
+      - name: "4. Insumos (branch insumos, pastas raw_* empacotadas)"
         run: |
-          if gh release download insumos -R "$GITHUB_REPOSITORY" -p 'insumos-*.tar.gz' -D /tmp/insumos 2>/dev/null; then
-            for t in /tmp/insumos/insumos-*.tar.gz; do tar xzf "$t"; done
-            echo "insumos restaurados: $(ls -d raw_new raw_more 2>/dev/null | tr '\n' ' ')"
+          if git fetch --depth 1 origin insumos 2>/dev/null; then
+            mkdir -p /tmp/insumos && git --work-tree=/tmp/insumos checkout FETCH_HEAD -- . && git reset -q
+            cat /tmp/insumos/insumos.tar.gz.part* | tar xz --skip-old-files
+            echo "insumos restaurados: $(ls -d raw_* 2>/dev/null | tr '\n' ' ')"
           else
-            echo "sem release 'insumos': newdata, econ, extras e more ficam com o web/data versionado"
+            echo "sem branch 'insumos': passos sem entrada ficam com o web/data versionado"
           fi
 
       - name: 5. Build (passos com entrada disponível)
