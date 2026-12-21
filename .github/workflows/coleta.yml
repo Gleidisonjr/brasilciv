@@ -1,0 +1,38 @@
+# Baixa dados oficiais (IBGE, MDS, Anatel, DATASUS, ANM) nos servidores do GitHub
+# e grava as tabelas compactas na branch "coleta".
+name: coleta
+
+on:
+  workflow_dispatch:
+    inputs:
+      alvos:
+        description: "Alvos separados por espaço (vazio = todos)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas requests geopandas pyogrio
+      - name: Coletar
+        run: python tools/coleta.py coleta ${{ inputs.alvos }}
+      - name: Gravar na branch coleta
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mv coleta /tmp/coleta
+          git fetch origin coleta || true
+          if git rev-parse --verify origin/coleta >/dev/null 2>&1; then git checkout -B coleta origin/coleta; else git checkout --orphan coleta; git rm -rf . -q; fi
+          mkdir -p coleta && cp -r /tmp/coleta/* coleta/
+          git add coleta
+          git commit -m "coleta ${{ github.run_number }}" || echo "sem mudanças"
+          git push origin coleta
