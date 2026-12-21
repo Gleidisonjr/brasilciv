@@ -210,7 +210,7 @@ def assign_exact(g, mun_ea, by_year=True):
     import geopandas as gpd
     import shapely
     g = g.to_crs(EA)
-    g["geometry"] = shapely.make_valid(g.geometry.values)
+    g["geometry"] = shapely.buffer(g.geometry.values, 0)  # make_valid gera coleções mistas, que a interseção recusa
     j = gpd.sjoin(g, mun_ea, how="inner", predicate="intersects")
     inter = shapely.intersection(j.geometry.values, mun_ea.geometry.values[j["index_right"].to_numpy()])
     j = pd.DataFrame({"CD_MUN": j["CD_MUN"].to_numpy(), "year": j["year"].astype(int).to_numpy() if by_year else 0,
