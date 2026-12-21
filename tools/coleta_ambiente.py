@@ -345,7 +345,8 @@ def prodes_layer_cql(layer, tag, cql, n, page=40000):
 
 
 def prodes_run(tag):
-    layer, acc = {"amz": ("prodes-legal-amz:yearly_deforestation", "prodes-legal-amz:accumulated_deforestation_2007"),
+    # bioma Amazônia (não a Amazônia Legal): a Amazônia Legal inclui cerrados do MA, TO e MT que o PRODES Cerrado também mapeia
+    layer, acc = {"amz": ("prodes-amazon-nb:yearly_deforestation_biome", "prodes-amazon-nb:accumulated_deforestation_2007_biome"),
                   "cerrado": ("prodes-cerrado-nb:yearly_deforestation", "prodes-cerrado-nb:accumulated_deforestation_2000")}[tag]
     df, last = prodes_biome(tag, layer, acc)
     df.to_csv(OUT / f"prodes_{tag}_municipio_ano.csv", index=False)
