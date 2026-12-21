@@ -545,7 +545,7 @@ doc = {
 }
 if power or substations:
     pdoc = {"version": 1, "vintage": vintage.pop("power"), "sources": ["epe_webmap"], "rule": rules.pop("power"),
-            "tiers": [{"id": "ehv", "name": "≥ 500 kV"}, {"id": "hv", "name": "230 a 499 kV"}],
+            "tiers": [{"id": "ehv", "name": "Extra-alta tensão (≥ 500 kV)"}, {"id": "hv", "name": "Alta tensão (230 a 499 kV)"}],
             "links": power, "lines": power_lines, "substations": substations}
     json.dump(pdoc, open(WEB / "power.json", "w"), ensure_ascii=False, separators=(",", ":"))
     print("power.json:", (WEB / "power.json").stat().st_size // 1024, "kB")

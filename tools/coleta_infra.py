@@ -598,7 +598,7 @@ def ibgerail():
             while True:
                 r = get(base, params={"service": "WFS", "version": "2.0.0", "request": "GetFeature", "typeNames": n,
                                       "outputFormat": "application/json", "srsName": "EPSG:4326", "count": page,
-                                      "startIndex": start, "sortBy": "id"}, timeout=600)
+                                      "startIndex": start}, timeout=600)
                 try:
                     j = r.json()
                     log("    total:", j.get("numberMatched"), j.get("totalFeatures"), "devolvidos:", j.get("numberReturned"))
