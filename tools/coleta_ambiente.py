@@ -183,34 +183,118 @@ def prodes_biome(tag, cands, links):
     return url, df
 
 
-def prodes():
-    links = tb_links()
-    out, urls, last = [], [], {}
-    biomes = {
-        "amz": [f"{TB}/download/dataset/legal-amz-prodes/vector/yearly_deforestation.zip",
-                f"{TB}/download/dataset/amz-prodes/vector/yearly_deforestation_biome.zip"],
-        "cerrado": [f"{TB}/download/dataset/cerrado-prodes/vector/yearly_deforestation.zip",
-                    f"{TB}/download/dataset/cerrado-prodes/vector/yearly_deforestation_biome.zip"],
-    }
-    errs = []
-    for tag, cands in biomes.items():
-        try:
-            u, df = prodes_biome(tag, cands, links)
-            df["bioma"] = tag
-            out.append(df)
-            urls.append(u)
-            last[tag] = int(df["ano"].max())
-            df.to_csv(OUT / "prodes_municipio_ano.csv", index=False) if len(out) == 1 else None
-        except Exception as e:  # noqa: BLE001
-            errs.append(f"{tag}: {e}"[:400])
-            traceback.print_exc()
-    if not out:
-        raise RuntimeError(" | ".join(errs))
-    df = pd.concat(out)
-    df.to_csv(OUT / "prodes_municipio_ano.csv", index=False)
-    if errs:
-        REPORT.setdefault("_avisos", []).extend(errs)
-    return " ; ".join(urls), len(df), json.dumps(last)
+WFS = f"{TB}/geoserver/ows?service=WFS&version=2.0.0"
+
+
+def wfs_hits(layer, cql):
+    from urllib.parse import quote
+    t = get(f"{WFS}&request=GetFeature&typeNames={layer}&resultType=hits&CQL_FILTER={quote(cql)}", timeout=300).text
+    return int(re.findall(r'numberMatched="(\d+)"', t)[0])
+
+
+def wfs_page(layer, cql, start, count):
+    """Uma página do WFS (GeoJSON, EPSG:4674) como GeoDataFrame com year e area_km."""
+    import geopandas as gpd
+    from urllib.parse import quote
+    u = (f"{WFS}&request=GetFeature&typeNames={layer}&outputFormat=application/json&srsName=EPSG:4674"
+         f"&propertyName=geom,year,area_km&sortBy=fid&startIndex={start}&count={count}&CQL_FILTER={quote(cql)}")
+    j = get(u, timeout=1200, tries=4).json()
+    if not j["features"]:
+        return None
+    return gpd.GeoDataFrame.from_features(j["features"], crs=4674)
+
+
+def prodes_layer(layer, tag, y_from, y_to, page=40000):
+    """Soma area_km por município e ano; cada polígono vai ao município do seu ponto interno (polígonos do PRODES
+    são pequenos: mediana < 0,1 km²)."""
+    import geopandas as gpd
+    from concurrent.futures import ThreadPoolExecutor
+    mun, _ = malha_gdf()
+    mun4674 = mun[["CD_MUN", "geometry"]].to_crs(4674)
+    sums: dict = {}
+    jobs = []
+    for y in range(y_from, y_to + 1):
+        cql = f"year={y}"
+        n = wfs_hits(layer, cql)
+        log(f"  {layer} {y}: {n} polígonos")
+        jobs += [(cql, st) for st in range(0, n, page)]
+
+    def work(job):
+        cql, st = job
+        g = wfs_page(layer, cql, st, page)
+        if g is None:
+            return {}
+        pts = gpd.GeoDataFrame({"year": g["year"].astype(int), "km2": g["area_km"].astype(float)},
+                               geometry=g.geometry.representative_point(), crs=4674)
+        j = gpd.sjoin(pts, mun4674, how="left", predicate="within")
+        j["CD_MUN"] = j["CD_MUN"].fillna("0000000")
+        return j.groupby(["CD_MUN", "year"])["km2"].sum().to_dict()
+    with ThreadPoolExecutor(6) as ex:
+        for k, d in enumerate(ex.map(work, jobs)):
+            for key, v in d.items():
+                sums[key] = sums.get(key, 0.0) + v
+            if k % 10 == 0:
+                log(f"  {tag}: {k + 1}/{len(jobs)} páginas")
+    df = pd.DataFrame([(c, y, round(v, 4)) for (c, y), v in sums.items()], columns=["cod", "ano", "km2"])
+    df["bioma"] = tag
+    return df
+
+
+def prodes_biome(tag, layer, acc_layer):
+    # série anual: Amazônia Legal desde 2008 (antes disso, máscara acumulada até 2007); Cerrado desde 2001 (máscara até 2000)
+    first, cut = (2008, 2007) if tag == "amz" else (2001, 2000)
+    last = next(y for y in range(YEAR, 2015, -1) if wfs_hits(layer, f"year={y}") > 0)
+    log(f"  {tag}: anos {first}–{last}")
+    df = prodes_layer(layer, tag, first, last)
+    try:
+        n = wfs_hits(acc_layer, f"year<={cut}")
+        log(f"  {acc_layer}: {n} polígonos até {cut}")
+        df = pd.concat([df, prodes_layer_cql(acc_layer, tag, f"year<={cut}", n)])
+    except Exception as e:  # noqa: BLE001
+        REPORT.setdefault("_avisos", []).append(f"acumulado {acc_layer}: {e}"[:300])
+        traceback.print_exc()
+    return df, last
+
+
+def prodes_layer_cql(layer, tag, cql, n, page=40000):
+    import geopandas as gpd
+    from concurrent.futures import ThreadPoolExecutor
+    mun, _ = malha_gdf()
+    mun4674 = mun[["CD_MUN", "geometry"]].to_crs(4674)
+
+    def work(st):
+        g = wfs_page(layer, cql, st, page)
+        if g is None:
+            return {}
+        pts = gpd.GeoDataFrame({"km2": g["area_km"].astype(float)}, geometry=g.geometry.representative_point(), crs=4674)
+        j = gpd.sjoin(pts, mun4674, how="left", predicate="within")
+        j["CD_MUN"] = j["CD_MUN"].fillna("0000000")
+        return j.groupby("CD_MUN")["km2"].sum().to_dict()
+    sums: dict = {}
+    with ThreadPoolExecutor(6) as ex:
+        for d in ex.map(work, range(0, n, page)):
+            for c, v in d.items():
+                sums[c] = sums.get(c, 0.0) + v
+    df = pd.DataFrame([(c, 0, round(v, 4)) for c, v in sums.items()], columns=["cod", "ano", "km2"])  # ano 0 = máscara inicial
+    df["bioma"] = tag
+    return df
+
+
+def prodes_run(tag):
+    layer, acc = {"amz": ("prodes-legal-amz:yearly_deforestation", "prodes-legal-amz:accumulated_deforestation_2007"),
+                  "cerrado": ("prodes-cerrado-nb:yearly_deforestation", "prodes-cerrado-nb:accumulated_deforestation_2000")}[tag]
+    df, last = prodes_biome(tag, layer, acc)
+    df.to_csv(OUT / f"prodes_{tag}_municipio_ano.csv", index=False)
+    log(df.groupby("ano")["km2"].sum().round(0).to_dict())
+    return f"{WFS}&request=GetFeature&typeNames={layer}", len(df), str(last)
+
+
+def prodes_amz():
+    return prodes_run("amz")
+
+
+def prodes_cerrado():
+    return prodes_run("cerrado")
 
 
 # ------------------------------------------------------------------ DETER
@@ -491,7 +575,7 @@ def sonda():
     return "sonda", len(names), "-"
 
 
-TARGETS = {f.__name__: f for f in (malha, queimadas, ti, uc, deter, prodes, sonda)}
+TARGETS = {f.__name__: f for f in (malha, queimadas, ti, uc, deter, prodes_amz, prodes_cerrado, sonda)}
 
 if __name__ == "__main__":
     names = sys.argv[2:] or list(TARGETS)
