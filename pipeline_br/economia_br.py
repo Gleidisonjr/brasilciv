@@ -245,8 +245,9 @@ else:
     print("comex: raw_economia/comex_mun.csv ausente, pulando")
 
 # --- 3. Finanças municipais (SICONFI/DCA) --------------------------------------------------------------------------
-if (RM / "siconfi_dca.csv").exists():
-    sc = pd.read_csv(RM / "siconfi_dca.csv", dtype={"cod": str})
+SCF = sorted(RM.glob("siconfi_dca*.csv"))  # um arquivo por shard da coleta
+if SCF:
+    sc = pd.concat([pd.read_csv(f, dtype={"cod": str}) for f in SCF])
     sc = sc[sc.ano.notna() & sc.cod.isin(GEOS)].fillna(0)
     ANO = int(sc.ano.mode()[0])
     na = int((sc.ano != ANO).sum())
@@ -283,9 +284,9 @@ if (RM / "siconfi_dca.csv").exists():
                 "homepage": "https://siconfi.tesouro.gov.br/", "license": "Dados públicos", "vintage": lab,
                 "description": "Declaração de Contas Anuais (DCA, anexos I-C e I-D) de cada prefeitura pela API de dados abertos do SICONFI.",
                 "used_for": ["Lentes de receita própria, dependência de transferências e receita por habitante"],
-                "files": [fileinfo("siconfi_dca.csv", "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca")]})
+                "files": [fileinfo(f.name, "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca") for f in SCF]})
 else:
-    print("SICONFI: raw_economia/siconfi_dca.csv ausente, pulando")
+    print("SICONFI: raw_economia/siconfi_dca*.csv ausente, pulando")
 
 # --- gravar ------------------------------------------------------------------------------------------------------
 ld = json.load(open(WEB / "lenses.json"))
