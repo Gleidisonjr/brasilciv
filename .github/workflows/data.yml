@@ -21,6 +21,10 @@ on:
         description: "Tentar antes as APIs oficiais (IBGE, NOAA), edição mais recente"
         type: boolean
         default: true
+      coleta_alvos:
+        description: "Alvos do tools/coleta.py (vazio = todos)"
+        required: false
+        default: ""
       abrir_pr:
         description: "Abrir o pull request no fim (desligue para testar)"
         type: boolean
@@ -75,12 +79,12 @@ jobs:
       - name: 3. Coletas oficiais (tools/coleta.py e tools/coleta_*.py)
         run: |
           echo "### Coletas" > coleta-relatorio.md
-          python tools/coleta.py raw_coleta || echo "coleta.py terminou com erro" >> coleta-relatorio.md
+          timeout 100m python tools/coleta.py raw_coleta ${{ inputs.coleta_alvos }} || echo "- tools/coleta.py terminou com erro ou passou de 100 min" >> coleta-relatorio.md
           for f in tools/coleta_*.py; do
             [ -e "$f" ] || continue
             nome=$(basename "$f" .py); nome=${nome#coleta_}
             echo "== $f → raw_$nome"
-            timeout 90m python "$f" "raw_$nome" || echo "- $f terminou com erro" >> coleta-relatorio.md
+            timeout 60m python "$f" "raw_$nome" || echo "- $f terminou com erro" >> coleta-relatorio.md
           done
           python - <<'EOF' >> coleta-relatorio.md
           import json, pathlib
