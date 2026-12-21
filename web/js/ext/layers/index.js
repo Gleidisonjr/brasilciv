@@ -9,12 +9,14 @@
 import { createModel } from "./model.js";
 import { makeLayers } from "./layers.js";
 import { tips } from "./tips.js";
+import { makeTerritorios } from "./territorios.js";
 
 const TOGGLES = [
   { id: "roads", label: "Rodovias", icon: "t-road", def: true, title: "Rodovias principais e secundárias (Natural Earth, como arte de mapa)", layers: ["roads"] },
   { id: "rail", label: "Ferrovias", icon: "t-rail", def: true, title: "Linhas férreas principais e secundárias (Natural Earth, como arte de mapa)", layers: ["rail"] },
   { id: "hubs", label: "Portos e aeroportos", icon: "d-harbor", def: true, title: "Portos e aeroportos civis da Natural Earth", layers: ["hubs"] },
   { id: "wonders", label: "Maravilhas", icon: "w-landmark", def: true, title: "Parques nacionais mais visitados, melhores universidades e patrimônios mundiais da UNESCO", layers: ["wonders", "protected", "plates"] },
+  { id: "territorios", label: "Terras indígenas e UCs", icon: "w-park", def: false, title: "Contornos das terras indígenas (FUNAI, laranja) e das unidades de conservação sem APAs (CNUC, verde)", layers: ["territorios"] },
   // Militar e rotas de comércio do usaciv ainda não têm dados do Brasil.
 ];
 
@@ -23,6 +25,7 @@ export function install(app) {
   const on = Object.fromEntries(TOGGLES.map((t) => [t.id, t.def]));
   const layers = makeLayers(model, on, { tips, app });
   for (const l of layers) app.registerStaticLayer(l);
+  app.registerStaticLayer(makeTerritorios(app, on));
 
   for (const t of TOGGLES) {
     app.ui.addMapToggle({

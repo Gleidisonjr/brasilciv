@@ -12,9 +12,10 @@ Valores em reais correntes (R$, não milhares); frações entre 0 e 1; `null` = 
 | `states.json` | ~31 kB | `econ_br.py` | 27 UFs com o mesmo perfil econômico, posições, âncora do rótulo, uso da terra e MW das usinas mapeadas |
 | `nation.json` | ~2 kB | `econ_br.py` | Totais do Brasil, definição dos 5 rendimentos e nomes dos setores |
 | `lenses.json` | ~820 kB | `econ_br.py` | 12 lentes com valor por hex, rampa de cor, domínio (percentis 2–98), fonte e ressalva |
-| `counties.json` | ~840 kB | `econ_br.py` | 5.564 municípios em colunas: população, área, densidade, PIB, PIB per capita, IDHM, peso dos setores, perfil, uso da terra, cidade, hex |
+| `counties.json` | ~840 kB | `econ_br.py` | 5.571 municípios (malha IBGE 2025, ou 5.564 na malha 2010 de reserva) em colunas: população, área, densidade, PIB, PIB per capita, IDHM, peso dos setores, perfil, uso da terra, cidade, hex |
 | `resources.json` | ~24 kB | `econ_br.py` | 136 usinas em 8 tipos (limite mínimo de MW por tipo) e resumos por UF |
 | `infrastructure.json` | ~45 kB | `infra_br.py` | 1.377 ligações de rodovia, 441 de ferrovia, 20 portos, 33 aeroportos |
+| `territorios.json` | ~0,5 MB | `ambiente_br.py` | Contornos dissolvidos das terras indígenas (`ti`) e das UCs sem APAs (`uc`) em km do mapa: `layers[].rings` = anéis `[x0, y0, x1, y1, …]` (camada opcional "Terras indígenas e UCs") |
 | `sources.json` | ~9 kB | `econ_br.py` | Bibliografia do Almanaque: fonte, licença, ano, uso, arquivos com URL, data, bytes e sha256 |
 
 ## Lentes
@@ -28,6 +29,21 @@ Valores em reais correntes (R$, não milhares); frações entre 0 e 1; `null` = 
 | `perfil` | Perfil econômico | categoria | composicao-pib-brasil | perfil do município de maior PIB no hex |
 | `climate` | Clima (Köppen) | categoria | Beck et al. 2018 | grupo mais comum nos pontos do hex |
 | `forest`, `farmland`, `developed` | Floresta, agropecuária, área urbana | % da área | MODIS MCD12C1 | parcela dos pontos de treliça |
+
+### Meio ambiente e território (`ambiente_br.py`, grupo `ambiente`)
+
+| id | Nome | Formato | Fonte | Agregação no hex |
+|---|---|---|---|---|
+| `prodes_ultimo_ano` | Desmatamento PRODES (último ano de cada bioma) | km² por 1.000 km², log | INPE PRODES (WFS TerraBrasilis) | km² dos municípios × parcela ÷ área |
+| `prodes_acum` | Desmatamento acumulado | % da área | INPE PRODES (máscara inicial + incrementos) | idem |
+| `deter_<ano>` | Alertas de desmatamento DETER | km² por 1.000 km², log | INPE DETER | idem (corte raso, com vegetação, mineração) |
+| `focos_<ano>` | Focos de queimadas | focos por 1.000 km², log | INPE BDQueimadas, satélite de referência AQUA_M-T | pontos em grade de 0,1° levados ao hex ÷ terra do hex |
+| `terras_indigenas` | Terras indígenas | % do hex | FUNAI | interseção do contorno dissolvido com o hexágono ÷ terra do hex |
+| `unidades_conservacao` | Unidades de conservação (sem APAs) | % do hex | MMA CNUC | idem |
+| `uc_protecao_integral` | UCs de proteção integral | % da área | MMA CNUC | km² por município (Actions) × parcela ÷ área |
+
+Os dados vêm de `tools/coleta_ambiente.py`, rodado no GitHub Actions (as sobreposições com a malha municipal são feitas
+lá, com geopandas); os CSVs agregados e os contornos simplificados ficam em `raw_ambiente/` (fora do git).
 
 ## Fontes em `raw/`
 

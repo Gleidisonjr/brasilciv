@@ -104,9 +104,29 @@ def load_geo(name):
     return json.load(open(RAW / name, encoding="utf-8"))["features"]
 
 
+MALHA_2025 = ROOT / "raw_ambiente" / "malha_municipios_2025.geojson"
+LAGOAS = {"4300001", "4300002"}  # Lagoa dos Patos e Lagoa Mirim: "municípios" de água na malha do IBGE
+
+
+def load_muns():
+    """Malha municipal: a do IBGE 2025 (raw_ambiente/, coletada pelo Actions) se existir; senão a de 2010 (raw/)."""
+    if MALHA_2025.exists():
+        feats = json.load(open(MALHA_2025, encoding="utf-8"))["features"]
+        out = []
+        for f in feats:
+            p = f["properties"]
+            if p["CD_MUN"] in LAGOAS:
+                continue
+            out.append({"type": "Feature", "geometry": f["geometry"],
+                        "properties": {"id": p["CD_MUN"], "name": p["NM_MUN"], "description": p["NM_MUN"]}})
+        print(f"malha IBGE 2025: {len(out)} municípios")
+        return out
+    return load_geo("municipios.geojson")
+
+
 def main():
     alb = Albers()
-    muns = load_geo("municipios.geojson")
+    muns = load_muns()
     muns.sort(key=lambda f: f["properties"]["id"])
     geoms_ll = [shp_shape(f["geometry"]).buffer(0) for f in muns]
     # extensão: Brasil inteiro (exceto Trindade e Martim Vaz)
@@ -120,8 +140,8 @@ def main():
     # contorno real (não só bboxes): projetar exteriores
     xs, ys = [], []
     for g in geoms_ll:
-        if g.bounds[0] < -34.0:
-            for poly in getattr(g, "geoms", [g]):
+        for poly in getattr(g, "geoms", [g]):  # por parte: Trindade (parte de Vitória na malha 2025) fica de fora
+            if poly.bounds[0] < -34.0:
                 c = np.asarray(poly.exterior.coords)
                 X, Y = alb.fwd(c[:, 0], c[:, 1])
                 xs += [X.min(), X.max()]; ys += [Y.min(), Y.max()]

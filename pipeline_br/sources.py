@@ -192,7 +192,7 @@ SOURCES: list[Source] = [
            "Malha municipal (GeoJSON)", "IBGE, via tbrugz/geodata-br", "Dados públicos do IBGE", "geojson", 2010,
            "8dff9ec76216198929c5a8a30d1576df0cd66d572d914c2376528c3849ec8d72",
            official_url=f"{MALHAS}/paises/BR?intrarregiao=municipio&periodo=<ano corrente>",
-           official_fetch=ibge_malha_municipios, notes="Espelho = malha 2010 (5.564); a oficial mais recente tem 5.570."),
+           official_fetch=ibge_malha_municipios, notes="Espelho = malha 2010 (5.564). O world_br usa a malha IBGE 2025 (5.571) de raw_ambiente/malha_municipios_2025.geojson quando ela existe (coleta no Actions, tools/coleta.py alvo malha)."),
     Source("ibge_sedes", "mun.csv", f"{GH}/kelvins/Municipios-Brasileiros/main/csv/municipios.csv",
            "Coordenadas das sedes municipais", "kelvins/Municipios-Brasileiros (dados IBGE)", "MIT", "csv", 2021,
            "22bd03d004361329f69ddfa3f6c99cd53012aa53972a172e10b141288ad0b1fe", static=True,

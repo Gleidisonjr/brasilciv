@@ -208,7 +208,8 @@ for key, lid, name, emoji, icon, ramp in (("agro", "agro_share", "Peso do agro",
                                           ("adm", "government_share", "Peso do setor público", "🏛️", "i-public_admin", "homeownership")):
     add_lens(lid, "economy", name, icon, emoji, "do valor adicionado", "pct", "linear", ramp, "neutral", "ibge_pib",
              f"Participação de {name.split(' do ')[-1].split(' da ')[-1]} no valor adicionado bruto dos municípios do hex (PIB dos Municípios 2021, o último ano com divisão por setor nas fontes acessíveis).",
-             [r3(cellv[key][i] / vab[i], 4) if vab[i] > 0 else None for i in range(grid.size)])
+             # VAB industrial negativo (ex.: Cachoeira Dourada-GO, hidrelétrica) pode empurrar a razão para fora de 0..1
+             [r3(min(1.0, max(0.0, cellv[key][i] / vab[i])), 4) if vab[i] > 0 else None for i in range(grid.size)])
 PERF = [("Agropecuário", "agro", "#7fbf3f"), ("Industrial", "industrial", "#d9823b"),  # [newdata] perfis 2023 (ver newdata_br.py)
         ("Serviços", "services", "#4fa3e0"), ("Setor público", "public", "#b07ce0")]
 pidx = {p[0]: k for k, p in enumerate(PERF)}
@@ -633,5 +634,16 @@ sources = [
      "used_for": ["Recursos de energia"],
      "files": [fileinfo("aneel_siga.txt", "https://dadosabertos.aneel.gov.br/dataset/6d90b77c-c5f5-4d81-bdec-7bc619494bb9/resource/2f65a1b0-19b8-4360-8238-b34ab4693d55/download/siga-empreendimentos-geracao-diario.csv")]},
 ]
+M25 = ROOT / "raw_ambiente" / "malha_municipios_2025.geojson"
+if len(mun_ids) > 5564 and M25.exists():  # world_br usou a malha IBGE 2025 (raw_ambiente/)
+    for s_ in sources:
+        if s_["id"] == "ibge_malha":
+            s_.update({"title": "Malha municipal 2025 (IBGE)", "publisher": "IBGE, Malhas Territoriais",
+                       "homepage": "https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/15774-malhas.html",
+                       "vintage": f"malha de 2025 ({len(mun_ids):,} municípios)".replace(",", "."),
+                       "description": "Limites municipais oficiais de 2025 (BR_Municipios_2025, simplificados a ~400 m no GitHub Actions): terra, "
+                                      "estados, município de cada hex. Lagoa dos Patos e Lagoa Mirim (4300001/4300002) ficam como água.",
+                       "files": [{"file": M25.name, "url": "https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2025/Brasil/BR_Municipios_2025.zip",
+                                  "retrieved": "2026-12-21", "bytes": M25.stat().st_size, "sha256": hashlib.sha256(M25.read_bytes()).hexdigest()}]})
 json.dump(sources, open(WEB / "sources.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print("ok:", [p.name for p in WEB.glob("*.json")])
