@@ -106,7 +106,7 @@ def add_col(key, label, fmt, unit, source, desc, values, higher="neutral"):
 def add_lens(id_, name, emoji, icon, unit, fmt, ramp, higher, source, desc, vals, scale="linear", note=None, domain=None):
     d = domain or pct_rank([x for x in vals if x is not None and (scale != "log" or x > 0)])
     if scale == "log":
-        d = [max(d[0], 1e-3), d[1]]
+        d = [max(d[0], 0.01), d[1]]  # piso legível na legenda (abaixo disso, tudo vira a cor mais escura)
     L = {"id": id_, "group": "ambiente", "name": name, "icon": icon, "emoji": emoji, "unit": unit, "format": fmt, "scale": scale,
          "higher_is": higher, "source": source, "ramp": US[ramp], "domain": [round(d[0], 4), round(d[1], 4)],
          "description": desc, "values": vals}
