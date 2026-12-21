@@ -1,7 +1,7 @@
 import { css } from "../color.js";
 import { esc, popShort } from "../format.js";
 import { isCapital } from "../world.js";
-import { yieldGrid, amenities, industries, gdpRow, popLine, growthSpan, showPanel } from "./infoPanel.js";
+import { yieldGrid, amenities, industries, jobsByIndustry, gdpRow, popLine, growthSpan, showPanel } from "./infoPanel.js";
 
 /**
  * Opens the panel for state `idx` (index into world.json states / states.json).
@@ -41,7 +41,8 @@ export function openStatePanel(idx, ctx) {
     sections: [
       st.yields && { title: "Rendimentos · posição entre os estados", html: `<div class="yield-grid">${yieldGrid(nation, st.yields, st.ranks, count)}</div>` },
       hasEcon && { title: "Desenvolvimento", html: gdpRow(st) + amenities(st, n) },
-      st.gdp_by_industry && { title: "Economia · valor adicionado por setor", html: industries(st, nation) },
+      st.jobs && { title: "Empregos formais · onde as pessoas trabalham", html: jobsByIndustry(st, nation, 8) },
+      st.gdp_by_industry && { title: `Economia · valor adicionado por setor${st.gdp_by_industry_year ? ` (${st.gdp_by_industry_year})` : ""}`, html: industries(st, nation) },
       { title: "Maiores cidades", html: cityRows },
       !hasEcon && { title: "Dados", html: `<p class="muted">Sem estatísticas do estado neste build (falta states.json).</p>` },
     ],

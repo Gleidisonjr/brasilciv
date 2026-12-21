@@ -14,7 +14,8 @@ const TOGGLES = [
   { id: "roads", label: "Rodovias", icon: "t-road", def: true, title: "Rodovias principais e secundárias (Natural Earth, como arte de mapa)", layers: ["roads"] },
   { id: "rail", label: "Ferrovias", icon: "t-rail", def: true, title: "Linhas férreas principais e secundárias (Natural Earth, como arte de mapa)", layers: ["rail"] },
   { id: "hubs", label: "Portos e aeroportos", icon: "d-harbor", def: true, title: "Portos e aeroportos civis da Natural Earth", layers: ["hubs"] },
-  // Militar, maravilhas e rotas de comércio do usaciv ainda não têm dados do Brasil.
+  { id: "wonders", label: "Maravilhas", icon: "w-landmark", def: true, title: "Parques nacionais mais visitados, melhores universidades e patrimônios mundiais da UNESCO", layers: ["wonders", "protected", "plates"] },
+  // Militar e rotas de comércio do usaciv ainda não têm dados do Brasil.
 ];
 
 export function install(app) {

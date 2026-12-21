@@ -35,7 +35,10 @@ owner, water = W["owner"], W["water"]
 states = W["states"]
 uf_abbr = [UF[c][0] for c in states]
 HEX_AREA = 3 * math.sqrt(3) / 2 * grid.radius ** 2
-YEAR = 2021
+YEAR = 2023  # [newdata] ano do PIB total (IBGE, PIB dos Municípios 2023)
+VAB_YEAR = 2021  # [newdata] último ano com valor adicionado por setor nos espelhos acessíveis
+POP_YEAR = 2026  # [newdata] estimativa de população do IBGE (TCU 2026)
+RN = ROOT / "raw_new"
 
 
 def num(v):
@@ -49,7 +52,13 @@ def num(v):
 mun_ids = W["mun_ids"]
 mun_idx = {g: k for k, g in enumerate(mun_ids)}
 pib = {r["cod"]: r for r in csv.DictReader(open(RAW / "pib_municipios_2021.csv", encoding="utf-8"))}
-perfil = {r["cod"]: r["perfil"] for r in csv.DictReader(open(RAW / "perfis_2021.csv", encoding="utf-8")) if r["cod"]}
+perfil = {r["cod"]: r["perfil"] for r in csv.DictReader(open(RN / "perfis_vab2021.csv", encoding="utf-8")) if r["cod"]}  # [newdata]
+# [newdata] PIB 2023 (total), estimativa de população 2026, Censo 2022 e CEMPRE 2024, RAIS 2024 por setor
+pib23 = {r["cod"]: r for r in csv.DictReader(open(RN / "pib_municipios_2023.csv", encoding="utf-8"))}
+indic = {r["cod"]: r for r in csv.DictReader(open(RN / "indicadores_municipios.csv", encoding="utf-8"))}
+rais_rows = list(csv.DictReader(open(RN / "rais_2024_setores.csv", encoding="utf-8")))
+JOB_KEYS = [k for k in rais_rows[0] if k != "cod"]
+rais = {r["cod"]: {k: int(r[k]) for k in JOB_KEYS} for r in rais_rows}
 idh = {}
 for r in csv.DictReader(open(RAW / "ipea_idh.csv", encoding="utf-8-sig")):
     v = num(r.get("idh"))
@@ -67,7 +76,12 @@ for cod, r in pib.items():
     x, y = proj(lon, lat)
     M[cod] = {
         "cod": cod, "name": nome, "uf": UF[cod[:2]][0], "x": float(x), "y": float(y), "state_capital": cap,
-        "pop": num(r["populacao"]) or 0.0, "pib": num(r["pib"]) * 1000, "agro": num(r["vab_agro"]) * 1000,
+        # [newdata] população = estimativa 2026; PIB = 2023; setores (VAB) seguem em 2021
+        "pop": num(pib23.get(cod, {}).get("populacao")) or num(r["populacao"]) or 0.0,
+        "pib": (num(pib23[cod]["pib"]) if cod in pib23 else num(r["pib"])) * 1000,
+        "pib_pc_ibge": num(pib23.get(cod, {}).get("pib_per_capita_ibge")),
+        "jobs": rais.get(cod, {}), "ind_": indic.get(cod, {}),
+        "agro": num(r["vab_agro"]) * 1000,
         "ind": num(r["vab_industria"]) * 1000, "serv": num(r["vab_servicos"]) * 1000,
         "adm": num(r["vab_adm_publica"]) * 1000, "imp": num(r["impostos"]) * 1000,
         "idh": idh.get(cod), "perfil": perfil.get(cod),
@@ -113,6 +127,13 @@ cell_area = [0.0] * grid.size
 cell_idh = [0.0] * grid.size
 cell_idh_w = [0.0] * grid.size
 cell_perfil = [Counter() for _ in range(grid.size)]
+# [newdata] somas por hex dos indicadores do Censo 2022, CEMPRE 2024 e RAIS 2024
+XK = ["ocupados_14_mais", "desocupados_14_mais", "forca_de_trabalho_14_mais", "ocupados_com_rendimento", "superior_completo",
+      "pessoas_18_mais", "internet_domicilio", "moradores_10_mais", "esgoto_rede", "agua_rede_geral", "domicilios_total",
+      "alfabetizados_15_mais", "pessoas_15_mais", "pessoal_ocupado_empresas", "assalariados_empresas", "populacao_censo_2022"]
+cellx = {k: [0.0] * grid.size for k in XK + ["massa_rend", "massa_sal", "rais"]}
+def xval(m, k):
+    return num(m["ind_"].get(k)) or 0.0
 for cod, m in M.items():
     for cell, f in share[cod]:
         if cell < 0:
@@ -125,6 +146,11 @@ for cod, m in M.items():
             cell_idh_w[cell] += m["pop"] * f
         if m["perfil"]:
             cell_perfil[cell][m["perfil"]] += m["pib"] * f
+        for k in XK:  # [newdata]
+            cellx[k][cell] += xval(m, k) * f
+        cellx["massa_rend"][cell] += xval(m, "rendimento_medio_trabalho") * xval(m, "ocupados_com_rendimento") * f
+        cellx["massa_sal"][cell] += xval(m, "salario_medio_empresas") * xval(m, "assalariados_empresas") * f
+        cellx["rais"][cell] += sum(m["jobs"].values()) * f
 
 
 def pct_rank(vals, lo=0.02, hi=0.98):
@@ -164,11 +190,11 @@ def add_lens(id_, group, name, icon, emoji, unit, fmt, scale, ramp_of, higher, s
 
 dens = [cellv["pop"][i] / cell_area[i] if cell_area[i] > 0 else None for i in range(grid.size)]
 add_lens("density", "people", "População", "l-people", "👥", "hab. / km²", "int", "log", "density", "neutral", "ibge_pib",
-         "Habitantes por km². A população de cada município (estimativa IBGE de 2021) é espalhada pelos hexes na proporção da área do município que cada hex cobre. As cores vão do 2º ao 98º percentil dos hexes.",
+         "Habitantes por km². A população de cada município (estimativa IBGE de 2026) é espalhada pelos hexes na proporção da área do município que cada hex cobre. As cores vão do 2º ao 98º percentil dos hexes.",
          [None if d is None else round(d, 1) for d in dens])
 pibpc = [cellv["pib"][i] / cellv["pop"][i] if cellv["pop"][i] > 50 else None for i in range(grid.size)]
 add_lens("income", "prosperity", "PIB per capita", "l-income", "💵", "R$ por habitante", "usd", "log", "income", "good", "ibge_pib",
-         "PIB municipal de 2021 dividido pela população estimada, somando os municípios do hex na proporção da área. Cidades com refinarias, mineração ou grandes usinas aparecem muito acima da renda real dos moradores.",
+         "PIB municipal de 2023 dividido pela população estimada de 2026, somando os municípios do hex na proporção da área. Cidades com refinarias, mineração ou grandes usinas aparecem muito acima da renda real dos moradores.",
          [None if v is None else round(v) for v in pibpc],
          note="PIB por habitante não é renda: mede onde a produção acontece, não o bolso de quem mora ali.")
 idhv = [cell_idh[i] / cell_idh_w[i] if cell_idh_w[i] > 0 else None for i in range(grid.size)]
@@ -181,15 +207,38 @@ for key, lid, name, emoji, icon, ramp in (("agro", "agro_share", "Peso do agro",
                                           ("serv", "services_share", "Peso dos serviços", "🏪", "i-retail", "broadband"),
                                           ("adm", "government_share", "Peso do setor público", "🏛️", "i-public_admin", "homeownership")):
     add_lens(lid, "economy", name, icon, emoji, "do valor adicionado", "pct", "linear", ramp, "neutral", "ibge_pib",
-             f"Participação de {name.split(' do ')[-1].split(' da ')[-1]} no valor adicionado bruto dos municípios do hex (PIB dos Municípios 2021).",
+             f"Participação de {name.split(' do ')[-1].split(' da ')[-1]} no valor adicionado bruto dos municípios do hex (PIB dos Municípios 2021, o último ano com divisão por setor nas fontes acessíveis).",
              [r3(cellv[key][i] / vab[i], 4) if vab[i] > 0 else None for i in range(grid.size)])
-PERF = [("Agropecuário", "agro", "#7fbf3f"), ("Industrial diversificado", "industrial", "#d9823b"),
-        ("Urbano de serviços", "services", "#4fa3e0"), ("Dependente do setor público", "public", "#b07ce0")]
+PERF = [("Agropecuário", "agro", "#7fbf3f"), ("Industrial", "industrial", "#d9823b"),  # [newdata] perfis 2023 (ver newdata_br.py)
+        ("Serviços", "services", "#4fa3e0"), ("Setor público", "public", "#b07ce0")]
 pidx = {p[0]: k for k, p in enumerate(PERF)}
 add_lens("perfil", "economy", "Perfil econômico", "g-prosperity", "🧭", "categoria", "category", "linear", None, "neutral", "ibge_pib",
-         "Perfil do município de maior PIB no hex, pela composição do valor adicionado em 2021 (classificação do projeto composicao-pib-brasil).",
+         "Perfil do município de maior PIB no hex: o setor em que ele é mais especializado (participação no valor adicionado ÷ participação no Brasil), com o valor adicionado de 2021.",
          [pidx[c.most_common(1)[0][0]] if c else None for c in cell_perfil],
          categories=[{"id": i, "name": n, "color": c} for n, i, c in PERF])
+# [newdata] lentes do Censo 2022, CEMPRE 2024 e RAIS 2024 -------------------------------------------------
+def ratio_lens(a, b, mult=1.0, minb=1.0):
+    return [r3(mult * cellx[a][i] / cellx[b][i], 4) if cellx[b][i] >= minb else None for i in range(grid.size)]
+add_lens("unemployment", "prosperity", "Desocupação", "unemployment", "😐", "da força de trabalho", "pct", "linear", "poverty", "bad", "ibge_censo2022",
+         "Pessoas de 14 anos ou mais desocupadas ÷ força de trabalho, no Censo 2022 (somadas pelos municípios do hex).",
+         ratio_lens("desocupados_14_mais", "forca_de_trabalho_14_mais", minb=50))
+add_lens("work_income", "prosperity", "Rendimento do trabalho", "l-income", "💼", "R$ por mês", "usd", "log", "home", "good", "ibge_censo2022",
+         "Rendimento nominal médio mensal de todos os trabalhos das pessoas ocupadas com rendimento, Censo 2022 (média ponderada pelos ocupados).",
+         [round(cellx["massa_rend"][i] / cellx["ocupados_com_rendimento"][i]) if cellx["ocupados_com_rendimento"][i] >= 20 else None for i in range(grid.size)],
+         note="Média de 2022, em reais da época; não é mediana.")
+add_lens("bachelors", "knowledge", "Ensino superior", "l-bachelors", "🎓", "dos adultos 18+", "pct", "linear", "bachelors", "good", "ibge_censo2022",
+         "Pessoas de 18 anos ou mais com ensino superior completo ÷ pessoas de 18 anos ou mais, Censo 2022.",
+         ratio_lens("superior_completo", "pessoas_18_mais", minb=50))
+add_lens("broadband", "knowledge", "Internet em casa", "l-broadband", "📶", "dos moradores 10+", "pct", "linear", "broadband", "good", "ibge_censo2022",
+         "Moradores de 10 anos ou mais em domicílios com acesso à internet ÷ moradores de 10 anos ou mais, Censo 2022.",
+         ratio_lens("internet_domicilio", "moradores_10_mais", minb=50))
+add_lens("sewer", "life", "Esgoto por rede", "l-home", "🚰", "dos domicílios", "pct", "linear", "uninsured", "good", "ibge_censo2022",
+         "Domicílios ocupados ligados à rede geral de esgoto ÷ domicílios ocupados, Censo 2022.",
+         ratio_lens("esgoto_rede", "domicilios_total", minb=20))
+add_lens("formal_jobs", "prosperity", "Emprego formal", "y-production", "🧾", "vínculos por 100 habitantes", "float", "linear", "age", "good", "rais",
+         "Vínculos formais ativos em 31/12/2024 (RAIS) por 100 habitantes (estimativa 2026). Conta onde fica o empregador, não onde a pessoa mora.",
+         [round(100 * cellx["rais"][i] / cellv["pop"][i], 1) if cellv["pop"][i] >= 200 else None for i in range(grid.size)],
+         note="Só emprego com carteira e servidores; a informalidade fica de fora.")
 KG = [("Tropical (A)", "tropical", "#2f9e5b"), ("Árido e semiárido (B)", "arid", "#d9a441"), ("Temperado (C)", "temperate", "#7aa6d6")]
 add_lens("climate", "land", "Clima (Köppen)", "g-land", "🌦️", "grupo climático", "category", "linear", None, "neutral", "koppen",
          "Grupo climático de Köppen-Geiger mais comum entre os pontos do hex (Beck et al. 2018, 1 km).",
@@ -201,8 +250,9 @@ for lid, name, keys, emoji in (("forest", "Floresta", ("forest",), "🌲"), ("fa
     add_lens(lid, "land", name, f"l-{lid}", emoji, "da área do hex", "pct", "linear", lid, "neutral", "modis_igbp",
              f"Parcela dos pontos do hex classificados como {name.lower()} no MODIS MCD12C1 (IGBP, 2019).",
              [r3(sum(pctw[k][i] for k in keys) / 100, 2) for i in range(grid.size)])
-json.dump({"vintage": "IBGE PIB dos Municípios 2021", "groups": [
-    {"id": "people", "name": "Pessoas"}, {"id": "prosperity", "name": "Prosperidade"},
+json.dump({"vintage": "IBGE PIB dos Municípios 2023 · Censo 2022 · RAIS 2024", "groups": [  # [newdata]
+    {"id": "people", "name": "Pessoas"}, {"id": "prosperity", "name": "Prosperidade"}, {"id": "knowledge", "name": "Conhecimento"},
+    {"id": "life", "name": "Vida diária"},
     {"id": "economy", "name": "Economia"}, {"id": "land", "name": "Terra"}], "lenses": lenses},
     open(WEB / "lenses.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print(len(lenses), "lentes")
@@ -246,14 +296,24 @@ def economy(members):
     pop = sum(M[c]["pop"] for c in members)
     s = {k: sum(M[c][k] for c in members) for k in ("pib", "agro", "ind", "serv", "adm", "imp")}
     idw = [(M[c]["idh"], M[c]["pop"]) for c in members if M[c]["idh"]]
+    # [newdata] empregos formais (RAIS 2024) por setor; ocupados e desocupação (Censo 2022); rendimento (Censo 2022)
+    jobs = {k: sum(M[c]["jobs"].get(k, 0) for c in members) for k in JOB_KEYS}
+    X = lambda k: sum(num(M[c]["ind_"].get(k)) or 0.0 for c in members)
+    forca, deso, ocr = X("forca_de_trabalho_14_mais"), X("desocupados_14_mais"), X("ocupados_com_rendimento")
+    massa = sum((num(M[c]["ind_"].get("rendimento_medio_trabalho")) or 0) * (num(M[c]["ind_"].get("ocupados_com_rendimento")) or 0) for c in members)
+    sup, p18 = X("superior_completo"), X("pessoas_18_mais")
     return {
-        "population": pop, "employed": None,
-        "yields": {"food": round(s["agro"]), "production": round(s["ind"]), "gold": round(s["pib"]),
-                   "science": round(s["serv"]), "culture": round(s["adm"])},
-        "jobs": {}, "median_income": None, "median_rent": None, "home_value": None, "unemployment": None,
+        "population": pop, "employed": round(X("ocupados_14_mais")) or None,
+        "yields": {"food": jobs["agriculture"], "production": jobs["manufacturing"] + jobs["construction"] + jobs["mining"],
+                   "gold": round(s["pib"]), "science": jobs["professional"] + jobs["information"], "culture": jobs["arts"]},
+        "jobs": jobs, "formal_jobs": sum(jobs.values()), "jobs_year": 2024,
+        "median_income": None, "median_rent": None, "home_value": None,
+        "unemployment": round(deso / forca, 4) if forca else None, "unemployment_year": 2022,
+        "work_income": round(massa / ocr) if ocr else None, "bachelors": round(sup / p18, 4) if p18 else None,
         "rent_burden": None, "gdp": round(s["pib"]), "gdp_year": YEAR,
         "gdp_by_industry": {"agriculture": round(s["agro"]), "industry": round(s["ind"]), "services": round(s["serv"]),
                             "government": round(s["adm"]), "taxes": round(s["imp"])},
+        "gdp_by_industry_year": VAB_YEAR, "population_year": POP_YEAR,
         "gdp_undisclosed": None, "gdp_estimated": None, "growth": None, "growth_years": None,
         "idhm": round(sum(a * b for a, b in idw) / sum(b for _, b in idw), 3) if idw else None,
     }
@@ -403,20 +463,29 @@ for yk in ("food", "production", "gold", "science", "culture"):
         s.setdefault("ranks", {})[yk] = r
 json.dump(st_rows, open(WEB / "states.json", "w"), ensure_ascii=False, separators=(",", ":"))
 nat = economy(list(M))
-YIELDS = [
-    {"key": "food", "icon": "y-food", "emoji": "🌾", "label": "Comida", "color": "#7fbf3f", "unit": "usd", "industries": ["agriculture"],
-     "description": "Valor adicionado bruto da agropecuária (lavouras, pecuária, silvicultura, pesca), em reais de 2021 (IBGE, PIB dos Municípios)."},
-    {"key": "production", "icon": "y-production", "emoji": "⚙️", "label": "Produção", "color": "#d9823b", "unit": "usd", "industries": ["industry"],
-     "description": "Valor adicionado bruto da indústria (transformação, extrativa, construção, energia e saneamento), em reais de 2021 (IBGE)."},
+YIELDS = [  # [newdata] como no usaciv: Ouro = PIB; os outros contam empregos formais por setor (RAIS 2024)
+    {"key": "food", "icon": "y-food", "emoji": "🌾", "label": "Comida", "color": "#7fbf3f", "unit": "workers", "industries": ["agriculture"],
+     "description": "Vínculos formais ativos em 31/12/2024 na agropecuária, produção florestal e pesca (RAIS 2024, seção A da CNAE), contados onde fica o empregador. A maior parte do trabalho no campo é informal e fica de fora."},
+    {"key": "production", "icon": "y-production", "emoji": "⚙️", "label": "Produção", "color": "#d9823b", "unit": "workers", "industries": ["manufacturing", "construction", "mining"],
+     "description": "Vínculos formais na indústria de transformação, construção e indústrias extrativas (RAIS 2024, seções C, F e B)."},
     {"key": "gold", "icon": "y-gold", "emoji": "💰", "label": "Ouro", "color": "#f2c94c", "unit": "usd", "industries": [],
-     "description": "Produto Interno Bruto em reais correntes de 2021, somado pelos municípios (IBGE, PIB dos Municípios). Numa região metropolitana, é a soma dos municípios membros."},
-    {"key": "science", "icon": "i-retail", "emoji": "🏪", "label": "Comércio", "color": "#4fa3e0", "unit": "usd", "industries": ["services"],
-     "description": "Valor adicionado bruto dos serviços privados (comércio, transporte, finanças, informação, imóveis e outros, sem a administração pública), em reais de 2021 (IBGE)."},
-    {"key": "culture", "icon": "i-public_admin", "emoji": "🏛️", "label": "Governo", "color": "#b07ce0", "unit": "usd", "industries": ["government"],
-     "description": "Valor adicionado bruto da administração, defesa, educação e saúde públicas e seguridade social, em reais de 2021 (IBGE)."},
+     "description": "Produto Interno Bruto de 2023 em reais correntes, somado pelos municípios (IBGE, PIB dos Municípios 2023). Numa região metropolitana, é a soma dos municípios membros."},
+    {"key": "science", "icon": "y-science", "emoji": "🔬", "label": "Ciência", "color": "#4fa3e0", "unit": "workers", "industries": ["professional", "information"],
+     "description": "Vínculos formais em atividades profissionais, científicas e técnicas e em informação e comunicação (RAIS 2024, seções M e J)."},
+    {"key": "culture", "icon": "y-culture", "emoji": "🎭", "label": "Cultura", "color": "#b07ce0", "unit": "workers", "industries": ["arts"],
+     "description": "Vínculos formais em artes, cultura, esporte e recreação (RAIS 2024, seção R)."},
 ]
-nation = {"vintage": "IBGE PIB dos Municípios 2021", "year": YEAR, "gdp_vintage": "IBGE PIB dos Municípios 2021",
-          "nation": nat, "yields": YIELDS, "industries": {},
+INDUSTRIES = {"agriculture": "Agropecuária, florestal e pesca", "mining": "Indústrias extrativas", "manufacturing": "Indústria de transformação",
+              "utilities": "Energia, água e saneamento", "construction": "Construção", "retail": "Comércio",
+              "transportation": "Transporte e armazenagem", "accommodation": "Alojamento e alimentação",
+              "information": "Informação e comunicação", "finance": "Finanças e seguros", "real_estate": "Atividades imobiliárias",
+              "professional": "Profissionais, científicas e técnicas", "admin": "Serviços administrativos",
+              "public_admin": "Administração pública", "education": "Educação", "health": "Saúde e serviços sociais",
+              "arts": "Artes, cultura, esporte e recreação", "other": "Outros serviços"}
+nation = {"vintage": "RAIS 2024 · Censo 2022 · IBGE PIB dos Municípios 2023", "year": 2024,
+          "gdp_vintage": "IBGE PIB dos Municípios 2023 (setores: 2021)", "jobs_vintage": "RAIS 2024 (vínculos ativos em 31/12)",
+          "population_vintage": "IBGE, estimativa da população 2026",
+          "nation": nat, "yields": YIELDS, "industries": INDUSTRIES,
           "gdp_industries": {"agriculture": "Agropecuária", "industry": "Indústria", "services": "Serviços (exceto públicos)",
                              "government": "Administração pública, defesa, educação e saúde públicas",
                              "taxes": "Impostos líquidos sobre produtos"},
@@ -425,15 +494,28 @@ json.dump(nation, open(WEB / "nation.json", "w"), ensure_ascii=False, separators
 
 # --- municípios (counties.json) --------------------------------------------------------------------------------
 cols = ["geoid", "name", "state", "population", "land_km2", "density", "gdp", "income", "idhm", "agro_share",
-        "industry_share", "services_share", "government_share", "perfil", "forest", "crop", "pasture", "developed", "cbsa", "cell"]
+        "industry_share", "services_share", "government_share", "perfil", "forest", "crop", "pasture", "developed", "cbsa", "cell",
+        "pop_censo2022", "unemployment", "work_income", "bachelors", "broadband", "sewer", "formal_jobs"]  # [newdata]
 F = {"geoid": ("Código IBGE", "text", ""), "name": ("Município", "text", ""), "state": ("UF", "text", ""),
      "population": ("População", "int", "habitantes"), "land_km2": ("Área", "km2", "km²"), "density": ("Densidade", "float", "hab. / km²"),
      "gdp": ("PIB 2021", "usd", "R$"), "income": ("PIB per capita", "usd", "R$"), "idhm": ("IDHM 2010", "float", "índice"),
      "agro_share": ("Peso do agro", "pct", ""), "industry_share": ("Peso da indústria", "pct", ""),
      "services_share": ("Peso dos serviços", "pct", ""), "government_share": ("Peso do setor público", "pct", ""),
      "perfil": ("Perfil econômico", "text", ""), "forest": ("Floresta", "pct", ""), "crop": ("Lavoura", "pct", ""),
-     "pasture": ("Pasto e mosaico", "pct", ""), "developed": ("Área urbana", "pct", ""), "cbsa": ("Cidade", "text", ""), "cell": ("Hex", "int", "")}
+     "pasture": ("Pasto e mosaico", "pct", ""), "developed": ("Área urbana", "pct", ""), "cbsa": ("Cidade", "text", ""), "cell": ("Hex", "int", ""),
+     "pop_censo2022": ("População (Censo 2022)", "int", "habitantes"), "unemployment": ("Desocupação 2022", "pct", ""),
+     "work_income": ("Rendimento do trabalho 2022", "usd", "R$ por mês"), "bachelors": ("Ensino superior 2022", "pct", ""),
+     "broadband": ("Internet em casa 2022", "pct", ""), "sewer": ("Esgoto por rede 2022", "pct", ""),
+     "formal_jobs": ("Empregos formais 2024", "int", "vínculos")}
 fields = [{"key": k, "label": F[k][0], "format": F[k][1], "unit": F[k][2], "higher_is": "neutral", "source": "ibge_pib", "description": F[k][0]} for k in cols]
+def extra_cols(m):  # [newdata]
+    X = lambda k: num(m["ind_"].get(k))
+    rat = lambda a, b: r3(X(a) / X(b), 4) if X(a) is not None and X(b) else None
+    return [int(X("populacao_censo_2022")) if X("populacao_censo_2022") else None, rat("desocupados_14_mais", "forca_de_trabalho_14_mais"),
+            round(X("rendimento_medio_trabalho")) if X("rendimento_medio_trabalho") else None, rat("superior_completo", "pessoas_18_mais"),
+            rat("internet_domicilio", "moradores_10_mais"), rat("esgoto_rede", "domicilios_total"), sum(m["jobs"].values()) if m["jobs"] else None]
+
+
 rows = []
 for k, g in enumerate(mun_ids):
     m = M.get(g)
@@ -450,10 +532,10 @@ for k, g in enumerate(mun_ids):
                      r3(m["agro"] / v, 4) if v else None, r3(m["ind"] / v, 4) if v else None,
                      r3(m["serv"] / v, 4) if v else None, r3(m["adm"] / v, 4) if v else None, m["perfil"],
                      land_pct("forest"), land_pct("crop"), land_pct("pasture"), land_pct("developed"),
-                     city_of_mun.get(g), m["cell"]])
+                     city_of_mun.get(g), m["cell"]] + extra_cols(m))
     else:
         rows.append([g, W["mun_names"][k], UF[g[:2]][0]] + [None] * (len(cols) - 3))
-json.dump({"vintage": "IBGE PIB dos Municípios 2021", "fields": fields, "columns": cols, "rows": rows},
+json.dump({"vintage": "IBGE PIB dos Municípios 2023 · Censo 2022 · RAIS 2024", "fields": fields, "columns": cols, "rows": rows},
           open(WEB / "counties.json", "w"), ensure_ascii=False, separators=(",", ":"))
 
 # --- fontes (Almanaque) ----------------------------------------------------------------------------------------
@@ -464,15 +546,32 @@ def fileinfo(name, url):
 
 
 GH = "https://raw.githubusercontent.com"
+
+
+def fileinfo_new(name, url):  # [newdata] arquivos em raw_new/
+    p = RN / name
+    return {"file": name, "url": url, "retrieved": "2026-12-21", "bytes": p.stat().st_size,
+            "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
 NE = f"{GH}/nvkelso/natural-earth-vector/master/geojson"
 sources = [
-    {"id": "ibge_pib", "title": "PIB dos Municípios 2021", "publisher": "IBGE (via projeto composicao-pib-brasil)",
+    {"id": "ibge_pib", "title": "PIB dos Municípios 2010–2023", "publisher": "IBGE (via carlosdalazoana/analise-pib-municipios-brasileiros)",
      "homepage": "https://www.ibge.gov.br/estatisticas/economicas/contas-nacionais/9088-produto-interno-bruto-dos-municipios.html",
-     "license": "Dados públicos do IBGE", "vintage": "2021",
-     "description": "PIB, valor adicionado bruto por setor (agropecuária, indústria, serviços, administração pública), impostos e população estimada de cada um dos 5.570 municípios. Base dos rendimentos, das cidades, dos estados e de várias lentes.",
-     "used_for": ["Rendimentos das cidades e estados", "Barra superior", "Lentes de economia e população"],
-     "files": [fileinfo("pib_municipios_2021.csv", f"{GH}/PedroHM45/composicao-pib-brasil/main/data/processed/pib_municipios_2021.csv"),
-               fileinfo("perfis_2021.csv", f"{GH}/PedroHM45/composicao-pib-brasil/main/data/processed/perfis_2021.csv")]},
+     "license": "Dados públicos do IBGE", "vintage": "PIB 2023; valor adicionado por setor 2021",
+     "description": "PIB de 2023 de cada um dos 5.570 municípios (Ouro, PIB per capita, cidades e estados). A divisão do valor adicionado por setor (agropecuária, indústria, serviços, administração pública) é de 2021: o espelho acessível não traz os setores de 2022 e 2023, que o IBGE já publicou. A cópia de 2023 confere com a API de agregados do IBGE (tabela 5938) com diferença máxima de 0,002%.",
+     "used_for": ["Ouro", "Lentes de economia", "Painéis de cidade e estado"],
+     "files": [fileinfo_new("pib_municipios_2010_2023.csv", f"{GH}/carlosdalazoana/analise-pib-municipios-brasileiros/21e1074c20c085c12ceaaad502fa33bef70365c7/fato_economia.csv"),
+               fileinfo("pib_municipios_2021.csv", f"{GH}/PedroHM45/composicao-pib-brasil/main/data/processed/pib_municipios_2021.csv")]},
+    {"id": "ibge_censo2022", "title": "Censo 2022, CEMPRE 2024 e estimativa da população 2026 (API de agregados do IBGE)", "publisher": "IBGE (coletado por peterwkdev-creator/numeros-publicos em 23/11/2026)",
+     "homepage": "https://servicodados.ibge.gov.br/api/docs/agregados?versao=3", "license": "Dados públicos do IBGE", "vintage": "Censo 2022; estimativa 2026; CEMPRE 2024",
+     "description": "População estimada de 2026 (tabela 6579), população do Censo 2022 (4714), ocupação e desocupação (9517, 10264), rendimento do trabalho (10281), ensino superior (10061), internet (10201), esgoto (6805) e empresas (9509, CEMPRE 2024) de cada município, coletados direto da API do IBGE com a URL de origem de cada indicador.",
+     "used_for": ["População", "Lentes de desocupação, rendimento, ensino superior, internet e esgoto"],
+     "files": [fileinfo_new("ibge_snapshot_numerospublicos.json", f"{GH}/peterwkdev-creator/numeros-publicos/2741085904c7f78f70169bb332ba9bf843d99629/painel/dados/snapshot.json")]},
+    {"id": "rais", "title": "RAIS 2024: vínculos formais por município e seção da CNAE", "publisher": "Ministério do Trabalho e Emprego (agregado por rafapolo/rais)",
+     "homepage": "https://rafapolo.github.io/rais/", "license": "Dados públicos do MTE", "vintage": "RAIS 2024 (vínculos ativos em 31/12/2024)",
+     "description": "Vínculos formais ativos em 31 de dezembro de 2024 por município do estabelecimento e seção da CNAE, agregados a partir dos microdados da RAIS (57,8 milhões de vínculos). Base dos rendimentos Comida, Produção, Ciência e Cultura e dos empregos por setor nos painéis. Só emprego formal: a informalidade fica de fora.",
+     "used_for": ["Rendimentos Comida, Produção, Ciência e Cultura", "Empregos por setor", "Lente de emprego formal"],
+     "files": [fileinfo_new("rais_mun_2024.bin.gz", f"{GH}/rafapolo/rais/52d5eb1a0c9bacf7a7d5acf983bb39fb4dedab29/docs/data/mun/2024.bin.gz"),
+               fileinfo_new("rais_municipios.json.gz", f"{GH}/rafapolo/rais/52d5eb1a0c9bacf7a7d5acf983bb39fb4dedab29/docs/data/municipios.json.gz")]},
     {"id": "ibge_rm", "title": "Composição das Regiões Metropolitanas, RIDEs e Aglomerações Urbanas (2021)", "publisher": "IBGE",
      "homepage": "https://www.ibge.gov.br/geociencias/organizacao-do-territorio/divisao-regional/18354-regioes-metropolitanas-aglomeracoes-urbanas-e-regioes-integradas-de-desenvolvimento.html",
      "license": "Dados públicos do IBGE", "vintage": "2021",

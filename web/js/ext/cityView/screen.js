@@ -16,6 +16,7 @@ import { badgeHtml, cityDistricts, districtsHtml } from "./districts.js";
 const TABS = [
   ["citizens", "Municípios", "pop"],
   ["economy", "Economia", "y-gold"],
+  ["workforce", "Empregos", "y-production"],
   ["resources", "Recursos", "resources"],
   ["compare", "Comparar", "layers"],
 ];
@@ -115,7 +116,10 @@ function citizens(m) {
     <h3 id="cv-h-citizens">${icon("pop", "👥", { size: 15 })}Municípios</h3>
     <div class="cv-stats">
       ${row("l-income", "💵", "PIB por habitante", perCap, nPerCap, money, "high")}
-      ${row("l-bachelors", "🎓", "IDHM (2010)", c.idhm, n.idhm, f3, "high", 1)}
+      ${row("l-income", "💼", "Rendimento do trabalho (2022)", c.work_income, n.work_income, money, "high")}
+      ${row("unemployment", "😐", "Desocupação (2022)", c.unemployment, n.unemployment, (x) => pct(x), "low")}
+      ${row("l-bachelors", "🎓", "Ensino superior (2022)", c.bachelors, n.bachelors, (x) => pct(x), "high")}
+      ${row("l-bachelors", "📈", "IDHM (2010)", c.idhm, n.idhm, f3, "high", 1)}
     </div>
     <div class="cv-legend-tiles">${tileLegend(m)}<p>${tilesNote}</p></div>
     <h4 class="cv-h4">Municípios membros <span class="muted">(${c.municipalities || (c.counties || []).length})</span></h4>
@@ -200,7 +204,7 @@ function economy(m) {
     </div>
     <h4 class="cv-h4">Rendimentos <span class="muted">posição entre as cidades</span></h4>
     <div class="cv-yields">${yields}</div>
-    <h4 class="cv-h4">PIB por setor <span class="muted">marca = participação no Brasil</span></h4>
+    <h4 class="cv-h4">Valor adicionado por setor${c.gdp_by_industry_year ? ` (${c.gdp_by_industry_year})` : ""} <span class="muted">marca = participação no Brasil</span></h4>
     ${gi.length ? `<div class="cv-inds">${gi.slice(0, 8).map(gdpRow).join("")}</div>
       ${gi.length > 8 ? `<details class="cv-more"><summary>Todos os ${gi.length} setores</summary><div class="cv-inds">${gi.slice(8).map(gdpRow).join("")}</div></details>` : ""}`
       : `<p class="muted cv-note">Sem divisão por setor.</p>`}
@@ -212,19 +216,21 @@ function economy(m) {
 function workforce(m) {
   const cards = m.inds.map((d) => {
     const spec = d.lq != null && d.lq >= 1.25;
-    return `<div class="cv-bld${spec ? " spec" : ""}" title="${esc(d.label)}: ${int(d.jobs)} residents work here (${pct(d.share)}; U.S. ${pct(d.natShare)})">
+    return `<div class="cv-bld${spec ? " spec" : ""}" title="${esc(d.label)}: ${int(d.jobs)} vínculos formais (${pct(d.share)}; Brasil ${pct(d.natShare)})">
       ${medallion(d.icon, "•", d.color, 17)}
       <div class="cv-bld-t"><span class="cv-bld-n">${esc(d.short)}</span>
         <span class="cv-bld-v">${compact(d.jobs)} <small>${pct(d.share, 1)}</small></span></div>
       ${lqBadge(d.lq)}
     </div>`;
   }).join("");
+  const c = m.city;
   return `
   <section class="cv-sec" id="cv-workforce" data-sec="workforce" aria-labelledby="cv-h-workforce">
-    <h3 id="cv-h-workforce">${icon("y-production", "⚙️", { size: 15 })}Workforce</h3>
-    <p class="cv-lead">Where the metro's ${int(m.city.employed)} employed residents work, by industry. <span class="cv-lq hi">×N</span> compares an industry's share of jobs with its U.S. share.</p>
-    <div class="cv-blds">${cards || `<p class="muted cv-note">No industry data.</p>`}</div>
-    <p class="cv-note">${esc(m.nation.vintage)}, table C24030 (where residents work, by where they live). The map's districts come from jobs counted where the employers are (BLS QCEW): see Districts.</p>
+    <h3 id="cv-h-workforce">${icon("y-production", "⚙️", { size: 15 })}Empregos</h3>
+    <p class="cv-lead">${c.formal_jobs != null ? `${int(c.formal_jobs)} vínculos formais ativos em 31/12/${c.jobs_year || ""}` : "Empregos formais"}, por setor.
+      <span class="cv-lq hi">×N</span> compara a parcela de empregos do setor com a do Brasil.</p>
+    <div class="cv-blds">${cards || `<p class="muted cv-note">Sem dados de emprego.</p>`}</div>
+    <p class="cv-note">RAIS ${esc(String(c.jobs_year || ""))} (Ministério do Trabalho e Emprego): só emprego formal, contado onde fica o empregador. A informalidade, grande no campo e nos serviços, fica de fora.</p>
   </section>`;
 }
 
@@ -305,8 +311,8 @@ function compare(m) {
 
 function footer(m) {
   const nat = m.nation;
-  return `<div class="cv-foot">Fontes: ${esc(nat.vintage)}; IDHM do Atlas do Desenvolvimento Humano (Censo 2010); usinas do
-    WRI Global Power Plant Database. Posições entre as ${m.cityList.length} cidades do mapa.
+  return `<div class="cv-foot">Fontes: ${esc(nat.vintage)}; ${esc(nat.population_vintage || "")}; IDHM do Atlas do Desenvolvimento Humano (Censo 2010); usinas do
+    WRI Global Power Plant Database; plataformas, refinarias e usinas de etanol da ANP; lavouras da PAM 2025. Posições entre as ${m.cityList.length} cidades do mapa.
     <a href="#" data-pedia>Almanaque ›</a></div>`;
 }
 
@@ -346,7 +352,7 @@ export function goToSection(el, id) {
 export function render(el, m, h) {
   el.classList.add("cv-dock");
   el.style.setProperty("--sc", css(m.stateRGB));
-  el.innerHTML = header(m) + citizens(m) + economy(m) + resources(m) + compare(m) + footer(m);
+  el.innerHTML = header(m) + citizens(m) + economy(m) + workforce(m) + resources(m) + compare(m) + footer(m);
   el.scrollTop = 0;
 
   el.querySelector("[data-close]").onclick = () => h.onClose();

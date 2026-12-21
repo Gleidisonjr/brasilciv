@@ -41,17 +41,18 @@ export function initPedia(data) {
       para copiar o link ou baixar uma imagem.</p>`,
     Rendimentos: () => `
       ${h2("y-production", "⚙️", "Rendimentos")}
-      <p>Os rendimentos do Civilization ligados a medidas reais. Todos vêm do <b>PIB dos Municípios do IBGE</b>, em reais
-      correntes de ${esc(String(data.nation.year || ""))}: o <b>Ouro é o PIB</b>, e os outros são o valor adicionado de cada
-      setor, contado onde a produção acontece.</p>
+      <p>Os rendimentos do Civilization ligados a medidas reais, como no usaciv: o <b>Ouro é o PIB</b> (IBGE, PIB dos
+      Municípios 2023), e Comida, Produção, Ciência e Cultura contam <b>empregos formais</b> por setor (RAIS 2024, vínculos
+      ativos em 31 de dezembro), contados onde fica o empregador.</p>
       <table>${data.nation.yields.map((y) => `<tr><td class="ic" style="color:${esc(y.color)}">${glyph(y, 26)}</td><td><b style="color:${esc(y.color)}">${esc(y.label)}${y.key === "gold" ? " (PIB)" : ""}</b><br>${esc(y.description)}</td></tr>`).join("")}</table>
-      <p class="muted">No usaciv, os rendimentos de comida, produção, ciência e cultura contam trabalhadores. Aqui ainda não
-      há dados de emprego por setor e município, então todos medem valor em reais. Ciência virou Comércio (serviços privados)
-      e Cultura virou Governo (administração pública).</p>
+      <p class="muted">A RAIS só vê o emprego com carteira e os servidores. No Brasil, cerca de 4 em cada 10 ocupados são
+      informais, e no campo a parcela é bem maior: a Comida mede a agropecuária empresarial, não toda a gente que vive dela.</p>
       <h4>Desenvolvimento</h4>
-      <p>PIB por habitante = PIB ÷ população estimada. Não é renda: cidades com refinarias, mineração ou grandes usinas
-      aparecem muito acima da renda dos moradores. O IDHM é o do Atlas do Desenvolvimento Humano (Censo 2010), ponderado
-      pela população nas regiões.</p>`,
+      <p>PIB por habitante = PIB de 2023 ÷ população estimada de 2026 (a estimativa mais recente do IBGE; por isso o valor
+      fica um pouco abaixo do que o IBGE publica com a população de 2023). Não é renda: cidades com refinarias, mineração ou
+      grandes usinas aparecem muito acima da renda dos moradores. Desocupação, rendimento do trabalho e ensino superior são do
+      Censo 2022. O IDHM ainda é o do Censo 2010 (Atlas do Desenvolvimento Humano). A divisão do valor adicionado por setor
+      é de 2021, o último ano com setores nas fontes acessíveis daqui.</p>`,
     Estados: () => `
       ${h2("terrain", "🗺️", "Estados")}
       <p>Clique em qualquer hex de terra sem cidade para abrir o seu estado. Os números do estado são a soma de todos os
@@ -109,10 +110,11 @@ export function initPedia(data) {
       const cats = [...new Set(r.types.map((t) => t.category || "other"))];
       return `
       ${h2("resources", "⛏️", "Recursos")}
-      <p>Os recursos marcam as maiores usinas de energia do país nos hexes onde estão. Só aparecem os locais relevantes:
+      <p>Os recursos marcam as maiores usinas de energia, plataformas de petróleo, refinarias, usinas de etanol e as
+      regiões com mais área plantada de soja, milho, cana, café e algodão. Só aparecem os locais relevantes:
       o limite de cada tipo está na descrição. Com o mapa afastado, cada hex mostra o seu recurso mais importante;
       aproxime para ver mais. Aperte <b>R</b> para mostrar ou esconder.</p>
-      <p class="muted">Minas, campos de petróleo e gás e lavouras ainda não estão no mapa: faltam fontes abertas acessíveis daqui (ANM, ANP, IBGE PAM).</p>
+      <p class="muted">Minas (ANM) e a produção dos campos de petróleo e gás em terra ainda não estão no mapa: faltam fontes abertas acessíveis daqui.</p>
       ${cats.map((c) => `<h4>${esc(CATEGORY[c] || c)}</h4><table class="res-table">
         <tr><th></th><th>Tipo</th><th>O que conta</th><th>Locais</th></tr>
         ${r.types.filter((t) => (t.category || "other") === c).map((t) => `<tr>

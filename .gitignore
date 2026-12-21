@@ -19,3 +19,4 @@ raw/manifest.json
 .pytest_cache/
 raw
 pipeline_br/_cache
+raw_new/
