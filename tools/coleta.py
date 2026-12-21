@@ -146,7 +146,7 @@ def banda_larga():
     z = download(url, OUT.parent / "_bl.zip")
     zf = zipfile.ZipFile(z)
     print("arquivos zip:", zf.namelist(), flush=True)
-    names = sorted(n for n in zf.namelist() if n.lower().endswith(".csv") and "acessos_banda_larga_fixa_20" in n.lower())
+    names = sorted(n for n in zf.namelist() if n.lower().endswith(".csv") and "acessos_banda_larga_fixa_20" in n.lower() and "colunas" not in n.lower())
     name = names[-1]
     parts = []
     with zf.open(name) as f:
@@ -186,7 +186,11 @@ def sim():
             ftp.quit()
         except Exception as e:  # noqa: BLE001
             print("SIM ftp falhou", path, e, flush=True); continue
-        df = pyreaddbc.read_dbc(str(dbc), encoding="iso-8859-1")
+        from dbfread import DBF
+        dbf = OUT.parent / "_sim.dbf"
+        pyreaddbc.dbc2dbf(str(dbc), str(dbf))
+        df = pd.DataFrame(iter(DBF(str(dbf), encoding="iso-8859-1", char_decode_errors="ignore")))[["CODMUNRES", "IDADE", "CAUSABAS"]]
+        dbf.unlink()
         df.columns = [c.upper() for c in df.columns]
         idade = df["IDADE"].astype(str).fillna("999")
         inf = idade.str[0].isin(list("0123")) | (idade == "400")
