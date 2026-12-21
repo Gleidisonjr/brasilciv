@@ -475,6 +475,34 @@ def antaq():
                              "mt": round(float(out["toneladas"].sum()) / 1e6, 1)}
         del at, ca, df
     if not any(isinstance(v, dict) for v in info["anos"].values()):
+        # alternativa: texto das apresentações oficiais do Estatístico Aquaviário (ranking de portos e TUPs)
+        for u in ["https://ea.antaq.gov.br/", "https://web.antaq.gov.br/ea/", "https://ea.antaq.gov.br/ea/"]:
+            try:
+                r = S.get(u, timeout=60)
+                log("  sonda", u, r.status_code, r.text[:300].replace("\n", " "))
+            except Exception as e:  # noqa: BLE001
+                log("  sonda", u, e)
+        import pdfplumber
+        pdfs = {"anuario2025": "https://www.gov.br/antaq/pt-br/central-de-conteudos/publicacoes-da-antaq/arquivos-plone-4-0-publicacoes-da-antaq/Anuario2025.pdf/@@display-file/file",
+                "boletim3t2025": "https://www.gov.br/antaq/pt-br/central-de-conteudos/estudos-e-pesquisas-da-antaq-1/BoletimEstatstico3T2025v1.0.pdf",
+                "anuario2024": "https://www.gov.br/antaq/pt-br/central-de-conteudos/publicacoes-da-antaq/arquivos-plone-4-0-publicacoes-da-antaq/Anurio2024.pdf/@@display-file/file"}
+        for k, u in pdfs.items():
+            try:
+                r = get(u, timeout=600)
+                with pdfplumber.open(io.BytesIO(r.content)) as pdf:
+                    pages = [f"=== página {i + 1}\n" + (pg.extract_text() or "") for i, pg in enumerate(pdf.pages)]
+                (OUT / f"antaq_{k}.txt").write_text("\n".join(pages))
+                log(f"  {k}: {len(pages)} páginas")
+                info["anos"][k] = {"arquivo": f"antaq_{k}.txt", "url": u, "paginas": len(pages)}
+            except Exception as e:  # noqa: BLE001
+                log("  pdf falhou", k, e)
+        try:
+            for u in links_of("https://www.gov.br/antaq/pt-br/central-de-conteudos/informacoes-geograficas"):
+                if re.search(r"\.zip|shape|kml|geojson|download|arcgis|mapa", u, re.I):
+                    log("  geo link", u)
+        except Exception as e:  # noqa: BLE001
+            log("  geo falhou", e)
+    if not any(isinstance(v, dict) for v in info["anos"].values()):
         raise RuntimeError("ANTAQ indisponível")
     return info
 
