@@ -423,14 +423,14 @@ def arcgis_layer(base):
     log("  camada ArcGIS:", info.get("name"), [f["name"] for f in info.get("fields", [])])
     parts, off = [], 0
     while True:
-        j = get(f"{base}/query?where=1%3D1&outFields=*&outSR=4326&f=geojson&resultOffset={off}&resultRecordCount=500",
-                timeout=300).json()
+        j = get(f"{base}/query?where=1%3D1&outFields=*&outSR=4326&f=geojson&resultOffset={off}&resultRecordCount=200",
+                timeout=300, tries=5).json()
         feats = j.get("features", [])
         if not feats:
             break
         parts.append(gpd.GeoDataFrame.from_features(feats, crs=4326))
         off += len(feats)
-        if len(feats) < 500 and not j.get("exceededTransferLimit") and not j.get("properties", {}).get("exceededTransferLimit"):
+        if len(feats) < 200 and not j.get("exceededTransferLimit") and not j.get("properties", {}).get("exceededTransferLimit"):
             break
     if not parts:
         raise RuntimeError("camada vazia")
@@ -445,13 +445,24 @@ def ti():
     def fn(u):
         if "/MapServer/" in u:
             return arcgis_layer(u)
+        if u.startswith("terrabrasilis:"):
+            parts = []
+            for lay in u.split(":", 1)[1].split(","):
+                j = get(f"{WFS}&request=GetFeature&typeNames={lay}&outputFormat=application/json&srsName=EPSG:4674", timeout=600).json()
+                g = gpd.GeoDataFrame.from_features(j["features"], crs=4674)
+                log(f"  {lay}: {len(g)} feições, colunas {list(g.columns)[:20]}")
+                parts.append(g)
+            return pd.concat(parts, ignore_index=True)
         download(u, dest, timeout=900)
         if zipfile.is_zipfile(dest):
             return gpd.read_file(f"zip://{dest}")
         return gpd.read_file(dest)
     cands = [f"https://{base}&outputFormat=application%2Fjson", f"https://{base}&outputFormat=SHAPE-ZIP",
              f"http://{base}&outputFormat=application%2Fjson",
-             "https://geo.infrasa.gov.br/server/rest/services/Terras_Ind%C3%ADgenas/MapServer/0"]
+             "https://geo.infrasa.gov.br/server/rest/services/Terras_Ind%C3%ADgenas/MapServer/0",
+             "terrabrasilis:" + ",".join(f"prodes-{b}:indigenous_area_{n}" for b, n in (
+                 ("legal-amz", "legal_amazon"), ("cerrado-nb", "cerrado_biome"), ("caatinga-nb", "caatinga_biome"),
+                 ("mata-atlantica-nb", "mata_atlantica_biome"), ("pampa-nb", "pampa_biome"), ("pantanal-nb", "pantanal_biome")))]
     url, g = first_ok(cands, fn)
     log(f"  TI: {len(g)} feições, colunas {list(g.columns)}")
     if g.crs is None:
@@ -480,7 +491,12 @@ def uc():
             for r in j["result"]["resources"]:
                 log("  recurso MMA:", r.get("name"), r.get("format"), r.get("url"), r.get("last_modified") or r.get("created"))
                 if "sharepoint.com" in r["url"]:
-                    r["url"] = r["url"].split("&xsdata")[0] + "&download=1"
+                    m_ = re.match(r"https://([^/]+)/:u:/g/personal/([^/]+)/([^?]+)", r["url"])
+                    if m_:
+                        r["url"] = f"https://{m_.group(1)}/personal/{m_.group(2)}/_layouts/15/download.aspx?share={m_.group(3)}"
+                    cands.append((r.get("last_modified") or r.get("created") or "", r["url"]))
+                    NAMES[r["url"]] = r.get("name") or ""
+                    continue
                 if (r.get("format") or "").lower() in ("shp", "zip", "shapefile", "geojson", "gpkg") or r["url"].lower().endswith((".zip", ".shp")):
                     cands.append((r.get("last_modified") or r.get("created") or "", r["url"]))
                     NAMES[r["url"]] = r.get("name") or ""
@@ -505,12 +521,15 @@ def uc():
         download(u, dest)
         lays = zip_layers(dest)
         shp = [l for l in lays if l.lower().endswith(".shp") and "pont" not in l.lower() and "_pt" not in l.lower()] or lays
-        for enc in (None, "latin1"):
-            try:
-                return gpd.read_file(f"zip://{dest}!{shp[0]}", engine="pyogrio", **({"encoding": enc} if enc else {}))
-            except Exception as e:  # noqa: BLE001
-                log(f"  leitura {enc}:", repr(e)[:200])
-        raise RuntimeError("não leu o shapefile")
+        try:
+            return gpd.read_file(f"zip://{dest}!{shp[0]}", engine="pyogrio")
+        except UnicodeDecodeError as e:
+            log("  utf-8 truncado no dbf, relendo em latin1 e recodificando:", repr(e)[:120])
+        g = gpd.read_file(f"zip://{dest}!{shp[0]}", engine="pyogrio", encoding="latin1")
+        for c in g.columns:
+            if g[c].dtype == object and c != "geometry":
+                g[c] = g[c].map(lambda v: v.encode("latin1").decode("utf-8", errors="replace") if isinstance(v, str) else v)
+        return g
     url, g = first_ok(urls, fn)
     log(f"  UC: {len(g)} feições, colunas {list(g.columns)}")
     if g.crs is None:
@@ -523,7 +542,7 @@ def uc():
 
     def grp(row):
         c = str(row[ccol]).upper() if ccol else ""
-        if "PROTEÇÃO AMBIENTAL" in c or "PROTECAO AMBIENTAL" in c or c.strip() == "APA":
+        if ("PROTE" in c and "AMBIENTAL" in c) or c.strip() == "APA":
             return "apa"
         gv = str(row[gcol]).upper() if gcol else ""
         return "pi" if ("INTEGRAL" in gv or gv == "PI") else "us"
