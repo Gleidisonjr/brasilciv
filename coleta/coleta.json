@@ -1,0 +1,9 @@
+{
+ "prodes_amz": {
+  "ok": true,
+  "url": "https://terrabrasilis.dpi.inpe.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-legal-amz:yearly_deforestation",
+  "linhas": 10382,
+  "edicao": "2025",
+  "seg": 326.7
+ }
+}
