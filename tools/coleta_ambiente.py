@@ -5,7 +5,7 @@
 Alvos independentes (try/except), cada um grava CSV compacto já agregado por município (código IBGE de 7 dígitos)
 ou geometria dissolvida e simplificada, e tudo vai para <saida>/coleta.json (status, URL, edição):
   malha      malha municipal IBGE mais recente (base das sobreposições)
-  prodes     PRODES Amazônia Legal e Cerrado (INPE/TerraBrasilis): incremento do último ano e acumulado por município
+  prodes_*   PRODES dos biomas Amazônia e Cerrado (INPE/TerraBrasilis): incremento do último ano e acumulado por município
   deter      alertas DETER (Amazônia e Cerrado) do ano corrente por município
   queimadas  focos de queimadas do ano corrente, satélite de referência (INPE/BDQueimadas): por município e em grade 0,1°
   ti         terras indígenas (FUNAI): km² por município + contorno dissolvido simplificado
@@ -135,54 +135,6 @@ def dissolved_geojson(gdf, name, tol_m=800):
 
 # ------------------------------------------------------------------ PRODES
 TB = "https://terrabrasilis.dpi.inpe.br"
-
-
-def tb_links():
-    """Links .zip da página de downloads do TerraBrasilis (para descobrir as URLs atuais)."""
-    links = set()
-    for page in (f"{TB}/download/", f"{TB}/downloads/", f"{TB}/download/dataset/"):
-        try:
-            html = get(page, timeout=60, tries=1).text
-            for h in re.findall(r'href=["\']([^"\']+)["\']', html):
-                if ".zip" in h or "file-delivery" in h or "dataset" in h:
-                    links.add(h if h.startswith("http") else TB + "/" + h.lstrip("/"))
-        except Exception as e:  # noqa: BLE001
-            log("  página de downloads:", e)
-    log("  links TerraBrasilis:", sorted(links)[:200])
-    return sorted(links)
-
-
-def prodes_biome(tag, cands, links):
-    import pyogrio
-    extra = [l for l in links if tag in l and "yearly_deforestation" in l and l.endswith(".zip")]
-    dest = TMP / f"prodes_{tag}.zip"
-    url, _ = first_ok(extra + cands, lambda u: download(u, dest))
-    lays = zip_layers(dest)
-    shp = [l for l in lays if "yearly" in l.lower()] or lays
-    src = f"zip://{dest}!{shp[0]}" if not shp[0].startswith("/") else f"zip://{dest}{shp[0]}"
-    info = pyogrio.read_info(src)
-    log(f"  {shp[0]}: {info['features']} feições, campos {list(info['fields'])}, crs {info['crs']}")
-    fields = list(info["fields"])
-    ycol = next(c for c in fields if c.lower() in ("year", "ano"))
-    years = pyogrio.read_dataframe(src, columns=[ycol], read_geometry=False)[ycol]
-    years = pd.to_numeric(years, errors="coerce")
-    log(f"  anos: {years.value_counts().sort_index().to_dict()}")
-    mun, _ = malha_gdf()
-    rows = []
-    for y in sorted(int(v) for v in years.dropna().unique()):
-        g = pyogrio.read_dataframe(src, where=f"{ycol} = {y}", columns=[c for c in fields if c.lower() in ("main_class", "class_name")])
-        g = g.to_crs(EA)
-        g["geometry"] = g.geometry.buffer(0)
-        # sobreposição exata com a malha (polígonos que cruzam divisas são cortados)
-        inter = __import__("geopandas").overlay(g[["geometry"]], mun[["CD_MUN", "geometry"]], how="intersection", keep_geom_type=True)
-        inter["km2"] = inter.geometry.area / 1e6
-        s = inter.groupby("CD_MUN")["km2"].sum()
-        rows += [(c, y, round(v, 4)) for c, v in s.items()]
-        log(f"  {tag} {y}: {len(g)} polígonos, {s.sum():.0f} km²")
-    df = pd.DataFrame(rows, columns=["cod", "ano", "km2"])
-    return url, df
-
-
 WFS = f"{TB}/geoserver/ows?service=WFS&version=2.0.0"
 
 
@@ -280,7 +232,6 @@ def mun_ea_index():
 
 def prodes_layer(layer, tag, y_from, y_to, page=40000):
     """Área desmatada por município e ano (sobreposição exata com a malha)."""
-    import geopandas as gpd
     from concurrent.futures import ThreadPoolExecutor
     mun_ea = mun_ea_index()
     sums: dict = {}
@@ -325,7 +276,6 @@ def prodes_biome(tag, layer, acc_layer):
 
 
 def prodes_layer_cql(layer, tag, cql, n, page=40000):
-    import geopandas as gpd
     from concurrent.futures import ThreadPoolExecutor
     mun_ea = mun_ea_index()
 

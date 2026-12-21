@@ -1,6 +1,6 @@
 """Brasil: dados ambientais e territoriais coletados pelo GitHub Actions (tools/coleta_ambiente.py) em raw_ambiente/.
 
-Desmatamento PRODES (Amazônia Legal e Cerrado) e alertas DETER (INPE/TerraBrasilis), focos de queimadas do satélite de
+Desmatamento PRODES (biomas Amazônia e Cerrado) e alertas DETER (INPE/TerraBrasilis), focos de queimadas do satélite de
 referência (INPE/BDQueimadas), terras indígenas (FUNAI) e unidades de conservação (MMA/CNUC).
 
 Saídas: lentes no grupo "ambiente" (lenses.json), colunas por município (counties.json), fontes (sources.json) e os
@@ -121,14 +121,14 @@ def codes(s):
 
 TB = "https://terrabrasilis.dpi.inpe.br"
 
-# --- 1. PRODES: incremento do último ano e acumulado (Amazônia Legal e Cerrado) ----------------------------------
+# --- 1. PRODES: incremento do último ano e acumulado (biomas Amazônia e Cerrado) ----------------------------------
 PRODES_FILES = sorted(RA.glob("prodes_*_municipio_ano.csv"))
 if PRODES_FILES:
     pr = pd.concat([pd.read_csv(f, dtype={"cod": str}) for f in PRODES_FILES])
     pr["cod"] = codes(pr["cod"])
     pr = pr[pr["cod"].isin(known)]
     YB = {b: int(v) for b, v in pr.groupby("bioma")["ano"].max().items()}  # último ano publicado em cada bioma
-    NB = {"amz": "Amazônia Legal", "cerrado": "Cerrado"}
+    NB = {"amz": "Amazônia", "cerrado": "Cerrado"}  # biomas (o PRODES Amazônia Legal se sobrepõe ao Cerrado no MA, TO e MT)
     bl = sorted(YB)
     biomas = " e ".join(NB[b] for b in bl)
     Y = max(YB.values())
@@ -141,20 +141,20 @@ if PRODES_FILES:
     add_col("prodes_ultimo_ano", f"Desmatamento PRODES no último ano ({YL})", "float", "km²", "inpe_prodes",
             f"Área desmatada (corte raso) mapeada pelo PRODES no ano mais recente de cada bioma ({YL}; ano PRODES = agosto a julho).", inc)
     add_col("prodes_acum", f"Desmatamento acumulado PRODES (até {Y})", "float", "km²", "inpe_prodes",
-            f"Todo o desmatamento mapeado pelo PRODES: a máscara inicial (até 2007 na Amazônia Legal, até 2000 no Cerrado) "
+            f"Todo o desmatamento mapeado pelo PRODES: a máscara inicial (até 2007 na Amazônia, até 2000 no Cerrado) "
             f"mais os incrementos anuais até {YL}.", acc)
     add_lens("prodes_ultimo_ano", f"Desmatamento PRODES ({'/'.join(str(YB[b]) for b in bl)})", "🪓", "l-forest", "km² por 1.000 km²", "float", "disasters", "bad", "inpe_prodes",
              f"Floresta e vegetação nativa derrubadas no ano PRODES mais recente ({YL}; agosto a julho) por 1.000 km² de área dos "
-             "municípios do hex. Hexes fora da Amazônia Legal e do Cerrado ficam sem cor.",
+             "municípios do hex. Hexes fora dos biomas Amazônia e Cerrado ficam sem cor.",
              ratio_lens(inc, land, scale=1000, digits=3), scale="log",
-             note="O PRODES do Cerrado já publicou 2026; o da Amazônia Legal, até 2025. Mata Atlântica, Caatinga, Pampa e Pantanal não entram nesta lente.")
+             note="O PRODES do Cerrado já publicou 2026; o da Amazônia, até 2025. Mata Atlântica, Caatinga, Pampa e Pantanal não entram nesta lente.")
     add_lens("prodes_acum", "Desmatamento acumulado (PRODES)", "🌳", "l-forest", "da área", "pct", "disasters", "bad", "inpe_prodes",
              f"Área já desmatada segundo o PRODES (máscara inicial + incrementos anuais até {YL}) ÷ área dos municípios do hex, {biomas}.",
              [None if v is None else min(1.0, v) for v in ratio_lens(acc, land, digits=4)],
-             note="Na Amazônia Legal o PRODES só mapeia áreas de floresta; cerrados e campos dentro dela entram pelo PRODES Cerrado quando estão no bioma.")
+             note="No bioma Amazônia o PRODES só mapeia floresta (campos naturais ficam de fora); a área do hex inclui a parte fora dos dois biomas.")
     NEW.append({"id": "inpe_prodes", "title": f"PRODES: desmatamento por satélite ({YL})", "publisher": "INPE, TerraBrasilis",
                 "homepage": f"{TB}/", "license": "CC BY-SA 4.0", "vintage": YL,
-                "description": "Polígonos anuais de desmatamento e máscaras acumuladas do PRODES, lidos do WFS do TerraBrasilis no GitHub "
+                "description": "Polígonos anuais de desmatamento e máscaras acumuladas do PRODES dos biomas Amazônia e Cerrado, lidos do WFS do TerraBrasilis no GitHub "
                                "Actions; cada polígono é cortado pela malha municipal IBGE 2025 (área exata em Albers) e "
                                f"as áreas são somadas por município e ano. Coleta: {WF}.",
                 "used_for": ["Lentes de desmatamento"],
