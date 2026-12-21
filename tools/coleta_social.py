@@ -77,20 +77,33 @@ def ftp_list(d):
     raise RuntimeError(f"ftp indisponível: {d}")
 
 
-def ftp_get(path, dest: Path):
-    for i in range(5):
+def ftp_get(path, dest: Path, tries=10):
+    """Baixa com retomada (REST) quando a conexão cai no meio."""
+    if dest.exists():
+        dest.unlink()
+    size = None
+    for i in range(tries):
         try:
-            ftp = ftplib.FTP(FTP_HOST, timeout=300)
+            ftp = ftplib.FTP(FTP_HOST, timeout=180)
             ftp.login()
-            with open(dest, "wb") as f:
-                ftp.retrbinary("RETR " + path, f.write, blocksize=1 << 20)
+            ftp.voidcmd("TYPE I")
+            if size is None:
+                size = ftp.size(path)
+                log("ftp", path, size, "bytes")
+            have = dest.stat().st_size if dest.exists() else 0
+            if size and have >= size:
+                ftp.quit()
+                return dest
+            with open(dest, "ab") as f:
+                ftp.retrbinary("RETR " + path, f.write, blocksize=1 << 20, rest=have or None)
             ftp.quit()
-            return dest
+            if not size or dest.stat().st_size >= size:
+                return dest
         except ftplib.error_perm:
             raise
         except Exception as e:  # noqa: BLE001
-            log("ftp retry", path, e)
-            time.sleep(30 * (i + 1))
+            log("ftp retry", path, i, e, "tenho", dest.stat().st_size if dest.exists() else 0)
+            time.sleep(15 * (i + 1))
     raise RuntimeError(f"ftp falhou: {path}")
 
 
@@ -224,25 +237,58 @@ def sinasc():
     return f"ftp://{FTP_HOST}{d}/DNBR{anos[-1]}.dbc", len(g), ",".join(map(str, anos))
 
 
-def dengue():
-    dirs = ["/dissemin/publicos/SINAN/DADOS/PRELIM", "/dissemin/publicos/SINAN/DADOS/FINAIS"]
-    d, nm, a = datasus_file(dirs, r"DENGBR(?P<ano>\d{2})\.dbc")
-    dbf = dbc_to_dbf(ftp_get(f"{d}/{nm}", TMP / nm))
+def _dengue_agg(chunks):
     agg, dmax = None, ""
-    for ch in dbf_chunks(dbf, ["ID_MN_RESI", "CLASSI_FIN", "EVOLUCAO", "DT_NOTIFIC"]):
-        prov = ch["CLASSI_FIN"] != "5"  # casos prováveis = notificados menos descartados
+    for ch in chunks:
+        ch = ch.fillna("")
+        prov = ch["CLASSI_FIN"].str.strip() != "5"  # casos prováveis = notificados menos descartados
         grave = ch["CLASSI_FIN"].isin(["11", "12"])
-        obito = (ch["EVOLUCAO"] == "2") & prov
+        obito = (ch["EVOLUCAO"].str.strip() == "2") & prov
         t = pd.DataFrame({"cod6": ch["ID_MN_RESI"].str[:6], "notificados": 1, "provaveis": prov.astype(int),
                           "graves": grave.astype(int), "obitos": obito.astype(int)}).groupby("cod6").sum()
         agg = t if agg is None else agg.add(t, fill_value=0)
-        dmax = max(dmax, ch["DT_NOTIFIC"].max())
-    dbf.unlink()
-    g = agg.astype(int).reset_index()
+        dmax = max(dmax, str(ch["DT_NOTIFIC"].max()).replace("-", ""))
+    return agg.astype(int).reset_index(), dmax
+
+
+def dengue():
+    F = ["ID_MN_RESI", "CLASSI_FIN", "EVOLUCAO", "DT_NOTIFIC"]
+    try:
+        d, nm, a = datasus_file(["/dissemin/publicos/SINAN/DADOS/PRELIM", "/dissemin/publicos/SINAN/DADOS/FINAIS"],
+                                r"DENGBR(?P<ano>\d{2})\.dbc")
+        dbf = dbc_to_dbf(ftp_get(f"{d}/{nm}", TMP / nm))
+        g, dmax = _dengue_agg(dbf_chunks(dbf, F))
+        dbf.unlink()
+        url = f"ftp://{FTP_HOST}{d}/{nm}"
+    except Exception as e:  # noqa: BLE001
+        log("dengue FTP falhou, tentando S3 do OpenDataSUS:", e)
+        url = None
+        for yy in ("26", "25"):
+            for u in (f"https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINAN/Dengue/csv/DENGBR{yy}.csv.zip",
+                      f"https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINAN/Dengue/csv/DENGBR{yy}.csv"):
+                try:
+                    dest = download(u, TMP / u.rsplit("/", 1)[-1])
+                    url, a = u, 2000 + int(yy)
+                    break
+                except Exception as e2:  # noqa: BLE001
+                    log("falhou", u, e2)
+            if url:
+                break
+        if not url:
+            raise
+        if dest.suffix == ".zip":
+            zf = zipfile.ZipFile(dest)
+            fh = zf.open(zf.namelist()[0])
+        else:
+            fh = open(dest, "rb")
+        rd = pd.read_csv(fh, sep=None, engine="python", usecols=lambda c: c.upper() in F, dtype=str,
+                         chunksize=500_000, encoding="latin-1")
+        g, dmax = _dengue_agg(c.rename(columns=str.upper) for c in rd)
     g["ano"] = a
     g["ate"] = dmax
+    log("dengue:", g[["notificados", "provaveis", "obitos"]].sum().to_dict(), "até", dmax)
     g.to_csv(OUT / "dengue.csv", index=False)
-    return f"ftp://{FTP_HOST}{d}/{nm}", len(g), f"{a} (notificações até {dmax})"
+    return url, len(g), f"{a} (notificações até {dmax})"
 
 
 def banda_larga():
