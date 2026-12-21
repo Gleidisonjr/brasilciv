@@ -204,17 +204,47 @@ def wfs_page(layer, cql, start, count):
     return gpd.GeoDataFrame.from_features(j["features"], crs=4674)
 
 
+def clean_geom(geom):
+    """Geometria válida só com as partes poligonais (make_valid pode devolver coleções com linhas e pontos)."""
+    import shapely
+    from shapely.ops import unary_union
+    if geom is None or geom.is_empty:
+        return None
+    v = shapely.make_valid(geom)
+    if v.geom_type == "GeometryCollection":
+        polys = [p for p in v.geoms if p.geom_type in ("Polygon", "MultiPolygon")]
+        v = unary_union(polys) if polys else None
+    return v
+
+
 def assign_exact(g, mun_ea, by_year=True):
     """Área exata (km², no Albers) de cada polígono dentro de cada município: máscaras acumuladas têm multipolígonos
     enormes que atravessam dezenas de municípios, então o ponto interno não serve."""
     import geopandas as gpd
     import shapely
     g = g.to_crs(EA)
-    g["geometry"] = shapely.buffer(g.geometry.values, 0)  # make_valid gera coleções mistas, que a interseção recusa
+    g["geometry"] = [clean_geom(x) for x in g.geometry.values]
+    g = g[g.geometry.notna()]
     j = gpd.sjoin(g, mun_ea, how="inner", predicate="intersects")
-    inter = shapely.intersection(j.geometry.values, mun_ea.geometry.values[j["index_right"].to_numpy()])
+    a = j.geometry.values
+    b = mun_ea.geometry.values[j["index_right"].to_numpy()]
+    try:
+        area = shapely.area(shapely.intersection(a, b)) / 1e6
+    except Exception:  # noqa: BLE001  topologia ruim em algum par: faz um a um
+        area, bad = [], 0
+        for x, y in zip(a, b):
+            try:
+                area.append(x.intersection(y).area / 1e6)
+            except Exception:  # noqa: BLE001
+                try:
+                    area.append(x.buffer(0).intersection(y).area / 1e6)
+                except Exception:  # noqa: BLE001
+                    area.append(0.0)
+                    bad += 1
+        if bad:
+            log(f"  {bad} pares sem interseção calculável")
     j = pd.DataFrame({"CD_MUN": j["CD_MUN"].to_numpy(), "year": j["year"].astype(int).to_numpy() if by_year else 0,
-                      "km2": shapely.area(inter) / 1e6})
+                      "km2": area})
     return j.groupby(["CD_MUN", "year"])["km2"].sum().to_dict()
 
 
