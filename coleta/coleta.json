@@ -1,8 +1,9 @@
 {
  "dengue": {
-  "ok": false,
-  "erro": "ftp falhou: /dissemin/publicos/SINAN/DADOS/PRELIM/DENGBR26.dbc",
-  "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta_social.py\", line 315, in <module>\n    url, n, vint = TARGETS[name]()\n                   ^^^^^^^^^^^^^^^\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta_social.py\", line 220, in dengue\n    dbf = dbc_to_dbf(ftp_get(f\"{d}/{nm}\", TMP / nm))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta_social.py\", line 86, in ftp_get\n    raise RuntimeError(f\"ftp falhou: {path}\")\nRuntimeError: ftp falhou: /dissemin/publicos/SINAN/DADOS/PRELIM/DENGBR26.dbc\n",
-  "seg": 553.0
+  "ok": true,
+  "url": "ftp://ftp.datasus.gov.br/dissemin/publicos/SINAN/DADOS/PRELIM/DENGBR26.dbc",
+  "linhas": 4928,
+  "edicao": "2026 (notificações até 20261213)",
+  "seg": 31.3
  }
 }
