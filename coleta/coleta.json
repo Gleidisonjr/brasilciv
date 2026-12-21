@@ -1,0 +1,8 @@
+{
+ "banda_larga": {
+  "ok": false,
+  "erro": "list index out of range",
+  "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta_social.py\", line 317, in <module>\n    url, n, vint = TARGETS[name]()\n                   ^^^^^^^^^^^^^^^\n  File \"/home/runner/work/brasilciv/brasilciv/tools/coleta_social.py\", line 249, in banda_larga\n    last = months[-1]\n           ~~~~~~^^^^\nIndexError: list index out of range\n",
+  "seg": 20.1
+ }
+}
