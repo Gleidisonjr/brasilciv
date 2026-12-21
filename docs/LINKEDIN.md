@@ -1,39 +1,39 @@
 # Post para o LinkedIn
 
-Anexe `docs/media/brasilciv.gif` (ou `hero.jpg`) e troque os links entre `< >`.
+Anexe `docs/media/brasilciv.gif` (ou `hero.jpg`, ou um print do "Pergunte ao mapa" com os municípios acesos).
+O integrador completa os números das frentes ainda em andamento.
 
 ---
 
 **Português**
 
-Transformei o Brasil num mapa de jogo de estratégia, usando só dados públicos. 🗺️
+Transformei o Brasil num mapa de jogo de estratégia — e agora dá para fazer perguntas a ele. 🗺️🔎
 
-O ponto de partida foi o usaciv, de Andrej Karpathy: os EUA desenhados como um mapa no estilo Civilization. O código é aberto (MIT), então fiz um fork e troquei os dados americanos pelos brasileiros.
+O ponto de partida foi o usaciv, de Andrej Karpathy: os EUA desenhados como um mapa no estilo Civilization. Fiz um fork e troquei os dados americanos pelos brasileiros. Dali o projeto virou um portfólio de dados de ponta a ponta:
 
-O que deu trabalho foi a parte de dados:
-• Juntar 11 fontes em formatos diferentes (CSV, XLS, GeoJSON, GeoTIFF, raster binário): PIB dos Municípios e regiões metropolitanas do IBGE, IDHM, relevo da NOAA, cobertura da terra do MODIS/NASA, usinas do WRI e Natural Earth
-• Projetar o país (Albers do IBGE) e cortar em 5.203 hexágonos de 25 km de raio
-• Distribuir os 5.570 municípios nos hexes pela parcela da área de cada um, para que as somas batam com os totais nacionais
-• Usar os biomas para corrigir onde o satélite confunde pasto com savana
-• Agregar tudo em 245 cidades (regiões metropolitanas), 27 estados e 12 lentes: PIB per capita, IDHM, peso de cada setor, clima…
+🔎 **Pergunte ao mapa**: um painel onde você pergunta sobre os 5.564 municípios ("10 municípios com mais bois por habitante", "renda do trabalho vs IDEB por estado", "IDEB acima do esperado para a renda") e a resposta sai em SQL, rodando no próprio navegador com DuckDB-WASM, sem servidor e sem chave paga. Os municípios da resposta acendem no mapa. Tem um modo IA opcional: você cola a sua chave de um LLM e escreve a pergunta em português; a chave nunca sai do seu navegador.
 
-Cada número tem fonte, URL e checksum no Almanaque do app, e as limitações estão documentadas (PIB per capita não é renda, IDHM de 2010…).
+🔮 **Previsão do PIB municipal 2024–2026**: o IBGE publica o PIB dos Municípios com dois anos de atraso. Montei um nowcast com gradient boosting e validação temporal (treino só com o passado de cada ano), ancorado nas Contas Nacionais Trimestrais (+9,4% real de 2023 a 2026 para o Brasil). Resultado honesto: erro mediano de 7,3% do PIB contra 7,6% do modelo ingênuo, e 8,6% a três anos. Ganho pequeno, publicado como tal, com intervalos de 80% e a lente marcada como estimativa.
 
-Próximos passos: pipeline com fontes oficiais e testes de qualidade, dados de emprego, mineração e petróleo, série histórica do PIB e análise espacial.
+📚 **Catálogo dos dados**: 36 fontes (IBGE, MDS, DATASUS, SENATRAN, TSE, INEP, NASA, NOAA…) com edição, licença, link oficial, sha256 de cada arquivo e as 44 lentes que cada uma alimenta.
 
-🔗 Mapa: <link do GitHub Pages>
-💻 Código: <link do GitHub>
+⚙️ **Atualização automática**: todo mês um workflow do GitHub Actions coleta as fontes oficiais (que só respondem de servidores fora deste ambiente), refaz os passos do pipeline que têm dados novos, roda testes de qualidade e abre um pull request.
 
-#CiênciaDeDados #EngenhariaDeDados #AnáliseDeDados #DadosAbertos #Geoprocessamento #IBGE #Python
+Por baixo: Python, pandas, scikit-learn, DuckDB, PySAL, Canvas 2D sem framework e GitHub Pages.
+
+🔗 Mapa: https://gleidisonjr.github.io/brasilciv/
+💻 Código: https://github.com/Gleidisonjr/brasilciv
+
+#CiênciaDeDados #EngenhariaDeDados #MachineLearning #DadosAbertos #DuckDB #IBGE #Python #IA
 
 ---
 
 **English (short)**
 
-I turned Brazil into a strategy-game map using only public data. 🗺️
+I turned Brazil into a strategy-game map — and now you can ask it questions. 🗺️🔎
 
-It's a fork of Andrej Karpathy's usaciv (MIT): I kept his map engine and replaced the US data with Brazilian data from 11 sources (IBGE municipal GDP and metro regions, HDI, NOAA relief, NASA MODIS land cover, WRI power plants, Natural Earth). The pipeline projects the country onto 5,203 hexes, apportions 5,570 municipalities by area so totals reconcile with national figures, uses biomes to fix where satellites confuse pasture with savanna, and aggregates everything into 245 cities, 27 states and 12 lenses. Every number has its source, URL and checksum in the in-app Almanac.
+A fork of Andrej Karpathy's usaciv that grew into an end-to-end data portfolio: "Ask the map" answers questions about 5,564 municipalities with SQL running in the browser (DuckDB-WASM, no server; optional bring-your-own-key LLM mode that turns plain language into SQL) and lights up the answers on the map; a municipal GDP nowcast for 2024–2026 (gradient boosting, time-based validation, anchored to IBGE quarterly national accounts; median error 7.3% vs 7.6% for the naive baseline — a small gain, reported as such); a data catalog of 36 official sources with checksums; and a monthly GitHub Actions workflow that collects the sources, rebuilds the data and opens a pull request.
 
-Map: <GitHub Pages link> · Code: <GitHub link>
+Map: https://gleidisonjr.github.io/brasilciv/ · Code: https://github.com/Gleidisonjr/brasilciv
 
-#DataScience #DataEngineering #OpenData #GIS #Python
+#DataScience #DataEngineering #MachineLearning #OpenData #DuckDB #Python

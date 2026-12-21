@@ -719,6 +719,15 @@ NOAA events span many states: never add state costs together into a national fig
 helper `disasters.county_declarations(fema_interim, geoids)` gives the per-county counts used by the `disasters` lens,
 the counties.json column and this file, so the three always agree.
 
+### previsao.json (não carregado pelo mapa; lido pelo notebook 05 e por quem quiser os números)
+
+Gerado por `pipeline_br/previsao_br.py`. Resumo da previsão do PIB municipal 2024–2026:
+`modelo`, `origem` (2023), `anos`, `preco` (ano dos reais), `metricas` (`naive_brasil`, `naive_tendencia`, `ridge`,
+`gradient_boosting` → `h1`/`h2`/`h3`/`geral` → `mdape`, `wape`, `vies_mediano`, `p90_ape`, `n`; origens de teste em
+`origens_teste`), `encolhimento`, `cobertura_intervalo_80`, `importancia` ([variável, queda do MAE]),
+`brasil_pib_real_tri` (ano → R$ tri de 2025), `brasil_fonte`, `crescimento_brasil_2023_2026`, `n_municipios`.
+As colunas `pib_prev_2026` (R$ de 2025) e `cresc_prev_2026` (fração) entram no counties.json com `source: previsao_brasilciv`.
+
 ## sources.json
 
 A list of `{id, title, publisher, homepage, license, description, used_for, vintage, files: [{file, url, retrieved, sha256, bytes}]}`.
