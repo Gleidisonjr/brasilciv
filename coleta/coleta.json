@@ -1,25 +1,7 @@
 {
  "ibgerail": {
-  "status": "ok",
-  "CCAR:BC250_2025_fer_trecho_ferroviario_l": {
-   "arquivo": "ferrovias_ibge.geojson",
-   "feicoes": 500,
-   "colunas": [
-    "nome",
-    "codtrechoferrov",
-    "posicaorelativa",
-    "tipotrechoferrov",
-    "bitola",
-    "eletrificada",
-    "nrlinhas",
-    "jurisdicao",
-    "administracao",
-    "concessionaria",
-    "operacional",
-    "situacaofisica"
-   ],
-   "camada": "CCAR:BC250_2025_fer_trecho_ferroviario_l"
-  },
-  "segundos": 4
+  "status": "erro",
+  "erro": "RuntimeError('sem ferrovias do IBGE: {\\'CCAR:BC250_2025_fer_trecho_ferroviario_l\\': {\\'erro\\': \"HTTPError(\\'400 Client Error: Bad Request for url: https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=CCAR%3ABC250_2025_fer_trecho_ferroviario_l&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=5000&startIndex=0&sortBy=id\\')\"}, \\'CCAR:BC250_2023_Trecho_Ferroviario_L\\': {\\'erro\\': \"HTTPError(\\'400 Client Error: Bad Request for url: https://geos",
+  "segundos": 120
  }
 }
