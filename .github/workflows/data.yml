@@ -1,0 +1,75 @@
+# Atualiza os dados: todo mês (e sob demanda) baixa as fontes, refaz web/data, roda o warehouse e as
+# verificações de qualidade. Se os dados mudarem, abre um pull request; o web/data sai também como artefato.
+name: data
+
+on:
+  schedule:
+    - cron: "17 6 3 * *"   # dia 3 de cada mês, 06:17 UTC
+  workflow_dispatch:
+    inputs:
+      official:
+        description: "Tentar antes as APIs oficiais (IBGE, NOAA), edição mais recente"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-br.txt
+
+      - name: Instalar dependências
+        run: pip install -r requirements-br.txt
+
+      - name: Cache das fontes brutas
+        uses: actions/cache@v4
+        with:
+          path: raw
+          key: raw-${{ hashFiles('pipeline_br/sources.py') }}
+          restore-keys: raw-
+
+      - name: Baixar fontes
+        run: python -m pipeline_br fetch ${{ (github.event_name == 'schedule' || inputs.official) && '--official' || '' }}
+
+      - name: Build (raw → web/data)
+        run: python -m pipeline_br build
+
+      - name: Warehouse DuckDB e marts
+        run: python -m pipeline_br warehouse
+
+      - name: Qualidade dos dados
+        run: python -m pipeline_br check | tee quality-report.txt
+
+      - name: Testes
+        run: python -m pytest -q tests_br
+
+      - name: Publicar web/data e marts como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: brasilciv-data-${{ github.run_number }}
+          path: |
+            web/data/
+            data/marts/
+            quality-report.txt
+            raw/manifest.json
+
+      - name: Abrir PR se os dados mudaram
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: data/atualizacao-automatica
+          commit-message: "dados: atualização automática (${{ github.run_number }})"
+          title: "Atualização automática dos dados"
+          body-path: quality-report.txt
+          add-paths: web/data/*.json
+          delete-branch: true

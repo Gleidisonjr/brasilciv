@@ -1,0 +1,9 @@
+# Pipeline do Brasil (pipeline_br/). O frontend (web/) não precisa de nada instalado.
+numpy>=1.26
+shapely>=2.0
+tifffile>=2024.1
+imagecodecs>=2024.1
+xlrd>=2.0
+duckdb>=1.1
+pyarrow>=15
+pytest>=8

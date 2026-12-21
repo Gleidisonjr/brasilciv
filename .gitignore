@@ -13,3 +13,9 @@ usaciv.zip
 raw/
 pipeline_br/_cache/
 __pycache__/
+data/warehouse/
+data/marts/
+raw/manifest.json
+.pytest_cache/
+raw
+pipeline_br/_cache
