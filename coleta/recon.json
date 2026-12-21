@@ -1,0 +1,113 @@
+{
+ "caged": "ERRO UnicodeDecodeError('utf-8', b'2020\\r\\n2021\\r\\n2022\\r\\n2023\\r\\n2024\\r\\n2025\\r\\n2026\\r\\nComunicado - Grupamento de Atividades Econ\\xf4micas.pdf\\r\\nLayout N\\xe3o-identificado Novo Caged Movimenta\\xe7\\xe3o.xlsx\\r\\nLegado\\r\\nLeia-me.txt\\r\\nSobre o Novo Caged.pdf\\r\\n', 84, 85, 'invalid continuation byte')",
+ "https://balanca.economia.gov.br/balanca/bd/comexstat-bd/mun/EXP_2026_MUN.csv": "ERRO SSLError(MaxRetryError(\"HTTPSConnectionPool(host='balanca.economia.gov.br', port=443): Max retries exceeded with url: /balanca/bd/comexstat-bd/mun/EXP_2026_MUN.csv (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))\"))",
+ "https://balanca.economia.gov.br/balanca/bd/comexstat-bd/mun/IMP_2026_MUN.csv": "ERRO SSLError(MaxRetryError(\"HTTPSConnectionPool(host='balanca.economia.gov.br', port=443): Max retries exceeded with url: /balanca/bd/comexstat-bd/mun/IMP_2026_MUN.csv (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))\"))",
+ "https://balanca.economia.gov.br/balanca/bd/tabelas/UF_MUN.csv": "ERRO SSLError(MaxRetryError(\"HTTPSConnectionPool(host='balanca.economia.gov.br', port=443): Max retries exceeded with url: /balanca/bd/tabelas/UF_MUN.csv (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))\"))",
+ "https://balanca.economia.gov.br/balanca/bd/tabelas/NCM_SH.csv": "ERRO SSLError(MaxRetryError(\"HTTPSConnectionPool(host='balanca.economia.gov.br', port=443): Max retries exceeded with url: /balanca/bd/tabelas/NCM_SH.csv (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))\"))",
+ "dca 2025 DCA-Anexo I-C": [
+  223,
+  false
+ ],
+ "dca 2025 DCA-Anexo I-D": [
+  322,
+  false
+ ],
+ "dca 2024 DCA-Anexo I-C": [
+  224,
+  false
+ ],
+ "dca 2024 DCA-Anexo I-D": [
+  331,
+  false
+ ],
+ "entes": [
+  5598,
+  [
+   {
+    "cod_ibge": 2601607,
+    "ente": "Belém do São Francisco",
+    "capital": "0  ",
+    "regiao": "NE",
+    "uf": "PE",
+    "esfera": "M",
+    "exercicio": 2026,
+    "populacao": 18648,
+    "cnpj": "10113728000183"
+   },
+   {
+    "cod_ibge": 2601706,
+    "ente": "Belo Jardim",
+    "capital": "0  ",
+    "regiao": "NE",
+    "uf": "PE",
+    "esfera": "M",
+    "exercicio": 2026,
+    "populacao": 84033,
+    "cnpj": "10260222000105"
+   },
+   {
+    "cod_ibge": 2601805,
+    "ente": "Betânia",
+    "capital": "0  ",
+    "regiao": "NE",
+    "uf": "PE",
+    "esfera": "M",
+    "exercicio": 2026,
+    "populacao": 11961,
+    "cnpj": "10287373000149"
+   }
+  ],
+  false
+ ],
+ "sidra5938": [
+  {
+   "NC": "Nível Territorial (Código)",
+   "NN": "Nível Territorial",
+   "MC": "Unidade de Medida (Código)",
+   "MN": "Unidade de Medida",
+   "V": "Valor",
+   "D1C": "Brasil (Código)",
+   "D1N": "Brasil",
+   "D2C": "Variável (Código)",
+   "D2N": "Variável",
+   "D3C": "Ano (Código)",
+   "D3N": "Ano"
+  },
+  {
+   "NC": "1",
+   "NN": "Brasil",
+   "MC": "40",
+   "MN": "Mil Reais",
+   "V": "10079676378",
+   "D1C": "1",
+   "D1N": "Brasil",
+   "D2C": "37",
+   "D2N": "Produto Interno Bruto a preços correntes",
+   "D3C": "2022",
+   "D3N": "2022"
+  },
+  {
+   "NC": "1",
+   "NN": "Brasil",
+   "MC": "40",
+   "MN": "Mil Reais",
+   "V": "10943345439",
+   "D1C": "1",
+   "D1N": "Brasil",
+   "D2C": "37",
+   "D2N": "Produto Interno Bruto a preços correntes",
+   "D3C": "2023",
+   "D3N": "2023"
+  }
+ ],
+ "cnpj": {
+  "https://arquivos.receitafederal.gov.br/dados/cnpj/dados_abertos_cnpj/": [
+   404,
+   "sb2dhbiI6IlJlcG9zaXRcdTAwZjNyaW8gZGUgQXJxdWl2b3MgZGEgUmVjZWl0YSBGZWRlcmFsIiwidXJsIjoiaHR0cHM6XC9cL2FycXVpdm9zLnJlY2VpdGFmZWRlcmFsLmdvdi5iclwvIiwiaW1wcmludFVybCI6IiIsInByaXZhY3lVcmwiOiIiLCJwcmltYXJ5Q29sb3IiOiIjMDAyMDVCIiwiYmFja2dyb3VuZENvbG9yIjoiIzAwMjA1QiIsImRlZmF1bHRQcmltYXJ5Q29sb3IiOiIjMDAyMDVCIiwiZGVmYXVsdEJhY2tncm91bmRDb2xvciI6IiMwMDIwNUIiLCJpbnZlcnRlZCI6ZmFsc2UsImNhY2hlQnVzdGVyIjoiYTMwYjQwY2UiLCJlbmFibGVkVGhlbWVzIjpbXSwiY29sb3IiOiIjMDAyMDVCIiwiIjoiY29sb3IgaXMgZGVwcmVjYXRlZCBzaW5jZSBOZXh0Y2xvdWQgMjksIHVzZSBwcmltYXJ5Q29sb3IgaW5zdGVhZCJ9\">\n\t\t\t<input type=\"hidden\" id=\"initial-state-comments-maxAutoCompleteResults\" value=\"MTA=\">\n\t</div>\n\t\t<div class=\"wrapper\">\n\t\t\t<div class=\"v-align\">\n\t\t\t\t\t\t\t\t\t<header>\n\t\t\t\t\t\t<div id=\"header\">\n\t\t\t\t\t\t\t<div class=\"logo\"></div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t<div>\n\t\t\t\t\t<h1 class=\"hidden-visually\">\n\t\t\t\t\t\tSERPRO+\t\t\t\t\t</h1>\n\t\t\t\t\t\t<div class=\"body-login-container update\">\n\t\t<div class=\"icon-big icon-search\"></div>\n\t\t<h2>Página não encontrada</h2>\n\t\t<p class=\"infogroup\">A página não pôde ser encontrada no servidor ou talvez você não tenha permissão para visualizá-la.</p>\n\t\t<p><a class=\"button primary\" href=\"/index.php\">\n\t\t\tVoltar para SERPRO+\t\t</a></p>\n\t</div>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t</div>\n\t\t\t\t<footer class=\"guest-box \">\n\t\t\t<p class=\"info\">\n\t\t\t\t<a href=\"https://arquivos.receitafederal.gov.br/\" target=\"_blank\" rel=\"noreferrer noopener\" class=\"entity-name\">SERPRO+</a> – Repositório de Arquivos da Receita Federal\t\t\t</p>\n\t\t</footer>\n\t</body>\n</html>\n"
+  ],
+  "https://arquivos.receitafederal.gov.br/cnpj/dados_abertos_cnpj/": [
+   404,
+   "sb2dhbiI6IlJlcG9zaXRcdTAwZjNyaW8gZGUgQXJxdWl2b3MgZGEgUmVjZWl0YSBGZWRlcmFsIiwidXJsIjoiaHR0cHM6XC9cL2FycXVpdm9zLnJlY2VpdGFmZWRlcmFsLmdvdi5iclwvIiwiaW1wcmludFVybCI6IiIsInByaXZhY3lVcmwiOiIiLCJwcmltYXJ5Q29sb3IiOiIjMDAyMDVCIiwiYmFja2dyb3VuZENvbG9yIjoiIzAwMjA1QiIsImRlZmF1bHRQcmltYXJ5Q29sb3IiOiIjMDAyMDVCIiwiZGVmYXVsdEJhY2tncm91bmRDb2xvciI6IiMwMDIwNUIiLCJpbnZlcnRlZCI6ZmFsc2UsImNhY2hlQnVzdGVyIjoiYTMwYjQwY2UiLCJlbmFibGVkVGhlbWVzIjpbXSwiY29sb3IiOiIjMDAyMDVCIiwiIjoiY29sb3IgaXMgZGVwcmVjYXRlZCBzaW5jZSBOZXh0Y2xvdWQgMjksIHVzZSBwcmltYXJ5Q29sb3IgaW5zdGVhZCJ9\">\n\t\t\t<input type=\"hidden\" id=\"initial-state-comments-maxAutoCompleteResults\" value=\"MTA=\">\n\t</div>\n\t\t<div class=\"wrapper\">\n\t\t\t<div class=\"v-align\">\n\t\t\t\t\t\t\t\t\t<header>\n\t\t\t\t\t\t<div id=\"header\">\n\t\t\t\t\t\t\t<div class=\"logo\"></div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t<div>\n\t\t\t\t\t<h1 class=\"hidden-visually\">\n\t\t\t\t\t\tSERPRO+\t\t\t\t\t</h1>\n\t\t\t\t\t\t<div class=\"body-login-container update\">\n\t\t<div class=\"icon-big icon-search\"></div>\n\t\t<h2>Página não encontrada</h2>\n\t\t<p class=\"infogroup\">A página não pôde ser encontrada no servidor ou talvez você não tenha permissão para visualizá-la.</p>\n\t\t<p><a class=\"button primary\" href=\"/index.php\">\n\t\t\tVoltar para SERPRO+\t\t</a></p>\n\t</div>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t</div>\n\t\t\t\t<footer class=\"guest-box \">\n\t\t\t<p class=\"info\">\n\t\t\t\t<a href=\"https://arquivos.receitafederal.gov.br/\" target=\"_blank\" rel=\"noreferrer noopener\" class=\"entity-name\">SERPRO+</a> – Repositório de Arquivos da Receita Federal\t\t\t</p>\n\t\t</footer>\n\t</body>\n</html>\n"
+  ]
+ }
+}
