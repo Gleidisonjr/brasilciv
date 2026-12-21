@@ -145,7 +145,8 @@ def banda_larga():
     url = "https://www.anatel.gov.br/dadosabertos/paineis_de_dados/acessos/acessos_banda_larga_fixa.zip"
     z = download(url, OUT.parent / "_bl.zip")
     zf = zipfile.ZipFile(z)
-    names = sorted(n for n in zf.namelist() if n.lower().endswith(".csv") and "total" not in n.lower())
+    print("arquivos zip:", zf.namelist(), flush=True)
+    names = sorted(n for n in zf.namelist() if n.lower().endswith(".csv") and "acessos_banda_larga_fixa_20" in n.lower())
     name = names[-1]
     parts = []
     with zf.open(name) as f:
@@ -172,6 +173,35 @@ def banda_larga():
 
 
 def sim():
+    import ftplib
+    import pyreaddbc
+    tries = [("PRELIM/DORES", 2025), ("CID10/DORES", 2025), ("PRELIM/DORES", 2024), ("CID10/DORES", 2024)]
+    for sub, a in tries:
+        path = f"/dissemin/publicos/SIM/{sub}/DOBR{a}.dbc"
+        dbc = OUT.parent / "_sim.dbc"
+        try:
+            ftp = ftplib.FTP("ftp.datasus.gov.br", timeout=120); ftp.login()
+            with open(dbc, "wb") as f:
+                ftp.retrbinary("RETR " + path, f.write)
+            ftp.quit()
+        except Exception as e:  # noqa: BLE001
+            print("SIM ftp falhou", path, e, flush=True); continue
+        df = pyreaddbc.read_dbc(str(dbc), encoding="iso-8859-1")
+        df.columns = [c.upper() for c in df.columns]
+        idade = df["IDADE"].astype(str).fillna("999")
+        inf = idade.str[0].isin(list("0123")) | (idade == "400")
+        cb = df["CAUSABAS"].astype(str).fillna("")
+        hom = ((cb >= "X85") & (cb < "Y10")) | cb.str.startswith(("Y35", "Y36"))
+        g = pd.DataFrame({"cod6": df["CODMUNRES"].astype(str).str[:6], "obitos": 1,
+                          "obitos_infantis": inf.astype(int), "homicidios": hom.astype(int)}).groupby("cod6").sum().reset_index()
+        g["ano"] = a; g["base"] = sub
+        g.to_csv(OUT / "sim_obitos.csv", index=False)
+        dbc.unlink()
+        return "ftp://ftp.datasus.gov.br" + path, len(g), f"{a} ({sub})"
+    raise RuntimeError("SIM indisponível no FTP")
+
+
+def sim_s3():
     urls = []
     for a in (2025, 2024, 2023):
         yy = str(a)[2:]
@@ -217,8 +247,7 @@ def leitos():
         df = pd.read_csv(dest, sep=";", dtype=str, encoding="latin-1", low_memory=False)
     df.columns = [c.upper() for c in df.columns]
     print("colunas leitos:", list(df.columns), flush=True)
-    ibge = next(c for c in df.columns if "IBGE" in c or c in ("CO_MUNICIPIO", "MUNICIPIO_CODIGO", "CODUFMUN"))
-    df = df.rename(columns={ibge: "CO_IBGE"})
+    df["CO_IBGE"] = df["UF"].str.strip() + "|" + df["MUNICIPIO"].str.strip()
     comp = "COMP" if "COMP" in df.columns else df.columns[0]
     last = df[comp].max()
     df = df[df[comp] == last]
