@@ -193,8 +193,8 @@ if (RS / "dengue.csv").exists():
     NEW.append({"id": "sinan_dengue", "title": f"Dengue, notificações do SINAN ({DA})", "publisher": "Ministério da Saúde, DATASUS",
                 "homepage": "https://datasus.saude.gov.br/acesso-a-informacao/doencas-e-agravos-de-notificacao-de-2007-em-diante-sinan/",
                 "license": "Dados públicos", "vintage": f"{DA} (até {ATE}, preliminar)",
-                "description": "Fichas de notificação de dengue (arquivo DENGBR do FTP do DATASUS) por município de residência; "
-                               "casos prováveis = notificados menos descartados (CLASSI_FIN 5).",
+                "description": "Fichas de notificação de dengue (arquivo preliminar DENGBR do FTP do DATASUS, que já vem sem os casos descartados) "
+                               "por município de residência: casos prováveis e óbitos pelo agravo (EVOLUCAO 2).",
                 "used_for": ["Lente de dengue"],
                 "files": [fileinfo("dengue.csv", f"ftp://ftp.datasus.gov.br/dissemin/publicos/SINAN/DADOS/PRELIM/DENGBR{str(DA)[2:]}.dbc")]})
 
