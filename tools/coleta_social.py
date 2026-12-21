@@ -246,10 +246,16 @@ def banda_larga():
     df.columns = [c.strip() for c in df.columns]
     log("colunas banda larga:", list(df.columns))
     months = sorted(c for c in df.columns if re.fullmatch(r"20\d\d[-_/]?\d\d", c))
-    last = months[-1]
-    log("banda larga:", name, "meses", months, "| meios:", df["Meio de Acesso"].value_counts().to_dict())
+    if months:  # formato largo: um mês por coluna
+        last = months[-1]
+        v = pd.to_numeric(df[last], errors="coerce").fillna(0)
+    else:  # formato longo: Ano, Mês, Acessos
+        per = df["Ano"].astype(int) * 100 + df["Mês"].astype(int)
+        df = df[per == per.max()].copy()
+        last = f"{per.max() // 100}-{per.max() % 100:02d}"
+        v = pd.to_numeric(df["Acessos"], errors="coerce").fillna(0)
+    log("banda larga:", name, last, "| meios:", df["Meio de Acesso"].value_counts().to_dict())
     log("faixas:", df["Faixa de Velocidade"].value_counts().to_dict())
-    v = pd.to_numeric(df[last], errors="coerce").fillna(0)
     fib = v.where(df["Meio de Acesso"].str.contains("fibra", case=False, na=False), 0)
     g = pd.DataFrame({"cod": df["Código IBGE Município"], "acessos": v, "fibra": fib}).groupby("cod").sum()
     fx = pd.DataFrame({"cod": df["Código IBGE Município"], "fx": df["Faixa de Velocidade"].fillna("?"), "v": v}
