@@ -575,6 +575,49 @@ def infrasa2():
     return info
 
 
+@alvo("ibgerail")
+def ibgerail():
+    """Ferrovias da Base Cartográfica Contínua 1:250.000 do IBGE (BC250), pelo WFS do IBGE, com a situação física e
+    o campo operacional de cada trecho."""
+    import geopandas as gpd
+    base = "https://geoservicos.ibge.gov.br/geoserver/wfs"
+    caps = get(base, params={"service": "WFS", "version": "2.0.0", "request": "GetCapabilities"}, timeout=300).text
+    names = sorted(set(re.findall(r"<(?:wfs:)?Name>([^<]+)</(?:wfs:)?Name>", caps)))
+    fer = [n for n in names if re.search(r"ferrov", n, re.I)]
+    log("  camadas com 'ferrov':", fer)
+    log("  camadas BC250:", [n for n in names if "BC250" in n][:80])
+    cand = sorted(fer, key=lambda n: (0 if "BC250" in n and "Trecho" in n else 1, n))
+    info = {}
+    for n in cand[:3]:
+        try:
+            frames, start, page = [], 0, 5000
+            while True:
+                r = get(base, params={"service": "WFS", "version": "2.0.0", "request": "GetFeature", "typeNames": n,
+                                      "outputFormat": "application/json", "srsName": "EPSG:4326", "count": page,
+                                      "startIndex": start}, timeout=600)
+                g = gpd.read_file(io.BytesIO(r.content))
+                log(f"    {n} start {start}: {len(g)}")
+                if g.empty:
+                    break
+                frames.append(g)
+                if len(g) < page:
+                    break
+                start += page
+            if not frames:
+                continue
+            gdf = gpd.GeoDataFrame(pd.concat(frames, ignore_index=True), crs=frames[0].crs)
+            info[n] = reduce_gdf(gdf, r"nome|situa|operac|bitola|eletri|nrlinhas|jurisd|administ|concess|posicao|tipo|sigla",
+                                 tol=0.003, name="ferrovias_ibge")
+            info[n]["camada"] = n
+            break
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            info[n] = {"erro": repr(e)[:300]}
+    if not any("arquivo" in v for v in info.values()):
+        raise RuntimeError(f"sem ferrovias do IBGE: {info}")
+    return info
+
+
 @alvo("antaqimg")
 def antaqimg():
     """Páginas das apresentações oficiais do Estatístico Aquaviário como PNG (os rankings de portos são imagens)."""
@@ -691,7 +734,7 @@ def anac():
 
 
 if __name__ == "__main__":
-    for fn in (snv, infrasa, infrasa2, energia, antaq, antaqimg, anac):
+    for fn in (snv, infrasa, infrasa2, energia, antaq, antaqimg, ibgerail, anac):
         fn()
     save_status()
     log(json.dumps(STATUS, ensure_ascii=False, indent=1))
