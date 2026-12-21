@@ -204,17 +204,42 @@ def wfs_page(layer, cql, start, count):
     return gpd.GeoDataFrame.from_features(j["features"], crs=4674)
 
 
+def _polys(v):
+    if v is None or v.is_empty:
+        return []
+    if v.geom_type == "Polygon":
+        return [v]
+    if v.geom_type in ("MultiPolygon", "GeometryCollection"):
+        return [q for p in v.geoms for q in _polys(p)]
+    return []
+
+
 def clean_geom(geom):
-    """Geometria válida só com as partes poligonais (make_valid pode devolver coleções com linhas e pontos)."""
+    """Geometria válida só com as partes poligonais. Tenta make_valid, buffer(0) e, por fim, parte a parte
+    (há polígonos do PRODES que derrubam o próprio make_valid do GEOS)."""
     import shapely
-    from shapely.ops import unary_union
+    from shapely.geometry import MultiPolygon
     if geom is None or geom.is_empty:
         return None
-    v = shapely.make_valid(geom)
-    if v.geom_type == "GeometryCollection":
-        polys = [p for p in v.geoms if p.geom_type in ("Polygon", "MultiPolygon")]
-        v = unary_union(polys) if polys else None
-    return v
+    if geom.is_valid:
+        return geom
+    for fn in (lambda g: shapely.make_valid(g, method="structure", keep_collapsed=False), shapely.make_valid,
+               lambda g: g.buffer(0)):
+        try:
+            ps = _polys(fn(geom))
+            if ps:
+                return MultiPolygon(ps) if len(ps) > 1 else ps[0]
+        except Exception:  # noqa: BLE001
+            pass
+    out = []
+    for part in _polys(geom):
+        for fn in (lambda g: g.buffer(0), shapely.make_valid):
+            try:
+                out += _polys(fn(part))
+                break
+            except Exception:  # noqa: BLE001
+                pass
+    return MultiPolygon(out) if out else None
 
 
 def assign_exact(g, mun_ea, by_year=True):
