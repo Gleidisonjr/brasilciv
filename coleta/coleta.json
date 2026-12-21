@@ -1,0 +1,7 @@
+{
+ "prodes_amz": {
+  "ok": false,
+  "erro": "TopologyException: unable to assign free hole to a shell at -905435.82832289056 231297.13699559981",
+  "seg": 262.2
+ }
+}
