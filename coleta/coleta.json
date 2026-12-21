@@ -1,12 +1,11 @@
 {
  "ibgerail": {
   "status": "ok",
-  "CCAR:BC250_2017_Trecho_Ferroviario_L": {
+  "CCAR:BC250_2025_fer_trecho_ferroviario_l": {
    "arquivo": "ferrovias_ibge.geojson",
-   "feicoes": 2353,
+   "feicoes": 500,
    "colunas": [
     "nome",
-    "nomeabrev",
     "posicaorelativa",
     "tipotrechoferrov",
     "bitola",
@@ -18,7 +17,7 @@
     "operacional",
     "situacaofisica"
    ],
-   "camada": "CCAR:BC250_2017_Trecho_Ferroviario_L"
+   "camada": "CCAR:BC250_2025_fer_trecho_ferroviario_l"
   },
   "segundos": 4
  }
