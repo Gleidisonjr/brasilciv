@@ -14,7 +14,7 @@ export function initSearch(opts) {
   if (!input || !box) return { focus() {}, close() {}, get isOpen() { return false; } };
   // The full placeholder only fits the wide search box; narrower ones say just "Search".
   const narrow = matchMedia("(max-width: 1120px)");
-  const setPlaceholder = () => (input.placeholder = narrow.matches ? "Buscar" : "Buscar cidades e estados");
+  const setPlaceholder = () => (input.placeholder = narrow.matches ? "Buscar" : "Buscar cidades, municípios e estados");
   setPlaceholder();
   narrow.addEventListener?.("change", setPlaceholder);
 
@@ -73,7 +73,7 @@ export function initSearch(opts) {
     }
     box.innerHTML = results
       .map((e, i) => `<div class="sr-item ${i === sel ? "sel" : ""}" role="option" id="sr-${i}" aria-selected="${i === sel}" data-i="${i}">
-        <span class="sr-ic">${e.kind === "state" ? icon("terrain", "🗺️", { size: 16 }) : icon("pop", "🏙️", { size: 16 })}</span>
+        <span class="sr-ic">${e.kind === "state" ? icon("terrain", "🗺️", { size: 16 }) : e.kind === "ext" ? icon(e.icon || "map", "•", { size: 16 }) : icon("pop", "🏙️", { size: 16 })}</span>
         <span class="sr-main"><b>${esc(e.label)}</b><span class="sr-sub">${esc(e.sub)}</span></span>
         <span class="sr-pop">${e.pop ? popShort(e.pop) : ""}</span></div>`)
       .join("");
@@ -90,7 +90,8 @@ export function initSearch(opts) {
     close();
     input.value = "";
     input.blur();
-    opts.onPick(e.kind === "city" ? { kind: "city", city: e.city } : { kind: "state", index: e.index });
+    if (e.kind === "ext") e.onPick?.();
+    else opts.onPick(e.kind === "city" ? { kind: "city", city: e.city } : { kind: "state", index: e.index });
   }
 
   function close() {
@@ -160,6 +161,19 @@ export function initSearch(opts) {
       input.blur();
     },
     query,
+    // Extensões acrescentam resultados: [{name, sub, pop, icon?, onPick()}] (ex.: os municípios do painel Dados).
+    addEntries(list) {
+      for (const x of list || []) {
+        if (!x || !x.name) continue;
+        entries.push({ kind: "ext", name: x.name, n: norm(x.name), full: norm(x.full || x.sub || ""), pop: x.pop || 0,
+          sub: x.sub || "", label: x.label || x.name, icon: x.icon, onPick: x.onPick });
+      }
+      if (document.activeElement === input && input.value.trim()) {
+        results = query(input.value);
+        sel = results.length ? 0 : -1;
+        render();
+      }
+    },
     get isOpen() { return document.activeElement === input || !box.hidden; },
   };
 }

@@ -22,8 +22,19 @@
 .tl-spark { display: block; width: 100%; height: 40px; margin-top: 6px; }
 .tl-note { margin: 6px 0 0; font-size: 11px; color: var(--ink-dim); line-height: 1.4; }
 @media (max-width: 700px) {
-  .tl-panel { top: auto; bottom: 64px; }
+  .tl-panel { top: 46px; bottom: auto; padding: 8px 12px 10px; }
+  .tl-note, .tl-ticks, .tl-stats small { display: none; }
+  .tl-stats b { font-size: 13px; }
+  .tl-spark { height: 30px; }
   .tl-seg button { padding: 5px 6px; font-size: 11px; }
   .tl-year { font-size: 24px; min-width: 56px; }
 }
 @media (prefers-reduced-motion: reduce) { .tl-panel * { transition: none !important; } }
+.tl-seg { flex-wrap: wrap; max-width: 300px; }
+.tl-series { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.tl-sl { display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: var(--ink-dim); min-width: 0; }
+.tl-sel { padding: 4px 6px; font: 12.5px var(--sans); color: var(--ink); background: #18232f; border: 1px solid rgba(201,164,92,.5); border-radius: 4px; max-width: 220px; }
+.tl-sv { text-align: right; font-variant-numeric: tabular-nums; }
+.tl-sv b { display: block; font-size: 15px; color: var(--gold-bright); font-family: var(--serif); }
+.tl-sv small { font-size: 11px; } .tl-sv .good { color: #9fd76a; } .tl-sv .bad { color: #f08a6a; }
+@media (max-width: 700px) { .tl-sel { font-size: 16px; } }

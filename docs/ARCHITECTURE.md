@@ -34,7 +34,7 @@ flowchart LR
     M["main.js<br/>câmera, Canvas 2D,<br/>estado na URL"]
     R["render/<br/>terreno, água, cidades,<br/>estandartes (arte em código)"]
     U["ui/<br/>barra, painéis, lentes,<br/>relatórios, Almanaque"]
-    X["ext/<br/>tela da cidade,<br/>camadas do mapa"]
+    X["ext/<br/>tela da cidade,<br/>camadas do mapa,<br/>linha do tempo, Dados"]
   end
 
   IBGE & NOAA & NASA & NE --> W

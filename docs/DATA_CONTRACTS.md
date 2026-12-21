@@ -820,6 +820,14 @@ hash), e.g. an advisor's "show roads, rail and forts" button; false if no toggle
 * `state.cityBadges`: an optional `Map<city id, {label, color: "#rrggbb"}>` that `render/banners.js` reads to draw a
   city-type tab on banners that show their yield row. Filled by `ext/cityView` from districts.json; absent = no tabs.
 * `app.cityView.model`: read-only getter on the City View's current model (debugging).
+* `app.dados = {open(tab?), close(), ctx, model}`: added by `ext/dados` (painel Dados: ficha do município, comparar,
+  cruzar lentes, baixar CSV). It reads every counties.json column through `fields` (no fixed list; themes are guessed
+  from key, label and source) and every lens with `values` and `domain`. URL key `dados=` (`ficha.<geoid>`,
+  `comparar.<geoid>,…`, `cruzar.<lens>,<lens>,<hex|muni>`, `baixar`). `app.search.addEntries([{name, sub, pop, icon,
+  onPick}])` adds results to the top search (the panel adds the municipalities on the search box's first focus).
+* `ext/timeline` reads timeseries.json generically: every `[year][cell]` matrix aligned with `cells` becomes a map
+  measure (level and growth since the first year), and every yearly array in `nation` / `states` / `cities` a chart
+  series. Optional `labels: {key: "Rótulo"}` and `units`/`domain` entries name and scale new series.
 * `app.mapArt = {model, on, layers}`: added by `ext/layers` for debugging. `model` holds `installations`, `ports`,
   `airports`, `wonders`, each item `{data (the json row), cell, x, y}`. The layers' hit items have the shape
   `{kind: "fort"|"range"|"port"|"airport"|"wonder"|"route", data}` (route items: `data.route` with `a`/`b`); the
