@@ -124,6 +124,23 @@ def sicor():
     return f"{OLINDA}/", sum(v.get("linhas", 0) for v in info.values()), "SICOR emissões 2025–2026 (Matriz de Dados do Crédito Rural)"
 
 
+def sicorprobe():
+    """Mede o tempo de consultas do SICOR (diagnóstico)."""
+    rec = "CusteioInvestimentoComercialIndustrialSemFiltros"
+    sel = "codMunicIbge,AnoEmissao,MesEmissao,cdPrograma,Atividade,VlCusteio"
+    for f in ["AnoEmissao eq '2025' and MesEmissao eq '03' and cdEstado eq '51'", "AnoEmissao eq '2025' and MesEmissao eq '03'",
+              "AnoEmissao eq '2026' and MesEmissao eq '10'"]:
+        for top in (1000, 20000):
+            t0 = time.time()
+            try:
+                r = requests.get(f"{OLINDA}/{rec}?$format=json&$top={top}&$select={sel}&$filter={f}", headers=UA, timeout=600)
+                n = len(r.json()["value"]) if r.status_code == 200 else r.text[:200]
+                print(f, top, r.status_code, n, f"{time.time() - t0:.1f}s", flush=True)
+            except Exception as e:  # noqa: BLE001
+                print(f, top, "ERRO", repr(e)[:200], f"{time.time() - t0:.1f}s", flush=True)
+    return OLINDA, 0, "probe"
+
+
 # ====================================================================== SIDRA (IBGE)
 SIDRA = "https://apisidra.ibge.gov.br/values"
 UFS = [11, 12, 13, 14, 15, 16, 17, 21, 22, 23, 24, 25, 26, 27, 28, 29, 31, 32, 33, 35, 41, 42, 43, 50, 51, 52, 53]
