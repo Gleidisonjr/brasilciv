@@ -80,7 +80,7 @@ pytest -q                 # API falsa em disco, sem rede
 python -m build           # wheel e sdist em dist/
 ```
 
-O workflow `.github/workflows/pacote.yml` roda os testes (Python 3.9 e 3.12), constrói o wheel, instala-o num
+O workflow `.github/workflows/pacote.yml` roda os testes (Python 3.10 e 3.13), constrói o wheel, instala-o num
 ambiente limpo e guarda `dist/` como artefato.
 
 ### Publicar no PyPI (não automatizado)

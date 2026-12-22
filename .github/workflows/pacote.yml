@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python: ["3.9", "3.12"]
+        python: ["3.10", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,7 +29,7 @@ jobs:
           pip install -e ".[teste]"
           pytest -q
       - name: Teste de integração (gera a API a partir de web/data e lê com o pacote)
-        if: matrix.python == '3.12'
+        if: matrix.python == '3.13'
         run: pytest -q tests_br/test_api.py
 
   construir:

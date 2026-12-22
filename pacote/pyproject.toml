@@ -7,7 +7,7 @@ name = "brasilciv"
 version = "0.1.0"
 description = "Indicadores municipais do Brasil (IBGE, Censo, RAIS, CAGED, SICONFI, INPE...) em pandas, lidos da API estática do brasilciv"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = "MIT"
 authors = [{ name = "Gleidison" }]
 keywords = ["brasil", "municipios", "ibge", "economia", "dados abertos", "pandas"]
