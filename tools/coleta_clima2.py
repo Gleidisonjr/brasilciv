@@ -416,7 +416,110 @@ def t_pop2010():
     REPORT["pop2010"] = {"status": "ok", "url": POP2010, "municipios": len(df), "total": int(tot)}
 
 
-TARGETS = {"pop2010": t_pop2010, "atlas": t_atlas, "s2id": t_s2id, "risco": t_risco, "cemaden": t_cemaden, "adapta": t_adapta, "clima": t_clima}
+# ----------------------------------------------------------------------------------------------------------- chirps
+CHIRPS = {
+    "v3.0": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/global/tifs/chirps-v3.0.{y}.{m:02d}.tif",
+    "v2.0": "https://data.chc.ucsb.edu/products/CHIRPS-2.0/global_monthly/tifs/chirps-v2.0.{y}.{m:02d}.tif.gz",
+}
+BR_BOUNDS = (-74.0, -34.0, -34.0, 6.0)  # oeste, sul, leste, norte (múltiplos de 0,25°)
+
+
+def chirps_month(tpl, y, m):
+    """Lê o recorte do Brasil de um mês do CHIRPS e devolve a média em blocos de 0,25° (5 × 5 pixels de 0,05°)."""
+    import gzip as gz
+    import numpy as np
+    import rasterio
+    from rasterio.io import MemoryFile
+    from rasterio.windows import from_bounds
+    url = tpl.format(y=y, m=m)
+    if url.endswith(".gz"):
+        data = gz.decompress(get(url, timeout=600).content)
+        mf = MemoryFile(data)
+        src = mf.open()
+    else:
+        try:
+            src = rasterio.open("/vsicurl/" + url)
+        except Exception:  # noqa: BLE001
+            mf = MemoryFile(get(url, timeout=600).content)
+            src = mf.open()
+    with src:
+        win = from_bounds(*BR_BOUNDS, transform=src.transform).round_offsets().round_lengths()
+        a = src.read(1, window=win).astype("float32")
+        nod = src.nodata
+    if nod is not None:
+        a[a == nod] = np.nan
+    a[a < 0] = np.nan
+    ny, nx = a.shape[0] // 5 * 5, a.shape[1] // 5 * 5
+    b = a[:ny, :nx].reshape(ny // 5, 5, nx // 5, 5)
+    with np.errstate(all="ignore"):
+        ok = np.isfinite(b).sum(axis=(1, 3))
+        mean = np.nanmean(b, axis=(1, 3))
+    mean[ok < 13] = np.nan  # pelo menos metade dos pixels de terra
+    return mean
+
+
+def t_chirps():
+    import numpy as np
+    from concurrent.futures import ThreadPoolExecutor
+    for ver, tpl in CHIRPS.items():
+        try:
+            h = requests.head(tpl.format(y=2024, m=1), headers=UA, timeout=60, allow_redirects=True)
+            log("chirps", ver, h.status_code, h.headers.get("content-length"))
+            if h.status_code == 200:
+                break
+        except Exception as e:  # noqa: BLE001
+            log("chirps head falhou", ver, e)
+    else:
+        raise RuntimeError("CHIRPS indisponível")
+    meses = [(y, m) for y in range(1991, 2027) for m in range(1, 13)]
+    res = {}
+
+    def job(ym):
+        for k in range(3):
+            try:
+                return ym, chirps_month(tpl, *ym)
+            except Exception as e:  # noqa: BLE001
+                err = e
+                time.sleep(5 * (k + 1))
+        return ym, err
+
+    with ThreadPoolExecutor(6) as ex:
+        for ym, r in ex.map(job, meses):
+            if isinstance(r, Exception):
+                log("  sem", ym, str(r)[:150])
+            else:
+                res[ym] = r
+    log("chirps meses lidos:", len(res), "último:", max(res))
+    shape = next(iter(res.values())).shape
+    lats = BR_BOUNDS[3] - 0.125 - 0.25 * np.arange(shape[0])
+    lons = BR_BOUNDS[0] + 0.125 + 0.25 * np.arange(shape[1])
+    LA, LO = np.meshgrid(lats, lons, indexing="ij")
+    base = {m: [res[(y, m)] for y in range(1991, 2021) if (y, m) in res] for m in range(1, 13)}
+    rows = []
+    for m in range(1, 13):
+        st = np.stack(base[m])
+        with np.errstate(all="ignore"):
+            nrm = np.nanmean(st, axis=0)
+        n = np.isfinite(st).sum(axis=0)
+        msk = np.isfinite(nrm)
+        rows.append(pd.DataFrame({"lat": LA[msk], "lon": LO[msk], "mes": m, "prcp_normal": nrm[msk].round(2), "anos": n[msk]}))
+    pd.concat(rows).to_csv(OUT / "chirps_normal_mensal_1991_2020.csv.gz", index=False, compression="gzip")
+    rows = []
+    for (y, m), a in sorted(res.items()):
+        if y < 2024:
+            continue
+        msk = np.isfinite(a)
+        rows.append(pd.DataFrame({"lat": LA[msk], "lon": LO[msk], "ano": y, "mes": m, "prcp": a[msk].round(2)}))
+    pd.concat(rows).to_csv(OUT / "chirps_mensal_2024.csv.gz", index=False, compression="gzip")
+    # totais anuais do Brasil (caixa) para conferência da série
+    tot = {f"{y}": round(float(np.nanmean(sum(res[(y, m)] for m in range(1, 13)))), 1)
+           for y in range(1991, 2026) if all((y, m) in res for m in range(1, 13))}
+    REPORT["chirps"] = {"status": "ok", "versao": ver, "url": tpl, "meses": len(res),
+                        "ultimo_mes": "%d-%02d" % max(res), "faltando": [f"{y}-{m:02d}" for y, m in meses if (y, m) not in res],
+                        "media_anual_caixa_mm": tot}
+
+
+TARGETS = {"chirps": t_chirps, "pop2010": t_pop2010, "atlas": t_atlas, "s2id": t_s2id, "risco": t_risco, "cemaden": t_cemaden, "adapta": t_adapta, "clima": t_clima}
 
 if __name__ == "__main__":
     sel = sys.argv[2:] or list(TARGETS)
