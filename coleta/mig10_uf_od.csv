@@ -1,0 +1,838 @@
+cod,Lugar de residência,valor
+11,Total,78294.0
+11,Rondônia,
+11,Acre,5017.0
+11,Amazonas,6145.0
+11,Roraima,685.0
+11,Pará,2869.0
+11,Amapá,117.0
+11,Tocantins,1109.0
+11,Maranhão,2599.0
+11,Piauí,357.0
+11,Ceará,1626.0
+11,Rio Grande do Norte,448.0
+11,Paraíba,825.0
+11,Pernambuco,805.0
+11,Alagoas,436.0
+11,Sergipe,216.0
+11,Bahia,1895.0
+11,Minas Gerais,3962.0
+11,Espírito Santo,2231.0
+11,Rio de Janeiro,1094.0
+11,São Paulo,5936.0
+11,Paraná,5121.0
+11,Santa Catarina,1878.0
+11,Rio Grande do Sul,1446.0
+11,Mato Grosso do Sul,2210.0
+11,Mato Grosso,13876.0
+11,Goiás,2553.0
+11,Distrito Federal,409.0
+11,Brasil sem especificação,8803.0
+11,Exterior,3605.0
+11,Sem declaração,22.0
+12,Total,17128.0
+12,Rondônia,3387.0
+12,Acre,
+12,Amazonas,4079.0
+12,Roraima,28.0
+12,Pará,440.0
+12,Amapá,
+12,Tocantins,105.0
+12,Maranhão,197.0
+12,Piauí,96.0
+12,Ceará,440.0
+12,Rio Grande do Norte,57.0
+12,Paraíba,71.0
+12,Pernambuco,169.0
+12,Alagoas,55.0
+12,Sergipe,7.0
+12,Bahia,378.0
+12,Minas Gerais,598.0
+12,Espírito Santo,40.0
+12,Rio de Janeiro,412.0
+12,São Paulo,992.0
+12,Paraná,439.0
+12,Santa Catarina,112.0
+12,Rio Grande do Sul,231.0
+12,Mato Grosso do Sul,350.0
+12,Mato Grosso,756.0
+12,Goiás,208.0
+12,Distrito Federal,232.0
+12,Brasil sem especificação,2352.0
+12,Exterior,891.0
+12,Sem declaração,3.0
+13,Total,86430.0
+13,Rondônia,6686.0
+13,Acre,3514.0
+13,Amazonas,
+13,Roraima,3012.0
+13,Pará,27504.0
+13,Amapá,679.0
+13,Tocantins,178.0
+13,Maranhão,4030.0
+13,Piauí,1196.0
+13,Ceará,2955.0
+13,Rio Grande do Norte,689.0
+13,Paraíba,249.0
+13,Pernambuco,1881.0
+13,Alagoas,360.0
+13,Sergipe,129.0
+13,Bahia,841.0
+13,Minas Gerais,1494.0
+13,Espírito Santo,244.0
+13,Rio de Janeiro,5491.0
+13,São Paulo,2864.0
+13,Paraná,1529.0
+13,Santa Catarina,480.0
+13,Rio Grande do Sul,1523.0
+13,Mato Grosso do Sul,303.0
+13,Mato Grosso,1608.0
+13,Goiás,820.0
+13,Distrito Federal,1191.0
+13,Brasil sem especificação,11346.0
+13,Exterior,3626.0
+13,Sem declaração,7.0
+14,Total,28718.0
+14,Rondônia,748.0
+14,Acre,174.0
+14,Amazonas,5370.0
+14,Roraima,
+14,Pará,6607.0
+14,Amapá,121.0
+14,Tocantins,342.0
+14,Maranhão,4734.0
+14,Piauí,341.0
+14,Ceará,885.0
+14,Rio Grande do Norte,355.0
+14,Paraíba,368.0
+14,Pernambuco,672.0
+14,Alagoas,102.0
+14,Sergipe,42.0
+14,Bahia,361.0
+14,Minas Gerais,314.0
+14,Espírito Santo,64.0
+14,Rio de Janeiro,568.0
+14,São Paulo,868.0
+14,Paraná,489.0
+14,Santa Catarina,226.0
+14,Rio Grande do Sul,373.0
+14,Mato Grosso do Sul,358.0
+14,Mato Grosso,324.0
+14,Goiás,386.0
+14,Distrito Federal,363.0
+14,Brasil sem especificação,2073.0
+14,Exterior,1089.0
+14,Sem declaração,
+15,Total,200955.0
+15,Rondônia,1316.0
+15,Acre,280.0
+15,Amazonas,10615.0
+15,Roraima,1110.0
+15,Pará,
+15,Amapá,8398.0
+15,Tocantins,15920.0
+15,Maranhão,62638.0
+15,Piauí,4225.0
+15,Ceará,5515.0
+15,Rio Grande do Norte,820.0
+15,Paraíba,965.0
+15,Pernambuco,2800.0
+15,Alagoas,413.0
+15,Sergipe,483.0
+15,Bahia,3337.0
+15,Minas Gerais,5768.0
+15,Espírito Santo,752.0
+15,Rio de Janeiro,4527.0
+15,São Paulo,7142.0
+15,Paraná,2142.0
+15,Santa Catarina,667.0
+15,Rio Grande do Sul,1537.0
+15,Mato Grosso do Sul,855.0
+15,Mato Grosso,8295.0
+15,Goiás,9263.0
+15,Distrito Federal,2222.0
+15,Brasil sem especificação,34420.0
+15,Exterior,4471.0
+15,Sem declaração,60.0
+16,Total,41069.0
+16,Rondônia,73.0
+16,Acre,9.0
+16,Amazonas,533.0
+16,Roraima,42.0
+16,Pará,28450.0
+16,Amapá,
+16,Tocantins,141.0
+16,Maranhão,3295.0
+16,Piauí,337.0
+16,Ceará,668.0
+16,Rio Grande do Norte,249.0
+16,Paraíba,144.0
+16,Pernambuco,182.0
+16,Alagoas,96.0
+16,Sergipe,36.0
+16,Bahia,134.0
+16,Minas Gerais,455.0
+16,Espírito Santo,56.0
+16,Rio de Janeiro,395.0
+16,São Paulo,563.0
+16,Paraná,197.0
+16,Santa Catarina,105.0
+16,Rio Grande do Sul,91.0
+16,Mato Grosso do Sul,91.0
+16,Mato Grosso,232.0
+16,Goiás,217.0
+16,Distrito Federal,235.0
+16,Brasil sem especificação,3146.0
+16,Exterior,874.0
+16,Sem declaração,21.0
+17,Total,95269.0
+17,Rondônia,375.0
+17,Acre,87.0
+17,Amazonas,238.0
+17,Roraima,138.0
+17,Pará,17578.0
+17,Amapá,115.0
+17,Tocantins,
+17,Maranhão,19757.0
+17,Piauí,2459.0
+17,Ceará,1196.0
+17,Rio Grande do Norte,392.0
+17,Paraíba,386.0
+17,Pernambuco,1225.0
+17,Alagoas,757.0
+17,Sergipe,240.0
+17,Bahia,2756.0
+17,Minas Gerais,3646.0
+17,Espírito Santo,126.0
+17,Rio de Janeiro,888.0
+17,São Paulo,4211.0
+17,Paraná,1500.0
+17,Santa Catarina,376.0
+17,Rio Grande do Sul,645.0
+17,Mato Grosso do Sul,472.0
+17,Mato Grosso,2921.0
+17,Goiás,18829.0
+17,Distrito Federal,4391.0
+17,Brasil sem especificação,8334.0
+17,Exterior,1105.0
+17,Sem declaração,124.0
+21,Total,133271.0
+21,Rondônia,531.0
+21,Acre,65.0
+21,Amazonas,1909.0
+21,Roraima,1476.0
+21,Pará,29091.0
+21,Amapá,1375.0
+21,Tocantins,6966.0
+21,Maranhão,
+21,Piauí,16493.0
+21,Ceará,4692.0
+21,Rio Grande do Norte,391.0
+21,Paraíba,1288.0
+21,Pernambuco,2674.0
+21,Alagoas,793.0
+21,Sergipe,305.0
+21,Bahia,2555.0
+21,Minas Gerais,2565.0
+21,Espírito Santo,428.0
+21,Rio de Janeiro,3961.0
+21,São Paulo,10758.0
+21,Paraná,1178.0
+21,Santa Catarina,489.0
+21,Rio Grande do Sul,764.0
+21,Mato Grosso do Sul,397.0
+21,Mato Grosso,2179.0
+21,Goiás,5430.0
+21,Distrito Federal,6929.0
+21,Brasil sem especificação,26073.0
+21,Exterior,1442.0
+21,Sem declaração,71.0
+22,Total,82907.0
+22,Rondônia,178.0
+22,Acre,8.0
+22,Amazonas,455.0
+22,Roraima,92.0
+22,Pará,3105.0
+22,Amapá,239.0
+22,Tocantins,988.0
+22,Maranhão,17734.0
+22,Piauí,
+22,Ceará,7790.0
+22,Rio Grande do Norte,448.0
+22,Paraíba,646.0
+22,Pernambuco,2972.0
+22,Alagoas,482.0
+22,Sergipe,231.0
+22,Bahia,2960.0
+22,Minas Gerais,1164.0
+22,Espírito Santo,305.0
+22,Rio de Janeiro,2057.0
+22,São Paulo,17555.0
+22,Paraná,318.0
+22,Santa Catarina,251.0
+22,Rio Grande do Sul,725.0
+22,Mato Grosso do Sul,283.0
+22,Mato Grosso,835.0
+22,Goiás,3311.0
+22,Distrito Federal,8482.0
+22,Brasil sem especificação,8825.0
+22,Exterior,433.0
+22,Sem declaração,35.0
+23,Total,139652.0
+23,Rondônia,884.0
+23,Acre,336.0
+23,Amazonas,2063.0
+23,Roraima,612.0
+23,Pará,6478.0
+23,Amapá,705.0
+23,Tocantins,622.0
+23,Maranhão,5000.0
+23,Piauí,7763.0
+23,Ceará,
+23,Rio Grande do Norte,5300.0
+23,Paraíba,4534.0
+23,Pernambuco,10124.0
+23,Alagoas,1323.0
+23,Sergipe,471.0
+23,Bahia,5181.0
+23,Minas Gerais,3058.0
+23,Espírito Santo,457.0
+23,Rio de Janeiro,12264.0
+23,São Paulo,32773.0
+23,Paraná,1403.0
+23,Santa Catarina,726.0
+23,Rio Grande do Sul,1794.0
+23,Mato Grosso do Sul,382.0
+23,Mato Grosso,691.0
+23,Goiás,2182.0
+23,Distrito Federal,5246.0
+23,Brasil sem especificação,23478.0
+23,Exterior,3750.0
+23,Sem declaração,51.0
+24,Total,82015.0
+24,Rondônia,251.0
+24,Acre,111.0
+24,Amazonas,851.0
+24,Roraima,249.0
+24,Pará,1056.0
+24,Amapá,395.0
+24,Tocantins,125.0
+24,Maranhão,628.0
+24,Piauí,822.0
+24,Ceará,8377.0
+24,Rio Grande do Norte,
+24,Paraíba,12536.0
+24,Pernambuco,7024.0
+24,Alagoas,1083.0
+24,Sergipe,413.0
+24,Bahia,2383.0
+24,Minas Gerais,1734.0
+24,Espírito Santo,261.0
+24,Rio de Janeiro,9118.0
+24,São Paulo,13421.0
+24,Paraná,608.0
+24,Santa Catarina,599.0
+24,Rio Grande do Sul,763.0
+24,Mato Grosso do Sul,640.0
+24,Mato Grosso,422.0
+24,Goiás,1380.0
+24,Distrito Federal,2478.0
+24,Brasil sem especificação,12445.0
+24,Exterior,1754.0
+24,Sem declaração,88.0
+25,Total,109433.0
+25,Rondônia,432.0
+25,Acre,44.0
+25,Amazonas,507.0
+25,Roraima,241.0
+25,Pará,1105.0
+25,Amapá,188.0
+25,Tocantins,260.0
+25,Maranhão,1010.0
+25,Piauí,752.0
+25,Ceará,4838.0
+25,Rio Grande do Norte,9331.0
+25,Paraíba,
+25,Pernambuco,22025.0
+25,Alagoas,1242.0
+25,Sergipe,448.0
+25,Bahia,3270.0
+25,Minas Gerais,1451.0
+25,Espírito Santo,301.0
+25,Rio de Janeiro,16538.0
+25,São Paulo,23652.0
+25,Paraná,742.0
+25,Santa Catarina,515.0
+25,Rio Grande do Sul,888.0
+25,Mato Grosso do Sul,825.0
+25,Mato Grosso,321.0
+25,Goiás,1382.0
+25,Distrito Federal,3720.0
+25,Brasil sem especificação,11193.0
+25,Exterior,1965.0
+25,Sem declaração,247.0
+26,Total,183104.0
+26,Rondônia,694.0
+26,Acre,149.0
+26,Amazonas,1309.0
+26,Roraima,271.0
+26,Pará,2323.0
+26,Amapá,191.0
+26,Tocantins,626.0
+26,Maranhão,2019.0
+26,Piauí,4265.0
+26,Ceará,9368.0
+26,Rio Grande do Norte,3343.0
+26,Paraíba,17483.0
+26,Pernambuco,
+26,Alagoas,15542.0
+26,Sergipe,1249.0
+26,Bahia,18165.0
+26,Minas Gerais,3557.0
+26,Espírito Santo,621.0
+26,Rio de Janeiro,9802.0
+26,São Paulo,47977.0
+26,Paraná,1142.0
+26,Santa Catarina,1053.0
+26,Rio Grande do Sul,1751.0
+26,Mato Grosso do Sul,490.0
+26,Mato Grosso,838.0
+26,Goiás,1394.0
+26,Distrito Federal,2876.0
+26,Brasil sem especificação,30588.0
+26,Exterior,3960.0
+26,Sem declaração,59.0
+27,Total,65251.0
+27,Rondônia,184.0
+27,Acre,76.0
+27,Amazonas,377.0
+27,Roraima,80.0
+27,Pará,341.0
+27,Amapá,
+27,Tocantins,138.0
+27,Maranhão,383.0
+27,Piauí,243.0
+27,Ceará,1222.0
+27,Rio Grande do Norte,666.0
+27,Paraíba,913.0
+27,Pernambuco,15777.0
+27,Alagoas,
+27,Sergipe,4575.0
+27,Bahia,4351.0
+27,Minas Gerais,1256.0
+27,Espírito Santo,165.0
+27,Rio de Janeiro,2329.0
+27,São Paulo,17266.0
+27,Paraná,392.0
+27,Santa Catarina,395.0
+27,Rio Grande do Sul,467.0
+27,Mato Grosso do Sul,268.0
+27,Mato Grosso,765.0
+27,Goiás,341.0
+27,Distrito Federal,621.0
+27,Brasil sem especificação,11064.0
+27,Exterior,571.0
+27,Sem declaração,27.0
+28,Total,60850.0
+28,Rondônia,122.0
+28,Acre,20.0
+28,Amazonas,93.0
+28,Roraima,
+28,Pará,471.0
+28,Amapá,47.0
+28,Tocantins,124.0
+28,Maranhão,131.0
+28,Piauí,218.0
+28,Ceará,782.0
+28,Rio Grande do Norte,307.0
+28,Paraíba,777.0
+28,Pernambuco,3111.0
+28,Alagoas,11237.0
+28,Sergipe,
+28,Bahia,17733.0
+28,Minas Gerais,724.0
+28,Espírito Santo,225.0
+28,Rio de Janeiro,3081.0
+28,São Paulo,10672.0
+28,Paraná,397.0
+28,Santa Catarina,105.0
+28,Rio Grande do Sul,521.0
+28,Mato Grosso do Sul,215.0
+28,Mato Grosso,379.0
+28,Goiás,307.0
+28,Distrito Federal,1239.0
+28,Brasil sem especificação,7384.0
+28,Exterior,411.0
+28,Sem declaração,15.0
+29,Total,286383.0
+29,Rondônia,1014.0
+29,Acre,68.0
+29,Amazonas,682.0
+29,Roraima,130.0
+29,Pará,4171.0
+29,Amapá,55.0
+29,Tocantins,1330.0
+29,Maranhão,1935.0
+29,Piauí,3468.0
+29,Ceará,7509.0
+29,Rio Grande do Norte,1715.0
+29,Paraíba,4081.0
+29,Pernambuco,17872.0
+29,Alagoas,8141.0
+29,Sergipe,11526.0
+29,Bahia,
+29,Minas Gerais,20627.0
+29,Espírito Santo,11010.0
+29,Rio de Janeiro,13891.0
+29,São Paulo,89695.0
+29,Paraná,4661.0
+29,Santa Catarina,1541.0
+29,Rio Grande do Sul,3443.0
+29,Mato Grosso do Sul,1317.0
+29,Mato Grosso,2199.0
+29,Goiás,8336.0
+29,Distrito Federal,8809.0
+29,Brasil sem especificação,48199.0
+29,Exterior,8882.0
+29,Sem declaração,78.0
+31,Total,476547.0
+31,Rondônia,1840.0
+31,Acre,443.0
+31,Amazonas,1028.0
+31,Roraima,412.0
+31,Pará,5143.0
+31,Amapá,422.0
+31,Tocantins,3102.0
+31,Maranhão,9730.0
+31,Piauí,3882.0
+31,Ceará,9321.0
+31,Rio Grande do Norte,2371.0
+31,Paraíba,3417.0
+31,Pernambuco,7755.0
+31,Alagoas,14428.0
+31,Sergipe,2023.0
+31,Bahia,38101.0
+31,Minas Gerais,
+31,Espírito Santo,21605.0
+31,Rio de Janeiro,45487.0
+31,São Paulo,145402.0
+31,Paraná,9407.0
+31,Santa Catarina,3081.0
+31,Rio Grande do Sul,3684.0
+31,Mato Grosso do Sul,3528.0
+31,Mato Grosso,4733.0
+31,Goiás,22402.0
+31,Distrito Federal,13772.0
+31,Brasil sem especificação,71589.0
+31,Exterior,27566.0
+31,Sem declaração,871.0
+32,Total,152326.0
+32,Rondônia,2397.0
+32,Acre,95.0
+32,Amazonas,334.0
+32,Roraima,101.0
+32,Pará,1688.0
+32,Amapá,87.0
+32,Tocantins,232.0
+32,Maranhão,1007.0
+32,Piauí,575.0
+32,Ceará,877.0
+32,Rio Grande do Norte,485.0
+32,Paraíba,545.0
+32,Pernambuco,1301.0
+32,Alagoas,2709.0
+32,Sergipe,795.0
+32,Bahia,39523.0
+32,Minas Gerais,37534.0
+32,Espírito Santo,
+32,Rio de Janeiro,22977.0
+32,São Paulo,10902.0
+32,Paraná,1299.0
+32,Santa Catarina,539.0
+32,Rio Grande do Sul,922.0
+32,Mato Grosso do Sul,566.0
+32,Mato Grosso,840.0
+32,Goiás,621.0
+32,Distrito Federal,1869.0
+32,Brasil sem especificação,15078.0
+32,Exterior,6333.0
+32,Sem declaração,96.0
+33,Total,332323.0
+33,Rondônia,841.0
+33,Acre,472.0
+33,Amazonas,4097.0
+33,Roraima,351.0
+33,Pará,7137.0
+33,Amapá,167.0
+33,Tocantins,547.0
+33,Maranhão,10840.0
+33,Piauí,4414.0
+33,Ceará,25819.0
+33,Rio Grande do Norte,5685.0
+33,Paraíba,24172.0
+33,Pernambuco,14717.0
+33,Alagoas,3861.0
+33,Sergipe,2754.0
+33,Bahia,27031.0
+33,Minas Gerais,46865.0
+33,Espírito Santo,17788.0
+33,Rio de Janeiro,
+33,São Paulo,41101.0
+33,Paraná,5086.0
+33,Santa Catarina,3703.0
+33,Rio Grande do Sul,7545.0
+33,Mato Grosso do Sul,3341.0
+33,Mato Grosso,1728.0
+33,Goiás,2519.0
+33,Distrito Federal,7831.0
+33,Brasil sem especificação,42620.0
+33,Exterior,18947.0
+33,Sem declaração,343.0
+35,Total,1332801.0
+35,Rondônia,4189.0
+35,Acre,702.0
+35,Amazonas,3766.0
+35,Roraima,513.0
+35,Pará,12379.0
+35,Amapá,612.0
+35,Tocantins,3350.0
+35,Maranhão,39323.0
+35,Piauí,53570.0
+35,Ceará,60066.0
+35,Rio Grande do Norte,11927.0
+35,Paraíba,38130.0
+35,Pernambuco,87462.0
+35,Alagoas,49775.0
+35,Sergipe,14765.0
+35,Bahia,215005.0
+35,Minas Gerais,162112.0
+35,Espírito Santo,7339.0
+35,Rio de Janeiro,46379.0
+35,São Paulo,
+35,Paraná,80398.0
+35,Santa Catarina,18132.0
+35,Rio Grande do Sul,17425.0
+35,Mato Grosso do Sul,23327.0
+35,Mato Grosso,15134.0
+35,Goiás,14741.0
+35,Distrito Federal,10792.0
+35,Brasil sem especificação,256669.0
+35,Exterior,81813.0
+35,Sem declaração,3005.0
+41,Total,359328.0
+41,Rondônia,6018.0
+41,Acre,348.0
+41,Amazonas,961.0
+41,Roraima,188.0
+41,Pará,3650.0
+41,Amapá,183.0
+41,Tocantins,900.0
+41,Maranhão,1577.0
+41,Piauí,960.0
+41,Ceará,2345.0
+41,Rio Grande do Norte,519.0
+41,Paraíba,1453.0
+41,Pernambuco,2945.0
+41,Alagoas,1789.0
+41,Sergipe,673.0
+41,Bahia,6376.0
+41,Minas Gerais,11721.0
+41,Espírito Santo,1175.0
+41,Rio de Janeiro,7915.0
+41,São Paulo,112683.0
+41,Paraná,
+41,Santa Catarina,50047.0
+41,Rio Grande do Sul,21853.0
+41,Mato Grosso do Sul,14651.0
+41,Mato Grosso,15957.0
+41,Goiás,2716.0
+41,Distrito Federal,2578.0
+41,Brasil sem especificação,47488.0
+41,Exterior,39119.0
+41,Sem declaração,537.0
+42,Total,346427.0
+42,Rondônia,1372.0
+42,Acre,253.0
+42,Amazonas,672.0
+42,Roraima,127.0
+42,Pará,2577.0
+42,Amapá,115.0
+42,Tocantins,521.0
+42,Maranhão,2024.0
+42,Piauí,744.0
+42,Ceará,3282.0
+42,Rio Grande do Norte,791.0
+42,Paraíba,1527.0
+42,Pernambuco,3489.0
+42,Alagoas,1518.0
+42,Sergipe,766.0
+42,Bahia,7392.0
+42,Minas Gerais,4972.0
+42,Espírito Santo,909.0
+42,Rio de Janeiro,6941.0
+42,São Paulo,36554.0
+42,Paraná,118200.0
+42,Santa Catarina,
+42,Rio Grande do Sul,91953.0
+42,Mato Grosso do Sul,4093.0
+42,Mato Grosso,6171.0
+42,Goiás,2110.0
+42,Distrito Federal,2270.0
+42,Brasil sem especificação,32558.0
+42,Exterior,12219.0
+42,Sem declaração,310.0
+43,Total,157023.0
+43,Rondônia,656.0
+43,Acre,150.0
+43,Amazonas,1052.0
+43,Roraima,304.0
+43,Pará,1660.0
+43,Amapá,100.0
+43,Tocantins,468.0
+43,Maranhão,914.0
+43,Piauí,708.0
+43,Ceará,2592.0
+43,Rio Grande do Norte,904.0
+43,Paraíba,896.0
+43,Pernambuco,1232.0
+43,Alagoas,279.0
+43,Sergipe,321.0
+43,Bahia,2889.0
+43,Minas Gerais,3884.0
+43,Espírito Santo,698.0
+43,Rio de Janeiro,8408.0
+43,São Paulo,14532.0
+43,Paraná,16997.0
+43,Santa Catarina,31902.0
+43,Rio Grande do Sul,
+43,Mato Grosso do Sul,2887.0
+43,Mato Grosso,3780.0
+43,Goiás,1834.0
+43,Distrito Federal,2566.0
+43,Brasil sem especificação,42846.0
+43,Exterior,11439.0
+43,Sem declaração,124.0
+50,Total,119767.0
+50,Rondônia,2351.0
+50,Acre,221.0
+50,Amazonas,459.0
+50,Roraima,171.0
+50,Pará,1285.0
+50,Amapá,21.0
+50,Tocantins,753.0
+50,Maranhão,874.0
+50,Piauí,780.0
+50,Ceará,1273.0
+50,Rio Grande do Norte,564.0
+50,Paraíba,566.0
+50,Pernambuco,2319.0
+50,Alagoas,2130.0
+50,Sergipe,256.0
+50,Bahia,2216.0
+50,Minas Gerais,4761.0
+50,Espírito Santo,463.0
+50,Rio de Janeiro,4431.0
+50,São Paulo,33457.0
+50,Paraná,14560.0
+50,Santa Catarina,2881.0
+50,Rio Grande do Sul,3843.0
+50,Mato Grosso do Sul,
+50,Mato Grosso,13777.0
+50,Goiás,3794.0
+50,Distrito Federal,766.0
+50,Brasil sem especificação,11653.0
+50,Exterior,9040.0
+50,Sem declaração,102.0
+51,Total,168113.0
+51,Rondônia,13786.0
+51,Acre,782.0
+51,Amazonas,853.0
+51,Roraima,189.0
+51,Pará,8738.0
+51,Amapá,86.0
+51,Tocantins,2465.0
+51,Maranhão,14454.0
+51,Piauí,2297.0
+51,Ceará,1815.0
+51,Rio Grande do Norte,335.0
+51,Paraíba,1604.0
+51,Pernambuco,3767.0
+51,Alagoas,6501.0
+51,Sergipe,439.0
+51,Bahia,3538.0
+51,Minas Gerais,5074.0
+51,Espírito Santo,554.0
+51,Rio de Janeiro,1477.0
+51,São Paulo,16261.0
+51,Paraná,17995.0
+51,Santa Catarina,4079.0
+51,Rio Grande do Sul,5949.0
+51,Mato Grosso do Sul,13410.0
+51,Mato Grosso,
+51,Goiás,16087.0
+51,Distrito Federal,1421.0
+51,Brasil sem especificação,20061.0
+51,Exterior,3994.0
+51,Sem declaração,104.0
+52,Total,412693.0
+52,Rondônia,2401.0
+52,Acre,836.0
+52,Amazonas,1239.0
+52,Roraima,400.0
+52,Pará,21585.0
+52,Amapá,285.0
+52,Tocantins,31176.0
+52,Maranhão,43846.0
+52,Piauí,14754.0
+52,Ceará,7018.0
+52,Rio Grande do Norte,3132.0
+52,Paraíba,4591.0
+52,Pernambuco,5719.0
+52,Alagoas,4081.0
+52,Sergipe,817.0
+52,Bahia,37144.0
+52,Minas Gerais,36017.0
+52,Espírito Santo,1136.0
+52,Rio de Janeiro,4625.0
+52,São Paulo,25035.0
+52,Paraná,4753.0
+52,Santa Catarina,2480.0
+52,Rio Grande do Sul,3031.0
+52,Mato Grosso do Sul,4572.0
+52,Mato Grosso,20696.0
+52,Goiás,
+52,Distrito Federal,82564.0
+52,Brasil sem especificação,35882.0
+52,Exterior,12540.0
+52,Sem declaração,337.0
+53,Total,204490.0
+53,Rondônia,913.0
+53,Acre,487.0
+53,Amazonas,1615.0
+53,Roraima,285.0
+53,Pará,4401.0
+53,Amapá,523.0
+53,Tocantins,4564.0
+53,Maranhão,19984.0
+53,Piauí,18317.0
+53,Ceará,8952.0
+53,Rio Grande do Norte,2790.0
+53,Paraíba,3356.0
+53,Pernambuco,3567.0
+53,Alagoas,1174.0
+53,Sergipe,1163.0
+53,Bahia,20845.0
+53,Minas Gerais,25311.0
+53,Espírito Santo,1167.0
+53,Rio de Janeiro,12252.0
+53,São Paulo,13245.0
+53,Paraná,2741.0
+53,Santa Catarina,2526.0
+53,Rio Grande do Sul,4095.0
+53,Mato Grosso do Sul,1076.0
+53,Mato Grosso,2132.0
+53,Goiás,32941.0
+53,Distrito Federal,
+53,Brasil sem especificação,7362.0
+53,Exterior,6455.0
+53,Sem declaração,251.0
