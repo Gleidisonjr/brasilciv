@@ -1,0 +1,25 @@
+{
+ "5103403_2025": 319,
+ "3550308_2025": 545,
+ "1100015_2025": 142,
+ "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2025.zip": "ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))",
+ "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2025.zip (noverify)": [
+  404,
+  "3050"
+ ],
+ "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopses_estatisticas_censo_escolar_2025.zip": "SSLError(MaxRetryError(\"HTTPSConnectionPool(host='download.inep.gov.br', port=443): Max retries exceeded with url: /dados_abertos/sinopses_estatisticas/sinopses_estatisticas_censo_escolar_2025.zip (Ca",
+ "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopses_estatisticas_censo_escolar_2025.zip (noverify)": [
+  404,
+  "3050"
+ ],
+ "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2024.zip": "SSLError(MaxRetryError(\"HTTPSConnectionPool(host='download.inep.gov.br', port=443): Max retries exceeded with url: /dados_abertos/microdados_censo_escolar_2024.zip (Caused by SSLError(SSLCertVerificat",
+ "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2024.zip (noverify)": [
+  200,
+  "33829396"
+ ],
+ "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopses_estatisticas_censo_escolar_2024.zip": "SSLError(MaxRetryError(\"HTTPSConnectionPool(host='download.inep.gov.br', port=443): Max retries exceeded with url: /dados_abertos/sinopses_estatisticas/sinopses_estatisticas_censo_escolar_2024.zip (Ca",
+ "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopses_estatisticas_censo_escolar_2024.zip (noverify)": [
+  404,
+  "3050"
+ ]
+}
