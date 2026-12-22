@@ -210,7 +210,7 @@ export function createNavegacao() {
   fundo.addEventListener("click", () => fechaFolha());
 
   const BARRA = [["mapa", "Mapa"], ["lentes", "Lentes"], ["municipio", "Município"], ["paineis", "Painéis"], ["mais", "Mais"]];
-  barra.innerHTML = BARRA.map(([id, n]) => `<button type="button" data-nav="${id}" id="nav-${id}">${ico(id, 22)}<span>${n}</span></button>`).join("");
+  barra.innerHTML = BARRA.map(([id, n]) => `<button type="button" data-nav="${id}" id="nav-${id}"${id === "paineis" || id === "mais" ? ' aria-haspopup="dialog" aria-expanded="false"' : ""}>${ico(id, 22)}<span>${n}</span></button>`).join("");
   barra.addEventListener("click", (e) => {
     const b = e.target.closest("[data-nav]");
     if (!b) return;
@@ -228,6 +228,7 @@ export function createNavegacao() {
     for (const b of barra.children) {
       const on = b.dataset.nav === qual;
       b.classList.toggle("on", on);
+      if (b.hasAttribute("aria-haspopup")) b.setAttribute("aria-expanded", String(folha === b.dataset.nav));
       if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
     }
   }

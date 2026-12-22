@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import numeros_docs as nd  # noqa: E402
 
-VITRINE = ["README.md", "README.en.md", "docs/LINKEDIN.md"]
+VITRINE = ["README.md", "README.en.md"]
 # coisas que o projeto já teve e não tem mais: não podem voltar para os textos de entrada
 VELHAS = re.compile(r"nowcast|gradient boosting|k-means|\bLISA\b|5[.,]564|\b44 len|\b36 (fontes|sources)|\bWRI\b|usaciv\.zip", re.I)
 

@@ -166,12 +166,15 @@ def test_todos_os_botoes_abrem_e_fecham(site):
     assert not ruins, "\n".join(ruins)
 
 
-# Os menus novos do topo estão sendo feitos em paralelo; no site antigo a barra passa da largura da tela.
 def test_botoes_do_topo_alcancaveis(site):
     """Nenhum botão pode ficar fora da tela sem forma de chegar nele: ou está à vista, ou numa área que rola, ou dentro
     de um menu cujo botão está à vista (até dois níveis: menu do celular → grupo)."""
     p = site.page
     site.recomeca()
+    convite = p.get_by_role("button", name="Explorar o mapa")  # cartão da primeira visita: dispensável, cobre o mapa
+    if convite.count() and convite.first.is_visible():
+        convite.first.click()
+        p.wait_for_timeout(300)
     ajuda(p)
     ids = p.evaluate("[...document.querySelectorAll('[id^=btn-]')].filter((b) => getComputedStyle(b).display !== 'none').map((b) => b.id)")
     achados = set(p.evaluate("(ids) => ids.filter((i) => window.__t.alcanca(document.getElementById(i)))", ids))
