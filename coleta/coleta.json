@@ -1,0 +1,9 @@
+{
+ "precos": {
+  "status": "ok",
+  "url": "https://www.cepea.org.br/br/indicador | https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PrecosMensalUF.txt",
+  "linhas": 20,
+  "edicao": "CEPEA: 17 séries; Conab: ['PrecosMensalUF.txt', 'PrecosSemanalUF.txt', 'PrecoMinimo.txt']",
+  "seg": 63
+ }
+}
