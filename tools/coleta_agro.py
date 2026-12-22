@@ -138,25 +138,21 @@ def sicor():
 
 
 def sicorprobe():
-    """Testa quais $select o SICOR aceita (diagnóstico)."""
-    f = "AnoEmissao eq '2025' and MesEmissao eq '03'"
-    testes = [("CusteioInvestimentoComercialIndustrialSemFiltros", "codMunicIbge,AnoEmissao,cdPrograma,Atividade,VlCusteio"),
-              ("CusteioInvestimentoComercialIndustrialSemFiltros", "codMunicIbge,cdEstado,AnoEmissao,VlCusteio"),
-              ("CusteioInvestimentoComercialIndustrialSemFiltros", "codMunicIbge,AnoEmissao,MesEmissao,cdPrograma,Atividade,QtdCusteio,VlCusteio,QtdInvestimento,VlInvestimento,QtdComercializacao,VlComercializacao,QtdIndustrializacao,VlIndustrializacao,AreaCusteio,AreaInvestimento"),
-              ("CusteioInvestimentoComercialIndustrialSemFiltros", None),
-              ("ProgramaSubprogramaRegiaoUF", "nomeUF,AnoEmissao,MesEmissao,cdPrograma,nomePrograma,Atividade,VlCusteio"),
-              ("ProgramaSubprogramaRegiaoUF", "cdEstado,AnoEmissao,cdPrograma,nomePrograma,VlCusteio"),
-              ("ProgramaSubprogramaRegiaoUF", None)]
-    for rec, sel in testes:
-        for skip in (0, 40000):
-            t0 = time.time()
-            u = f"{OLINDA}/{rec}?$format=json&$top=2&$skip={skip}&$filter={f}" + (f"&$select={sel}" if sel else "")
-            try:
-                r = requests.get(u, headers=UA, timeout=300)
-                v = r.json()["value"] if r.status_code == 200 else r.text[:120]
-            except Exception as e:  # noqa: BLE001
-                v, r = repr(e)[:150], None
-            print("TESTE", rec[:20], sel, skip, getattr(r, "status_code", None), str(v)[:400], f"{time.time() - t0:.1f}s", flush=True)
+    """Testa o tamanho máximo de $top sem $skip (diagnóstico)."""
+    sel = "codMunicIbge,AnoEmissao,MesEmissao,cdPrograma,Atividade,VlCusteio"
+    for rec in ("CusteioInvestimentoComercialIndustrialSemFiltros", "ProgramaSubprogramaRegiaoUF"):
+        for f in ["AnoEmissao eq '2025' and MesEmissao eq '03'", "AnoEmissao eq '2025' and MesEmissao eq '12'"]:
+            for top in (100000, 400000, 1500000):
+                t0 = time.time()
+                sl = sel if rec.startswith("Custeio") else "nomeUF,AnoEmissao,MesEmissao,cdPrograma,nomePrograma,Atividade,VlCusteio"
+                try:
+                    r = requests.get(f"{OLINDA}/{rec}?$format=json&$top={top}&$select={sl}&$filter={f}", headers=UA, timeout=900)
+                    v = len(r.json()["value"]) if r.status_code == 200 else r.text[:100]
+                except Exception as e:  # noqa: BLE001
+                    v, r = repr(e)[:150], None
+                print("TESTE", rec[:12], f, top, getattr(r, "status_code", None), v, f"{time.time() - t0:.1f}s", flush=True)
+                if isinstance(v, int) and v < top:
+                    break
     return OLINDA, 0, "probe"
 
 
