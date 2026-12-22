@@ -1,0 +1,107 @@
+{
+ "rais2015_ES_MG_PR_RJ_RS_SC": {
+  "status": "ok",
+  "url": "ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/2015/",
+  "arquivos": {
+   "ES2015.7z": {
+    "bytes": 49742683,
+    "data": "03-12-26 10:45AM"
+   },
+   "MG2015.7z": {
+    "bytes": 261522357,
+    "data": "03-12-26 10:36AM"
+   },
+   "PR2015.7z": {
+    "bytes": 176053497,
+    "data": "09-16-16 05:40PM"
+   },
+   "RJ2015.7z": {
+    "bytes": 231903886,
+    "data": "03-12-26 10:45AM"
+   },
+   "RS2015.7z": {
+    "bytes": 173245114,
+    "data": "09-16-16 05:41PM"
+   },
+   "SC2015.7z": {
+    "bytes": 131689518,
+    "data": "03-12-26 10:45AM"
+   }
+  },
+  "por_arquivo": {
+   "ES2015.7z": {
+    "ativos": 924742,
+    "seg_download": 65,
+    "seg_reducao": 4
+   },
+   "MG2015.7z": {
+    "ativos": 4821116,
+    "seg_download": 341,
+    "seg_reducao": 14
+   },
+   "PR2015.7z": {
+    "ativos": 3113204,
+    "seg_download": 226,
+    "seg_reducao": 9
+   },
+   "RJ2015.7z": {
+    "ativos": 4448859,
+    "seg_download": 301,
+    "seg_reducao": 13
+   },
+   "RS2015.7z": {
+    "ativos": 3005549,
+    "seg_download": 234,
+    "seg_reducao": 9
+   },
+   "SC2015.7z": {
+    "ativos": 2214292,
+    "seg_download": 165,
+    "seg_reducao": 7
+   }
+  },
+  "colunas_usadas": {
+   "ES2015.7z": [
+    "Município",
+    "CNAE 2.0 Classe",
+    "Vínculo Ativo 31/12"
+   ],
+   "MG2015.7z": [
+    "Município",
+    "CNAE 2.0 Classe",
+    "Vínculo Ativo 31/12"
+   ],
+   "PR2015.7z": [
+    "Município",
+    "CNAE 2.0 Classe",
+    "Vínculo Ativo 31/12"
+   ],
+   "RJ2015.7z": [
+    "Município",
+    "CNAE 2.0 Classe",
+    "Vínculo Ativo 31/12"
+   ],
+   "RS2015.7z": [
+    "Município",
+    "CNAE 2.0 Classe",
+    "Vínculo Ativo 31/12"
+   ],
+   "SC2015.7z": [
+    "Município",
+    "CNAE 2.0 Classe",
+    "Vínculo Ativo 31/12"
+   ]
+  },
+  "linhas": 28414505,
+  "ativos": 18527762,
+  "ativos_por_uf": {
+   "31": 4821116,
+   "32": 924742,
+   "33": 4448859,
+   "41": 3113204,
+   "42": 2214292,
+   "43": 3005549
+  },
+  "municipios": 2214
+ }
+}
