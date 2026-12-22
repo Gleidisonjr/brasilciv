@@ -1,7 +1,7 @@
 {
  "psr": {
   "status": "erro",
-  "erro": "RuntimeError('https://dados.agricultura.gov.br/api/3/action/package_show?id=sisser3: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host=\\'dados.agricultura.gov.br\\', port=443): Max retries exceeded with url: /api/3/action/package_show?id=sisser3 (Caused by ConnectTimeoutError(<HTTPSConnection(host=\\'dados.agricultura.gov.br\\', port=443) at 0x7f2b8c8d89b0>, \\'Connection to dados.agric')",
-  "seg": 586
+  "erro": "KeyError(None)",
+  "seg": 58
  }
 }
