@@ -118,7 +118,17 @@ Conferências manuais contra os números divulgados (ver a seção 6).
 
 ## 6. Números conferidos
 
-Preenchido com a coleta de dezembro de 2026 (ver a saída do passo `conjuntura` no log do build).
+Coleta de 21/12/2026, conferida contra a divulgação oficial e o noticiário do dia da divulgação:
+
+| Número no painel | Divulgado | Situação |
+|---|---|---|
+| IPCA nov/2026: 0,36% no mês e 4,82% em 12 meses | IBGE, 10/12/2026: 0,36% e 4,82% | igual |
+| Novo CAGED out/2026: saldo de 3.271 vagas | MTE, 27/11/2026: 3.271 vagas | igual |
+| Novo CAGED jan–out/2026: 1.263.935 vagas | MTE: "1,26 milhão de empregos formais de janeiro a outubro" | igual (arredondado) |
+| Novo CAGED 2025: 1.266.955 vagas | MTE, jan/2026: 1.279.498 vagas (primeira divulgação) | −1,0%: o painel usa a série com os ajustes posteriores (exclusões e declarações fora do prazo) |
+| Desocupação ago-set-out/2026: 5,1% | SIDRA 6381 | é a própria tabela |
+
+A cada atualização, refaça ao menos a conferência do último IPCA e do último saldo do CAGED.
 
 ## 7. Limitações
 
