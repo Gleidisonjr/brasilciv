@@ -150,12 +150,33 @@ def br(s):
 @alvo("gd")
 def gd():
     pid, res = ckan_resources(["relacao-de-empreendimentos-de-geracao-distribuida"], "geração distribuída empreendimentos")
-    r = pick(res, r"empreendimento-geracao-distribuida\.csv", r"empreendimento.*distribu", r"distribu")
+    try:
+        r = pick(res, r"empreendimento-geracao-distribuida\.parquet", fmt="parquet")
+    except RuntimeError:
+        r = pick(res, r"empreendimento-geracao-distribuida\.csv", r"empreendimento.*distribu", r"distribu")
     url = r["url"]
-    p = download(url, TMP / "gd.csv")
-    enc, sep, first = sniff(p)
-    cols = first.strip().split(sep)
-    log("  colunas:", cols)
+    if url.lower().endswith(".parquet"):
+        import pyarrow.parquet as pq
+        p = download(url, TMP / "gd.parquet")
+        pf = pq.ParquetFile(p)
+        cols = pf.schema_arrow.names
+        log("  colunas:", cols, "linhas:", pf.metadata.num_rows)
+
+        def chunks(keep):
+            for b in pf.iter_batches(batch_size=400000, columns=keep):
+                d = b.to_pandas()
+                for c in d.columns:
+                    if not pd.api.types.is_numeric_dtype(d[c]):
+                        d[c] = d[c].astype("string").astype(object).where(d[c].notna(), None)
+                yield d
+    else:
+        p = download(url, TMP / "gd.csv")
+        enc, sep, first = sniff(p)
+        cols = first.strip().split(sep)
+        log("  colunas:", cols)
+
+        def chunks(keep):
+            yield from pd.read_csv(p, sep=sep, encoding=enc, usecols=keep, dtype=str, chunksize=400000, on_bad_lines="skip")
     cdate = next((c for c in cols if re.search(r"conex", c, re.I)), None) or next(c for c in cols if c.startswith("Dth"))
     keep = ["CodMunicipioIbge", "SigUF", "NomMunicipio", "DscClasseConsumo", "SigTipoGeracao", "DscFonteGeracao",
             "MdaPotenciaInstaladaKW", "QtdUCRecebeCredito", "SigAgente", "NomAgente", "DscModalidadeHabilitado", "DatGeracaoConjuntoDados", cdate]
@@ -164,7 +185,7 @@ def gd():
     dist = defaultdict(int)
     tot = defaultdict(lambda: [0, 0.0])
     gerado, n_lin, max_data, sem_mun = None, 0, "", 0
-    for ch in pd.read_csv(p, sep=sep, encoding=enc, usecols=keep, dtype=str, chunksize=400000, on_bad_lines="skip"):
+    for ch in chunks(keep):
         n_lin += len(ch)
         gerado = gerado or (ch["DatGeracaoConjuntoDados"].iloc[0] if "DatGeracaoConjuntoDados" in ch else None)
         kw = br(ch["MdaPotenciaInstaladaKW"]).fillna(0)
