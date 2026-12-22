@@ -52,7 +52,22 @@ window.__t = window.__t || (() => {
     e.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
     return tocavel(e);
   };
-  return { visivel, tocavel, alcanca, abertos, retrato };
+  // espera a tela sossegar (o endereço, por exemplo, muda um pouco depois de fechar um painel) e devolve o retrato
+  const parado = async (ms = 400, limite = 4000) => {
+    let a = JSON.stringify(retrato()), t = performance.now(); const fim = t + limite;
+    while (performance.now() - t < ms && performance.now() < fim) {
+      await new Promise((r) => setTimeout(r, 50));
+      const b = JSON.stringify(retrato());
+      if (b !== a) { a = b; t = performance.now(); }
+    }
+    return JSON.parse(a);
+  };
+  // compara campo a campo: a ordem das chaves muda na ida e volta entre o navegador e o Python
+  const difere = (a) => {
+    const b = retrato(), x = [...a.abertos].sort().join(), y = [...b.abertos].sort().join();
+    return x !== y || (a.modo ?? null) !== (b.modo ?? null) || a.hash !== b.hash || Object.keys({ ...a.botoes, ...b.botoes }).some((k) => a.botoes[k] !== b.botoes[k]);
+  };
+  return { visivel, tocavel, alcanca, abertos, retrato, parado, difere };
 })();
 """
 
@@ -148,11 +163,11 @@ def test_todos_os_botoes_abrem_e_fecham(site):
             continue
         if bid == "btn-inicio":  # com o Brasil inteiro à vista ele não muda nada; tem teste próprio logo abaixo
             continue
-        antes = p.evaluate("window.__t.retrato()")
+        antes = p.evaluate("window.__t.parado()")
         n = len(site.problemas)
         p.evaluate("(id) => document.getElementById(id).click()", bid)
         try:
-            p.wait_for_function("(a) => JSON.stringify(window.__t.retrato()) !== JSON.stringify(a)", arg=antes, timeout=8000)
+            p.wait_for_function("(a) => window.__t.difere(a)", arg=antes, timeout=8000)
         except Exception:  # noqa: BLE001
             ruins.append(f"{bid}: o clique não fez nada")
             continue
