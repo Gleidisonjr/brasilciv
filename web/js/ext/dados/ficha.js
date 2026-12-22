@@ -56,6 +56,7 @@ export function renderFicha(el, ctx) {
     ${sections}
     <div class="cp-foot">Fonte: ${esc(model.vintage)}. Posição: 1º = maior valor entre os municípios com dado. A barra mostra onde o município fica entre todos os do Brasil.</div>`;
   box.querySelector(".dd-fly").onclick = () => ctx.flyToMuni(m);
+  app.emit?.("dados:ficha", { el: box.querySelector(".dd-actions"), geoid: m.geoid }); // gancho: ext/relatorio
   box.querySelector(".dd-cmp").onclick = () => { ctx.addCompare(m); ctx.setTab("comparar"); };
   box.querySelector(".dd-city")?.addEventListener("click", (e) => { e.preventDefault(); app.selectCity(city.id); });
   box.querySelectorAll(".dd-chip").forEach((b) => (b.onclick = () => ctx.openFicha(model.byGeoid.get(b.dataset.geoid))));
