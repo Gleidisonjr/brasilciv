@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API de dados — brasilciv</title>
+  <meta name="description" content="API pública e estática do brasilciv: indicadores dos 5.570 municípios brasileiros em JSON, CSV e Parquet, com especificação OpenAPI 3.1 e pacote Python.">
+  <meta name="theme-color" content="#131e2a">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23120d06'/%3E%3Ccircle cx='32' cy='32' r='29' fill='%23c9a45c'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%23238a4f'/%3E%3C/svg%3E">
+  <style>
+    :root { --ink: #efe4c6; --dim: #b9ab88; --gold: #c9a45c; --gold-b: #ecd08e; --bg: #0f1822; --card: #16222f; --line: rgba(201,164,92,.35);
+            --serif: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; --sans: -apple-system, "Segoe UI", system-ui, sans-serif;
+            --mono: ui-monospace, "SFMono-Regular", Consolas, monospace; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.55 var(--sans); }
+    a { color: var(--gold-b); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header { padding: 28px 0 8px; }
+    h1 { font: 600 28px var(--serif); letter-spacing: .04em; color: var(--gold-b); margin: 0 0 6px; }
+    h2 { font: 600 19px var(--serif); color: var(--gold-b); margin: 30px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+    h3 { font: 600 15px var(--serif); color: var(--gold-b); margin: 18px 0 6px; }
+    .lead { color: var(--dim); max-width: 820px; margin: 0; }
+    .stats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .stat { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; min-width: 130px; }
+    .stat b { display: block; font: 600 20px var(--serif); color: var(--gold-b); }
+    .stat span { color: var(--dim); font-size: 12px; }
+    code { font: 12.5px var(--mono); color: var(--gold-b); }
+    pre { background: #0a1119; border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; overflow-x: auto; font: 12.5px/1.5 var(--mono); color: var(--ink); margin: 6px 0 12px; }
+    table { border-collapse: collapse; width: 100%; font-size: 13px; }
+    th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid rgba(201,164,92,.18); vertical-align: top; }
+    th { color: var(--dim); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .tabs button { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 5px 12px; cursor: pointer; font: 13px var(--sans); }
+    .tabs button[aria-selected="true"] { background: rgba(201,164,92,.25); color: var(--gold-b); }
+    .panel[hidden] { display: none; }
+    .tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 8px; border: 1px solid var(--line); white-space: nowrap; }
+    .tag.oficial { background: rgba(35,138,79,.25); }
+    .tag.calculo { background: rgba(42,127,193,.25); }
+    .tag.estimativa { background: rgba(184,120,31,.35); }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+    input, select { background: rgba(0,0,0,.3); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px; font: 14px var(--sans); }
+    input[type=search] { flex: 1 1 260px; }
+    .btn { background: rgba(201,164,92,.18); color: var(--gold-b); border: 1px solid var(--line); border-radius: 4px; padding: 6px 12px; cursor: pointer; font: 13px var(--sans); text-decoration: none; }
+    .note { background: var(--card); border-left: 3px solid var(--gold); padding: 8px 12px; color: var(--ink); margin: 10px 0; font-size: 13px; }
+    .dim { color: var(--dim); }
+    #out { max-height: 320px; }
+    footer { color: var(--dim); font-size: 12px; padding: 30px 0; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>API de dados do brasilciv</h1>
+    <p class="lead">Os indicadores municipais do <a href="../">mapa</a> em arquivos estáticos (JSON, CSV e Parquet) servidos pelo
+      GitHub Pages: sem servidor, sem chave, sem limite de uso além do próprio Pages. Cada rota é um arquivo; não há filtros nem
+      paginação. Gerada a cada publicação pelo passo <code>api</code> do pipeline (<code>pipeline_br/api_br.py</code>) a partir de
+      <code>data/counties.json</code>, <code>data/lenses.json</code> e <code>data/sources.json</code>.</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <h2>Endereço base</h2>
+  <pre id="base">https://gleidisonjr.github.io/brasilciv/api/v1/</pre>
+  <p>Especificação: <a href="v1/openapi.json">OpenAPI 3.1 (openapi.json)</a> · Catálogo: <a href="v1/index.json">index.json</a> ·
+    Fontes: <a href="v1/fontes.json">fontes.json</a> · <a href="../catalogo.html">catálogo das fontes</a></p>
+
+  <h2>Rotas</h2>
+  <table>
+    <thead><tr><th>Arquivo</th><th>Conteúdo</th></tr></thead>
+    <tbody>
+      <tr><td><code>index.json</code></td><td>Versão da API e dos dados (<code>versao_dados</code>), data de geração, edição, convenções, a lista de indicadores com metadados e fonte, e <code>apelidos</code> legíveis (ex.: <code>pib_per_capita → income</code>).</td></tr>
+      <tr><td><code>indicadores/{id}.json</code></td><td>Metadados do indicador + <code>colunas</code> e <code>linhas</code> (<code>geoid, municipio, uf, valor</code>) de todos os municípios.</td></tr>
+      <tr><td><code>indicadores/{id}.csv</code></td><td>O mesmo em CSV (UTF-8, separador vírgula, vazio = sem dado).</td></tr>
+      <tr><td><code>municipios/{geoid}.json</code></td><td>Todos os indicadores de um município (código IBGE de 7 dígitos).</td></tr>
+      <tr><td><code>municipios.json</code></td><td>Lista de municípios: geoid, nome, UF.</td></tr>
+      <tr><td><code>ufs/{UF}.json</code></td><td>Estatísticas descritivas dos municípios da UF por indicador: n, n_com_dado, mínimo, mediana, máximo e, só para contagens e valores absolutos, soma.</td></tr>
+      <tr><td><code>fontes.json</code></td><td>Fontes oficiais: órgão, edição, licença, URL e arquivos (sha256).</td></tr>
+      <tr><td><code>brasilciv.parquet</code></td><td>Tabela longa consolidada (zstd): <code>geoid, municipio, uf, indicador, ano, valor, valor_texto, unidade, fonte, natureza</code>; só linhas com dado.</td></tr>
+      <tr><td><code>openapi.json</code></td><td>Especificação OpenAPI 3.1 (o <code>enum</code> de ids é gerado do catálogo).</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Convenções e rigor</h2>
+  <div class="note">
+    <b>null = sem dado</b>, nunca zero. Indicadores no formato <code>pct</code> são <b>frações de 0 a 1</b>.
+    O campo <code>natureza</code> separa o que é dado do que é conta:
+    <span class="tag oficial">oficial</span> publicado pela fonte (ou razão simples entre dados oficiais, ex.: densidade),
+    <span class="tag calculo">calculo</span> cálculo do projeto sobre dados oficiais (metodologia em <code>docs/metodologia/</code>),
+    <span class="tag estimativa">estimativa</span> saída de modelo estatístico do projeto, <b>não é dado observado</b>.
+    <code>ano</code> é o ano citado no nome do indicador (nulo quando o nome não cita: veja <code>fonte_edicao</code>).
+    As estatísticas por UF são <b>descritivas</b> e não substituem o total oficial da UF. Detalhes em
+    <a href="https://github.com/Gleidisonjr/brasilciv/blob/main/docs/metodologia/api.md">docs/metodologia/api.md</a>.
+  </div>
+
+  <h2>Exemplos</h2>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-p="p-curl">curl</button>
+    <button role="tab" aria-selected="false" data-p="p-pandas">pandas</button>
+    <button role="tab" aria-selected="false" data-p="p-pacote">pacote brasilciv</button>
+    <button role="tab" aria-selected="false" data-p="p-r">R</button>
+    <button role="tab" aria-selected="false" data-p="p-duck">DuckDB / SQL</button>
+  </div>
+  <div class="panel" id="p-curl"><pre>B=https://gleidisonjr.github.io/brasilciv/api/v1
+
+# catálogo: ids, nomes, unidades e fontes
+curl -s $B/index.json | jq -r '.indicadores[] | [.id, .nome, .unidade, .natureza] | @tsv'
+
+# PIB per capita de todos os municípios (CSV)
+curl -s $B/indicadores/income.csv | head
+
+# tudo sobre Cuiabá (5103403)
+curl -s $B/municipios/5103403.json | jq '.valores | {population, income, idhm}'
+
+# mediana municipal de cada indicador em MT
+curl -s $B/ufs/MT.json | jq '.estatisticas.income'</pre></div>
+  <div class="panel" id="p-pandas" hidden><pre>import pandas as pd, requests
+
+B = "https://gleidisonjr.github.io/brasilciv/api/v1"
+
+pib = pd.read_csv(f"{B}/indicadores/income.csv", dtype={"geoid": str})
+pib.groupby("uf")["valor"].median().sort_values(ascending=False)   # ranking das UFs (mediana municipal)
+
+doc = requests.get(f"{B}/indicadores/ideb_2023.json").json()
+ideb = pd.DataFrame(doc["linhas"], columns=doc["colunas"])
+print(doc["fonte_titulo"], doc["fonte_edicao"], doc["natureza"])
+
+longo = pd.read_parquet(f"{B}/brasilciv.parquet")                  # precisa de pyarrow
+largo = longo.pivot_table(index="geoid", columns="indicador", values="valor")</pre></div>
+  <div class="panel" id="p-pacote" hidden><pre>pip install "git+https://github.com/Gleidisonjr/brasilciv#subdirectory=pacote"
+
+import brasilciv as bc
+bc.versao()                       # versão dos dados (o cache local muda sozinho quando ela muda)
+bc.indicadores("saneamento")      # busca no catálogo
+bc.indicador("pib_per_capita")    # id ou apelido → DataFrame geoid, municipio, uf, valor (+ metadados em .attrs)
+bc.municipio("5103403")           # todos os indicadores de Cuiabá
+bc.uf("MT")                       # estatísticas descritivas dos municípios de MT
+bc.fontes()                       # fonte, edição, URL e licença
+bc.tabela()                       # tabela longa completa (Parquet)</pre></div>
+  <div class="panel" id="p-r" hidden><pre>library(jsonlite); library(arrow); library(dplyr)
+
+B &lt;- "https://gleidisonjr.github.io/brasilciv/api/v1"
+
+idx &lt;- fromJSON(file.path(B, "index.json"))
+head(idx$indicadores[, c("id", "nome", "unidade", "fonte", "natureza")])
+
+pib &lt;- read.csv(file.path(B, "indicadores/income.csv"), colClasses = c(geoid = "character"))
+pib |&gt; group_by(uf) |&gt; summarise(mediana = median(valor, na.rm = TRUE)) |&gt; arrange(desc(mediana))
+
+cuiaba &lt;- fromJSON(file.path(B, "municipios/5103403.json"))$valores
+
+tmp &lt;- tempfile(fileext = ".parquet"); download.file(file.path(B, "brasilciv.parquet"), tmp, mode = "wb")
+longo &lt;- read_parquet(tmp)</pre></div>
+  <div class="panel" id="p-duck" hidden><pre>-- duckdb (CLI ou Python): lê o Parquet direto pela URL (extensão httpfs)
+INSTALL httpfs; LOAD httpfs;
+CREATE VIEW b AS SELECT * FROM 'https://gleidisonjr.github.io/brasilciv/api/v1/brasilciv.parquet';
+
+-- 10 maiores PIB per capita de MT
+SELECT municipio, valor FROM b
+WHERE indicador = 'income' AND uf = 'MT' ORDER BY valor DESC LIMIT 10;
+
+-- comparação entre UFs: mediana municipal do IDEB 2023
+SELECT uf, median(valor) AS ideb_mediano, count(*) AS municipios
+FROM b WHERE indicador = 'ideb_2023' GROUP BY uf ORDER BY ideb_mediano DESC;</pre></div>
+
+  <h2>Experimente</h2>
+  <div class="bar">
+    <select id="rota" aria-label="Rota">
+      <option value="municipios/{x}.json">municipios/{geoid}.json</option>
+      <option value="ufs/{x}.json">ufs/{UF}.json</option>
+      <option value="indicadores/{x}.json">indicadores/{id}.json</option>
+    </select>
+    <input id="arg" value="5103403" aria-label="Parâmetro" style="width:160px">
+    <button class="btn" id="go">Buscar</button>
+    <a class="btn" id="abrir" href="#" target="_blank" rel="noopener">abrir o arquivo</a>
+  </div>
+  <pre id="out" class="dim">O resultado aparece aqui (primeiros 3.000 caracteres).</pre>
+
+  <h2>Indicadores</h2>
+  <div class="bar"><input type="search" id="q" placeholder="Filtrar por id, nome, fonte ou ano… (ex.: saúde, 2026, ibge)" aria-label="Filtrar indicadores">
+    <span class="dim" id="nind"></span></div>
+  <table>
+    <thead><tr><th>id</th><th>Nome</th><th>Unidade</th><th>Ano</th><th>Fonte</th><th>Natureza</th><th>Com dado</th><th>Baixar</th></tr></thead>
+    <tbody id="ind"><tr><td colspan="8" class="dim">Carregando v1/index.json…</td></tr></tbody>
+  </table>
+
+  <footer>Código MIT; dados conforme a licença de cada fonte. Pacote Python e testes em
+    <a href="https://github.com/Gleidisonjr/brasilciv/tree/main/pacote">pacote/</a>.</footer>
+</div>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = new Intl.NumberFormat('pt-BR');
+
+document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('.tabs button').forEach((x) => x.setAttribute('aria-selected', x === b));
+  document.querySelectorAll('.panel').forEach((p) => { p.hidden = p.id !== b.dataset.p; });
+}));
+
+const defaults = { 'municipios/{x}.json': '5103403', 'ufs/{x}.json': 'MT', 'indicadores/{x}.json': 'income' };
+function path() { return 'v1/' + $('#rota').value.replace('{x}', encodeURIComponent($('#arg').value.trim())); }
+$('#rota').addEventListener('change', () => { $('#arg').value = defaults[$('#rota').value]; $('#abrir').href = path(); });
+$('#arg').addEventListener('input', () => { $('#abrir').href = path(); });
+$('#abrir').href = path();
+async function go() {
+  const out = $('#out');
+  out.textContent = 'Buscando ' + path() + '…';
+  try {
+    const r = await fetch(path());
+    if (!r.ok) throw new Error(r.status === 404 ? 'não encontrado (404): confira o código/id' : 'HTTP ' + r.status);
+    const t = JSON.stringify(await r.json(), null, 1);
+    out.textContent = t.length > 3000 ? t.slice(0, 3000) + '\n…' : t;
+    out.classList.remove('dim');
+  } catch (e) { out.textContent = 'Erro: ' + e.message; }
+}
+$('#go').addEventListener('click', go);
+$('#arg').addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+
+let IND = [];
+function render() {
+  const q = $('#q').value.trim().toLowerCase();
+  const rows = IND.filter((m) => !q || [m.id, m.nome, m.fonte, m.fonte_titulo, m.ano, m.grupo, m.descricao].join(' ').toLowerCase().includes(q));
+  $('#nind').textContent = `${rows.length} de ${IND.length}`;
+  $('#ind').innerHTML = rows.map((m) => `<tr>
+    <td><code>${esc(m.id)}</code></td>
+    <td title="${esc(m.descricao)}">${esc(m.nome)}${m.formato === 'pct' ? ' <span class="dim">(fração 0–1)</span>' : ''}</td>
+    <td>${esc(m.unidade)}</td><td>${esc(m.ano ?? '—')}</td>
+    <td>${m.fonte_url ? `<a href="${esc(m.fonte_url)}" target="_blank" rel="noopener">${esc(m.fonte_titulo || m.fonte)}</a>` : esc(m.fonte)}
+      <div class="dim">${esc(m.fonte_edicao || '')}</div></td>
+    <td><span class="tag ${esc(m.natureza)}">${esc(m.natureza)}</span></td>
+    <td>${fmt.format(m.n_com_dado)}</td>
+    <td><a href="v1/indicadores/${encodeURIComponent(m.id)}.csv">csv</a> · <a href="v1/indicadores/${encodeURIComponent(m.id)}.json">json</a></td></tr>`).join('');
+}
+$('#q').addEventListener('input', render);
+
+fetch('v1/index.json').then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((idx) => {
+  IND = idx.indicadores;
+  const n = (k) => IND.filter((m) => m.natureza === k).length;
+  $('#stats').innerHTML = [
+    [fmt.format(idx.n_municipios), 'municípios'], [idx.n_indicadores, 'indicadores'],
+    [`${n('oficial')} · ${n('calculo')} · ${n('estimativa')}`, 'oficiais · cálculos · estimativas'],
+    [idx.versao_dados, 'versão dos dados'], [idx.gerado_em.slice(0, 10).split('-').reverse().join('/'), 'gerada em'],
+  ].map(([b, s]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  render();
+}).catch((e) => {
+  $('#ind').innerHTML = `<tr><td colspan="8" class="dim">v1/index.json indisponível (${esc(e.message)}). Gere com <code>python pipeline_br/api_br.py</code>.</td></tr>`;
+});
+</script>
+</body>
+</html>

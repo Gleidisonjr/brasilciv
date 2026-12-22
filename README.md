@@ -72,6 +72,40 @@ O ganho sobre o ingênuo é real, mas modesto (cerca de 3%): municípios pequeno
 e nenhum indicador anual disponível antecipa esses saltos. O intervalo de 80% cobriu 77% dos casos no teste. As lentes
 de previsão levam a nota "estimativa de modelo, não dado oficial".
 
+## Dados via API e Python
+
+Todos os indicadores municipais do mapa também saem como **API pública estática** (arquivos no GitHub Pages, sem
+servidor nem chave), documentada em [gleidisonjr.github.io/brasilciv/api/](https://gleidisonjr.github.io/brasilciv/api/)
+com especificação [OpenAPI 3.1](https://gleidisonjr.github.io/brasilciv/api/v1/openapi.json):
+
+| Arquivo (base `https://gleidisonjr.github.io/brasilciv/api/v1/`) | Conteúdo |
+|---|---|
+| `index.json` | versão dos dados, data de geração, indicadores com unidade, ano, fonte e natureza (oficial, cálculo ou estimativa) |
+| `indicadores/{id}.json` e `.csv` | valor de cada município |
+| `municipios/{geoid}.json` | todos os indicadores de um município |
+| `ufs/{UF}.json` | estatísticas descritivas dos municípios da UF |
+| `brasilciv.parquet` | tabela longa consolidada (geoid, indicador, ano, valor, unidade, fonte) |
+
+```bash
+curl -s https://gleidisonjr.github.io/brasilciv/api/v1/indicadores/income.csv | head
+```
+
+E um pacote Python ([pacote/](pacote/README.md)) que lê a API com cache local por versão dos dados:
+
+```python
+# pip install "git+https://github.com/Gleidisonjr/brasilciv#subdirectory=pacote"
+import brasilciv as bc
+bc.indicadores()                  # catálogo
+bc.indicador("pib_per_capita")    # DataFrame geoid, municipio, uf, valor (+ metadados em .attrs)
+bc.municipio("5103403")           # Cuiabá
+bc.uf("MT")                       # estatísticas dos municípios de MT
+bc.fontes()                       # fontes oficiais e edições
+```
+
+A API é gerada pelo passo `api` (`pipeline_br/api_br.py`) direto de `web/data/counties.json`, sem lista fixa de
+indicadores, e de novo a cada publicação do site. Regras de derivação (ano, natureza, somas por UF) e limitações em
+[docs/metodologia/api.md](docs/metodologia/api.md).
+
 ## Fontes de dados
 
 São 36 fontes; a lista completa, sempre atualizada, está no [catálogo dos dados](web/catalogo.html) (lido de

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "brasilciv"
+version = "0.1.0"
+description = "Indicadores municipais do Brasil (IBGE, Censo, RAIS, CAGED, SICONFI, INPE...) em pandas, lidos da API estática do brasilciv"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Gleidison" }]
+keywords = ["brasil", "municipios", "ibge", "economia", "dados abertos", "pandas"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Natural Language :: Portuguese (Brazilian)",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = ["pandas>=1.5"]
+
+[project.optional-dependencies]
+parquet = ["pyarrow>=12"]
+teste = ["pytest>=7", "pyarrow>=12"]
+
+[project.urls]
+Homepage = "https://gleidisonjr.github.io/brasilciv/"
+Documentation = "https://gleidisonjr.github.io/brasilciv/api/"
+Source = "https://github.com/Gleidisonjr/brasilciv"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/brasilciv"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/brasilciv", "tests", "README.md", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

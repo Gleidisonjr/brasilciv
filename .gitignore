@@ -32,5 +32,9 @@ dbt/target/
 dbt/dbt_packages/
 dbt/logs/
 logs/
-.venv/
 dbt/.user.yml
+# API estática: gerada pelo passo api (pipeline_br/api_br.py) e no deploy do Pages
+web/api/v1/
+pacote/dist/
+pacote/build/
+*.egg-info/
