@@ -393,6 +393,25 @@ if E25 is not None and E15 is not None:
     print(f"shift-share 2015→2025: Δ {tt['variacao']:+,.0f} = nacional {tt['nacional']:+,.0f} + estrutural {tt['estrutural']:+,.0f} "
           f"+ diferencial {tt['diferencial']:+,.0f}; r = {r:.4f}")
 
+    # Quanto a administração pública (seção O) pesa no efeito diferencial. Em alguns lugares o número de vínculos do setor
+    # mudou muito entre 2015 e 2025 (Cuiabá: 73,5 mil → 181,8 mil). A RAIS não diz se foi contratação ou mudança na forma
+    # de registrar (por exemplo, qual CNPJ declara os servidores do estado): por isso só se mostra o tamanho do problema.
+    D_SEC = A1 - A0 * (1 + ri)
+    DIF_O = D_SEC["O"]
+    muda = DIF * (DIF - DIF_O) < 0
+    maior = DIF_O.abs() > 0.5 * D_SEC.abs().sum(axis=1)
+    uf_de = lambda i: "MT" if i in AMC.values() else UFOF[i]  # noqa: E731
+    du = pd.DataFrame({"dif": DIF, "adm": DIF_O, "e0": A0["O"], "e1": A1["O"]}).groupby([uf_de(i) for i in DIF.index]).sum()
+    ADM = {"areas": len(DIF), "sinal_muda": int(muda.sum()), "maior_parte": int(maior.sum()),
+           "ufs_sinal_muda": sorted(du.index[du.dif * (du.dif - du.adm) < 0]),
+           "por_uf": {u: {"dif": round(x.dif), "adm": round(x.adm), "e2015": int(x.e0), "e2025": int(x.e1)} for u, x in du.iterrows()},
+           "maiores": [[i, NAME.get(i, AMC_NOME), int(A0.at[i, "O"]), int(A1.at[i, "O"]), round(float(DIF_O[i])), round(float(DIF[i]))]
+                       for i in DIF_O.abs().sort_values(ascending=False).index[:12]]}
+    print(f"   administração pública: tirar o setor troca o sinal do efeito diferencial em {ADM['sinal_muda']} de {len(DIF)} áreas "
+          f"e em {len(ADM['ufs_sinal_muda'])} UFs ({', '.join(ADM['ufs_sinal_muda'])}); é mais da metade do efeito em {ADM['maior_parte']}")
+    NOTA_ADM = (f"Cuidado com a administração pública: sem ela, o efeito local troca de sinal em {fmt_int(ADM['sinal_muda'])} de "
+                f"{fmt_int(len(DIF))} áreas. A RAIS não diz se o setor contratou ou se mudou a forma de registrar os servidores. ")
+
     # AMC → municípios: nas colunas os três municípios da AMC mostram o valor da área; nas lentes o valor é repartido
     # na proporção do emprego de 2015 de cada um (assim a soma no hex continua certa).
     peso = {g: float(E15.loc[g].sum()) if g in E15.index else 0.0 for g in AMC}
@@ -426,7 +445,8 @@ if E25 is not None and E15 is not None:
         lv = ratio_lens(to_mun(s, True), base15, scale=100, digits=1, min_den=100)
         add_lens(f"{key}_2015_2025", f"{nome} (2015–2025)", emoji, "i-professional", "% do emprego formal de 2015", "float", "income",
                  "good", "mte_rais_microdados", desc, lv, domain=list(pct_rank(lv, 0.05, 0.95)),
-                 note="Cálculo contábil do brasilciv sobre a RAIS (dado oficial); decompõe a variação, não explica causas. "
+                 note=(NOTA_ADM if key != "ss_estrutural" else "")
+                      + "Cálculo contábil do brasilciv sobre a RAIS (dado oficial); decompõe a variação, não explica causas. "
                       "Hexes com menos de 100 vínculos em 2015 ficam sem valor.")
     for key, s, lab, dsc in (
         ("emprego_rais_2015", Ej0, "Vínculos ativos 31/12/2015 (microdados RAIS)", "Vínculos formais ativos em 31/12/2015 (dado oficial)"),
@@ -458,7 +478,7 @@ if E25 is not None and E15 is not None:
         "bottom_dif": [[i, nome(i), int(Ej0[i]), int(DEL[i]), int(DIF[i])] for i in DIF.sort_values().index[:12]],
         "top_dif_rel": [[i, nome(i), int(Ej0[i]), round(float(rel[i]), 4)] for i in rel.sort_values().index[-12:][::-1]],
         "bottom_dif_rel": [[i, nome(i), int(Ej0[i]), round(float(rel[i]), 4)] for i in rel.sort_values().index[:12]],
-        "min_rank": 1000,
+        "min_rank": 1000, "adm_publica": ADM,
     }
 
 # =================================================================================================================

@@ -155,7 +155,7 @@ def openapi(meta: list[dict], ufs: list[str], data_version: str) -> dict:
         "info": {
             "title": "API de dados do brasilciv",
             "version": API_VERSION,
-            "summary": "Indicadores municipais do Brasil (5.570 municípios) em arquivos estáticos.",
+            "summary": "Indicadores municipais do Brasil (5.571 municípios) em arquivos estáticos.",
             "description": (
                 "API somente leitura servida como arquivos estáticos no GitHub Pages: não há servidor, filtros nem "
                 "paginação; cada rota é um arquivo. Valores `pct` são frações de 0 a 1. `null` = sem dado. O campo "

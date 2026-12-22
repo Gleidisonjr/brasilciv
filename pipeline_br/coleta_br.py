@@ -102,7 +102,7 @@ UFN = {norm(n): s for s, n in UF.values()}
 key_of = {}
 for r in cdoc["rows"]:
     key_of[(r[ci["state"]], norm(r[ci["name"]]))] = r[ci["geoid"]]
-# nomes da SENATRAN que mudaram em relação à malha de 2010 usada no mapa
+# nomes que mudaram em relação aos usados no mapa
 ALIAS = {("GO", "BOMJESUS"): "BOMJESUSDEGOIAS", ("RN", "ASSU"): "ACU", ("RN", "CAMPOGRANDE"): "AUGUSTOSEVERO",
          ("RN", "BOASAUDE"): "JANUARIOCICCO", ("PB", "SANTAREM"): "JOCACLAUDINO", ("PB", "SAODOMINGOSDEPOMBAL"): "SAODOMINGOS",
          ("TO", "SAOVALERIODANATIVIDADE"): "SAOVALERIO", ("PI", "NAZARIA"): "NAZARIA"}

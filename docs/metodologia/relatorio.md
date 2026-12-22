@@ -2,8 +2,7 @@
 
 Gera, no navegador, um relatório técnico em PDF de qualquer um dos 5.570 municípios com PIB publicado ou de qualquer
 uma das 27 Unidades da Federação. O conteúdo é **só descritivo**: valores publicados, totais, razões entre totais,
-taxas de variação, medianas, posições e percentis. Não há previsão, regressão, índice composto nem inferência; as
-colunas de previsão de `counties.json` (`pib_prev_*`, `cresc_prev_*`) não são lidas.
+taxas de variação, medianas, posições e percentis. Não há previsão, regressão, índice composto nem inferência.
 
 - Onde: botão **Relatório** na barra do topo (escolhe UF e município, ou a UF inteira) e botão **Relatório PDF** na
   ficha do município do painel Dados.

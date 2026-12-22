@@ -7,7 +7,7 @@ xlrd>=2.0
 duckdb>=1.1
 pyarrow>=15
 pytest>=8
-# passos de dados municipais, análises e previsão (coleta_br, analysis_br, previsao_br)
+# passos de dados municipais; scikit-learn, statsmodels, libpysal e esda só servem às análises arquivadas (BRASILCIV_AVANCADO=1)
 pandas>=2.1
 scikit-learn>=1.4
 statsmodels>=0.14

@@ -6,7 +6,6 @@ agro_share,2021,-1,2.5,Participação no VAB 2021: o IBGE publica VAB setorial n
 industry_share,2021,-1,2.5,Participação no VAB 2021: pode passar de 1 quando outro setor tem VAB negativo
 services_share,2021,-1,2.5,Participação no VAB 2021: pode ser negativa (VAB negativo publicado pelo IBGE)
 government_share,2021,-1,2.5,Participação no VAB 2021: pode ser negativa (VAB negativo publicado pelo IBGE)
-cresc_prev_2026,2026,-1,,Crescimento previsto 2023–2026 (estimativa do projeto): pode ser negativo
 caged_saldo_2026,2026,,,Saldo de empregos (admissões menos desligamentos): pode ser negativo
 receita_corrente,2025,,,Receita corrente do DCA 2025 como publicada no SICONFI: há declaração com valor negativo
 ss_estrutural,,,,Componente estrutural do shift-share 2015–2025: pode ser negativo (setores que cresceram menos que o total)

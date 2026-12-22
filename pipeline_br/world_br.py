@@ -476,7 +476,7 @@ def main():
     notes = {
         "water": "Limites municipais (IBGE) e contornos da Natural Earth não se encaixam perfeitamente; hexes de mar acima do nível do mar cercados de terra viram terra.",
         "relief": "Do ETOPO1 reamostrado a 10' (g2e/etopo10) e interpolado a 2,5'; o desvio-padrão é multiplicado por 1,6 para compensar a suavização.",
-        "cover": "Do MODIS MCD12C1 (IGBP, 0,05°, 2019), amostrado a cada 4 km dentro do hex (cerca de 130 pontos). Os biomas do IBGE separam savana do Cerrado, da Caatinga e de florestas.",
+        "cover": "Do MODIS MCD12C1 (IGBP, 0,05°, 2019), amostrado a cada 4 km dentro do hex (96 pontos). Os biomas do IBGE separam savana do Cerrado, da Caatinga e de florestas.",
     }
     world = {
         "version": 2, "grid": grid.to_dict(), "width": round(width, 1), "height": round(height, 1), "margin": MARGIN_KM,

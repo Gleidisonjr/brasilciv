@@ -109,7 +109,7 @@ procura no catálogo do IBGE tabelas do Censo com período 2022, nível municíp
 ocupação. Usou-se a tabela **10264** (ocupados de 14 anos ou mais por sexo, cor ou raça, contribuição para instituto
 de previdência oficial no trabalho principal e grandes grupos de ocupação), baixada UF a UF (o SIDRA limita 100 mil
 valores por consulta). Indicador: \( \text{não contribuintes} / \text{ocupados} \), total e por sexo, para os 5.570
-municípios. Não é a taxa oficial de informalidade (que olha carteira assinada e CNPJ), mas mede a mesma ideia de
+municípios que existiam em 2022. Não é a taxa oficial de informalidade (que olha carteira assinada e CNPJ), mas mede a mesma ideia de
 proteção social e é o único dado municipal do tema. É de 2022, anterior à RAIS 2025 e à PNAD 2026.
 
 ## 7. Conferência com os totais oficiais
@@ -150,7 +150,7 @@ fora do mapa); razão mulheres/homens publicada em 5.546 municípios e negros/br
 
 | Item | Local |
 |---|---|
-| Lentes do mapa (grupo "Mercado de trabalho") | `rais_rem_media_2025`, `rais_rem_mediana_2025`, `rais_razao_mulheres_homens`, `rais_razao_negros_brancos`, `rais_part_feminina`, `rais_pct_superior`, `pnad_informalidade_uf` |
+| Lentes do mapa (tema "Trabalho e renda") | `rais_rem_media_2025`, `rais_rem_mediana_2025`, `rais_razao_mulheres_homens`, `rais_razao_negros_brancos`, `rais_part_feminina`, `rais_pct_superior`, `pnad_informalidade_uf` |
 | Colunas por município (`counties.json`) | `rais_rem_media_2025`, `rais_rem_mediana_2025`, `rais_rem_media_{h,m,b,n}_2025`, `rais_rem_mediana_{h,m,b,n}_2025`, `rais_razao_mulheres_homens`, `rais_razao_negros_brancos`, `rais_part_feminina`, `rais_pct_superior`, `rais_pct_medio_mais`, `rais_pct_fund_incompleto` |
 | Tabelas Brasil/UF por setor e escolaridade, PNAD, conferência | `web/data/trabalho.json` |
 | Dados brutos agregados | `raw_trabalho2/` (branches `coleta-trabalho2-*`) |

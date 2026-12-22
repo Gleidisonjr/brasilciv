@@ -24,8 +24,8 @@ dimensional testado).
 no próximo build, sem editar SQL. Exceções de ano de referência e de faixa esperada ficam no seed
 `indicadores_referencia`, sempre com justificativa.
 
-**Natureza do dado**: `dado oficial` (publicado por órgão público, ou derivado direto dele) ou `estimativa do
-projeto` (modelos do brasilciv, ex. previsão do PIB). A distinção vem da fonte de cada campo.
+**Natureza do dado**: `dado oficial` (publicado por órgão público, ou conta simples sobre ele). A categoria `estimativa
+do projeto` existe no modelo, mas hoje nenhum indicador a usa: o site só traz análise descritiva.
 
 Use o botão de linhagem (canto inferior direito) para ver o grafo completo. Documentação de arquitetura:
 `docs/ENGENHARIA.md` no repositório.

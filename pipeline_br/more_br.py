@@ -160,7 +160,7 @@ key_of = {}
 for r in cdoc["rows"]:
     key_of[(r[ci["state"]], norm(r[ci["name"]]))] = r[ci["geoid"]]
 fr = json.load(open(RM / "frota_municipios_out2026.json", encoding="utf-8"))
-# nomes da SENATRAN que mudaram em relação à malha de 2010 usada no mapa
+# nomes que mudaram em relação aos usados no mapa
 ALIAS = {("GO", "BOMJESUS"): "BOMJESUSDEGOIAS", ("RN", "ASSU"): "ACU", ("RN", "CAMPOGRANDE"): "AUGUSTOSEVERO",
          ("RN", "BOASAUDE"): "JANUARIOCICCO", ("PB", "SANTAREM"): "JOCACLAUDINO", ("PB", "SAODOMINGOSDEPOMBAL"): "SAODOMINGOS",
          ("TO", "SAOVALERIODANATIVIDADE"): "SAOVALERIO", ("PI", "NAZARIA"): "NAZARIA"}

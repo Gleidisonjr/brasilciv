@@ -1,6 +1,6 @@
 # pipeline_br — o pipeline de dados do brasilciv
 
-Transforma fontes públicas (IBGE, Ipea/PNUD, NOAA, NASA, WRI, Natural Earth) nos arquivos que o mapa carrega
+Transforma fontes públicas (IBGE, Ipea/PNUD, NOAA, NASA, ANEEL, Natural Earth) nos arquivos que o mapa carrega
 (`web/data/*.json`) e num warehouse analítico em DuckDB. Python puro + DuckDB, sem serviços externos.
 
 ```bash
@@ -20,7 +20,7 @@ flowchart LR
     NOAA[NOAA: ETOPO1]
     NASA[NASA: MODIS IGBP]
     KG[Köppen-Geiger]
-    WRI[WRI: usinas]
+    ANEEL[ANEEL SIGA: usinas]
     NE[Natural Earth]
   end
   Fontes -->|fetch: sources.py<br/>cache + sha256 + manifest| RAW[(raw/)]
@@ -67,9 +67,9 @@ atualização de cada fonte:
 
 - **PIB dos Municípios**: o espelho é 2021; `fetch --official` pede ao SIDRA (tabela 5938, `p/last`) a edição mais
   nova, no mesmo layout. População do mesmo ano pela tabela 6579 (estimativas) ou 4709 (Censo 2022).
-- **Malha municipal**: o espelho é 2010 (5.564 municípios); a API de malhas v3 traz a mais recente (5.570).
+- **Malha municipal**: o mapa usa a de 2025 (5.571 municípios), de `raw_ambiente/`; o espelho de 2010 só entra se ela faltar.
 - **RMs**: o IBGE republica a composição todo ano no geoftp.
-- **Usinas**: a WRI parou em 2021; a ANEEL SIGA é a fonte primária atualizada.
+- **Usinas**: ANEEL SIGA, atualizada todo dia na origem.
 - **IDHM**: ainda do Censo 2010, até o Atlas publicar o de 2022.
 
 Os buscadores oficiais (`sidra_pib_municipal`, `sidra_populacao`, `ibge_malha_municipios`, `ibge_rm_composicao`,
