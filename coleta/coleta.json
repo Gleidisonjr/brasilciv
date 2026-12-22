@@ -1,0 +1,11 @@
+{
+ "diag2025_NORTE": {
+  "arquivos": [
+   "RAIS_VINC_PUB_NORTE.7z"
+  ]
+ },
+ "diag2025:NORTE": {
+  "status": "erro",
+  "erro": "ValueError(\"'usecols' must either be list-like of all strings, all unicode, all integers or a callable.\")"
+ }
+}
