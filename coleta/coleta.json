@@ -1,0 +1,29 @@
+{
+ "atlas": {
+  "status": "ok",
+  "url": "https://atlasdigital.mdr.gov.br/arquivos/2026/BD_Atlas_1991_2025_v1.1_2026.08.06_Consolidado.csv",
+  "edicao": "v1.1 de 06/08/2026 (1991–2025)",
+  "linhas_total": 76190,
+  "linhas_2013": 44595,
+  "bytes": 21116066,
+  "segundos": 271
+ },
+ "s2id": {
+  "status": "sondagem",
+  "tentativas": {
+   "https://s2id.mi.gov.br/paginas/relatorios/": {
+    "erro": "https://s2id.mi.gov.br/paginas/relatorios/: HTTP 403"
+   },
+   "https://s2id.mi.gov.br/paginas/series/": {
+    "erro": "https://s2id.mi.gov.br/paginas/series/: HTTP 403"
+   },
+   "https://dados.gov.br/api/publico/conjuntos-dados?nomeConjuntoDados=s2id&pagina=1": {
+    "erro": "https://dados.gov.br/api/publico/conjuntos-dados?nomeConjuntoDados=s2id&pagina=1: HTTP 401"
+   },
+   "https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/sistema-integrado-de-informacoes-sobre-desastres": {
+    "erro": "https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/sistema-integrado-de-informacoes-sobre-desastres: ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'www.gov.br\\', port=443): Max retries exceeded with url: /mdr/pt-br/assuntos/protecao-e-defesa-civil/sistema-integrado-de-informaco"
+   }
+  },
+  "segundos": 165
+ }
+}

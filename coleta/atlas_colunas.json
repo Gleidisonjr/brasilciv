@@ -1,0 +1,1308 @@
+{
+ "Protocolo_S2iD": {
+  "n_distintos": 76190,
+  "exemplos": [
+   "SC-D-4215406-14110-19910107",
+   "RS-D-4313102-14110-19910112",
+   "RS-D-4304952-14110-19910115",
+   "SC-D-4208609-14110-19910115",
+   "SC-D-4207650-14110-19910118",
+   "SC-D-4210902-14110-19910118",
+   "SC-D-4211405-14110-19910118",
+   "SC-D-4215208-14110-19910118"
+  ]
+ },
+ "Nome_Municipio": {
+  "n_distintos": 5052,
+  "exemplos": [
+   "Salto Veloso",
+   "Nova Palma",
+   "Caseiros",
+   "Jaborá",
+   "Iporã do Oeste",
+   "Modelo",
+   "Nova Erechim",
+   "Romelândia"
+  ]
+ },
+ "Sigla_UF": {
+  "n_distintos": 28,
+  "exemplos": [
+   "SC",
+   "RS",
+   "AC",
+   "RJ",
+   "ES",
+   "PR",
+   "MT",
+   "SP",
+   "PB",
+   "MS",
+   "PA",
+   "AM",
+   "PE",
+   "SE",
+   "PI",
+   "BA",
+   "MG",
+   "TO",
+   "AL",
+   "GO",
+   "MA",
+   "CE",
+   "RN",
+   "RO",
+   "AP",
+   "RR",
+   "pa",
+   "DF"
+  ]
+ },
+ "regiao": {
+  "n_distintos": 5,
+  "exemplos": [
+   "Sul",
+   "Norte",
+   "Sudeste",
+   "Centro-oeste",
+   "Nordeste"
+  ]
+ },
+ "Data_Registro": {
+  "n_distintos": 9130,
+  "exemplos": [
+   "07/01/1991",
+   "12/01/1991",
+   "15/01/1991",
+   "18/01/1991",
+   "21/01/1991",
+   "22/01/1991",
+   "23/01/1991",
+   "24/01/1991"
+  ]
+ },
+ "Data_Evento": {
+  "n_distintos": 9316,
+  "exemplos": [
+   "07/01/1991",
+   "12/01/1991",
+   "15/01/1991",
+   "18/01/1991",
+   "21/01/1991",
+   "22/01/1991",
+   "23/01/1991",
+   "24/01/1991"
+  ]
+ },
+ "Cod_Cobrade": {
+  "n_distintos": 60,
+  "exemplos": [
+   "14110",
+   "12200",
+   "13215",
+   "12100",
+   "14120",
+   "13213",
+   "15120",
+   "13211",
+   "11420",
+   "12300",
+   "13112",
+   "11432",
+   "11321",
+   "11110",
+   "15110",
+   "14131",
+   "11331",
+   "11410",
+   "13214",
+   "15230",
+   "13322",
+   "15130",
+   "11340",
+   "11313",
+   "13111",
+   "13120",
+   "15210",
+   "11433",
+   "11431",
+   "15221",
+   "24200",
+   "13310",
+   "11311",
+   "11120",
+   "11332",
+   "13212",
+   "14132",
+   "13321",
+   "14140",
+   "11312",
+   "25100",
+   "11314",
+   "24100",
+   "23110",
+   "22220",
+   "22210",
+   "23120",
+   "25300",
+   "22420",
+   "22310",
+   "22110",
+   "22410",
+   "25500",
+   "22460",
+   "22430",
+   "21110",
+   "21210",
+   "22440",
+   "15222",
+   "25200"
+  ]
+ },
+ "tipologia": {
+  "n_distintos": 16,
+  "exemplos": [
+   "4.00",
+   "2.00",
+   "12.00",
+   "7.00",
+   "5.00",
+   "16.00",
+   "11.00",
+   "3.00",
+   "1.00",
+   "8.00",
+   "14.00",
+   "6.00",
+   "13.00",
+   "10.00",
+   "15.00",
+   "9.00"
+  ]
+ },
+ "descricao_tipologia": {
+  "n_distintos": 16,
+  "exemplos": [
+   "Estiagem e Seca",
+   "Enxurradas",
+   "Vendavais e Ciclones",
+   "Inundações",
+   "Granizo",
+   "Doenças infecciosas",
+   "Tornado",
+   "Erosão",
+   "Alagamentos",
+   "Movimento de Massa",
+   "Outros",
+   "Incêndio Florestal",
+   "Chuvas Intensas",
+   "Onda de Frio",
+   "Rompimento/Colapso de barragens",
+   "Onda de Calor e Baixa Umidade"
+  ]
+ },
+ "grupo_de_desastre": {
+  "n_distintos": 4,
+  "exemplos": [
+   "Climatológico",
+   "Hidrológico",
+   "Meteorológico",
+   "Outros"
+  ]
+ },
+ "Cod_IBGE_Mun": {
+  "n_distintos": 5256,
+  "exemplos": [
+   "4215406",
+   "4313102",
+   "4304952",
+   "4208609",
+   "4207650",
+   "4210902",
+   "4211405",
+   "4215208"
+  ]
+ },
+ "Setores Censitários": {
+  "n_distintos": 27689,
+  "exemplos": [
+   "330010025000019, 330010025000025, 330010025000026, 330010025000020, 330010025000010, 330010025000011",
+   "330010025000019, 330010025000025, 330010025000026, 330010025000020, 330010025000027, 330010025000011, 330010025000010, 330010025000008",
+   "150840705000032, 150840705000033, 150840705000023, 150840705000022, 150840705000029, 150840705000028, 150840705000030, 150840705000059, 150840705000007, 150840705000060, 150840705000025, 150840705000035, 150840705000026, 150840705000036, 150840705000027, 150840705000058, 150840705000024, 150840705000034, 150840705000021, 150840705000019, 150840705000038, 150840705000031, 150840705000037, 150840705000012, 150840705000013, 150840705000057, 150840705000020, 150840705000003, 150840705000004, 150840705000005, 150840705000006, 150840705000018, 150840705000017, 150840705000016, 150840705000015, 150840705000014, 150840705000011, 150840705000010, 150840705000008, 150840705000009, 150840705000002, 150840705000001, 150840705000039, 150840705000040, 150840705000042, 150840705000041, 150840705000055, 150840705000056, 150840705000054, 150840705000043, 150840705000051, 150840705000052, 150840705000050, 150840705000049, 150840705000062, 150840705000048, 150840705000046, 150840705000047, 150840705000044, 150840705000061, 150840705000045",
+   "510270205000033",
+   "420580305000028, 420580305000019, 420580305000020, 420580305000016, 420580305000007, 420580305000008, 420580305000023, 420580305000004, 420580305000003, 420580305000022, 420580305000002, 420580305000021, 420580305000006, 420580305000024, 420580305000005, 420580305000001, 420580305000013, 420580305000011, 420580305000010, 420580305000017, 420580305000012, 420580305000009, 420580305000014, 420580305000018, 420580305000029",
+   "292010610000003, 292010610000010, 292010610000009, 292010610000006, 292010610000004, 292010605000032, 292010605000015, 292010605000017, 292010605000011, 292010605000016, 292010605000012, 292010605000013, 292010605000024, 292010605000023, 292010605000025, 292010605000033, 292010605000021, 292010605000022, 292010605000035, 292010605000036, 292010605000037, 292010605000038, 292010605000019, 292010605000034",
+   "510385805000001, 510385805000002, 510385805000018, 510385805000017, 510385805000019, 510385805000020, 510385805000005, 510385805000015, 510385805000006",
+   "420580305000029, 420580305000019, 420580305000028, 420580305000005, 420580305000018, 420580305000011, 420580305000014, 420580305000002, 420580305000021, 420580305000001, 420580305000017, 420580305000027, 420580305000020, 420580305000007, 420580305000016, 420580305000008, 420580305000024, 420580305000023, 420580305000003, 420580305000004, 420580305000022, 420580305000010, 420580305000013, 420580305000006, 420580305000009, 420580305000012, 420580305000026, 420580305000015"
+  ]
+ },
+ "Status": {
+  "n_distintos": 2,
+  "exemplos": [
+   "Registro",
+   "Reconhecido"
+  ]
+ },
+ "DH_Descricao": {
+  "n_distintos": 29393,
+  "exemplos": [
+   "Danos humanos da área urbana.",
+   "Desabrigados e desalojados.",
+   "Danos humanos relacionados com o total.",
+   "Desalojados.",
+   "Desabrigados.",
+   "Na parte de enfermos e outros.",
+   "Outros.",
+   "3 pessoas foram indiretamente atingidas.\n17 desalojados."
+  ]
+ },
+ "DH_MORTOS": {
+  "n_distintos": 41,
+  "exemplos": [
+   "0",
+   "4",
+   "16",
+   "8",
+   "1",
+   "7",
+   "3",
+   "2",
+   "10",
+   "6",
+   "5",
+   "100",
+   "12",
+   "38",
+   "11",
+   "35",
+   "14",
+   "17",
+   "9",
+   "26",
+   "20",
+   "13",
+   "24",
+   "52",
+   "48",
+   "57",
+   "355",
+   "68",
+   "22",
+   "420",
+   "34",
+   "64",
+   "15",
+   "21",
+   "33",
+   "19",
+   "18",
+   "235",
+   "43",
+   "56",
+   "31"
+  ]
+ },
+ "DH_FERIDOS": {
+  "n_distintos": 221,
+  "exemplos": [
+   "0",
+   "2",
+   "200",
+   "350",
+   "25",
+   "93",
+   "6",
+   "35"
+  ]
+ },
+ "DH_ENFERMOS": {
+  "n_distintos": 838,
+  "exemplos": [
+   "0",
+   "1",
+   "5",
+   "2",
+   "432",
+   "100",
+   "12",
+   "34"
+  ]
+ },
+ "DH_DESABRIGADOS": {
+  "n_distintos": 1009,
+  "exemplos": [
+   "0",
+   "75",
+   "58",
+   "320",
+   "2000",
+   "400",
+   "148",
+   "800"
+  ]
+ },
+ "DH_DESALOJADOS": {
+  "n_distintos": 1959,
+  "exemplos": [
+   "0",
+   "500",
+   "515",
+   "50",
+   "8",
+   "150",
+   "15",
+   "3000"
+  ]
+ },
+ "DH_DESAPARECIDOS": {
+  "n_distintos": 37,
+  "exemplos": [
+   "0",
+   "2",
+   "3",
+   "6",
+   "1",
+   "22",
+   "20",
+   "4",
+   "160",
+   "8",
+   "17",
+   "40",
+   "19",
+   "10",
+   "14",
+   "7",
+   "11",
+   "9",
+   "5",
+   "12",
+   "15",
+   "13",
+   "21",
+   "18",
+   "38",
+   "108",
+   "16",
+   "50",
+   "242",
+   "100",
+   "115",
+   "45",
+   "24",
+   "352",
+   "31",
+   "60",
+   "27"
+  ]
+ },
+ "DH_AFETADOS_SECA_ESTIAGEM": {
+  "n_distintos": 5842,
+  "exemplos": [
+   "0",
+   "1823",
+   "3000",
+   "7748",
+   "186",
+   "50",
+   "5700",
+   "2870"
+  ]
+ },
+ "DH_total_danos_humanos_diretos": {
+  "n_distintos": 7254,
+  "exemplos": [
+   "0",
+   "500",
+   "75",
+   "58",
+   "320",
+   "2000",
+   "4",
+   "400"
+  ]
+ },
+ "DH_OUTROS AFETADOS": {
+  "n_distintos": 9277,
+  "exemplos": [
+   "0",
+   "1290",
+   "600",
+   "1500",
+   "92",
+   "5000",
+   "10000",
+   "9009"
+  ]
+ },
+ "DM_Descricao": {
+  "n_distintos": 19424,
+  "exemplos": [
+   "Quantidade danificadas de unidades habitacionais.",
+   "Unidades habitacionais danificadas.",
+   "Danos materiais em unidades habitacionais, instalações públicas de ensino e uso comunitário, e obras de infraestrutura pública.",
+   "Danos materiais de unidades habitacionais, instalações públicas de uso comunitário e obras de infraestrutura pública.",
+   "Danos materiais nas unidades habitacionais e nas instalações públicas de uso comunitário.",
+   "Os danos materiais ocorreram nas unidades habitacionais.",
+   "Danos materiais em vários lugares.",
+   "Danos materiais nas unidades habitacionais."
+  ]
+ },
+ "DM_Uni Habita Danificadas": {
+  "n_distintos": 1127,
+  "exemplos": [
+   "0",
+   "7",
+   "5",
+   "85",
+   "51",
+   "1",
+   "108",
+   "15"
+  ]
+ },
+ "DM_Uni Habita Destruidas": {
+  "n_distintos": 383,
+  "exemplos": [
+   "0",
+   "1",
+   "3",
+   "19",
+   "4",
+   "100",
+   "197",
+   "2"
+  ]
+ },
+ "DM_Uni Habita Valor": {
+  "n_distintos": 9606,
+  "exemplos": [
+   "0.00",
+   "615897.25",
+   "3790136.95",
+   "11370.41",
+   "47376.71",
+   "10581114.82",
+   "4333089.56",
+   "1473250.45"
+  ]
+ },
+ "DM_Inst Saúde Danificadas": {
+  "n_distintos": 92,
+  "exemplos": [
+   "0",
+   "1",
+   "4",
+   "2",
+   "6",
+   "5",
+   "3",
+   "9",
+   "11",
+   "20",
+   "31",
+   "243",
+   "7",
+   "16",
+   "80",
+   "10",
+   "57",
+   "8",
+   "17",
+   "13",
+   "18",
+   "68",
+   "22",
+   "14",
+   "21",
+   "300",
+   "12",
+   "7875",
+   "27",
+   "42",
+   "26",
+   "43",
+   "61",
+   "25",
+   "37",
+   "34",
+   "15",
+   "32",
+   "2100",
+   "100",
+   "109",
+   "248",
+   "36",
+   "65",
+   "53",
+   "165",
+   "70",
+   "23",
+   "117",
+   "180",
+   "190",
+   "280",
+   "69",
+   "150",
+   "45",
+   "260",
+   "33",
+   "350",
+   "120",
+   "202"
+  ]
+ },
+ "DM_Inst Saúde Destruidas": {
+  "n_distintos": 325,
+  "exemplos": [
+   "0",
+   "2",
+   "1",
+   "3",
+   "4",
+   "8",
+   "5",
+   "7"
+  ]
+ },
+ "DM_Inst Saúde Valor": {
+  "n_distintos": 2331,
+  "exemplos": [
+   "0.00",
+   "3033162.69",
+   "2599853.74",
+   "221732.27",
+   "314456.68",
+   "40314.96",
+   "594595.74",
+   "39639.72"
+  ]
+ },
+ "DM_Inst Ensino Danificadas": {
+  "n_distintos": 86,
+  "exemplos": [
+   "0",
+   "1",
+   "18",
+   "4",
+   "2",
+   "5",
+   "20",
+   "30",
+   "3",
+   "14",
+   "6",
+   "10",
+   "8",
+   "9",
+   "7",
+   "16",
+   "161",
+   "19",
+   "48",
+   "15",
+   "23",
+   "11",
+   "49",
+   "12",
+   "387",
+   "28",
+   "300",
+   "13",
+   "17",
+   "26",
+   "46",
+   "25",
+   "21",
+   "29",
+   "27",
+   "400",
+   "32",
+   "38",
+   "24",
+   "120",
+   "65",
+   "72",
+   "50",
+   "31",
+   "34",
+   "22",
+   "40",
+   "226",
+   "36",
+   "64",
+   "134",
+   "45",
+   "101",
+   "35",
+   "63",
+   "62",
+   "33",
+   "37",
+   "45000",
+   "53"
+  ]
+ },
+ "DM_Inst Ensino Destruidas": {
+  "n_distintos": 38,
+  "exemplos": [
+   "0",
+   "1",
+   "5",
+   "2",
+   "4",
+   "3",
+   "30",
+   "6",
+   "12",
+   "20",
+   "7",
+   "15",
+   "25",
+   "10",
+   "21",
+   "8",
+   "16",
+   "13",
+   "55",
+   "17",
+   "19",
+   "14",
+   "95",
+   "40",
+   "28",
+   "23",
+   "42",
+   "11",
+   "9",
+   "18",
+   "61",
+   "22",
+   "78",
+   "31",
+   "29",
+   "24",
+   "49",
+   "37"
+  ]
+ },
+ "DM_Inst Ensino Valor": {
+  "n_distintos": 3553,
+  "exemplos": [
+   "0.00",
+   "47376.71",
+   "236883.56",
+   "3032109.56",
+   "51997.07",
+   "693.29",
+   "15339.14",
+   "2599853.74"
+  ]
+ },
+ "DM_Inst Serviços Danificadas": {
+  "n_distintos": 26,
+  "exemplos": [
+   "0",
+   "1",
+   "17",
+   "12",
+   "5",
+   "3",
+   "7",
+   "4",
+   "2",
+   "30",
+   "18",
+   "8",
+   "14",
+   "6",
+   "20",
+   "9",
+   "10",
+   "13",
+   "72",
+   "11",
+   "35",
+   "19",
+   "125",
+   "16",
+   "180",
+   "61"
+  ]
+ },
+ "DM_Inst Serviços Destruidas": {
+  "n_distintos": 35,
+  "exemplos": [
+   "0",
+   "1",
+   "5",
+   "6",
+   "4",
+   "2",
+   "8",
+   "3",
+   "7",
+   "56",
+   "9",
+   "72",
+   "13",
+   "20",
+   "30",
+   "42",
+   "11",
+   "12",
+   "10",
+   "25",
+   "16",
+   "21",
+   "39",
+   "70",
+   "50",
+   "76",
+   "23",
+   "17",
+   "19",
+   "18",
+   "31",
+   "29",
+   "14",
+   "15",
+   "180"
+  ]
+ },
+ "DM_Inst Serviços Valor": {
+  "n_distintos": 657,
+  "exemplos": [
+   "0.00",
+   "6267451.65",
+   "71072776.14",
+   "8837899.02",
+   "73228.31",
+   "189383.55",
+   "118352.09",
+   "115010.98"
+  ]
+ },
+ "DM_Inst Comuni Danificadas": {
+  "n_distintos": 104,
+  "exemplos": [
+   "0",
+   "2",
+   "285",
+   "6",
+   "1",
+   "4",
+   "3",
+   "10",
+   "163",
+   "5",
+   "60",
+   "8",
+   "15",
+   "13",
+   "7",
+   "11",
+   "22",
+   "3630",
+   "75",
+   "9",
+   "12",
+   "32",
+   "45",
+   "34",
+   "80",
+   "30",
+   "23",
+   "397",
+   "100",
+   "3600",
+   "5000",
+   "13004",
+   "14000",
+   "1000",
+   "11018",
+   "20",
+   "25",
+   "16",
+   "18",
+   "200",
+   "14",
+   "103",
+   "12425",
+   "50",
+   "1300",
+   "65",
+   "600",
+   "38",
+   "2201",
+   "7500",
+   "17",
+   "19",
+   "24",
+   "1500",
+   "40",
+   "160",
+   "245",
+   "26",
+   "261",
+   "1740"
+  ]
+ },
+ "DM_Inst Comuni Destruidas": {
+  "n_distintos": 42,
+  "exemplos": [
+   "0",
+   "3",
+   "1",
+   "4",
+   "2",
+   "275",
+   "110",
+   "5",
+   "10",
+   "36",
+   "8850",
+   "1000",
+   "8",
+   "7",
+   "6",
+   "15",
+   "20",
+   "18",
+   "11",
+   "12",
+   "200",
+   "9",
+   "460",
+   "28",
+   "95",
+   "30",
+   "68",
+   "500",
+   "33",
+   "14",
+   "72",
+   "25",
+   "2000",
+   "17",
+   "76",
+   "16",
+   "21",
+   "63",
+   "261",
+   "482",
+   "40",
+   "13"
+  ]
+ },
+ "DM_Inst Comuni Valor": {
+  "n_distintos": 2587,
+  "exemplos": [
+   "0.00",
+   "3790136.95",
+   "13502.36",
+   "11266.03",
+   "403149.59",
+   "100787.40",
+   "2056062.90",
+   "1894.80"
+  ]
+ },
+ "DM_Obras de Infra Danificadas": {
+  "n_distintos": 622,
+  "exemplos": [
+   "0",
+   "1",
+   "4",
+   "47",
+   "2",
+   "3",
+   "7",
+   "5"
+  ]
+ },
+ "DM_Obras de Infra Destruidas": {
+  "n_distintos": 366,
+  "exemplos": [
+   "0",
+   "1",
+   "6",
+   "13",
+   "2",
+   "5",
+   "4",
+   "11"
+  ]
+ },
+ "DM_Obras de Infra Valor": {
+  "n_distintos": 11962,
+  "exemplos": [
+   "0.00",
+   "1298121.90",
+   "360063.01",
+   "142130.14",
+   "5021931.45",
+   "6345497.68",
+   "1022609.14",
+   "1299.93"
+  ]
+ },
+ "DM_total_danos_materiais": {
+  "n_distintos": 17527,
+  "exemplos": [
+   "0.00",
+   "1961395.87",
+   "7580273.89",
+   "11370.41",
+   "657825.64",
+   "13755354.51",
+   "5021931.45",
+   "3033162.69"
+  ]
+ },
+ "DA_Descricao": {
+  "n_distintos": 19059,
+  "exemplos": [
+   "Não houve",
+   "A estiagem prolongada, provocada pela redução das precipitações de chuva do mês de janeiro e fevereiro de 2014 causaram grandes prejuízos nas diversas culturas agrícolas principalmente a de milho, leite, soja, fumo, feijão e hortifrutigranjeiros, e todas as áreas rurais do município foram afetadas. Temos queda na produção de leite em virtude de falta de pastagem e consequentemente perca de produtividade a seca causou também a dessedentação dos animais e água potável para o consumo e higiene pessoal nas localidades rurais. Houve o aumento do consumo de energia (uso de ar condicionado; climatizadores); Aumento de recursos naturais para geração de energia; Aumento do consumo de água e redução do nível dos rios; poluição nos mananciais, em razão da redução do fluxo do corpo hídrico.",
+   "NIHIL",
+   "- Foram causados danos ambientais em uma grande escala de erosão, desmoronamento de terra, destruição da vegetação das áreas de preservação ambiental, inclusive áreas de pastagens.\n\n\tAnexo segue laudo específico dos danos causados.",
+   "A enxurrada trouxe detritos orgânicos para os reservatórios que abastecem o município.",
+   "A enxurrada trouxe detritos orgânicos para os reservatórios de água que abastecem o município.",
+   "Em razão das fortes chuvas que assolaram o município teve-se o registro do aumento da vazão dos principais rios que cortam todo o município tendo alguns pontos com registro de solapamento de margens da calha fluvial, além da degradação de áreas florestadas. Ocorreu também uma diminuição hídrica tendo em vista que parte do abastecimento do município se dar por captação diretamente de fontes na área de serra, além de ter ocorrido à contaminação de alguns trechos dos cursos hídricos devido ao contato da fonte natural com águas servidas, sobretudo na área urbana do município. Já a contaminação do ar se deu após o retorno ao nível de base dos canais fluviais devido à suspensão de elementos particulados na atmosfera.",
+   "Esgoto"
+  ]
+ },
+ "DA_Polui/cont da água": {
+  "n_distintos": 8,
+  "exemplos": [
+   "DE 0% A 5% DA POPULAÇÃO AFETADA",
+   "MAIS DE 20%",
+   "DE 5% A 10%",
+   "DE 0% A 5%",
+   "DE 10% A 20%",
+   "MAIS DE 20% DA POPULAÇÃO AFETADA",
+   "DE 5% A 10% DA POPULAÇÃO AFETADA",
+   "DE 10% A 20% DA POPULAÇÃO AFETADA"
+  ]
+ },
+ "DA_Polui/cont do ar": {
+  "n_distintos": 4,
+  "exemplos": [
+   "MAIS DE 20% DA POPULAÇÃO AFETADA",
+   "DE 0% A 5% DA POPULAÇÃO AFETADA",
+   "DE 5% A 10% DA POPULAÇÃO AFETADA",
+   "DE 10% A 20% DA POPULAÇÃO AFETADA"
+  ]
+ },
+ "DA_Polui/cont do solo": {
+  "n_distintos": 8,
+  "exemplos": [
+   "DE 0% A 5% DA POPULAÇÃO AFETADA",
+   "MAIS DE 20% DA POPULAÇÃO AFETADA",
+   "DE 0% A 5%",
+   "DE 5% A 10%",
+   "DE 10% A 20%",
+   "MAIS DE 20%",
+   "DE 10% A 20% DA POPULAÇÃO AFETADA",
+   "DE 5% A 10% DA POPULAÇÃO AFETADA"
+  ]
+ },
+ "DA_Dimi/exauri hídrico": {
+  "n_distintos": 8,
+  "exemplos": [
+   "MAIS DE 20% DA POPULAÇÃO AFETADA",
+   "DE 0% A 5% DA POPULAÇÃO AFETADA",
+   "MAIS DE 20%",
+   "DE 0% A 5%",
+   "DE 10% A 20%",
+   "DE 5% A 10%",
+   "DE 5% A 10% DA POPULAÇÃO AFETADA",
+   "DE 10% A 20% DA POPULAÇÃO AFETADA"
+  ]
+ },
+ "DA_Incêndi parques/APA's/APP's": {
+  "n_distintos": 6,
+  "exemplos": [
+   "MAIS DE 20%",
+   "DE 10% A 20%",
+   "DE 5% A 10%",
+   "DE 0% A 5%",
+   "ATÉ 40% DE ÁREA AFETADA",
+   "MAIS DE 40% DE ÁREA AFETADA"
+  ]
+ },
+ "PEPL_Descricao": {
+  "n_distintos": 23455,
+  "exemplos": [
+   "Com o volume elevado de chuvas o rio da Prata que abastece a Estação de Captação e Tratamento da CESAN não deu vazão ao tratamento pelo elevado nivel de sedimentação da água e colapsou, suspendendo seu abastecimento;\nOcorreu a queda de raios que atingiram a receptora de sinal de telefonia danificando o equipamento;\nA Creche que está situada em uma área de risco de alagamento foi inundada e teve perda de materiais e equipamentos bem como danos causados a estrutura fisica da edificação.",
+   "Não houve",
+   "Aumento do consumo de água e redução do nível dos rios; poluição nos mananciais, em razão da redução do fluxo do corpo hídrico.",
+   "O valor é referente à aquisição e distribuição de água potável aos afetados SOMENTE durante  4 meses.",
+   "Em virtude da falta de energia elétrica por mais de 15:00 horas, comerciantes e moradores das áreas Rural e Urbana, perderam grande parte dos alimentos armazenados em geladeiras e freezeres, devido a queda de dois postes.",
+   "Prejuízo econômico público: \n\nSaúde: Alagamento e inundações da recepção de unidades de atendimento médico, centro cirúrgico, triagem, unidade intermediária com danos de equipamentos médicos; \n\nAbastecimento de àgua: devido aos danos causados no sistema de distribuição de água, 70.000 consumidores ficaram sem o referido serviço, que ainda está em fase de restabelecimento.\n\nEnergia elétrica: 50 postes quebrados, 20 transformadores avariados e 5 quilômetros de rede de energia elétrica danificadas e alguns bairros sem abastecimento de energia.\n\nColeta de lixo: em virtude da obstrução das vias de acesso não foi coletado o lixo domiciliar de 4 bairros.\n\nTransporte: em virtude dos danos na pavimentação das vias urbanas e interrupção temporária do trânsito em algumas ruas, o transporte coletivo funcionou precariamente durante 2 dias, afetando 35.000 pessoas.\n\nO prejuízo do item \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"Segurança Pública\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\" refere-se aos danos de obras de infra-estrutura pública.",
+   "Foram identificados a necessidade de recuperação dos seguintes itens: 1 - a rede de distribuição de água potável da rua do Campo, Estrada do Sertão.\n\n2 - Desobstrução e reparo da rede de águas pluviais e esgoto do Canal do Leitão\n\n3 ¿ sistema de Limpeza Urbana e Destinação do lixo: limpeza de Praias, rios, cachoeiras, remoção de entulho, limpeza de bueiros e PV¿S.\n\n4 ¿ Reconstrução do muro de divisa na Creche Aarão de moura Brito Neto ¿Distrito de Itacuruçá\n\n\n\n**Instalações Públicas de Ensino - R$ 30.000.,00\n\n**Obras de Infra-estrutura Pública - R$ 3.995.000,00\n\nSub Total - R$ 4.025.000,00 (Valores lançados no campo \\\"Segurança Pública) - referentes ao está descrito abaixo. confere com relatório anexo da Secretaria Municipal de Obras.\n\n\n\nCom as fortes chuvas registradas no município foram identificados mais de 71 ocorrências/pontos de escorregamentos de solo e rocha tendo algumas por consequência avarias a estruturas edificadas com destruição total ou parcial das mesmas. Foram registrados o desabamento total de 01 residência unifamiliar na localidade de Conceição de Jacareí e o desabamento parcial de residências unifamiliares, sendo 01 unidade na localidade Parque Bela Vista e 01 unidade na Comunidade Cachoeira I, 01 unidade no Distrito da Serra do Piloto, 01 unidade no bairro da Ribeira e 02 unidades em Itacuruçá. \n\nTeve-se também o registro do comprometimento estrutural de 01 (uma) ponte sob o Rio Ingaíba na localidade de igual denominação. \n\n - Obras de Infra-Estrutura Pública: \n\nReconstrução de Ponte na Rua João Tito - Ingaíba\n\nReconstrução de Ponte na Rua do Geraldo - Ingaíba\n\nReconstrução de Ponte na Rua Projetada 01 ¿ Serra do Piloto\n\nReconstrução de Drenagem, Pavimentação e Contenção da Ladeira Mariliza ¿ Bairro Ribeira\n\nRecuperação de Ponte de Madeira e Pavimentação na estrada do Rubião ¿ Serra do Piloto\n\nRecuperação de Calçamento na Rua ¿C¿ ¿ Praia Grande\n\nRecuperação de muro de contenção, Pavimentação e drenagem na Comunidade Cachoeira I - Muriquí\n\nRecuperação de muro de contenção, Pavimentação e drenagem na Comunidade Cachoeira II - Muriquí\n\nReconstrução de Galeria na Rua 21 de abril - Muriquí\n\nContenção na Estrada do Axixá - Itacuruçá\n\nRecuperação de drenagem na Rua Noêmia Regina ¿ Parque Bela Vista - Mangaratiba\n\nRecuperação de Pavimentação na comunidade do Apara ¿ Praia do Apara\n\nRecuperação de Pavimentação da Rua do Campo ¿ Conceição de Jacareí\n\nRecuperação de Pavimentação na Rua Américo José Barbosa ¿ Conceição de Jacareí\n\nRecuperação de Rede Pluvial, Drenagem e de Trechos Destruídos da Estrada São João Marcos ¿ Serra do Piloto",
+   "abastecimento de água potável através de caminhão pipa em algumas comunidades, reparos em bombas submersas de poços artesianos"
+  ]
+ },
+ "PEPL_Assis_méd e emergên(R$)": {
+  "n_distintos": 3758,
+  "exemplos": [
+   "0.00",
+   "101131.60",
+   "1387627.25",
+   "33038.74",
+   "609564.83",
+   "60176.26",
+   "162475.91",
+   "84246.77"
+  ]
+ },
+ "PEPL_Abast de água pot(R$)": {
+  "n_distintos": 12943,
+  "exemplos": [
+   "0.00",
+   "4737671.18",
+   "86661.79",
+   "241889.75",
+   "161259.83",
+   "145133.85",
+   "201574.79",
+   "8062.99"
+  ]
+ },
+ "PEPL_sist de esgotos sanit(R$)": {
+  "n_distintos": 2606,
+  "exemplos": [
+   "0.00",
+   "317117.73",
+   "3091897.83",
+   "166065.94",
+   "174511.17",
+   "180528.79",
+   "18052.88",
+   "9507849.77"
+  ]
+ },
+ "PEPL_Sis limp e rec lixo (R$)": {
+  "n_distintos": 3407,
+  "exemplos": [
+   "0.00",
+   "2271355.72",
+   "79279.43",
+   "3964.65",
+   "52861.99",
+   "60176.26",
+   "12035.25",
+   "18052.88"
+  ]
+ },
+ "PEPL_Sis cont pragas (R$)": {
+  "n_distintos": 677,
+  "exemplos": [
+   "0.00",
+   "1159.62",
+   "65938.77",
+   "21979.58",
+   "131877.50",
+   "109897.92",
+   "10989.79",
+   "175836.67"
+  ]
+ },
+ "PEPL_distrib energia (R$)": {
+  "n_distintos": 1848,
+  "exemplos": [
+   "0.00",
+   "47567.66",
+   "95135.32",
+   "396397.16",
+   "634235.45",
+   "15063.09",
+   "79279.43",
+   "1281536.16"
+  ]
+ },
+ "PEPL_Telecomunicações (R$)": {
+  "n_distintos": 695,
+  "exemplos": [
+   "0.00",
+   "19819.86",
+   "5391.00",
+   "47567.66",
+   "277478.01",
+   "6607.62",
+   "165193.72",
+   "42123.39"
+  ]
+ },
+ "PEPL_Tran loc/reg/l_curso (R$)": {
+  "n_distintos": 5642,
+  "exemplos": [
+   "0.00",
+   "7106506.77",
+   "11871368.51",
+   "1209448.76",
+   "1903672.35",
+   "3426771.49",
+   "16811337.79",
+   "725669.26"
+  ]
+ },
+ "PEPL_Distrib combustíveis(R$)": {
+  "n_distintos": 1016,
+  "exemplos": [
+   "0.00",
+   "400477.25",
+   "35713.62",
+   "16070.77",
+   "80124.53",
+   "6174280.99",
+   "10197.67",
+   "5948641.32"
+  ]
+ },
+ "PEPL_Segurança pública (R$)": {
+  "n_distintos": 669,
+  "exemplos": [
+   "0.00",
+   "220328.73",
+   "1404627.04",
+   "180232.59",
+   "8846782.59",
+   "1098979.20",
+   "1098.98",
+   "1978162.57"
+  ]
+ },
+ "PEPL_Ensino (R$)": {
+  "n_distintos": 4102,
+  "exemplos": [
+   "0.00",
+   "17444.46",
+   "2206988.09",
+   "1805.29",
+   "150440.66",
+   "240705.06",
+   "10530.85",
+   "6017.63"
+  ]
+ },
+ "PEPL_total_publico": {
+  "n_distintos": 22782,
+  "exemplos": [
+   "0.00",
+   "7106506.77",
+   "4737671.18",
+   "86661.79",
+   "11871368.51",
+   "1451338.51",
+   "1903672.35",
+   "3426771.49"
+  ]
+ },
+ "PEPR_Descricao": {
+  "n_distintos": 23436,
+  "exemplos": [
+   " industria frigorifica reduziu seu servições em 50% e o fazendeiros não conseguiram manda o gado para as industrias nos prazos ",
+   "O produtores de leite não puderam entregar o produto pois as estradas foram muito prejudicadas, algumas com a interdição causada pela queda de barreiras;\nO comércio perdeu com a venda de mercadorias pois os clientes, que na maior parte são do interior, não conseguiram trafegar nas estradas interditadas pelas barreiras.",
+   " Alagamentos de estabelecimentos comerciais",
+   "A estiagem prolongada, provocada pela redução das precipitações de chuva do mês de janeiro e fevereiro de 2014 causaram grandes prejuízos nas diversas culturas agrícolas principalmente a de milho, soja, fumo, feijão e hortifrutigranjeiros. Todas as áreas rurais do município foram afetadas. Na pecuária tivemos queda na produção de leite em virtude de falta de pastagem e consequentemente perca de produtividade a seca causou também a dessedentação dos animais e água potável para o consumo e higiene pessoal nas localidades rurais. O comércio (colocado no setor \\\\\\\"Indústria\\\\\\\") também afetado, mediante a redução das vendas aos agricultores, que diante dos prejuízos, não puderam investir em suas lavouras.",
+   "Os prejuízos da agricultura são provenientes de perda da safra, da ordem de 84,42% do plantio e a pecuária apresenta  um prejuízo decorrente da venda de rebanhos de bovinos, ovinos e caprinos e outros a preços abaixo dos de mercado, devido à falta d¿água e alimentação para os animais.",
+   " Diversos sitiantes perderam as plantações de bananeiras, devido as fortes correntezas e inundação.",
+   "Turismo: Os reflexos do desastre ainda comprometeram a base da economia do município, que é o turismo, os prejuízos econômicos são imensuráveis uma vez que houve uma diminuição da atividade turística, em função da intensidade e repercussão dos eventos ocorridos, causando receio aos turistas, comprometendo assim o comércio em geral, hotéis, pousadas nas ilhas e no continente. Não foram contabilizados os prejuízos causados por danos à imagem, falta de energia, comunicação e de saneamento básico.",
+   "praticamente 80% dos produtores que plantaram nas áreas sequeiras perderam o que plantaram 20% ainda não preparou a terra por falta de maquinários para o preparo do solo. O sol escaldante, com a falta de chuva prejudicou o desenvolvimento das plantas. Na pecuária a falta de chuva e o sol escaldante reduziu desenvolvimento do capim. reduzindo a produção de leite e carne. Secando os tanques (bebedouros) ocasionando atolamento de gado, vindo a morte após serem retirados."
+  ]
+ },
+ "PEPR_Agricultura (R$)": {
+  "n_distintos": 24963,
+  "exemplos": [
+   "0.00",
+   "1516054.78",
+   "2131952.03",
+   "46249146.09",
+   "21166967.31",
+   "13438878.08",
+   "8016139.64",
+   "4491312.28"
+  ]
+ },
+ "PEPR_Pecuária (R$)": {
+  "n_distintos": 17296,
+  "exemplos": [
+   "0.00",
+   "142130.14",
+   "6158972.54",
+   "1096566.88",
+   "302362.19",
+   "725669.26",
+   "241889.75",
+   "524094.46"
+  ]
+ },
+ "PEPR_Indústria (R$)": {
+  "n_distintos": 2130,
+  "exemplos": [
+   "0.00",
+   "645039.34",
+   "4233070.67",
+   "806299.17",
+   "634235.45",
+   "3210816.98",
+   "317117.73",
+   "396397.16"
+  ]
+ },
+ "PEPR_Comércio (R$)": {
+  "n_distintos": 1770,
+  "exemplos": [
+   "0.00",
+   "23192.50",
+   "956552.56",
+   "154004962.07",
+   "153048.41",
+   "664890.12",
+   "229572.61",
+   "1530484.10"
+  ]
+ },
+ "PEPR_Serviços (R$)": {
+  "n_distintos": 3623,
+  "exemplos": [
+   "0.00",
+   "806299.17",
+   "120944.88",
+   "201574.79",
+   "634235.45",
+   "1030632.61",
+   "158558.86",
+   "11891.91"
+  ]
+ },
+ "PEPR_total_privado": {
+  "n_distintos": 29752,
+  "exemplos": [
+   "0.00",
+   "1658184.91",
+   "8290924.57",
+   "46249146.09",
+   "21166967.31",
+   "13438878.08",
+   "8158269.78",
+   "4491312.28"
+  ]
+ },
+ "PE_PLePR": {
+  "n_distintos": 36450,
+  "exemplos": [
+   "0.00",
+   "1658184.91",
+   "8290924.57",
+   "46249146.09",
+   "21166967.31",
+   "13438878.08",
+   "15264776.55",
+   "4491312.28"
+  ]
+ }
+}
