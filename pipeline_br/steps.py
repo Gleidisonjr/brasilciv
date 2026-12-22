@@ -49,6 +49,8 @@ STEPS: list[Step] = [
          "comércio exterior via GitHub Actions: ComexStat município × país × SH4 e URF × país (2025 e 2026 acumulado)"),
     Step("moradia", "moradia_br.py", ("lenses.json", "counties.json", "sources.json", "moradia.json"),
          "moradia via GitHub Actions: domicílios e condição de ocupação (Censo 2022), déficit habitacional (FJP), FipeZAP e IVG-R"),
+    Step("demografia", "demografia_br.py", ("lenses.json", "counties.json", "sources.json", "demografia.json", "demografia_piramides.json"),
+         "demografia observada via GitHub Actions: idade e migração (Censos 2010 e 2022), benefícios do INSS 2025"),
     Step("series", "../analysis/build_dataset.py", (), "série do PIB municipal 2002–2023 em analysis/data/"),
     Step("analysis", "analysis_br.py", ("lenses.json", "timeseries.json", "sources.json"),
          "lentes de análise (tipos de município, LISA, crescimento) e linha do tempo"),
