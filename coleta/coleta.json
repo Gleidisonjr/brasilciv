@@ -1,7 +1,9 @@
 {
  "psr": {
-  "status": "erro",
-  "erro": "KeyError(None)",
-  "seg": 58
+  "status": "ok",
+  "url": "https://dados.agricultura.gov.br/dataset/baefdc68-9bad-4204-83e8-f2888b79ab48/resource/685be178-e946-4956-820e-27c10e40305d/download/sisser_apolices_2021_2025.csv; https://dados.agricultura.gov.br/dataset/baefdc68-9bad-4204-83e8-f2888b79ab48/resource/ff8e07b8-3e37-46c3-bab9-54687c993d03/download/sisser_apolices_2026_2030.csv",
+  "linhas": 3962,
+  "edicao": "PSR apólices 2025–2026 (SISSER/MAPA)",
+  "seg": 62
  }
 }
