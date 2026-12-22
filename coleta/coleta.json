@@ -1,0 +1,35 @@
+{
+ "descobre": {
+  "status": "ok",
+  "candidatas": 1039,
+  "detalhadas": 384,
+  "segundos": 286,
+  "coletado_em": "2026-12-22 00:22 UTC"
+ },
+ "projecoes": {
+  "status": "ok",
+  "projecoes_2024_tab1_idade_simples.xlsx": {
+   "bytes": 4606144,
+   "url": "https://ftp.ibge.gov.br/Projecao_da_Populacao/Projecao_da_Populacao_2024/projecoes_2024_tab1_idade_simples.xlsx"
+  },
+  "projecoes_2024_tab4_indicadores.xlsx": {
+   "bytes": 1917536,
+   "url": "https://ftp.ibge.gov.br/Projecao_da_Populacao/Projecao_da_Populacao_2024/projecoes_2024_tab4_indicadores.xlsx"
+  },
+  "segundos": 2,
+  "coletado_em": "2026-12-22 00:22 UTC"
+ },
+ "inss": {
+  "status": "ok",
+  "ben_municipios_especie_2025.xlsx": {
+   "bytes": 3171583,
+   "url": "https://www.gov.br/previdencia/pt-br/assuntos/previdencia-social/arquivos/ben_municipios_especie_2025.xlsx"
+  },
+  "ben_municipios_clientela_2025.xlsx": {
+   "bytes": 918024,
+   "url": "https://www.gov.br/previdencia/pt-br/assuntos/previdencia-social/arquivos/ben_municipios_clientela_2025.xlsx"
+  },
+  "segundos": 7,
+  "coletado_em": "2026-12-22 00:22 UTC"
+ }
+}
