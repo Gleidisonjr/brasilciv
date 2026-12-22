@@ -1,0 +1,6 @@
+{
+ "2025:MG_ES_RJ,NI": {
+  "status": "erro",
+  "erro": "RuntimeError('FTP inacessível')"
+ }
+}
