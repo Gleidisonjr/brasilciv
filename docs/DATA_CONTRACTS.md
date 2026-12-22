@@ -760,6 +760,15 @@ Gerado por `pipeline_br/previsao_br.py`. Resumo da previsão do PIB municipal 20
 `brasil_pib_real_tri` (ano → R$ tri de 2025), `brasil_fonte`, `crescimento_brasil_2023_2026`, `n_municipios`.
 As colunas `pib_prev_2026` (R$ de 2025) e `cresc_prev_2026` (fração) entram no counties.json com `source: previsao_brasilciv`.
 
+### gasto.json (carregado sob demanda pelo painel web/js/ext/gasto)
+
+Gerado por `pipeline_br/gasto_br.py` (metodologia em `docs/metodologia/gasto.md`). Só estatística descritiva.
+`ano_dca`, `vintage`, `nota`, `grupos` ([{id, label}] de porte populacional), `metricas` ([{key, label, unit, format,
+higher_is, tipo: gasto|resultado, source}]), `columns`/`rows` (um município por linha: `geoid, name, uf, grupo, pop,
+ano_dca`, o valor de cada métrica e `q_<métrica>` = quartil 1–4 dentro do grupo de porte), `resumo` (`brasil`,
+`grupo.<id>`, `uf.<UF>` → métrica → `{n, p25, p50, p75}`), `inconsistentes` (geoids com gasto > receita corrente,
+fora das razões de %), `totais` (R$ de educação e saúde, nº de municípios, matrículas).
+
 ## sources.json
 
 A list of `{id, title, publisher, homepage, license, description, used_for, vintage, files: [{file, url, retrieved, sha256, bytes}]}`.
