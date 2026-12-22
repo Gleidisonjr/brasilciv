@@ -76,7 +76,7 @@ if (RM / "caged_2026.csv").exists():
              note="Saldo acumulado no ano; o emprego formal tem sazonalidade forte (safras, comércio de fim de ano).")
     print(f"CAGED {ED}: {len(cg)} municípios, saldo {sum(sal.values()):+,.0f}, admissões {sum(adm.values()):,.0f}")
     NEW.append({"id": "mte_caged", "title": f"Novo CAGED, {ED}", "publisher": "Ministério do Trabalho e Emprego (PDET)",
-                "homepage": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged",
+                "homepage": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/novo-caged",
                 "license": "Dados públicos", "vintage": ED,
                 "description": "Microdados mensais do Novo CAGED (movimentações no prazo, fora do prazo e exclusões), somados por município "
                                "nas competências de 2026.",

@@ -239,7 +239,7 @@ if (RMO / "fjp_deficit_2010_municipal.xlsx").exists():
              note="Dado de 2010: é o último déficit municipal publicado pela FJP. Serve para comparar municípios entre si, "
                   "não para descrever a situação de hoje (a metodologia também mudou depois).")
     NEW.append({"id": "fjp_deficit_2010", "title": "Déficit Habitacional Municipal no Brasil 2010", "publisher": "Fundação João Pinheiro (FJP)",
-                "homepage": "https://fjp.mg.gov.br/deficit-habitacional-municipal-no-brasil/", "license": "Dados públicos",
+                "homepage": "https://fjp.mg.gov.br/deficit-habitacional-no-brasil/", "license": "Dados públicos",
                 "vintage": "2010",
                 "description": "Déficit e inadequação habitacional por município calculados pela FJP com os microdados do Censo 2010. "
                                "Coleta: " + COL + ".", "used_for": ["Lente e colunas do déficit municipal de 2010"],

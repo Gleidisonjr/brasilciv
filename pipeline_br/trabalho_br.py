@@ -277,7 +277,7 @@ if MUNF:
     reps = [json.load(open(f)) for f in sorted(RT.glob("coleta_rais_*.json"))]
     NEW.append({"id": "rais_2025_micro", "title": f"{ED}: microdados de vínculos (remuneração, sexo, cor/raça, escolaridade)",
                 "publisher": "Ministério do Trabalho e Emprego (PDET)",
-                "homepage": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/rais",
+                "homepage": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho",
                 "license": "Dados públicos", "vintage": ED,
                 "description": "Microdados RAIS_VINC_PUB_* (ftp.mtps.gov.br/pdet/microdados/RAIS) lidos no GitHub Actions e "
                                "reduzidos a contagens, somas e medianas por município × sexo × cor/raça × escolaridade e "

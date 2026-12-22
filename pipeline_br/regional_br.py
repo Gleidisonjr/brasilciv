@@ -91,7 +91,7 @@ OFICIAL = {
                            "Construção (F)": [["F"], 2_956_623], "Comércio (G)": [["G"], 10_486_872],
                            "Serviços (H–U)": [list("HIJKLMNOPQRSTU"), 35_694_977]}},
     2015: {"total": 48_060_807, "fonte": "MTE, RAIS 2015 (divulgação de set/2016: 48,06 milhões de vínculos ativos em 31/12/2015)",
-           "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/rais", "por_uf": {}, "grupamentos": {}},
+           "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho", "por_uf": {}, "grupamentos": {}},
 }
 
 
@@ -479,7 +479,7 @@ if VALID:
              for p in sorted(P25 + P15)]
     NEW.append({"id": "mte_rais_microdados", "title": "RAIS 2025 e 2015: microdados de vínculos (PDET/MTE)",
                 "publisher": "Ministério do Trabalho e Emprego (PDET)",
-                "homepage": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/microdados-rais-e-caged",
+                "homepage": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/microdados-rais-e-caged",
                 "license": "Dados públicos", "vintage": "31/12/2025 (divulgada em maio/2026) e 31/12/2015",
                 "description": "Microdados RAIS_VINC_PUB (2025: arquivos por região; 2015: um por UF) lidos do FTP do PDET e reduzidos no "
                                "GitHub Actions a vínculos ativos em 31/12 por município do estabelecimento × divisão CNAE 2.0 (depois "

@@ -33,7 +33,7 @@ REGIOES = {"N": "Norte", "NE": "Nordeste", "CO": "Centro-Oeste", "SE": "Sudeste"
 SGS_URL = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.{c}/dados?formato=json"
 SGS_PAGE = "https://www3.bcb.gov.br/sgspub/consultarvalores/telaCvsSelecionarSeries.paint"
 SIDRA_PAGE = "https://sidra.ibge.gov.br/tabela/{t}"
-CAGED_PAGE = "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged"
+CAGED_PAGE = "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/novo-caged"
 CAGED_FTP = "ftp://ftp.mtps.gov.br/pdet/microdados/NOVO CAGED"
 
 

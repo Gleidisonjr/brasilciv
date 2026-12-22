@@ -194,7 +194,7 @@ NEW = [
      "description": "Arquivo mensal completo (marca, modelo, ano por município), reduzido aqui a total de veículos e idade média por município.",
      "used_for": ["Lentes de veículos e idade da frota"], "files": [fileinfo("frota_out2026.txt.zst", PIN["frota"])]},
     {"id": "rais_2025", "title": "RAIS 2025: vínculos formais ativos por município e setor (total oficial)", "publisher": "Ministério do Trabalho e Emprego (PDET)",
-     "homepage": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/rais",
+     "homepage": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho",
      "license": "Dados públicos", "vintage": "31/12/2025",
      "description": "Microdados da RAIS 2025 somados por município e divisão da CNAE no GitHub Actions, sem os 720.825 vínculos marcados como abandonados: 59.970.945, igual ao Sumário Executivo do MTE. Outra cópia pública, com os abandonados, soma 60,69 milhões e não é usada nos totais.",
      "used_for": ["Barra do topo", "Empregos por setor", "Lente de empregos formais 2025"],
