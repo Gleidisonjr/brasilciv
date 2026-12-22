@@ -158,13 +158,28 @@ def censo():
         alvo = [x for x in names if re.search(r"(?i)(tabela_escola|microdados_ed_basica).*\.csv$", x)]
         if not alvo:
             erros.append(f"{u}: sem tabela de escolas"); continue
-        with z.open(alvo[0]) as fh:
-            head = fh.readline().decode("latin-1").strip().split(";")
-        print("colunas:", head[:40], "...", len(head), flush=True)
-        mat = [c for c in head if c in ("QT_MAT_BAS", "QT_MAT_INF", "QT_MAT_FUND", "QT_MAT_MED", "QT_MAT_EJA", "QT_MAT_ESP")]
-        use = ["CO_MUNICIPIO", "TP_DEPENDENCIA", "TP_SITUACAO_FUNCIONAMENTO"] + mat
+        hd = lambda n: z.open(n).readline().decode("latin-1").strip().split(";")  # noqa: E731
+        head = hd(alvo[0])
+        print("colunas escola:", head[:40], "...", len(head), flush=True)
+        MATC = ("QT_MAT_BAS", "QT_MAT_INF", "QT_MAT_FUND", "QT_MAT_MED", "QT_MAT_EJA", "QT_MAT_ESP")
+        mat = [c for c in head if c in MATC]
+        use = ["CO_ENTIDADE", "CO_MUNICIPIO", "TP_DEPENDENCIA", "TP_SITUACAO_FUNCIONAMENTO"] + mat
         with z.open(alvo[0]) as fh:
             df = pd.read_csv(fh, sep=";", encoding="latin-1", usecols=lambda c: c in use, low_memory=False)
+        if not mat:  # 2025 em diante: matrículas numa tabela própria (Tabela_Matricula), ligada pela escola
+            tm = [x for x in names if re.search(r"(?i)tabela_matricula.*\.csv$", x)]
+            if not tm:
+                erros.append(f"{u}: sem colunas de matrícula"); continue
+            hm = hd(tm[0])
+            print("colunas matrícula:", hm[:80], len(hm), flush=True)
+            mat = [c for c in hm if c in MATC]
+            if not mat or "CO_ENTIDADE" not in hm:
+                erros.append(f"{u}: Tabela_Matricula sem QT_MAT_BAS/CO_ENTIDADE ({hm[:30]})"); continue
+            with z.open(tm[0]) as fh:
+                mt = pd.read_csv(fh, sep=";", encoding="latin-1", usecols=["CO_ENTIDADE"] + mat, low_memory=False)
+            print(len(mt), "linhas de matrícula", flush=True)
+            mt = mt.groupby("CO_ENTIDADE", as_index=False)[mat].sum()
+            df = df.merge(mt, on="CO_ENTIDADE", how="left")
         print(len(df), "escolas; dependência:", df.TP_DEPENDENCIA.value_counts().to_dict(), flush=True)
         for c in mat:
             df[c] = pd.to_numeric(df[c], errors="coerce").fillna(0)
