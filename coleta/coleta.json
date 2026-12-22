@@ -1,6 +1,18 @@
 {
+ "rais2025_SUL": {
+  "status": "erro",
+  "url": "ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/2025/",
+  "arquivos": {
+   "RAIS_VINC_PUB_SUL.7z": {
+    "bytes": 704888712,
+    "data": "05-13-26 11:59AM"
+   }
+  },
+  "por_arquivo": {},
+  "erro": "RuntimeError('não baixou RAIS_VINC_PUB_SUL.7z')"
+ },
  "2025:SUL": {
   "status": "erro",
-  "erro": "RuntimeError('FTP inacessível')"
+  "erro": "RuntimeError('não baixou RAIS_VINC_PUB_SUL.7z')"
  }
 }
