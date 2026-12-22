@@ -153,4 +153,4 @@ A cada atualização, refaça ao menos a conferência do último IPCA e do últi
 * IBGE. *Pesquisa Nacional por Amostra de Domicílios Contínua: notas metodológicas*. Rio de Janeiro: IBGE. Disponível em:
   https://www.ibge.gov.br/estatisticas/sociais/trabalho/9171-pesquisa-nacional-por-amostra-de-domicilios-continua-mensal.html.
 * BRASIL. Ministério do Trabalho e Emprego. *Novo CAGED: nota técnica e dicionário dos microdados*. Brasília: MTE/PDET.
-  Disponível em: https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged.
+  Disponível em: https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/novo-caged.
