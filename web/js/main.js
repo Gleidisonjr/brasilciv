@@ -1335,7 +1335,7 @@ async function main() {
     registerMode: modes.registerMode,
     setMode: modes.setMode,
     hasMode: modes.hasMode,
-    hash: { register: url.register, update: url.schedule, soon: url.soon, flush: url.flush, value: url.value },
+    hash: { register: url.register, update: url.schedule, soon: url.soon, flush: url.flush, value: url.value, modulosProntos: url.modulosProntos },
     // DOM hosts; panels can be replaced by an extension (e.g. the City view)
     ui,
     panels: { city: openCityPanel, state: openStatePanel, close: closeCityPanel, element: panelEl },

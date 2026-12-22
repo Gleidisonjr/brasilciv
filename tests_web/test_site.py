@@ -34,10 +34,7 @@ window.__t = window.__t || (() => {
     .filter((e) => visivel(e) && !e.closest("#lens-dock,#minimap-wrap,#toast")).map(nome);
   const botoes = () => Object.fromEntries([...document.querySelectorAll("[id^=btn-]")]
     .map((b) => [b.id, `${b.getAttribute("aria-expanded")}/${b.getAttribute("aria-pressed")}/${b.className}`]));
-  const camera = () => { const c = window.__app.cam; return [c.x, c.y].map(Math.round).join() + "@" + c.scale.toFixed(3); };
-  const retrato = () => ({ abertos: abertos(), botoes: botoes(), modo: window.__app.mode, hash: location.hash, camera: camera() });
-  // sai da vista inicial, para um botão "ver o Brasil inteiro" ter o que fazer
-  const afasta = () => { const { cam, flyTo } = window.__app; flyTo(cam.x + 200, cam.y + 200, cam.scale * 1.5, 1); };
+  const retrato = () => ({ abertos: abertos(), botoes: botoes(), modo: window.__app.mode, hash: location.hash });
   // sobe pelos pais procurando uma área que a pessoa consiga rolar. Para o lado, no computador, só vale se a barra de
   // rolagem aparece: com ela escondida, quem usa mouse não descobre que há mais botões
   const dedo = matchMedia("(pointer: coarse)").matches;
@@ -55,7 +52,7 @@ window.__t = window.__t || (() => {
     e.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
     return tocavel(e);
   };
-  return { visivel, tocavel, alcanca, abertos, retrato, afasta };
+  return { visivel, tocavel, alcanca, abertos, retrato };
 })();
 """
 
@@ -149,8 +146,8 @@ def test_todos_os_botoes_abrem_e_fecham(site):
         # escondido de propósito neste tamanho de tela (o próprio botão com display:none), ou link comum
         if p.evaluate("(id) => { const b = document.getElementById(id); return !b || b.tagName === 'A' || getComputedStyle(b).display === 'none'; }", bid):
             continue
-        p.evaluate("window.__t.afasta()")
-        p.wait_for_timeout(120)
+        if bid == "btn-inicio":  # com o Brasil inteiro à vista ele não muda nada; tem teste próprio logo abaixo
+            continue
         antes = p.evaluate("window.__t.retrato()")
         n = len(site.problemas)
         p.evaluate("(id) => document.getElementById(id).click()", bid)
@@ -169,6 +166,23 @@ def test_todos_os_botoes_abrem_e_fecham(site):
             ajuda(p)
         ruins += [f"{bid}: {x}" for x in site.problemas[n:]]
     assert not ruins, "\n".join(ruins)
+
+
+def test_marca_volta_ao_brasil_inteiro(site):
+    """Com o mapa aproximado, clicar na marca mostra o Brasil inteiro de novo."""
+    p = site.page
+    site.recomeca()
+    zoom = "() => window.__app.cam.scale"
+    p.wait_for_timeout(600)
+    inicio = p.evaluate(zoom)
+    p.evaluate("window.__app.municipio.set('5103403', { origem: 'teste' })")
+    p.mouse.move(200, 400)
+    for _ in range(6):
+        p.mouse.wheel(0, -400)
+        p.wait_for_timeout(80)
+    p.wait_for_function("(z) => window.__app.cam.scale > z * 1.3", arg=inicio, timeout=6000)
+    p.evaluate("document.getElementById('btn-inicio').click()")
+    p.wait_for_function("(z) => Math.abs(window.__app.cam.scale / z - 1) < 0.1", arg=inicio, timeout=8000)
 
 
 def test_botoes_do_topo_alcancaveis(site):
@@ -260,6 +274,22 @@ def test_link_profundo(site):
 
 
 test_link_profundo.so = PUBLICADO + [("sem_pacote", "computador")]
+
+
+def test_link_do_municipio_com_internet_lenta(site):
+    """O endereço não pode perder a chave do painel enquanto os módulos ainda baixam (já aconteceu no site no ar)."""
+    p = site.page.context.new_page()
+    try:
+        p.route("**/js/ext/**", lambda r: (p.wait_for_timeout(120), r.continue_()))
+        for chave in ("municipio", "gasto", "agro"):
+            p.goto("about:blank")
+            site.abre(f"#{chave}=5103403", page=p)
+            p.wait_for_function("(k) => new URLSearchParams(location.hash.slice(1)).get(k) === '5103403' && window.__app.municipio.get() === '5103403'", arg=chave, timeout=15_000)
+    finally:
+        p.close()
+
+
+test_link_do_municipio_com_internet_lenta.so = PUBLICADO
 
 
 def test_paginas_e_links_internos(site):
