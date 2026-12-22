@@ -39,10 +39,10 @@ export function openStatePanel(idx, ctx) {
     sub: `${esc(abbr)}${geo.fips ? ` · código IBGE ${esc(geo.fips)}` : ""}`,
     headExtra: hasEcon ? popLine(st, growthSpan(st, n)) : "",
     sections: [
-      st.yields && { title: "Rendimentos · posição entre os estados", html: `<div class="yield-grid">${yieldGrid(nation, st.yields, st.ranks, count)}</div>` },
+      st.yields && { title: "PIB e empregos formais: posição entre os estados", html: `<div class="yield-grid">${yieldGrid(nation, st.yields, st.ranks, count)}</div>` },
       hasEcon && { title: "Desenvolvimento", html: gdpRow(st) + amenities(st, n) },
-      st.jobs && { title: "Empregos formais · onde as pessoas trabalham", html: jobsByIndustry(st, nation, 8) },
-      st.gdp_by_industry && { title: `Economia · valor adicionado por setor${st.gdp_by_industry_year ? ` (${st.gdp_by_industry_year})` : ""}`, html: industries(st, nation) },
+      st.jobs && { title: "Empregos formais por setor", html: jobsByIndustry(st, nation, 8) },
+      st.gdp_by_industry && { title: `Valor adicionado por setor${st.gdp_by_industry_year ? ` (${st.gdp_by_industry_year})` : ""}`, html: industries(st, nation) },
       { title: "Maiores cidades", html: cityRows },
       !hasEcon && { title: "Dados", html: `<p class="muted">Sem estatísticas do estado neste build (falta states.json).</p>` },
     ],

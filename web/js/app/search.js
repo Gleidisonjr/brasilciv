@@ -1,32 +1,48 @@
-// Top-bar search over cities and states: prefix matches first, then word-prefix, then substring; ties by population.
-import { esc, popShort } from "../format.js";
-import { icon } from "../ui/icon.js";
+// Busca do topo: municípios, estados, regiões metropolitanas e lentes. Começo do nome primeiro, depois começo de
+// palavra, depois qualquer trecho; empates pela população.
+import { esc, compact } from "../format.js";
+import { ico } from "../ui/icones.js";
+import { nomeLente, primeiraFrase } from "../ui/lenteInfo.js";
 
 const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const MAX = 8;
+const ORDEM = { municipio: 0, state: 0, city: 1, ext: 2, lente: 3 }; // desempate entre tipos com o mesmo acerto
+const ICONE = { state: "mapa", municipio: "municipio", city: "paineis", lente: "lentes" };
 
 /**
- * opts: {cities, states (list of {name, abbr, population?}), onPick({kind:'city'|'state', city?, index?})}
+ * opts: {municipios: [{name, i, uf}], cities, states: [{name, abbr, population?}], lentes,
+ *        onPick({kind: "municipio" | "state" | "city" | "lente", index?, city?, id?})}
  */
 export function initSearch(opts) {
   const input = document.getElementById("search-input");
   const box = document.getElementById("search-results");
   if (!input || !box) return { focus() {}, close() {}, get isOpen() { return false; } };
-  // The full placeholder only fits the wide search box; narrower ones say just "Search".
-  const narrow = matchMedia("(max-width: 1120px)");
-  const setPlaceholder = () => (input.placeholder = narrow.matches ? "Buscar" : "Buscar cidades, municípios e estados");
+  const narrow = matchMedia("(max-width: 1240px)"); // caixa estreita: só "Buscar"
+  const setPlaceholder = () => (input.placeholder = innerWidth <= 700 ? "Buscar lugar ou lente" : narrow.matches ? "Buscar" : "Buscar município, estado ou lente");
   setPlaceholder();
   narrow.addEventListener?.("change", setPlaceholder);
+  addEventListener("resize", setPlaceholder);
 
   const entries = [];
+  const porMuni = new Map(); // "nome|uf" → entrada, para completar a população e não repetir o que os painéis mandam
+  for (const m of opts.municipios || []) {
+    const e = { kind: "municipio", index: m.i, name: m.name, n: norm(m.name), full: norm(`${m.name} ${m.uf?.abbr || ""} ${m.uf?.name || ""}`), pop: 0,
+      sub: `Município, ${m.uf?.abbr || ""}`, label: m.name };
+    entries.push(e);
+    porMuni.set(`${e.n}|${norm(m.uf?.abbr)}`, e);
+  }
+  for (const l of opts.lentes || []) entries.push({ kind: "lente", id: l.id, name: l.name, n: norm(nomeLente(l)), full: norm(l.name), pop: 0, sub: `Lente: ${primeiraFrase(l.description)}`, label: nomeLente(l) });
   for (const c of opts.cities || []) {
     entries.push({ kind: "city", city: c, name: c.name, n: norm(c.name), full: norm(c.full), pop: c.population || 0,
-      sub: c.full || "", label: c.name });
+      sub: c.metro === false ? "Cidade no mapa" : c.full || "Região metropolitana", label: c.name });
+    // A cidade principal de uma região empresta a população como critério de ordem ao município de mesmo nome.
+    const m = porMuni.get(`${norm(c.name)}|${norm(c.states?.[0])}`);
+    if (m) m.peso = c.population || 0;
   }
   (opts.states || []).forEach((s, index) => {
     if (!s) return;
     entries.push({ kind: "state", index, name: s.name, n: norm(s.name), full: norm(s.abbr), abbr: (s.abbr || "").toLowerCase(),
-      pop: s.population || 0, sub: "Estado", label: s.name });
+      pop: s.population || 0, sub: `Estado, ${s.abbr}`, label: s.name });
   });
 
   let results = [];
@@ -50,7 +66,7 @@ export function initSearch(opts) {
       const s = score(e, q);
       if (s >= 0) out.push([s, e]);
     }
-    out.sort((a, b) => a[0] - b[0] || b[1].pop - a[1].pop);
+    out.sort((a, b) => a[0] - b[0] || (ORDEM[a[1].kind] ?? 2) - (ORDEM[b[1].kind] ?? 2) || (b[1].pop || b[1].peso || 0) - (a[1].pop || a[1].peso || 0));
     return out.slice(0, MAX).map((x) => x[1]);
   }
 
@@ -64,7 +80,7 @@ export function initSearch(opts) {
 
   function render() {
     if (!results.length) {
-      box.innerHTML = input.value.trim() ? `<div class="sr-empty">Nenhuma cidade ou estado com “${esc(input.value.trim())}”</div>` : "";
+      box.innerHTML = input.value.trim() ? `<div class="sr-empty">Nada com “${esc(input.value.trim())}”. Confira a grafia ou digite só o começo do nome.</div>` : "";
       box.hidden = !input.value.trim();
       input.setAttribute("aria-expanded", String(!box.hidden));
       input.removeAttribute("aria-activedescendant");
@@ -73,9 +89,9 @@ export function initSearch(opts) {
     }
     box.innerHTML = results
       .map((e, i) => `<div class="sr-item ${i === sel ? "sel" : ""}" role="option" id="sr-${i}" aria-selected="${i === sel}" data-i="${i}">
-        <span class="sr-ic">${e.kind === "state" ? icon("terrain", "🗺️", { size: 16 }) : e.kind === "ext" ? icon(e.icon || "map", "•", { size: 16 }) : icon("pop", "🏙️", { size: 16 })}</span>
+        <span class="sr-ic">${ico(ICONE[e.kind] || "municipio", 18)}</span>
         <span class="sr-main"><b>${esc(e.label)}</b><span class="sr-sub">${esc(e.sub)}</span></span>
-        <span class="sr-pop">${e.pop ? popShort(e.pop) : ""}</span></div>`)
+        <span class="sr-pop">${e.pop ? `${compact(e.pop)} hab.` : ""}</span></div>`)
       .join("");
     box.hidden = false;
     input.setAttribute("aria-expanded", "true");
@@ -91,7 +107,7 @@ export function initSearch(opts) {
     input.value = "";
     input.blur();
     if (e.kind === "ext") e.onPick?.();
-    else opts.onPick(e.kind === "city" ? { kind: "city", city: e.city } : { kind: "state", index: e.index });
+    else opts.onPick({ kind: e.kind, city: e.city, index: e.index, id: e.id });
   }
 
   function close() {
@@ -165,6 +181,9 @@ export function initSearch(opts) {
     addEntries(list) {
       for (const x of list || []) {
         if (!x || !x.name) continue;
+        const uf = norm(x.full).split(" ")[0] || norm(String(x.sub || "").split(/[·,]/).pop());
+        const ja = porMuni.get(`${norm(x.name)}|${uf}`);
+        if (ja) { ja.pop = x.pop || ja.pop; continue; } // município que a busca já conhece: só completa a população
         entries.push({ kind: "ext", name: x.name, n: norm(x.name), full: norm(x.full || x.sub || ""), pop: x.pop || 0,
           sub: x.sub || "", label: x.label || x.name, icon: x.icon, onPick: x.onPick });
       }

@@ -13,16 +13,16 @@ const ROWS = [
     [["Minimapa"], "Clique ou arraste para ir"],
   ]],
   ["Explorar", [
-    [["Clique na cidade"], "Abre a tela da cidade"],
-    [["Clique na terra"], "Abre aquele estado"],
-    [["/", `${MOD} K`], "Buscar cidades e estados"],
+    [["Clique num estandarte"], "Abre a cidade ou região metropolitana"],
+    [["Clique no mapa"], "Abre o lugar clicado"],
+    [["/", `${MOD} K`], "Buscar município, estado ou lente"],
     [["L", "Shift L"], "Próxima / anterior lente"],
-    [["Legenda"], "Passe o mouse ou arraste na escala para ver só aquela faixa"],
+    [["Legenda"], "Arraste na escala para ver só aquela faixa"],
     [["R"], "Mostrar ou ocultar recursos"],
   ]],
   ["Painéis", [
     [["?"], "Esta ajuda"],
-    [["Esc"], "Fecha ajuda, busca, Almanaque e depois o painel"],
+    [["Esc"], "Fecha o que está aberto, um de cada vez"],
   ]],
 ];
 
@@ -33,7 +33,7 @@ export function initHelp() {
   let restore = null;
   card.innerHTML = `
     <button class="icon-btn help-close" data-close aria-label="Fechar ajuda">${icon("close", "✕", { size: 13 })}</button>
-    <h2 id="help-title">${icon("help", "?", { size: 22 })}<span>Controles</span></h2>
+    <h2 id="help-title">${icon("help", "?", { size: 22 })}<span>Atalhos e controles</span></h2>
     <div class="help-cols">${ROWS.map(([title, rows]) => `
       <section><h3>${title}</h3>${rows.map(([keys, what]) => `
         <div class="help-row"><span class="keys">${keys.map((k) => `<kbd>${k}</kbd>`).join("")}</span><span>${what}</span></div>`).join("")}

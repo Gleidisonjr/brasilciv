@@ -3,44 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>brasilciv — o Brasil como jogo de estratégia</title>
-  <meta name="claude:search" content="Mapa hexagonal do Brasil desenhado como um jogo de estratégia 4X, um fork do usaciv de Andrej Karpathy. Terreno pintado por relevo e cobertura da terra, rios, fronteiras estaduais e cidades com estandartes e rendimentos tirados do PIB dos municípios do IBGE. Lentes de população, PIB per capita, IDHM, setores da economia, clima e uso da terra, usinas como recursos e um almanaque com as fontes.">
-  <meta name="description" content="O Brasil real desenhado como um mapa de jogo de estratégia 4X: terreno em hexágonos, cidades com rendimentos, lentes e recursos, tudo com dados públicos.">
+  <title>brasilciv: o Brasil em dados, num mapa interativo</title>
+  <meta name="claude:search" content="Mapa interativo do Brasil em hexágonos, com indicadores oficiais dos 5.571 municípios: população, PIB, emprego, finanças das prefeituras, agro, comércio exterior, moradia, saúde, educação, clima e energia. Cada número mostra a fonte, o ano e como foi calculado. Histórias guiadas, comparação de municípios, relatórios em PDF e download em CSV.">
+  <meta name="description" content="Explore o Brasil em dados: um mapa interativo com indicadores oficiais de todos os municípios, histórias guiadas, comparações e a fonte de cada número.">
+  <meta name="author" content="Gleidison">
   <meta name="theme-color" content="#131e2a">
+  <link rel="canonical" href="https://gleidisonjr.github.io/brasilciv/">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="brasilciv">
-  <meta property="og:title" content="brasilciv: o Brasil como mapa de jogo de estratégia">
-  <meta property="og:description" content="O Brasil real desenhado como um mapa 4X: terreno em hexágonos, cidades com rendimentos do PIB municipal, lentes e recursos, com dados públicos (IBGE, Ipea, NOAA, NASA, WRI, Natural Earth).">
-  <meta property="og:image" content="og-image.jpg">
+  <meta property="og:url" content="https://gleidisonjr.github.io/brasilciv/">
+  <meta property="og:title" content="brasilciv: o Brasil em dados, num mapa interativo">
+  <meta property="og:description" content="Indicadores oficiais de todos os municípios num mapa interativo, com histórias guiadas, comparações e a fonte de cada número.">
+  <meta property="og:image" content="https://gleidisonjr.github.io/brasilciv/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Mapa hexagonal do Brasil com estandartes de cidades, no estilo de um jogo de estratégia">
+  <meta property="og:image:alt" content="Mapa do Brasil em hexágonos, colorido por relevo e vegetação, com as principais cidades">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="brasilciv: o Brasil como mapa de jogo de estratégia">
-  <meta name="twitter:image" content="og-image.jpg">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23120d06'/%3E%3Ccircle cx='32' cy='32' r='29' fill='%23c9a45c'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%23238a4f'/%3E%3Cpath fill='%23f8f0d8' d='M32 14l4.9 11.3 12.2 1.1-9.3 8.1 2.8 12-10.6-6.4-10.6 6.4 2.8-12-9.3-8.1 12.2-1.1z'/%3E%3C/svg%3E">
+  <meta name="twitter:title" content="brasilciv: o Brasil em dados, num mapa interativo">
+  <meta name="twitter:description" content="Indicadores oficiais de todos os municípios num mapa interativo, com a fonte de cada número.">
+  <meta name="twitter:image" content="https://gleidisonjr.github.io/brasilciv/og-image.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3 57 17.5v29L32 61 7 46.5v-29z' fill='%23238a4f' stroke='%23c9a45c' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M32 18 46 32 32 46 18 32z' fill='%23ecd08e'/%3E%3C/svg%3E">
   <!-- empacota:inicio -->
   <!-- empacota:fim -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header id="topbar">
-    <div class="brand" title="Brasil"><span class="brand-emblem" aria-hidden="true">★</span><span class="brand-text">Brasil</span></div>
-    <div id="yields" class="yields" aria-label="Rendimentos nacionais"></div>
-    <div class="spacer"></div>
-    <div class="search" role="search">
-      <span class="search-ic" aria-hidden="true"></span>
-      <input id="search-input" type="search" placeholder="Buscar cidades, municípios e estados" autocomplete="off" spellcheck="false"
-        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-label="Buscar cidades, municípios e estados (/ ou Ctrl K)">
-      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    <div class="tb-linha">
+      <button type="button" class="brand" id="btn-inicio" title="Ver o Brasil inteiro" aria-label="brasilciv: ver o Brasil inteiro">
+        <svg class="brand-emblem" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path d="M32 3 57 17.5v29L32 61 7 46.5v-29z" fill="#238a4f" stroke="#c9a45c" stroke-width="4" stroke-linejoin="round"/><path d="M32 18 46 32 32 46 18 32z" fill="#ecd08e"/></svg>
+        <span class="brand-text">brasilciv</span></button>
+      <!-- Os itens dos menus são montados por js/ui/navegacao.js; os módulos entram por app.ui.addTopButton. -->
+      <nav id="menus" class="tb-buttons" aria-label="Menus">
+        <button id="btn-share" aria-haspopup="dialog" aria-expanded="false" title="Copiar o link desta visão ou baixar uma imagem"></button>
+        <button id="btn-help" title="Atalhos e controles (?)"></button>
+        <button id="btn-pedia" title="O que cada número significa e de onde vem"></button>
+      </nav>
+      <div class="search" role="search">
+        <span class="search-ic" aria-hidden="true"></span>
+        <input id="search-input" type="search" placeholder="Buscar município, estado ou lente" autocomplete="off" spellcheck="false" enterkeyhint="search"
+          role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-label="Buscar município, estado ou lente (/ ou Ctrl K)">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
     </div>
-    <div id="turn" class="turn"></div>
-    <div class="tb-buttons">
-      <button id="btn-share" class="btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Compartilhar esta visão" title="Compartilhar: copiar link ou baixar imagem"></button>
-      <button id="btn-help" class="btn btn-icon" aria-label="Ajuda de teclado e mouse" title="Ajuda (?)"></button>
-      <button id="btn-pedia" class="btn" aria-label="Abrir o Almanaque" title="O que cada número significa e de onde vem"></button>
-    </div>
+    <div id="yields" class="yields" role="group" aria-label="O Brasil em números"></div>
   </header>
+  <div id="folha-fundo" class="folha-fundo" hidden></div>
 
   <canvas id="map" role="img" aria-label="Mapa hexagonal do Brasil"></canvas>
 
@@ -48,17 +57,19 @@
   <aside id="city-panel" class="panel" hidden role="region" aria-label="Detalhes"></aside>
 
   <div id="lens-area">
-    <div id="lens-picker" class="panel lens-picker" hidden role="dialog" aria-label="Escolher uma lente"></div>
     <div id="legend" class="panel legend" hidden role="group" aria-label="Legenda da lente"></div>
     <div id="lens-dock" class="panel lens-dock" role="toolbar" aria-label="Lentes do mapa">
+      <button id="btn-minimap" class="lens-btn minimap-toggle" aria-pressed="false" aria-controls="minimap-wrap" aria-label="Mostrar o minimapa"></button>
       <button id="btn-res" class="lens-btn res-toggle" aria-pressed="true" aria-label="Recursos nos hexes (R)" title="Mostrar ou ocultar recursos (R)" hidden></button>
       <div id="lens-quick" class="lens-quick"></div>
       <button id="btn-lenses" class="lens-btn lens-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="lens-picker"></button>
     </div>
   </div>
 
+  <div id="lens-picker" class="panel lens-picker" hidden role="dialog" aria-label="Escolher uma lente" tabindex="-1"></div>
+
   <div id="minimap-wrap" class="panel"><canvas id="minimap" aria-label="Minimapa: clique para ir" role="img"></canvas></div>
-  <button id="btn-minimap" class="panel minimap-toggle" aria-pressed="false" aria-controls="minimap-wrap" aria-label="Mostrar o minimapa"></button>
+  <nav id="nav-celular" class="nav-celular" aria-label="Navegação"></nav>
 
   <div id="search-results" class="panel search-results" role="listbox" aria-label="Resultados da busca" hidden></div>
   <div id="share-pop" class="panel share-pop" role="dialog" aria-label="Compartilhar" hidden></div>
@@ -78,7 +89,8 @@
     <div class="help-card panel" role="dialog" aria-modal="true" aria-labelledby="help-title"></div>
   </div>
 
-  <div id="loading">Explorando o território…</div>
+  <div id="loading">Abrindo o mapa do Brasil…</div>
+  <noscript><p class="sem-js">Este mapa precisa de JavaScript. As fontes estão no <a href="catalogo.html">catálogo</a> e a explicação do projeto em <a href="sobre.html">sobre</a>.</p></noscript>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

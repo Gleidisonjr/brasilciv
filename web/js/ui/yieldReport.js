@@ -7,6 +7,7 @@ import { compact, dollars, esc, int, money, pct } from "../format.js";
 import { hasIcon } from "../icons.js";
 import { icon, glyph } from "./icon.js";
 import { DISTRICT_ICON } from "./infoPanel.js";
+import { origem } from "./origem.js";
 
 export const METRO_MIN = 250000; // metros in growth / specialisation / per-person rankings
 export const BIG_METRO_MIN = 500000; // metros in the unemployment rankings
@@ -53,13 +54,35 @@ export function fmtStat(def, v) {
   return compact(v);
 }
 
+// Nomes de jogo que nation.json já usou → o que o número é. Com um nation.json novo (rótulos reais) não muda nada.
+const NOME_REAL = { Comida: "Agropecuária", Produção: "Indústria e construção", Ouro: "PIB", Ciência: "Ciência e tecnologia" };
+export const nomeRendimento = (y) => NOME_REAL[y?.label] || y?.label || y?.key || "";
+const METODO = "https://github.com/Gleidisonjr/brasilciv/blob/main/docs/METODOLOGIA.md";
+const anoDe = (texto) => String(texto || "").match(/\b(?:19|20)\d{2}\b/)?.[0] ?? null;
+
+/** De onde vem cada indicador nacional, no formato de ui/origem.js. */
+export function origemDe(key, nation) {
+  const n = nation?.nation || {};
+  if (key === "population") return { fonte: "ibge_censo2022", ano: anoDe(nation?.population_vintage), tipo: "oficial" };
+  if (key === "gold") return { fonte: "ibge_pib", ano: n.gdp_year, tipo: "calculo", formula: "Soma do PIB de todos os municípios, em reais do próprio ano.", metodologia: METODO };
+  if (key === "unemployment") return { fonte: "ibge_censo2022", ano: n.unemployment_year, tipo: "calculo", formula: "Pessoas desocupadas ÷ força de trabalho, somando os municípios.", metodologia: METODO };
+  const y = (nation?.yields || []).find((x) => x.key === key);
+  const setores = (y?.industries || []).map((k) => nation.industries?.[k] || k).join(" + ");
+  return { fonte: "rais", ano: n.jobs_year, tipo: "calculo", metodologia: METODO,
+    formula: setores ? `Empregos com carteira ou estatutários ativos em 31/12/${n.jobs_year}: ${setores}.`
+      : `Empregos formais ativos em 31/12/${n.jobs_year}, somados por grupo de setores. O trabalho informal fica de fora.` };
+}
+
 // Every top-bar stat in display order: population, the yields from nation.json, unemployment.
 export function statDefs(nation) {
   const n = nation?.nation || {};
+  const anos = { gold: n.gdp_year };
   const yields = (nation?.yields || []).map((y) => ({
     key: y.key,
-    label: y.label,
-    name: y.key === "gold" ? `${y.label} (PIB)` : y.label,
+    label: nomeRendimento(y),
+    name: y.key === "gold" ? "Produto Interno Bruto (PIB)" : `Empregos formais: ${nomeRendimento(y)}`,
+    unidade: y.key === "gold" ? "" : "empregos formais",
+    ano: anos[y.key] ?? n.jobs_year ?? nation?.year ?? null,
     color: y.color,
     yield: y,
     unit: y.unit,
@@ -69,13 +92,14 @@ export function statDefs(nation) {
   }));
   return [
     {
-      key: "population", label: "População", name: "População", color: "#e8dcc0", iconId: "pop", emoji: "👥", unit: "people",
+      key: "population", label: "População", name: "População", color: "#e8dcc0", iconId: "pop", emoji: "👥", unit: "people", unidade: "habitantes", ano: anoDe(nation?.population_vintage),
       description: "Habitantes (estimativa da população do IBGE).", source: nation?.population_vintage || nation?.vintage || "", value: n.population ?? null,
     },
     ...yields,
     ...(fin(n.unemployment) ? [{
       key: "unemployment", label: "Desemprego", name: "Taxa de desemprego", color: "#e8dcc0", iconId: "unemployment", emoji: "😐",
-      unit: "rate", description: "Desocupados ÷ força de trabalho.", source: nation?.vintage || "", value: n.unemployment ?? null,
+      unit: "rate", unidade: "da força de trabalho", ano: n.unemployment_year ?? null,
+      description: "Pessoas que procuravam trabalho e não tinham, divididas pela força de trabalho (ocupadas + desocupadas).", source: nation?.vintage || "", value: n.unemployment ?? null,
     }] : []),
   ];
 }
@@ -428,10 +452,10 @@ export function initYieldReports(opts) {
     pop.innerHTML = `
       <div class="yr-head">
         <span class="yr-ic" style="color:${esc(def.color)}">${defIcon(def, 26)}</span>
-        <div class="yr-titles"><div class="yr-kind">Relatório nacional</div><h2 id="yr-title">${esc(def.name)}</h2></div>
+        <div class="yr-titles"><div class="yr-kind">O Brasil em números</div><h2 id="yr-title">${esc(def.name)}</h2></div>
         <button class="icon-btn yr-close" aria-label="Fechar relatório (Esc)" title="Fechar (Esc)">${icon("close", "✕", { size: 12 })}</button>
       </div>
-      <div class="yr-total"><b style="color:${esc(def.color)}">${esc(rep.totalText)}</b>
+      <div class="yr-total"><b style="color:${esc(def.color)}">${esc(rep.totalText)}</b><span class="yr-un">${esc([def.unidade, def.ano].filter(Boolean).join(", "))} ${origem(origemDe(def.key, data.nation))}</span>
         ${rep.context.length ? `<ul class="yr-ctx">${rep.context.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}</div>
       ${rep.definition ? `<p class="yr-def">${esc(rep.definition)}</p>` : ""}
       ${rep.source ? `<div class="yr-src">Fonte: ${esc(rep.source)}</div>` : ""}
@@ -504,7 +528,6 @@ export function initYieldReports(opts) {
     pop.scrollTop = 0;
     position();
     // Keep the anchor visible when the bar has scrolled (narrow screens).
-    btn.scrollIntoView?.({ block: "nearest", inline: "nearest" });
     pop.focus({ preventScroll: true });
   }
 
@@ -598,7 +621,7 @@ export function initYieldReports(opts) {
   // Focus moving anywhere else (search via "/" or Cmd+K, the share button, Tab elsewhere) closes the report, so
   // only one popover is ever open.
   document.addEventListener("focusin", (e) => {
-    if (current && !pop.contains(e.target) && e.target !== current.btn) close(false);
+    if (current && !pop.contains(e.target) && e.target !== current.btn && !e.target.closest?.(".origem-balao")) close(false);
   });
 
   // Tabs: arrow keys move between them (WAI-ARIA tabs pattern).
@@ -616,11 +639,9 @@ export function initYieldReports(opts) {
   });
 
   document.addEventListener("pointerdown", (e) => {
-    if (current && !pop.contains(e.target) && !e.target.closest?.("[data-report]")) close(false);
+    if (current && !pop.contains(e.target) && !e.target.closest?.("[data-report], .origem-balao")) close(false);
   });
   window.addEventListener("resize", position);
-  bar.addEventListener("scroll", position, { passive: true });
-  document.getElementById("topbar")?.addEventListener("scroll", position, { passive: true });
 
   return {
     open(key) {

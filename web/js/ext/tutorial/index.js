@@ -1,6 +1,7 @@
-// Tutorial de primeiro acesso + Histórias guiadas.
-//  - Tour: na primeira visita (lembrada em localStorage) um passo a passo no estilo dos tutoriais de jogo destaca
-//    cada parte da tela e explica o que ela faz. Botão "Tour" no topo para rever. Link: #tour=<n>.
+// Tour rápido, dicas de primeira vez e Histórias guiadas.
+//  - Tour: seis passos que destacam as partes da tela. Abre pelo cartão de boas-vindas (app/abertura.js), pelo menu
+//    Explorar ou pelo link #tour=<n>; nunca sozinho.
+//  - Dicas: uma frase na primeira vez que cada painel abre (app.dicas, evento "dica").
 //  - Histórias: roteiros declarados em historias.js (câmera, lente, camadas, painel e texto com números calculados
 //    dos dados carregados). Botão "Histórias" no topo. Link: #historia=<id>&passo=<n>.
 // Guia para escrever histórias: docs/TUTORIAL.md. Só usa a API pública do app (window.__app) e o DOM.
@@ -8,9 +9,9 @@ import { createTour } from "./tour.js";
 import { montarPassos } from "./passos.js";
 import { createPlayer } from "./player.js";
 import { HISTORIAS } from "./historias.js";
+import { createDicas } from "./dicas.js";
 
 const CSS_HREF = new URL("../../../css/tutorial.css", import.meta.url).href;
-const CHAVE = "brasilciv.tour.v1";
 
 function injectCss() {
   if (document.getElementById("tutorial-css")) return;
@@ -20,8 +21,6 @@ function injectCss() {
   l.href = CSS_HREF;
   document.head.appendChild(l);
 }
-const lido = () => { try { return localStorage.getItem(CHAVE); } catch { return "indisponivel"; } };
-const gravar = (v) => { try { localStorage.setItem(CHAVE, v); } catch { /* modo privado: tudo bem */ } };
 
 export function install(app) {
   injectCss();
@@ -34,23 +33,17 @@ export function install(app) {
 
   const tour = createTour(app, {
     montar: montarPassos,
-    onFim: () => { gravar("visto"); app.hash.update(); },
+    onFim: () => app.hash.update(),
   });
   const player = createPlayer(app, HISTORIAS);
+  app.dicas = createDicas(app, { ocupado: () => tour.ativo || !!player.ativa || !!app.hash.value("historia") });
 
-  // Os dois botões ficam no começo da barra (antes dos painéis), para quem chega pela primeira vez.
   const bHist = app.ui.addTopButton({
     id: "btn-historias", icon: "📜", label: "Histórias",
     title: "Histórias guiadas: roteiros curtos pelo mapa, com os dados explicados passo a passo",
     onClick: () => player.abrirMenu(),
   });
-  const bTour = app.ui.addTopButton({
-    id: "btn-tour", icon: "🧭", label: "Tour",
-    title: "Tour: rever o tutorial de primeiro acesso",
-    onClick: () => abrirTour(0),
-  });
-  const host = document.querySelector("#topbar .tb-buttons");
-  if (host && bHist && bTour) { host.prepend(bHist); host.prepend(bTour); }
+  app.ui.addTopButton({ id: "btn-tour", icon: "🧭", label: "Tour", title: "Tour: os seis passos para usar o mapa", onClick: () => abrirTour(0) });
   bHist?.setAttribute("aria-haspopup", "dialog");
   bHist?.setAttribute("aria-expanded", "false");
 
@@ -97,17 +90,9 @@ export function install(app) {
     },
   });
 
-  // --- primeira visita -------------------------------------------------------------------------------------------
-  // Não abre sozinho quando: já viu (ou o navegador não guarda), o link já leva a algum lugar (hash), ou o navegador
-  // é automatizado (testes de outros módulos não devem ser cobertos pelo tour; use #tour=1 para forçar).
-  const temHash = location.hash.replace(/^#/, "").length > 0;
-  if (!lido() && !temHash && !navigator.webdriver) {
-    extensoesProntas.then(() => setTimeout(() => { if (!tour.ativo && !player.ativa && !lido()) abrirTour(0); }, 600));
-  }
-
   app.tutorial = {
     tour: { abrir: abrirTour, fechar: () => tour.fechar(), ir: (i) => tour.ir(i), get ativo() { return tour.ativo; }, get passo() { return tour.passo; }, get passos() { return tour.passos; } },
     historias: player,
-    resetar: () => { try { localStorage.removeItem(CHAVE); } catch { /* nada */ } },
+    resetar: () => { app.dicas.esquecer(); app.abertura?.esquecer(); }, // volta ao estado de primeira visita
   };
 }

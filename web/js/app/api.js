@@ -10,6 +10,7 @@
 // main.js assembles the full `app` (see its "extension API" section); the exact surface is documented there.
 import { parseHash, formatHash } from "./urlstate.js";
 import { icon } from "../ui/icon.js";
+import { ico } from "../ui/icones.js";
 import { hasIcon } from "../icons.js";
 import { esc } from "../format.js";
 
@@ -282,12 +283,14 @@ export function createModes(app) {
  *     frame your own view instead.
  *   undock(side)            hide and empty that dock
  *   dockWidth(side) → px    its current width (0 when hidden)
- *   addTopButton({id, icon, label, onClick, title}) → HTMLButtonElement
- *     A top-bar button before Share / Help / Almanac. `icon` is an icons.js id (or a short text / emoji);
- *     the label hides on narrow screens like the other buttons'. Calling it again with the same id replaces it.
+ *   addTopButton({id, icon, label, title, onClick, grupo?}) → HTMLButtonElement
+ *     Um item de menu do topo (na folha "Painéis" / "Mais" do celular). ui/navegacao.js decide o menu pelo id, com o
+ *     ícone e a frase dele; id desconhecido vai para `grupo` (explorar | economia | social | territorio |
+ *     ferramentas) ou Ferramentas. O botão fica sempre no DOM: btn.click() funciona com o menu fechado. O módulo marca
+ *     o painel aberto com aria-expanded="true" ou com a classe "active". O mesmo id de novo substitui o anterior.
  *   toast(msg)              a short message under the top bar
  */
-export function createUi(app, { toast, onLayout }) {
+export function createUi(app, { toast, onLayout, nav }) {
   const docks = { left: null, right: null };
   const widths = { left: 0, right: 0 };
   const isPhone = () => matchMedia("(max-width: 700px)").matches;
@@ -337,25 +340,7 @@ export function createUi(app, { toast, onLayout }) {
     layout();
   }
 
-  function addTopButton({ id, icon: ic, label = "", onClick, title = "" } = {}) {
-    const host = document.querySelector("#topbar .tb-buttons");
-    if (!host) return null;
-    if (id) document.getElementById(id)?.remove();
-    const b = document.createElement("button");
-    if (id) b.id = id;
-    b.type = "button";
-    b.className = "btn btn-ext" + (label ? "" : " btn-icon");
-    if (title) b.title = title;
-    b.setAttribute("aria-label", title || label || id || "button");
-    const glyph = ic ? (hasIcon(ic) ? icon(ic, "•", { size: 15 }) : `<span class="emoji" aria-hidden="true">${esc(ic)}</span>`) : "";
-    b.innerHTML = `${glyph}${label ? `<span class="lbl">${esc(label)}</span>` : ""}`;
-    if (onClick) b.addEventListener("click", (e) => onClick(e, b));
-    // Extension buttons go before the built-in ones (Share, Help, Almanac), in the order they were added.
-    const firstBuiltIn = host.querySelector("#btn-share") || host.firstChild;
-    host.insertBefore(b, firstBuiltIn);
-    document.body.classList.add("tb-ext");
-    return b;
-  }
+  const addTopButton = (o = {}) => nav.botao(o);
 
   addEventListener("resize", layout);
   return {
@@ -476,7 +461,7 @@ export function createMapToggles({ dock, after, area, hash, onChange }) {
     const nOn = list.filter(isOn).length;
     btn.classList.toggle("active", nOn > 0);
     btn.setAttribute("aria-label", `Camadas do mapa (${nOn} de ${list.length} ligadas)`);
-    btn.innerHTML = `${glyph("terrain", 15)}<span>Mapa</span>${nOn ? `<b class="ml-count">${nOn}</b>` : ""}`;
+    btn.innerHTML = `${ico("camadas", 16)}<span>Camadas</span>${nOn ? `<b class="ml-count">${nOn}</b>` : ""}`;
     if (pop.hidden) return;
     pop.innerHTML = `<div class="ml-head">Camadas do mapa</div>` + list.map((t) => {
       const on = isOn(t);
@@ -487,7 +472,7 @@ export function createMapToggles({ dock, after, area, hash, onChange }) {
   }
 
   function open() {
-    if (!pop) return;
+    if (!pop || !toggles.size) return;
     restoreFocus = document.activeElement;
     pop.hidden = false;
     btn.setAttribute("aria-expanded", "true");
@@ -536,6 +521,7 @@ export function createMapToggles({ dock, after, area, hash, onChange }) {
   return {
     add,
     set: setToggle,
+    open,
     list: () => [...toggles.values()].map((t) => ({ id: t.id, label: t.label, on: isOn(t) })),
     close,
     get isOpen() { return !!pop && !pop.hidden; },

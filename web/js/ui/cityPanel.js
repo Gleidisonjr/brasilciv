@@ -30,10 +30,10 @@ export function openCityPanel(city, ctx) {
     sub: `${esc(city.full || "")}${states ? `<div class="chips">${states}</div>` : ""}`,
     headExtra: popLine(city, growth),
     sections: [
-      { title: "Rendimentos", html: `<div class="yield-grid">${yieldGrid(nation, city.yields)}</div>` },
+      { title: "PIB e empregos formais", html: `<div class="yield-grid">${yieldGrid(nation, city.yields)}</div>` },
       { title: "Desenvolvimento", html: gdpRow(city) + amenities(city, n) },
-      { title: "Empregos formais · onde as pessoas trabalham", html: jobsByIndustry(city, nation, 8) },
-      { title: `Economia · valor adicionado por setor${city.gdp_by_industry_year ? ` (${city.gdp_by_industry_year})` : ""}`, html: industries(city, nation) },
+      { title: "Empregos formais por setor", html: jobsByIndustry(city, nation, 8) },
+      { title: `Valor adicionado por setor${city.gdp_by_industry_year ? ` (${city.gdp_by_industry_year})` : ""}`, html: industries(city, nation) },
     ],
     foot: `Fontes: PIB ${esc(String(city.gdp_year || ""))} e setores ${esc(String(city.gdp_by_industry_year || ""))} (IBGE); empregos: RAIS ${esc(String(city.jobs_year || ""))};
       população: estimativa ${esc(String(city.population_year || ""))}; desocupação, rendimento e ensino superior: Censo 2022; IDHM: Censo 2010.
