@@ -751,6 +751,19 @@ NOAA events span many states: never add state costs together into a national fig
 helper `disasters.county_declarations(fema_interim, geoids)` gives the per-county counts used by the `disasters` lens,
 the counties.json column and this file, so the three always agree.
 
+### energia_usinas.json (lazy, brasilciv)
+
+Usinas com outorga da ANEEL ainda não em operação (SIGA: fase "Construção" ou "Construção não iniciada"), para a camada
+"Usinas planejadas" (web/js/ext/energia, desligada por padrão). Gerado por pipeline_br/energia_br.py.
+
+```
+{"version": 1, "sources": ["aneel_siga_futuras"], "vintage": "2026-12-01", "n": 1813, "nota": "...",
+ "resumo": [{"DscFaseUsina": "Construção", "SigTipoGeracao": "EOL", "n": 36, "mw": 1325.1}, ...],
+ "usinas": [{"x": km, "y": km, "cell": int, "nome": str, "tipo": "solar|eolica|hidro|termica|nuclear|outra",
+             "sigla": "UFV|EOL|UHE|PCH|CGH|UTE|UTN", "fase": str, "fonte": str, "mw": potência outorgada, "mun": str}]}
+```
+`usinas` em ordem decrescente de MW; ficam de fora as sem coordenadas (0,0) no SIGA.
+
 ### previsao.json (não carregado pelo mapa; lido pelo notebook 05 e por quem quiser os números)
 
 Gerado por `pipeline_br/previsao_br.py`. Resumo da previsão do PIB municipal 2024–2026:
