@@ -1,40 +1,84 @@
 {
- "rais2025_NORDESTE": {
+ "rais2025_CENTRO_OESTE_NORDESTE_NORTE": {
   "status": "ok",
   "url": "ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/2025/",
   "arquivos": {
+   "RAIS_VINC_PUB_CENTRO_OESTE.7z": {
+    "bytes": 354015896,
+    "data": "05-13-26 12:02PM"
+   },
    "RAIS_VINC_PUB_NORDESTE.7z": {
     "bytes": 639823548,
     "data": "05-13-26 11:48AM"
+   },
+   "RAIS_VINC_PUB_NORTE.7z": {
+    "bytes": 211992734,
+    "data": "05-13-26 11:49AM"
    }
   },
   "por_arquivo": {
+   "RAIS_VINC_PUB_CENTRO_OESTE.7z": {
+    "ativos": 5944488,
+    "seg_download": 508,
+    "seg_reducao": 12
+   },
    "RAIS_VINC_PUB_NORDESTE.7z": {
-    "ativos": 11822766,
-    "seg_download": 946,
-    "seg_reducao": 16
+    "ativos": 11686314,
+    "seg_download": 942,
+    "seg_reducao": 20
+   },
+   "RAIS_VINC_PUB_NORTE.7z": {
+    "ativos": 3869191,
+    "seg_download": 306,
+    "seg_reducao": 8
    }
   },
   "colunas_usadas": {
+   "RAIS_VINC_PUB_CENTRO_OESTE.7z": [
+    "Município - Código",
+    "CNAE 2.0 Classe - Código",
+    "Ind Vínculo Ativo 31/12 - Código",
+    "Ind Vínculo Abandonado - Código"
+   ],
    "RAIS_VINC_PUB_NORDESTE.7z": [
     "Município - Código",
     "CNAE 2.0 Classe - Código",
-    "Ind Vínculo Ativo 31/12 - Código"
+    "Ind Vínculo Ativo 31/12 - Código",
+    "Ind Vínculo Abandonado - Código"
+   ],
+   "RAIS_VINC_PUB_NORTE.7z": [
+    "Município - Código",
+    "CNAE 2.0 Classe - Código",
+    "Ind Vínculo Ativo 31/12 - Código",
+    "Ind Vínculo Abandonado - Código"
    ]
   },
-  "linhas": 16641624,
-  "ativos": 11822766,
+  "linhas": 31382172,
+  "ativos_brutos": 21761959,
+  "ativos_abandonados_excluidos": 261966,
+  "ativos": 21499993,
   "ativos_por_uf": {
-   "21": 1073852,
-   "22": 643554,
-   "23": 2068766,
-   "24": 751897,
-   "25": 914955,
-   "26": 2097987,
-   "27": 718513,
-   "28": 510658,
-   "29": 3042584
+   "11": 432740,
+   "12": 192323,
+   "13": 887843,
+   "14": 158562,
+   "15": 1575756,
+   "16": 184387,
+   "17": 437580,
+   "21": 1064538,
+   "22": 637549,
+   "23": 2044831,
+   "24": 740730,
+   "25": 906586,
+   "26": 2070688,
+   "27": 710386,
+   "28": 505020,
+   "29": 3005986,
+   "50": 851193,
+   "51": 1255349,
+   "52": 1986268,
+   "53": 1851678
   },
-  "municipios": 1794
+  "municipios": 2712
  }
 }
