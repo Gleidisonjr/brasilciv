@@ -1,7 +1,9 @@
 {
  "sidra": {
-  "status": "erro",
-  "erro": "RuntimeError(\"https://apisidra.ibge.gov.br/values/t/5457/n6/in%20n3%2031/v/215,216/p/2025/c782/allxt?formato=json: HTTP 400 'Quantidade de valores solicitados: 145010 excedeu o limite: 100000'\")",
-  "seg": 101
+  "status": "ok",
+  "url": "https://apisidra.ibge.gov.br/values/t/5457,74",
+  "linhas": 181771,
+  "edicao": "PAM 2025 (5457), PPM 2025 (74)",
+  "seg": 61
  }
 }
