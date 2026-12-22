@@ -34,7 +34,10 @@ window.__t = window.__t || (() => {
     .filter((e) => visivel(e) && !e.closest("#lens-dock,#minimap-wrap,#toast")).map(nome);
   const botoes = () => Object.fromEntries([...document.querySelectorAll("[id^=btn-]")]
     .map((b) => [b.id, `${b.getAttribute("aria-expanded")}/${b.getAttribute("aria-pressed")}/${b.className}`]));
-  const retrato = () => ({ abertos: abertos(), botoes: botoes(), modo: window.__app.mode, hash: location.hash });
+  const camera = () => { const c = window.__app.cam; return [c.x, c.y].map(Math.round).join() + "@" + c.scale.toFixed(3); };
+  const retrato = () => ({ abertos: abertos(), botoes: botoes(), modo: window.__app.mode, hash: location.hash, camera: camera() });
+  // sai da vista inicial, para um botão "ver o Brasil inteiro" ter o que fazer
+  const afasta = () => { const { cam, flyTo } = window.__app; flyTo(cam.x + 200, cam.y + 200, cam.scale * 1.5, 1); };
   // sobe pelos pais procurando uma área que a pessoa consiga rolar. Para o lado, no computador, só vale se a barra de
   // rolagem aparece: com ela escondida, quem usa mouse não descobre que há mais botões
   const dedo = matchMedia("(pointer: coarse)").matches;
@@ -52,7 +55,7 @@ window.__t = window.__t || (() => {
     e.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
     return tocavel(e);
   };
-  return { visivel, tocavel, alcanca, abertos, retrato };
+  return { visivel, tocavel, alcanca, abertos, retrato, afasta };
 })();
 """
 
@@ -146,6 +149,8 @@ def test_todos_os_botoes_abrem_e_fecham(site):
         # escondido de propósito neste tamanho de tela (o próprio botão com display:none), ou link comum
         if p.evaluate("(id) => { const b = document.getElementById(id); return !b || b.tagName === 'A' || getComputedStyle(b).display === 'none'; }", bid):
             continue
+        p.evaluate("window.__t.afasta()")
+        p.wait_for_timeout(120)
         antes = p.evaluate("window.__t.retrato()")
         n = len(site.problemas)
         p.evaluate("(id) => document.getElementById(id).click()", bid)

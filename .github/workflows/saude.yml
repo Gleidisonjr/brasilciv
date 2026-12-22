@@ -6,8 +6,6 @@ on:
   schedule:
     - cron: "41 9 * * 1"   # segunda-feira, 09:41 UTC (06:41 em Brasília)
   workflow_dispatch:
-  push:
-    paths: ["tools/verifica_links.py", ".github/workflows/saude.yml"]
 
 permissions:
   contents: read
