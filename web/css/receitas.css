@@ -1,0 +1,38 @@
+/* Painel "Receitas" (web/js/ext/receitas): composição da receita das prefeituras e a reforma tributária. */
+.rc-body > .rc-muni, .rc-body > .rc-text { margin: 0; }
+.rc-tag { display: inline-block; margin-left: 4px; padding: 0 6px; border: 1px solid rgba(201,164,92,.45); border-radius: 8px; font-size: 10.5px; color: var(--ink-dim); }
+.rc-tag.rc-old { border-color: #e76624; color: #f0a070; }
+.rc-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 10px 14px 4px; }
+.rc-kpi { background: rgba(0,0,0,.28); border: 1px solid rgba(201,164,92,.25); border-radius: 5px; padding: 6px 8px; display: flex; flex-direction: column; gap: 1px; }
+.rc-kpi span { font-size: 11px; color: var(--ink-dim); }
+.rc-kpi b { font-size: 19px; font-variant-numeric: tabular-nums; color: var(--ink); }
+.rc-kpi small { font-size: 10.5px; color: var(--ink-dim); line-height: 1.35; }
+.rc-kpi-hot { grid-column: 1 / 3; border-color: rgba(231,102,36,.6); }
+.rc-kpi-hot b { color: var(--gold-bright); font-size: 24px; }
+.rc-bar { margin: 6px 0 8px; }
+.rc-bar-lbl { display: flex; gap: 4px; align-items: baseline; font-size: 12px; }
+.rc-bar-lbl b { font-family: var(--serif); font-weight: normal; color: var(--gold-bright); }
+.rc-bar-lbl .muted { font-size: 10.5px; }
+.rc-bar-tot { margin-left: auto; font-variant-numeric: tabular-nums; font-size: 11.5px; }
+.rc-track { display: flex; gap: 2px; height: 14px; margin-top: 3px; }
+.rc-track i { display: block; height: 100%; min-width: 1px; }
+.rc-track i:first-child { border-radius: 4px 0 0 4px; }
+.rc-track i:last-child { border-radius: 0 4px 4px 0; }
+.rc-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11px; margin: 6px 0; color: var(--ink); }
+.rc-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.rc-note { font-size: 11px; color: var(--ink-dim); line-height: 1.4; margin: 6px 0; }
+.rc-tablewrap { overflow-x: auto; }
+.rc-table { width: 100%; border-collapse: collapse; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.rc-table th, .rc-table td { padding: 4px 3px; border-bottom: 1px solid rgba(201,164,92,.12); text-align: right; white-space: nowrap; }
+.rc-table th[scope="row"], .rc-table thead th:first-child { text-align: left; white-space: normal; font-weight: normal; }
+.rc-table thead th { color: var(--ink-dim); font-weight: normal; font-size: 10.5px; }
+.rc-table tr.rc-hot th, .rc-table tr.rc-hot td { background: rgba(231,102,36,.10); }
+.rc-table tfoot th, .rc-table tfoot td { font-weight: 600; border-bottom: none; }
+.rc-reform-box { border-left: 3px solid #e76624; }
+.rc-lensbtns { margin: 10px 14px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 12px; }
+.rc-crono { list-style: none; padding: 0; margin: 4px 0; }
+.rc-crono li { display: grid; grid-template-columns: 44px 1fr; gap: 6px; padding: 5px 0; border-bottom: 1px solid rgba(201,164,92,.12); font-size: 12.5px; line-height: 1.4; }
+.rc-crono b { font-family: var(--serif); color: var(--gold-bright); font-size: 14px; }
+.rc-list { margin: 4px 0 8px; padding-left: 18px; font-size: 12.5px; line-height: 1.45; }
+.rc-fontes a { color: var(--gold-bright); }
+.rc-text .dd-p a { color: var(--gold-bright); }
