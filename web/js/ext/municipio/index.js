@@ -167,7 +167,7 @@ export function install(app) {
       if (!host.isConnected) { app.off("municipio", pinta); return; }
       a.innerHTML = atual ? `<button type="button" class="k-muni-nome" title="Abrir a página do município">${nomeUf(atual)}</button><button type="button" class="k-muni-x" aria-label="Tirar ${esc(atual.nome)} e voltar ao Brasil" title="Voltar ao Brasil">${icon("close", "✕", { size: 10 })}</button>`
         : `<span class="k-muni-nome br">Brasil</span>`;
-      c.input.placeholder = atual ? "Trocar de município" : "Escolher um município";
+      c.input.placeholder = atual ? "Trocar" : "Escolher um município";
       a.querySelector("button.k-muni-nome")?.addEventListener("click", () => abrirPagina());
       a.querySelector(".k-muni-x")?.addEventListener("click", () => { set(null, { origem: "painel" }); c.input.focus({ preventScroll: true }); });
     };

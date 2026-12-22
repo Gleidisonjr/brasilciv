@@ -74,7 +74,7 @@ export function instalarPagina(app) {
     const chaves = ["population", "gdp", "income", "idhm", EMPREGO.find((k) => model.idx[k] != null)].filter(Boolean);
     const ds = chaves.map(campo).filter(Boolean).map((f) => dadosDe(m, f));
     const pop = ds.find((d) => d.f.key === "population"), nasc = model.value(m, "perfil");
-    const setores = [["services_share", "serviços"], ["industry_share", "indústria"], ["government_share", "setor público"], ["agro_share", "agropecuária"]]
+    const setores = [["services_share", "o de serviços"], ["industry_share", "a indústria"], ["government_share", "o setor público"], ["agro_share", "a agropecuária"]]
       .map(([k, n]) => [model.value(m, k), n]).filter(([v]) => v != null).sort((a, b) => b[0] - a[0]);
     const f1 = pop?.r ? `${esc(m.name)} tem <b>${esc(int(pop.v))}</b> habitantes, ${pop.r.ufN > 1 ? `${pop.r.uf === 1 ? "o" : ord(pop.r.uf)} município mais populoso ${esc(m.uf === "DF" ? "do" : "de")} ${esc(nomeDaUf(m.uf))} e ` : ""}${pop.r.nat === 1 ? "o maior" : ord(pop.r.nat)} do Brasil.${
       setores.length ? ` O maior setor da economia é ${setores[0][1]}, com ${pct(setores[0][0], 0)} do valor adicionado (2021).` : nasc ? ` Perfil econômico: ${esc(nasc)}.` : ""}` : "";
