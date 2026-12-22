@@ -300,9 +300,13 @@ def check_warehouse(db: Path = DB) -> list[tuple[str, str]]:
     return out
 
 
-def main(strict: bool = False) -> int:
+def main(strict: bool = False, sem_raw: bool = False) -> int:
+    """sem_raw: ambiente sem raw/ (CI de PR) — arquivo-fonte ausente vira NOTE; o resto continua valendo."""
     import contratos
-    report = [("fontes", check_sources()), ("web/data", check_web()), ("contratos (Pandera)", contratos.validar()),
+    fontes = check_sources()
+    if sem_raw:
+        fontes = [("NOTE" if lvl == "FAIL" and "ausente" in m else lvl, m) for lvl, m in fontes]
+    report = [("fontes", fontes), ("web/data", check_web()), ("contratos (Pandera)", contratos.validar()),
               ("warehouse", check_warehouse())]
     counts = Counter()
     for title, lines in report:
@@ -318,4 +322,4 @@ def main(strict: bool = False) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main("--strict" in sys.argv))
+    sys.exit(main("--strict" in sys.argv, "--sem-raw" in sys.argv))

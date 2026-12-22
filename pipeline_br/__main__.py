@@ -65,7 +65,7 @@ def cmd_warehouse(a) -> int:
 
 def cmd_check(a) -> int:
     import quality
-    return quality.main(strict=a.strict)
+    return quality.main(strict=a.strict, sem_raw=getattr(a, "sem_raw", False))
 
 
 def cmd_dbt(a) -> int:
@@ -117,6 +117,7 @@ def main(argv=None) -> int:
     w.add_argument("--no-export", action="store_true")
     c = sub.add_parser("check")
     c.add_argument("--strict", action="store_true", help="WARN também falha")
+    c.add_argument("--sem-raw", action="store_true", help="ambiente sem raw/ (CI): arquivo-fonte ausente vira NOTE")
     al = sub.add_parser("all")
     al.add_argument("--official", action="store_true")
     al.add_argument("--strict", action="store_true")

@@ -1,5 +1,7 @@
 from datetime import datetime
 
+import pytest
+
 import sources
 
 
@@ -17,6 +19,7 @@ def test_every_source_documented():
         assert s.sha256 is None or len(s.sha256) == 64
 
 
+@pytest.mark.skipif(not (sources.RAW / sources.BY_ID["ibge_pib"].file).exists(), reason="raw/ ausente (CI)")
 def test_age_warning():
     old = datetime(2030, 1, 1)
     msgs = [m for lvl, m in sources.verify(today=old) if lvl == "WARN" and "anos atrás" in m]

@@ -41,8 +41,8 @@ jobs:
       - name: Instalar dependências
         run: pip install -r requirements-br.txt -r requirements-engenharia.txt
 
-      - name: Contratos (Pandera) e qualidade de web/data
-        run: python -m pipeline_br check | tee quality-report.txt
+      - name: Contratos (Pandera) e qualidade de web/data (sem raw/: arquivo-fonte ausente vira NOTE)
+        run: python -m pipeline_br check --sem-raw | tee quality-report.txt
 
       - name: Testes (pytest)
         run: python -m pytest -q tests_br

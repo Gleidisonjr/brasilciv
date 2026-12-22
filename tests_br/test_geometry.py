@@ -1,11 +1,14 @@
 import pickle
 from pathlib import Path
 
+import pytest
+
 from world_br import Albers, MapProj
 
 from pipeline.core.hexgrid import HexGrid
 
 CACHE = Path(__file__).resolve().parents[1] / "pipeline_br" / "_cache" / "world.pkl"
+sem_cache = pytest.mark.skipif(not CACHE.exists(), reason="cache do passo world ausente (CI sem raw/)")
 
 
 def test_albers_roundtrip():
@@ -16,6 +19,7 @@ def test_albers_roundtrip():
         assert abs(lo - lon) < 1e-9 and abs(la - lat) < 1e-9
 
 
+@sem_cache
 def test_map_projection_inverse():
     W = pickle.load(open(CACHE, "rb"))
     pj = W["proj"]
@@ -25,6 +29,7 @@ def test_map_projection_inverse():
     assert abs(lo + 47.9) < 1e-9 and abs(la + 15.8) < 1e-9
 
 
+@sem_cache
 def test_brasilia_is_land_in_df():
     W = pickle.load(open(CACHE, "rb"))
     g = HexGrid(**W["grid"])
