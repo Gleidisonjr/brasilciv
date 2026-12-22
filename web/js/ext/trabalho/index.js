@@ -136,9 +136,19 @@ export function install(app) {
       </div>
       <table class="tb-table"><thead><tr><th>${esc(p.ultimo)}</th><th>Informalidade</th></tr></thead>
         <tbody>${cats(r.por_sexo)}<tr class="sep"></tr>${cats(r.por_raca)}</tbody></table>
+      ${censo()}
       <p class="tb-fine">Dado oficial do IBGE (PNAD Contínua, tabelas SIDRA 8529, 4093 e 6402): parcela dos ocupados sem
         carteira assinada, sem CNPJ ou trabalhando como auxiliar familiar. É pesquisa amostral: há margem de erro e não
         existe valor por município. A RAIS, ao contrário, só cobre o emprego formal.</p>`;
+  }
+
+  function censo() {
+    const c = data.censo;
+    const r = c && (geo === "BR" ? c.brasil : c.uf?.[geo]);
+    if (!r) return "";
+    return `<p class="tb-fine"><b>Censo 2022</b> (tabela SIDRA 10264): ${pct(r.pct)} dos ${int(r.ocupados)} ocupados não
+      contribuíam para a previdência oficial no trabalho principal. Medida parecida, mas não igual, à informalidade da
+      PNAD; tem valor por município (lente "Ocupados sem previdência").</p>`;
   }
 
   function conferencia() {
@@ -160,7 +170,7 @@ export function install(app) {
   ];
   const LENSES = [["rais_rem_media_2025", "média"], ["rais_rem_mediana_2025", "mediana"], ["rais_razao_mulheres_homens", "mulheres ÷ homens"],
     ["rais_razao_negros_brancos", "negros ÷ brancos"], ["rais_part_feminina", "% mulheres"], ["rais_pct_superior", "% superior"],
-    ["pnad_informalidade_uf", "informalidade (UF)"]];
+    ["pnad_informalidade_uf", "informalidade (UF)"], ["censo_nao_contrib_prev", "sem previdência (Censo)"]];
 
   function render() {
     if (!dock) return;

@@ -400,11 +400,56 @@ if p8529 is not None:
                 "files": [fileinfo(p.name, "https://apisidra.ibge.gov.br/values/t/" + p.name.split("_")[1])
                           for p in sorted(RT.glob("sidra_*.csv.gz")) if p.name.split("_")[1] in ("8529", "4093", "6402")]})
 
-# ============================================================ Censo 2022 (previdência por município), se coletado
-CF = RT / "censo_feitas.json"
-if CF.exists() and json.load(open(CF)):
-    OUTJ["censo_tabelas"] = json.load(open(CF))
-    print("Censo 2022: tabelas coletadas", [t["tabela"] for t in OUTJ["censo_tabelas"]], "(integração em censo_previdencia)")
+# ============================================================ Censo 2022: ocupados que não contribuem para a previdência
+CP = RT / "censo_10264_n6.csv.gz"
+if CP.exists():
+    CC = "Condição de contribuição para instituto de previdência oficial no trabalho principal"
+    cz = pd.read_csv(CP, dtype=str)
+    cz = cz[cz["Variável"] == "Pessoas de 14 anos ou mais de idade ocupadas na semana de referência"]
+    cz["v"] = pd.to_numeric(cz["Valor"], errors="coerce")
+    pv = cz.pivot_table(index=["Município (Código)", "Sexo"], columns=CC, values="v", aggfunc="sum")
+    cens = {}
+    for (cod, sexo), r in pv.iterrows():
+        if cod in GEOS and r.get("Total", 0) > 0:
+            cens.setdefault(sexo, {})[cod] = (r.get("Não contribuintes", 0) or 0, r["Total"])
+    tot_occ = {g: v[1] for g, v in cens["Total"].items()}
+    nc = {g: v[0] for g, v in cens["Total"].items()}
+    add_col("censo_nao_contrib_prev", "Ocupados que não contribuem para a previdência (Censo 2022)", "pct", None,
+            "ibge_censo2022_previdencia", "Pessoas de 14 anos ou mais ocupadas que não contribuíam para instituto de "
+            "previdência oficial no trabalho principal ÷ total de ocupados (Censo 2022, tabela SIDRA 10264).",
+            {g: r2(nc[g] / tot_occ[g], 4) for g in nc}, higher="bad")
+    for sx, k in (("Homens", "h"), ("Mulheres", "m")):
+        d = cens.get(sx, {})
+        add_col(f"censo_nao_contrib_prev_{k}", f"Ocupados que não contribuem para a previdência, {sx.lower()} (Censo 2022)",
+                "pct", None, "ibge_censo2022_previdencia", f"Mesma razão, só {sx.lower()} (Censo 2022, tabela SIDRA 10264).",
+                {g: r2(v[0] / v[1], 4) for g, v in d.items() if v[1] > 0}, higher="bad")
+    add_lens("censo_nao_contrib_prev", "Ocupados sem previdência (Censo 2022)", "🧾", "i-other", "dos ocupados", "pct",
+             "poverty", "bad", "ibge_censo2022_previdencia",
+             "Parcela das pessoas ocupadas (14 anos ou mais) que não contribuíam para a previdência oficial no trabalho "
+             "principal, Censo 2022 (IBGE). É uma medida de proteção previdenciária, próxima mas não igual à taxa de "
+             "informalidade da PNAD.", ratio_lens(nc, tot_occ, digits=3), domain=[0.15, 0.85],
+             note="Dado oficial do Censo 2022 (resultados da amostra), anterior à RAIS 2025 e à PNAD 2026.")
+    bz = pd.read_csv(RT / "censo_10264_n1.csv.gz", dtype=str)
+    bz = bz[(bz["Variável"] == "Pessoas de 14 anos ou mais de idade ocupadas na semana de referência") & (bz["Sexo"] == "Total")]
+    bv = dict(zip(bz[CC], pd.to_numeric(bz["Valor"])))
+    soma_occ, soma_nc = sum(tot_occ.values()), sum(nc.values())
+    OUTJ["censo"] = {"tabela": 10264, "brasil": {"ocupados": int(bv["Total"]), "nao_contribuintes": int(bv["Não contribuintes"]),
+                                                 "pct": r2(bv["Não contribuintes"] / bv["Total"], 4)},
+                     "soma_municipios": {"ocupados": int(soma_occ), "nao_contribuintes": int(soma_nc)}, "uf": {}}
+    for g in nc:
+        u = OUTJ["censo"]["uf"].setdefault(SIGLA[int(g[:2])], [0, 0])
+        u[0] += nc[g]; u[1] += tot_occ[g]
+    OUTJ["censo"]["uf"] = {k: {"ocupados": int(b), "nao_contribuintes": int(a), "pct": r2(a / b, 4)}
+                           for k, (a, b) in OUTJ["censo"]["uf"].items()}
+    print(f"Censo 2022: {len(nc)} municípios; ocupados {soma_occ:,.0f} (Brasil oficial {bv['Total']:,.0f}), "
+          f"não contribuintes {soma_nc / soma_occ:.2%} (oficial {bv['Não contribuintes'] / bv['Total']:.2%})")
+    NEW.append({"id": "ibge_censo2022_previdencia", "title": "Censo 2022: ocupados por contribuição à previdência",
+                "publisher": "IBGE (SIDRA)", "homepage": "https://sidra.ibge.gov.br/tabela/10264", "license": "Dados públicos",
+                "vintage": "Censo 2022 (resultados da amostra, trabalho e rendimento, 2025)",
+                "description": "Tabela SIDRA 10264: pessoas de 14 anos ou mais ocupadas por sexo, cor ou raça, contribuição "
+                               "para instituto de previdência oficial e grandes grupos de ocupação, por município.",
+                "used_for": ["Lente e colunas de ocupados sem contribuição previdenciária"],
+                "files": [fileinfo(CP.name, "https://apisidra.ibge.gov.br/values/t/10264")]})
 
 # ============================================================ gravar
 ld = json.load(open(WEB / "lenses.json"))
