@@ -24,7 +24,7 @@ import requests
 
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "coleta")
 OUT.mkdir(parents=True, exist_ok=True)
-ALVOS = sys.argv[2:] or ["sicor", "sidra", "precos", "psr", "garantia"]
+ALVOS = [a for a in sys.argv[2:] if "=" not in a] or ["sicor", "sidra", "precos", "psr", "garantia"]
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"}
 REPORT: dict = {}
 TMP = Path("/tmp/agro"); TMP.mkdir(exist_ok=True)
@@ -71,57 +71,70 @@ def odata_page_all(recurso, filt, select, top=20000):
     rows, skip = [], 0
     while True:
         url = f"{OLINDA}/{recurso}?$format=json&$top={top}&$skip={skip}&$select={select}&$filter={filt}"
-        v = get(url, timeout=900, tries=3).json()["value"]
+        v = None
+        for i in range(6):
+            try:
+                r = requests.get(url, headers=UA, timeout=600)
+                if r.status_code == 200:
+                    v = r.json()["value"]
+                    break
+                print(f"   HTTP {r.status_code} (tentativa {i + 1}) skip={skip}", flush=True)
+            except Exception as e:  # noqa: BLE001
+                print(f"   {repr(e)[:150]} (tentativa {i + 1})", flush=True)
+            time.sleep(30 * (i + 1))
+        if v is None:
+            raise RuntimeError(f"{recurso} {filt} skip={skip}: sem resposta")
         rows += v
         if len(v) < top:
             return rows
         skip += top
+        if skip > 3_000_000:
+            raise RuntimeError("paginação sem fim")
 
 
 def sicor():
-    metadata()
-    info = {}
+    try:
+        metadata()
+    except Exception as e:  # noqa: BLE001
+        print("metadata falhou", repr(e)[:200], flush=True)
+    anos = [int(x.split("=")[1]) for x in sys.argv[2:] if x.startswith("ano=")] or ANOS_SICOR
+    info = {"falhas": []}
     for rec, (keys, nums) in SICOR_REC.items():
-        select = ",".join(dict.fromkeys(keys + nums + (["MesEmissao"])))
+        keys = [k for k in keys if k != "cdEstado"] + (["nomeUF"] if rec.startswith("Programa") else [])
+        select = ",".join(dict.fromkeys(keys + nums + ["MesEmissao"]))
         parts = []
-        for ano in ANOS_SICOR:
+        for ano in anos:
             for m in range(1, 13):
                 f = f"AnoEmissao eq '{ano}' and MesEmissao eq '{m:02d}'"
+                t0 = time.time()
                 try:
                     rows = odata_page_all(rec, f, select)
                 except Exception as e:  # noqa: BLE001
-                    print(" falhou mês inteiro, tentando por UF:", rec, ano, m, repr(e)[:200], flush=True)
-                    rows = []
-                    for uf in UFS2:
-                        try:
-                            rows += odata_page_all(rec, f + f" and cdEstado eq '{uf}'", select)
-                        except Exception as e2:  # noqa: BLE001
-                            print("  FALHOU", rec, ano, m, uf, repr(e2)[:200], flush=True)
-                            info.setdefault(rec, {}).setdefault("falhas", []).append(f"{ano}-{m:02d}-{uf}")
+                    print(" FALHOU", rec, ano, m, repr(e)[:200], flush=True)
+                    info["falhas"].append(f"{rec} {ano}-{m:02d}")
+                    continue
                 if not rows:
                     print(" vazio", rec, ano, m, flush=True)
                     continue
                 d = pd.DataFrame(rows)
                 for c in nums:
                     d[c] = pd.to_numeric(d[c], errors="coerce")
-                g = d.groupby([k for k in keys], dropna=False)[nums].sum().reset_index()
+                g = d.groupby(keys, dropna=False)[nums].sum().reset_index()
                 g["mes"] = m
+                g.to_csv(OUT / f"sicor_{rec[:8]}_{ano}_{m:02d}.csv.gz", index=False, compression="gzip")
                 parts.append(g)
-                print(f" {rec} {ano}-{m:02d}: {len(d)} linhas, R$ {d.VlCusteio.sum() + d.VlInvestimento.sum() + d.VlComercializacao.sum() + d.VlIndustrializacao.sum():,.0f}", flush=True)
+                vt = sum(d[c].sum() for c in nums if c.startswith("Vl"))
+                print(f" {rec} {ano}-{m:02d}: {len(d)} linhas, R$ {vt:,.0f}, {time.time() - t0:.0f}s", flush=True)
         if not parts:
             continue
         df = pd.concat(parts, ignore_index=True)
-        # mensal fica só no recurso nacional/UF (pequeno); municipal agrega no ano
-        if rec.startswith("Custeio"):
-            df = df.groupby(keys, dropna=False)[nums].sum().reset_index()
-        df.to_csv(OUT / f"sicor_{rec}.csv.gz", index=False, compression="gzip")
-        info.setdefault(rec, {})["linhas"] = len(df)
+        info[rec] = {"linhas": len(df)}
         print(rec, df.shape, flush=True)
         print(df.groupby("AnoEmissao")[nums].sum().to_string(), flush=True)
     (OUT / "sicor_info.json").write_text(json.dumps(info, ensure_ascii=False, indent=1))
-    if not info:
+    if len(info) == 1:
         raise RuntimeError("SICOR sem dados")
-    return f"{OLINDA}/", sum(v.get("linhas", 0) for v in info.values()), "SICOR emissões 2025–2026 (Matriz de Dados do Crédito Rural)"
+    return f"{OLINDA}/", sum(v.get("linhas", 0) for k, v in info.items() if k != "falhas"), f"SICOR {anos}; falhas: {info['falhas']}"
 
 
 def sicorprobe():
