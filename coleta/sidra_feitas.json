@@ -1,0 +1,38 @@
+[
+ {
+  "tabela": "4093",
+  "nome": "Pessoas de 14 anos ou mais de idade, total, na força de trabalho, ocupadas, desocupadas, fora da força de trabalho, em situação de informalidade e respectivas taxas e níveis, por sexo",
+  "nivel": "n3",
+  "linhas": 22032
+ },
+ {
+  "tabela": "4094",
+  "nome": "Pessoas de 14 anos ou mais de idade, total, na força de trabalho, ocupadas, desocupadas, fora da força de trabalho, em situação de informalidade e respectivas taxas e níveis, por grupo de idade",
+  "nivel": "n3",
+  "linhas": 44064
+ },
+ {
+  "tabela": "4095",
+  "nome": "Pessoas de 14 anos ou mais de idade, total, na força de trabalho, ocupadas, desocupadas, fora da força de trabalho, em situação de informalidade e respectivas taxas e níveis, por nível de instrução",
+  "nivel": "n3",
+  "linhas": 66096
+ },
+ {
+  "tabela": "6402",
+  "nome": "Pessoas de 14 anos ou mais de idade, total, na força de trabalho, ocupadas, desocupadas, fora da força de trabalho, em situação de informalidade e respectivas taxas e níveis, por cor ou raça",
+  "nivel": "n3",
+  "linhas": 29376
+ },
+ {
+  "tabela": "8517",
+  "nome": "Pessoas de 14 anos ou mais de idade, ocupadas na semana de referência - Total, coeficiente de variação, variações percentuais e absolutas em relação ao trimestre anterior e ao mesmo trimestre do ano anterior - por situação de informalidade no trabalho principal",
+  "nivel": "n3",
+  "linhas": 3456
+ },
+ {
+  "tabela": "8529",
+  "nome": "Taxa de informalidade das pessoas de 14 anos ou mais de idade, ocupadas na semana de referência - Total, coeficiente de variação, variações em relação ao trimestre anterior e ao mesmo trimestre do ano anterior",
+  "nivel": "n3",
+  "linhas": 1296
+ }
+]
