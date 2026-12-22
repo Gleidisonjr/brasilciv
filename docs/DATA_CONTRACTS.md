@@ -751,6 +751,19 @@ NOAA events span many states: never add state costs together into a national fig
 helper `disasters.county_declarations(fema_interim, geoids)` gives the per-county counts used by the `disasters` lens,
 the counties.json column and this file, so the three always agree.
 
+### comex.json (painel Comércio e camada "Rotas de exportação"; baixado só quando um deles é aberto)
+
+Gerado por `pipeline_br/comex_br.py` (ComexStat, US$ FOB). Metodologia: `docs/metodologia/comex.md`.
+- `periodos`: `{"2025": "2025", "2025ytd": "jan–nov/2025", "2026": "jan–nov/2026"}`; `mes_corte`.
+- `paises` `{CO_PAIS: [nome, ISO3]}`, `produtos` `{SH4: nome}`, `fatores` `{01|02|03|?: nome}`.
+- `mun[geoid]`: `e`/`i` = `[2025, jan–mês/2025, jan–mês/2026]` exportação/importação; `ep25|ep26|ip25|ip26` = até 8
+  `[CO_PAIS, US$]`; `es25|es26|is25|is26` = até 8 `[SH4, US$]`; `x25|x26` = `[US$ China, nº destinos, maior participação,
+  HHI, US$ básicos, US$ semimanufaturados, US$ manufaturados, US$ não classificado]`.
+- `brasil`: totais `exp`/`imp` por período, rankings (`*_paises`, `*_produtos`, `*_municipios`, `*_uf`), `fator`,
+  `conc`, `fator_oficial_ncm`, `china_api` e `conferencia` (soma dos arquivos × API oficial).
+- `rotas`: `urfs[CO_URF] = {nome, oficial, x, y, via, total{período}}`, `paises[CO_PAIS] = {x, y, rumo}` (âncora na
+  elipse em volta do Brasil), `arcos[período] = [[CO_URF, CO_PAIS, US$]]`, `ranking[período]`, `cobertura[período]`.
+
 ### previsao.json (não carregado pelo mapa; lido pelo notebook 05 e por quem quiser os números)
 
 Gerado por `pipeline_br/previsao_br.py`. Resumo da previsão do PIB municipal 2024–2026:
