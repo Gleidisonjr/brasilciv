@@ -78,7 +78,13 @@ Os buscadores oficiais (`sidra_pib_municipal`, `sidra_populacao`, `ibge_malha_mu
 
 ## Acrescentar um passo
 
-1. Escreva `pipeline_br/<nome>_br.py` que lê `raw/` (e, se precisar, `pipeline_br/_cache/world.pkl`) e grava em `web/data/`.
-2. Registre as fontes novas em `sources.py` (com sha256 e `vintage`).
-3. Acrescente um `Step` em `steps.py`.
-4. Se o arquivo for novo, acrescente uma verificação em `quality.py` (senão ele aparece como NOTE).
+`comum.py` faz o trabalho repetido: leva valores de município para hexágono, monta colunas, lentes e fontes e grava. A
+docstring do arquivo tem um passo completo em dez linhas, e `tests_br/test_comum.py` mostra cada função com números pequenos.
+
+1. Escreva `pipeline_br/<nome>_br.py`: `passo = Passo("<nome>", "raw_<nome>")`, depois `passo.add_col`, `passo.add_lens` e
+   `passo.gravar(fontes)`.
+2. Acrescente um `Step` em `steps.py`, antes de `temas`.
+3. Ponha cada lente nova num tema, com nome curto e descrição, em `temas_br.py`. O build para se faltar.
+4. Se o passo publica um total nacional, inclua-o em `docs/metodologia/numeros-de-referencia.md` e em
+   `tests_br/test_numeros.py`.
+5. Se o arquivo de saída for novo, acrescente uma verificação em `quality.py` (senão ele aparece como NOTE).

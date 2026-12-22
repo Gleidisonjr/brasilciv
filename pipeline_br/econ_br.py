@@ -8,10 +8,8 @@ nos contratos do usaciv (docs/DATA_CONTRACTS.md). Valores em reais correntes (R$
 from __future__ import annotations
 
 import csv
-import hashlib
 import json
 import math
-import pickle
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -28,7 +26,7 @@ import comum  # noqa: E402
 
 RAW = ROOT / "raw"
 WEB = ROOT / "web" / "data"
-W = pickle.load(open(ROOT / "pipeline_br" / "_cache" / "world.pkl", "rb"))
+W = comum.mundo()
 grid = HexGrid(**W["grid"])
 pj = W["proj"]
 proj = MapProj(Albers(**pj["albers"]), pj["min_x"], pj["max_y"], pj["margin"])
@@ -126,14 +124,7 @@ def land_cell_near(x, y, want_state=None, max_ring=3):
 
 
 # participação de cada município em cada hex (pela treliça de 4 km)
-share = defaultdict(list)  # cod → [(cell, frac)]
-tot = Counter()
-for cell, cnt in W["cell_mun_pts"].items():
-    for m, n in cnt.items():
-        tot[m] += n
-for cell, cnt in W["cell_mun_pts"].items():
-    for m, n in cnt.items():
-        share[mun_ids[m]].append((cell, n / tot[m]))
+share, _ = comum.parcelas(W["cell_mun_pts"], mun_ids)  # cod → [(cell, frac)]
 for cod, m in M.items():
     if not share.get(cod):
         st = states.index(cod[:2]) if cod[:2] in states else None
@@ -173,39 +164,18 @@ for cod, m in M.items():
         cellx["massa_sal"][cell] += xval(m, "salario_medio_empresas") * xval(m, "assalariados_empresas") * f
 
 
-def pct_rank(vals, lo=0.02, hi=0.98):
-    v = sorted(x for x in vals if x is not None)
-    if not v:
-        return [0, 1]
-    return [v[int(lo * (len(v) - 1))], v[int(hi * (len(v) - 1))]]
-
-
 def r3(v, d=3):
     return None if v is None else round(v, d)
 
 
-US = {l["id"]: l for l in json.load(open(ROOT / "pipeline_br" / "ref" / "us_lenses.json"))["lenses"]}
 lenses = []
 
 
 def add_lens(id_, group, name, icon, emoji, unit, fmt, scale, ramp_of, higher, source, desc, values, note=None,
              domain=None, categories=None):
     vals = [None if owner[i] < 0 else values[i] for i in range(grid.size)]
-    L = {"id": id_, "group": group, "name": name, "icon": icon, "emoji": emoji, "unit": unit, "format": fmt,
-         "scale": scale, "higher_is": higher, "source": source, "description": desc, "values": vals}
-    if categories:
-        L["categories"] = categories
-        L["ramp"] = [c["color"] for c in categories]
-        L["domain"] = [0, len(categories) - 1]
-    else:
-        L["ramp"] = US[ramp_of]["ramp"] if ramp_of in US else ramp_of
-        d = domain or pct_rank([v for v in vals if v is not None and (v > 0 or scale != "log")])
-        if scale == "log":
-            d = [max(d[0], 1e-3), d[1]]
-        L["domain"] = [r3(d[0], 4), r3(d[1], 4)]
-    if note:
-        L["note"] = note
-    lenses.append(L)
+    lenses.append(comum.monta_lente(id_, group, name, emoji, icon, unit, fmt, ramp_of, higher, source, desc, vals, scale, note,
+                                    domain, categories, piso_log=1e-3))
 
 
 dens = [cellv["pop"][i] / cell_area[i] if cell_area[i] > 0 else None for i in range(grid.size)]
@@ -598,18 +568,16 @@ json.dump({"vintage": "IBGE PIB dos Municípios 2023 · Censo 2022 · RAIS 2025"
 
 # --- fontes (Almanaque) ----------------------------------------------------------------------------------------
 def fileinfo(name, url):
-    p = RAW / name
-    return {"file": name, "url": url, "retrieved": "2026-12-21", "bytes": p.stat().st_size,
-            "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+    return comum.fileinfo(RAW / name, url)
 
 
 GH = "https://raw.githubusercontent.com"
 
 
-def fileinfo_new(name, url):  # [newdata] arquivos em raw_new/
-    p = RN / name
-    return {"file": name, "url": url, "retrieved": "2026-12-21", "bytes": p.stat().st_size,
-            "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+def fileinfo_new(name, url):  # arquivos em raw_new/
+    return comum.fileinfo(RN / name, url)
+
+
 NE = f"{GH}/nvkelso/natural-earth-vector/master/geojson"
 sources = [
     {"id": "ibge_pib", "title": "PIB dos Municípios 2010–2023", "publisher": "IBGE (via carlosdalazoana/analise-pib-municipios-brasileiros)",
@@ -681,7 +649,6 @@ if len(mun_ids) > 5564 and M25.exists():  # world_br usou a malha IBGE 2025 (raw
                        "vintage": f"malha de 2025 ({len(mun_ids):,} municípios)".replace(",", "."),
                        "description": "Limites municipais oficiais de 2025 (BR_Municipios_2025, simplificados a ~400 m no GitHub Actions): terra, "
                                       "estados, município de cada hex. Lagoa dos Patos e Lagoa Mirim (4300001/4300002) ficam como água.",
-                       "files": [{"file": M25.name, "url": "https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2025/Brasil/BR_Municipios_2025.zip",
-                                  "retrieved": "2026-12-21", "bytes": M25.stat().st_size, "sha256": hashlib.sha256(M25.read_bytes()).hexdigest()}]})
+                       "files": [comum.fileinfo(M25, "https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2025/Brasil/BR_Municipios_2025.zip")]})
 json.dump(sources, open(WEB / "sources.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print("ok:", [p.name for p in WEB.glob("*.json")])

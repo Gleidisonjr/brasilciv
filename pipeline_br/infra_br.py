@@ -32,6 +32,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "pipeline_br"))
 from pipeline.core.hexgrid import HexGrid  # noqa: E402
 from pipeline.build.infrastructure import sample_cells, links_of  # noqa: E402
+import comum  # noqa: E402
 from world_br import Albers, MapProj, UF  # noqa: E402
 
 RAW = ROOT / "raw"
@@ -554,15 +555,8 @@ print(len(roads), "ligações de rodovia;", len(rail), "de ferrovia;", len(ports
       len(power), "de transmissão;", (WEB / "infrastructure.json").stat().st_size // 1024, "kB")
 
 # ------------------------------------------------------------------ fontes (sources.json)
-import hashlib  # noqa: E402
-
-
 def fileinfo(name, url):
-    p = RI / name
-    if not p.exists():
-        return None
-    return {"file": name, "url": url, "retrieved": "2026-12-21", "bytes": p.stat().st_size,
-            "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+    return comum.fileinfo(RI / name, url) if (RI / name).exists() else None
 
 
 WF = "https://github.com/Gleidisonjr/brasilciv/blob/main/tools/coleta_infra.py"
@@ -614,7 +608,5 @@ for sid in used:
     if s["files"]:
         s["description"] = (s["description"] or "") + f" Coleta pelo GitHub Actions: {WF}."
     NEW.append(s)
-src = json.load(open(WEB / "sources.json"))
-src = [s for s in src if s["id"] not in CAT] + sorted(NEW, key=lambda s: s["id"])
-json.dump(src, open(WEB / "sources.json", "w"), ensure_ascii=False, separators=(",", ":"))
+comum.grava_fontes(sorted(NEW, key=lambda s: s["id"]), remover=tuple(CAT))
 print("fontes:", sorted(used))

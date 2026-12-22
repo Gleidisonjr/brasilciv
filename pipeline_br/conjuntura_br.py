@@ -6,13 +6,14 @@ docs/metodologia/conjuntura.md e marcados como "cálculo" no contrato (docs/DATA
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 import sys
 from pathlib import Path
 
 import pandas as pd
+
+import comum
 
 ROOT = Path(__file__).resolve().parents[1]
 RC, WEB = ROOT / "raw_conjuntura", ROOT / "web" / "data"
@@ -314,8 +315,8 @@ assert abs(comp - S["ipca_12m"].iloc[-1]) < 0.06, (comp, S["ipca_12m"].iloc[-1])
 d7 = sidra(7060)
 br7 = d7[(d7[loc] == "Brasil") & (d7["Variável (Código)"] == "63")]
 br7 = br7.set_index(br7["Mês (Código)"].str[:4] + "-" + br7["Mês (Código)"].str[4:])["v"]
-comum = br7.index.intersection(S["ipca_mes"].index)
-assert (br7[comum] - S["ipca_mes"][comum]).abs().max() < 0.011
+meses = br7.index.intersection(S["ipca_mes"].index)
+assert (br7[meses] - S["ipca_mes"][meses]).abs().max() < 0.011
 assert 1 < S["desocupacao"].iloc[-1] < 30
 assert abs(S["inad_total"].iloc[-1] - S["inad_pf"].iloc[-1]) < 10
 
@@ -337,9 +338,7 @@ json.dump(doc, open(WEB / "conjuntura.json", "w"), ensure_ascii=False, separator
 
 
 def fileinfo(name, url):
-    p = RC / name
-    return {"file": name, "url": url, "retrieved": "2026-12-21", "bytes": p.stat().st_size,
-            "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+    return comum.fileinfo(RC / name, url)
 
 
 NEW = [
@@ -362,9 +361,7 @@ NEW = [
 ]
 for s in NEW:
     s["description"] += f" Coleta: {WF}."
-src = json.load(open(WEB / "sources.json"))
-src = [s for s in src if s["id"] not in {s2["id"] for s2 in NEW}] + NEW
-json.dump(src, open(WEB / "sources.json", "w"), ensure_ascii=False, separators=(",", ":"))
+comum.grava_fontes(NEW)
 kb = (WEB / "conjuntura.json").stat().st_size / 1024
 print(f"conjuntura.json: {len(OUT_SERIES)} séries, {len(UFS)} indicadores por UF, {kb:.0f} kB; atualizado {gerado}")
 for sid in CARTOES:

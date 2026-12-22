@@ -19,11 +19,7 @@ Arquivos em raw_energia/ (branch coleta-energia). Lentes no grupo "Energia"; col
 
 from __future__ import annotations
 
-import hashlib
 import json
-import pickle
-import sys
-import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
@@ -31,76 +27,28 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "pipeline_br"))
-from pipeline.core.hexgrid import HexGrid  # noqa: E402
+from comum import Passo, norm  # noqa: E402
 from world_br import UF, Albers, MapProj  # noqa: E402
 
 RE, WEB = ROOT / "raw_energia", ROOT / "web" / "data"
-W = pickle.load(open(ROOT / "pipeline_br" / "_cache" / "world.pkl", "rb"))
-grid = HexGrid(**W["grid"])
-owner = W["owner"]
-mun_ids = W["mun_ids"]
+passo = Passo("energia", "raw_energia")
+grid, owner, W, cdoc, ci, share, geo6 = passo.grid, passo.owner, passo.W, passo.cdoc, passo.ci, passo.share, passo.geo6
+ratio_lens, add_col, add_lens, fileinfo = passo.ratio_lens, passo.add_col, passo.add_lens, passo.fileinfo
+fields, lenses = passo.fields, passo.lenses
+NEW: list[dict] = []
 P = W["proj"]
 proj = MapProj(Albers(**P["albers"]), P["min_x"], P["max_y"], P["margin"])
 WF = "https://github.com/Gleidisonjr/brasilciv/blob/main/tools/coleta_energia.py"
 HOJE = "2026-12-21"
 
-# --- parcelas município → hex (as mesmas do econ_br) ---------------------------------------------------------------
-tot = defaultdict(int)
-for cell, cnt in W["cell_mun_pts"].items():
-    for m, n in cnt.items():
-        tot[m] += n
-share = defaultdict(list)
-for cell, cnt in W["cell_mun_pts"].items():
-    for m, n in cnt.items():
-        share[mun_ids[m]].append((cell, n / tot[m]))
-cdoc = json.load(open(WEB / "counties.json"))
-ci = {k: j for j, k in enumerate(cdoc["columns"])}
-for r in cdoc["rows"]:  # municípios pequenos demais para a treliça: hex da sede
-    if not share.get(r[ci["geoid"]]) and r[ci["cell"]] is not None:
-        share[r[ci["geoid"]]] = [(r[ci["cell"]], 1.0)]
 pop_mun = {r[ci["geoid"]]: r[ci["population"]] for r in cdoc["rows"] if r[ci["population"]]}
 uf_mun = {r[ci["geoid"]]: r[ci["state"]] for r in cdoc["rows"]}
 GEOS = set(uf_mun)  # inclui Boa Esperança do Norte (MT, instalado em 2025)
-geo6 = {g[:6]: g for g in GEOS}
-
-
-def spread(values: dict) -> list:
-    out = [0.0] * grid.size
-    for cod, v in values.items():
-        if v is None:
-            continue
-        for cell, f in share.get(cod, ()):
-            out[cell] += v * f
-    return out
-
-
-def ratio_lens(num: dict, den: dict, scale=1.0, digits=3, min_den=0.0):
-    """num/den por hex, só com os municípios presentes em num (os demais ficam sem dado, não zero)."""
-    a, b = spread(num), spread({k: den[k] for k in num if k in den})
-    return [round(a[i] / b[i] * scale, digits) if owner[i] >= 0 and b[i] > min_den else None for i in range(grid.size)]
 
 
 def mean_lens(values: dict, digits=3):
     """Média dos municípios do hex ponderada pela parcela de cada um no hex (para valores que não se somam, como tarifas)."""
     return ratio_lens({k: v * pop_mun.get(k, 0) for k, v in values.items()}, pop_mun, digits=digits)
-
-
-def pct_rank(vals, lo=0.02, hi=0.98):
-    v = sorted(x for x in vals if x is not None)
-    return [v[int(lo * (len(v) - 1))], v[int(hi * (len(v) - 1))]] if v else [0, 1]
-
-
-def norm(s: str) -> str:
-    s = unicodedata.normalize("NFD", str(s)).encode("ascii", "ignore").decode().upper()
-    return "".join(ch for ch in s if ch.isalnum())
-
-
-def fileinfo(name, url):
-    p = RE / name
-    return {"file": name, "url": url, "retrieved": HOJE, "bytes": p.stat().st_size,
-            "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
 
 
 def report():
@@ -112,23 +60,6 @@ def report():
 
 
 REP = report()
-cols, fields, lenses, NEW = {}, [], [], []
-US = {l["id"]: l["ramp"] for l in json.load(open(ROOT / "pipeline_br" / "ref" / "us_lenses.json"))["lenses"]}
-
-
-def add_col(key, label, fmt, unit, source, desc, values, higher="neutral"):
-    cols[key] = values
-    fields.append({"key": key, "label": label, "format": fmt, "unit": unit, "higher_is": higher, "source": source, "description": desc})
-
-
-def add_lens(id_, name, emoji, icon, unit, fmt, ramp, higher, source, desc, vals, scale="linear", note=None, domain=None):
-    d = domain or pct_rank([x for x in vals if x is not None and (scale != "log" or x > 0)])
-    L = {"id": id_, "group": "energia", "name": name, "icon": icon, "emoji": emoji, "unit": unit, "format": fmt, "scale": scale,
-         "higher_is": higher, "source": source, "ramp": US[ramp], "domain": [round(d[0], 4), round(d[1], 4)],
-         "description": desc, "values": vals}
-    if note:
-        L["note"] = note
-    lenses.append(L)
 
 
 AN = "https://dadosabertos.aneel.gov.br/dataset"
@@ -427,32 +358,10 @@ if (RE / "siga_futuro.csv").exists():
                 "used_for": ["Camada de usinas planejadas"],
                 "files": [fileinfo("siga_futuro.csv", REP.get("siga", {}).get("url", "")), fileinfo("siga_fases.csv", REP.get("siga", {}).get("url", ""))]})
 
-# --- gravar ------------------------------------------------------------------------------------------------------
-ld = json.load(open(WEB / "lenses.json"))
-if not any(g["id"] == "energia" for g in ld["groups"]):
-    ld["groups"].append({"id": "energia", "name": "Energia", "icon": "i-utilities"})
-ids = {l["id"] for l in lenses}
-ld["lenses"] = [l for l in ld["lenses"] if l["id"] not in ids] + lenses
-json.dump(ld, open(WEB / "lenses.json", "w"), ensure_ascii=False, separators=(",", ":"))
-
-for f in fields:
-    if f["key"] in cdoc["columns"]:
-        j = cdoc["columns"].index(f["key"])
-        cdoc["fields"][j] = f
-        for r in cdoc["rows"]:
-            r[j] = cols[f["key"]].get(r[ci["geoid"]])
-        continue
-    cdoc["columns"].append(f["key"])
-    cdoc["fields"].append(f)
-    for r in cdoc["rows"]:
-        r.append(cols[f["key"]].get(r[ci["geoid"]]))
-json.dump(cdoc, open(WEB / "counties.json", "w"), ensure_ascii=False, separators=(",", ":"))
 
 for s_ in NEW:
     s_["description"] += f" Coleta: {WF}."
-src = json.load(open(WEB / "sources.json"))
-src = [x for x in src if x["id"] not in {y["id"] for y in NEW}] + NEW
-json.dump(src, open(WEB / "sources.json", "w"), ensure_ascii=False, separators=(",", ":"))
+passo.gravar(NEW)
 json.dump(CONF, open(RE / "conferencia.json", "w"), ensure_ascii=False, indent=1)
 print("conferência:", json.dumps(CONF, ensure_ascii=False))
 print(f"{len(lenses)} lentes novas, {len(fields)} colunas de municípios, {len(NEW)} fontes")

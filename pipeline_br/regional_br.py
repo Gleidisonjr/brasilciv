@@ -18,92 +18,34 @@ web/data/regional_mun.json (emprego por seção de cada município em 2015 e 202
 
 from __future__ import annotations
 
-import hashlib
 import json
 import math
-import pickle
 import subprocess
 import sys
-from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "pipeline_br"))
-from pipeline.core.hexgrid import HexGrid  # noqa: E402
 import comum  # noqa: E402
+from comum import Passo, pct_rank  # noqa: E402
 
 RR, WEB = ROOT / "raw_regional2", ROOT / "web" / "data"
 SERIE = ROOT / "analysis" / "data" / "pib_municipios_2002_2023.parquet"
-W = pickle.load(open(ROOT / "pipeline_br" / "_cache" / "world.pkl", "rb"))
-grid = HexGrid(**W["grid"])
-owner = W["owner"]
-mun_ids = W["mun_ids"]
-SIZE = grid.size
+passo = Passo("regional", "raw_regional2", coletado="2026-12-22")
+cdoc, ci, geo6 = passo.cdoc, passo.ci, passo.geo6
+ratio_lens, by_major, add_col, add_lens, fileinfo = passo.ratio_lens, passo.by_major, passo.add_col, passo.add_lens, passo.fileinfo
+fields, lenses = passo.fields, passo.lenses
+NEW: list[dict] = []
 WF = "https://github.com/Gleidisonjr/brasilciv/blob/main/tools/coleta_regional2.py"
 DOC = "https://github.com/Gleidisonjr/brasilciv/blob/main/docs/metodologia/regional.md"
-US = {l["id"]: l["ramp"] for l in json.load(open(ROOT / "pipeline_br" / "ref" / "us_lenses.json"))["lenses"]}
 
-# --- parcelas município → hex e município majoritário de cada hex (as mesmas do econ_br/analysis_br) ---------------
-tot = Counter()
-for cell, cnt in W["cell_mun_pts"].items():
-    for m, n in cnt.items():
-        tot[m] += n
-share = defaultdict(list)
-major = {}
-for cell, cnt in W["cell_mun_pts"].items():
-    if not cnt:
-        continue
-    major[cell] = mun_ids[cnt.most_common(1)[0][0]]
-    for m, n in cnt.items():
-        share[mun_ids[m]].append((cell, n / tot[m]))
-cdoc = json.load(open(WEB / "counties.json"))
-ci = {k: j for j, k in enumerate(cdoc["columns"])}
-for r in cdoc["rows"]:  # municípios pequenos demais para a treliça: hex da sede
-    g = r[ci["geoid"]]
-    if not share.get(g) and r[ci["cell"]] is not None:
-        share[g] = [(r[ci["cell"]], 1.0)]
-        major.setdefault(r[ci["cell"]], g)
 GEOS = [r[ci["geoid"]] for r in cdoc["rows"]]
 NAME = {r[ci["geoid"]]: r[ci["name"]] for r in cdoc["rows"]}
 UFOF = {r[ci["geoid"]]: r[ci["state"]] for r in cdoc["rows"]}
-geo6 = {g[:6]: g for g in GEOS}
 REG = {"1": "Norte", "2": "Nordeste", "3": "Sudeste", "4": "Sul", "5": "Centro-Oeste"}
 UF_SIGLA = {g[:2]: UFOF[g] for g in GEOS}
-
-
-def spread(values: dict) -> list:
-    out = [0.0] * SIZE
-    for cod, v in values.items():
-        if v is None:
-            continue
-        for cell, f in share.get(cod, ()):
-            out[cell] += v * f
-    return out
-
-
-def ratio_lens(num: dict, den: dict, scale=1.0, digits=3, min_den=0.0):
-    a, b = spread(num), spread({k: den[k] for k in num if k in den})
-    return [round(a[i] / b[i] * scale, digits) if owner[i] >= 0 and b[i] > min_den else None for i in range(SIZE)]
-
-
-def by_major(values: dict, digits=None):
-    out = []
-    for i in range(SIZE):
-        v = values.get(major.get(i)) if owner[i] >= 0 else None
-        if v is None or (isinstance(v, float) and not math.isfinite(v)):
-            out.append(None)
-        else:
-            out.append(round(v, digits) if digits is not None else v)
-    return out
-
-
-def pct_rank(vals, lo=0.02, hi=0.98):
-    v = sorted(x for x in vals if x is not None)
-    return [v[int(lo * (len(v) - 1))], v[int(hi * (len(v) - 1))]] if v else [0, 1]
 
 
 def fmt(x, d=2):
@@ -114,31 +56,7 @@ def fmt_int(x):
     return f"{int(round(x)):,}".replace(",", ".")
 
 
-def fileinfo(path: Path, url):
-    return {"file": path.name, "url": url, "retrieved": "2026-12-22", "bytes": path.stat().st_size,
-            "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
-
-
-cols, fields, lenses, NEW = {}, [], [], []
 OUT: dict = {"version": 1, "doc": DOC}
-
-
-def add_col(key, label, fmt_, unit, source, desc, values, higher="neutral"):
-    cols[key] = values
-    fields.append({"key": key, "label": label, "format": fmt_, "unit": unit, "higher_is": higher, "source": source, "description": desc})
-
-
-def add_lens(id_, name, emoji, icon, unit, fmt_, ramp, higher, source, desc, vals, scale="linear", note=None, domain=None, categories=None):
-    L = {"id": id_, "group": "regional", "name": name, "icon": icon, "emoji": emoji, "unit": unit, "format": fmt_, "scale": scale,
-         "higher_is": higher, "source": source, "description": desc, "values": vals}
-    if categories:
-        L.update(categories=categories, ramp=[c["color"] for c in categories], domain=[0, len(categories) - 1])
-    else:
-        d = domain or pct_rank([x for x in vals if x is not None and (scale != "log" or x > 0)])
-        L.update(ramp=US[ramp], domain=[round(d[0], 4), round(d[1], 4)])
-    if note:
-        L["note"] = note
-    lenses.append(L)
 
 
 # =================================================================================================================
@@ -574,28 +492,7 @@ if VALID:
 if "desigualdade" in OUT:
     pass  # a série do PIB já está em sources.json (fontes do passo series/analysis)
 
-ld = json.load(open(WEB / "lenses.json"))
-ids = {l["id"] for l in lenses}
-ld["lenses"] = [l for l in ld["lenses"] if l["id"] not in ids] + lenses
-if lenses and not any(g["id"] == "regional" for g in ld["groups"]):
-    ld["groups"].append({"id": "regional", "name": "Economia regional", "icon": "g-prosperity"})
-json.dump(ld, open(WEB / "lenses.json", "w"), ensure_ascii=False, separators=(",", ":"))
 
-for f in fields:
-    if f["key"] in cdoc["columns"]:
-        j = cdoc["columns"].index(f["key"])
-        cdoc["fields"][j] = f
-        for row in cdoc["rows"]:
-            row[j] = cols[f["key"]].get(row[ci["geoid"]])
-        continue
-    cdoc["columns"].append(f["key"])
-    cdoc["fields"].append(f)
-    for row in cdoc["rows"]:
-        row.append(cols[f["key"]].get(row[ci["geoid"]]))
-json.dump(cdoc, open(WEB / "counties.json", "w"), ensure_ascii=False, separators=(",", ":"))
-
-src = json.load(open(WEB / "sources.json"))
-src = [s for s in src if s["id"] not in {s2["id"] for s2 in NEW}] + NEW
-json.dump(src, open(WEB / "sources.json", "w"), ensure_ascii=False, indent=1)
+passo.gravar(NEW)
 json.dump(OUT, open(WEB / "regional.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print(f"regional: {len(lenses)} lentes, {len(fields)} colunas, regional.json com {', '.join(k for k in OUT if k not in ('version', 'doc'))}")

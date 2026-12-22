@@ -16,95 +16,23 @@ treliça de 4 km que o econ_br usa, e a lente é a razão das duas somas (uma m�
 from __future__ import annotations
 
 import csv
-import hashlib
 import json
-import pickle
-import sys
-import unicodedata
-from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "pipeline_br"))
-from pipeline.core.hexgrid import HexGrid  # noqa: E402
-from world_br import UF  # noqa: E402
 import comum  # noqa: E402
+from comum import Passo, norm  # noqa: E402
+from world_br import UF  # noqa: E402
 
 RAW, RM, WEB = ROOT / "raw", ROOT / "raw_more", ROOT / "web" / "data"
-W = pickle.load(open(ROOT / "pipeline_br" / "_cache" / "world.pkl", "rb"))
-grid = HexGrid(**W["grid"])
-owner = W["owner"]
-mun_ids = W["mun_ids"]
+passo = Passo("more", "raw_more")
+cdoc, ci = passo.cdoc, passo.ci
+ratio_lens, add_col, add_lens, fileinfo = passo.ratio_lens, passo.add_col, passo.add_lens, passo.fileinfo
+fields, lenses = passo.fields, passo.lenses
+find = passo.nomes().find
 GH = "https://raw.githubusercontent.com"
 
-# --- parcelas município → hex (as mesmas do econ_br) ---------------------------------------------------------------
-tot = defaultdict(int)
-for cell, cnt in W["cell_mun_pts"].items():
-    for m, n in cnt.items():
-        tot[m] += n
-share = defaultdict(list)
-for cell, cnt in W["cell_mun_pts"].items():
-    for m, n in cnt.items():
-        share[mun_ids[m]].append((cell, n / tot[m]))
-cdoc = json.load(open(WEB / "counties.json"))
-ci = {k: j for j, k in enumerate(cdoc["columns"])}
-for r in cdoc["rows"]:  # municípios pequenos demais para a treliça: hex da sede (coluna cell do counties.json)
-    if not share.get(r[ci["geoid"]]) and r[ci["cell"]] is not None:
-        share[r[ci["geoid"]]] = [(r[ci["cell"]], 1.0)]
 pop_mun = {r[ci["geoid"]]: r[ci["population"]] for r in cdoc["rows"] if r[ci["population"]]}
-
-
-def spread(values: dict) -> list:
-    out = [0.0] * grid.size
-    for cod, v in values.items():
-        if v is None:
-            continue
-        for cell, f in share.get(cod, ()):
-            out[cell] += v * f
-    return out
-
-
-def ratio_lens(num: dict, den: dict, scale=1.0, digits=3, min_den=0.0):
-    a, b = spread(num), spread({k: den[k] for k in num if k in den})
-    return [round(a[i] / b[i] * scale, digits) if owner[i] >= 0 and b[i] > min_den else None for i in range(grid.size)]
-
-
-def pct_rank(vals, lo=0.02, hi=0.98):
-    v = sorted(x for x in vals if x is not None)
-    return [v[int(lo * (len(v) - 1))], v[int(hi * (len(v) - 1))]] if v else [0, 1]
-
-
-def norm(s: str) -> str:
-    s = unicodedata.normalize("NFD", s).encode("ascii", "ignore").decode().upper()
-    return "".join(ch for ch in s if ch.isalnum())
-
-
-def fileinfo(name, url):
-    p = RM / name
-    return {"file": name, "url": url, "retrieved": "2026-12-21", "bytes": p.stat().st_size,
-            "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
-
-
-cols = {}   # nova coluna do counties.json → {geoid: valor}
-fields = []  # descrição das colunas novas
-lenses = []
-US = {l["id"]: l["ramp"] for l in json.load(open(ROOT / "pipeline_br" / "ref" / "us_lenses.json"))["lenses"]}
-
-
-def add_col(key, label, fmt, unit, source, desc, values, higher="neutral"):
-    cols[key] = values
-    fields.append({"key": key, "label": label, "format": fmt, "unit": unit, "higher_is": higher, "source": source, "description": desc})
-
-
-def add_lens(id_, name, emoji, icon, unit, fmt, ramp, higher, source, desc, vals, scale="linear", note=None, domain=None):
-    d = domain or pct_rank(vals)
-    L = {"id": id_, "group": "recent", "name": name, "icon": icon, "emoji": emoji, "unit": unit, "format": fmt, "scale": scale,
-         "higher_is": higher, "source": source, "ramp": US[ramp], "domain": [round(d[0], 4), round(d[1], 4)],
-         "description": desc, "values": vals}
-    if note:
-        L["note"] = note
-    lenses.append(L)
 
 
 # --- 1. IDEB 2023 (anos iniciais, rede municipal) ----------------------------------------------------------------
@@ -156,27 +84,8 @@ add_lens("coleta_seletiva_2024", "Coleta seletiva (2024)", "♻️", "l-forest",
 
 # --- 3. Frota SENATRAN, outubro de 2026 --------------------------------------------------------------------------
 UFN = {norm(n): s for s, n in UF.values()}
-key_of = {}
-for r in cdoc["rows"]:
-    key_of[(r[ci["state"]], norm(r[ci["name"]]))] = r[ci["geoid"]]
 fr = json.load(open(RM / "frota_municipios_out2026.json", encoding="utf-8"))
 # nomes que mudaram em relação aos usados no mapa
-ALIAS = {("GO", "BOMJESUS"): "BOMJESUSDEGOIAS", ("RN", "ASSU"): "ACU", ("RN", "CAMPOGRANDE"): "AUGUSTOSEVERO",
-         ("RN", "BOASAUDE"): "JANUARIOCICCO", ("PB", "SANTAREM"): "JOCACLAUDINO", ("PB", "SAODOMINGOSDEPOMBAL"): "SAODOMINGOS",
-         ("TO", "SAOVALERIODANATIVIDADE"): "SAOVALERIO", ("PI", "NAZARIA"): "NAZARIA"}
-import difflib  # noqa: E402
-
-by_uf = defaultdict(list)
-for (uf, nm) in key_of:
-    by_uf[uf].append(nm)
-
-
-def find(uf, nm):
-    nm = ALIAS.get((uf, nm), nm)
-    if (uf, nm) in key_of:
-        return key_of[(uf, nm)]
-    c = difflib.get_close_matches(nm, by_uf.get(uf, []), 1, 0.85)
-    return key_of[(uf, c[0])] if c else None
 
 
 frota, idade, miss = {}, {}, 0
@@ -259,25 +168,6 @@ add_lens("fecundidade_2024", "Fecundidade (2024)", "👶", "l-people", "filhos p
          ratio_lens(births, wom, scale=35, digits=2, min_den=200),
          note="Nascimentos pela residência da mãe; em hexes pouco povoados o número oscila de um ano para o outro.")
 
-# --- gravar ------------------------------------------------------------------------------------------------------
-ld = json.load(open(WEB / "lenses.json"))
-ids = {l["id"] for l in lenses}
-ld["lenses"] = [l for l in ld["lenses"] if l["id"] not in ids] + lenses
-if not any(g["id"] == "recent" for g in ld["groups"]):
-    ld["groups"].append({"id": "recent", "name": "Dados recentes (2023–2026)"})
-json.dump(ld, open(WEB / "lenses.json", "w"), ensure_ascii=False, separators=(",", ":"))
-
-for f in fields:
-    if f["key"] in cdoc["columns"]:
-        j = cdoc["columns"].index(f["key"])
-        for r in cdoc["rows"]:
-            r[j] = cols[f["key"]].get(r[ci["geoid"]])
-        continue
-    cdoc["columns"].append(f["key"])
-    cdoc["fields"].append(f)
-    for r in cdoc["rows"]:
-        r.append(cols[f["key"]].get(r[ci["geoid"]]))
-json.dump(cdoc, open(WEB / "counties.json", "w"), ensure_ascii=False, separators=(",", ":"))
 
 PIN = {
     "ideb": f"{GH}/Clarareis03/app-ideb-2023/44fad4aa84e862932553ffce3b367e2ff66f669c/data/processed/ideb_tratado.parquet",
@@ -322,7 +212,5 @@ NEW = [
      "vintage": "2024 (o DATASUS fecha cada ano com atraso)", "description": "Nascidos vivos de 2024 pela residência da mãe.",
      "used_for": ["Lente de fecundidade"], "files": [fileinfo("sinasc_nascimentos_2010_2024.parquet", PIN["sinasc"])]},
 ]
-src = json.load(open(WEB / "sources.json"))
-src = [s for s in src if s["id"] not in {s2["id"] for s2 in NEW}] + NEW
-json.dump(src, open(WEB / "sources.json", "w"), ensure_ascii=False, separators=(",", ":"))
+passo.gravar(NEW)
 print(f"{len(lenses)} lentes novas, {len(fields)} colunas de municípios, {len(NEW)} fontes")

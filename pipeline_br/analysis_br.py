@@ -6,13 +6,10 @@ extensão da linha do tempo (web/js/ext/timeline). Antes, rode analysis/build_da
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import math
 import os
-import pickle
 import sys
-from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -20,28 +17,17 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "analysis"))
+import comum  # noqa: E402
 import lib  # noqa: E402
 
 WEB = ROOT / "web" / "data"
-W = pickle.load(open(ROOT / "pipeline_br" / "_cache" / "world.pkl", "rb"))
+W = comum.mundo()
 owner = W["owner"]
 SIZE = len(owner)
 mun_ids = W["mun_ids"]
-US_RAMPS = {l["id"]: l["ramp"] for l in json.load(open(ROOT / "pipeline_br" / "ref" / "us_lenses.json"))["lenses"]}
 
 # participação de cada município em cada hex (treliça de 4 km, igual ao econ_br) e município majoritário do hex
-tot = Counter()
-for cell, cnt in W["cell_mun_pts"].items():
-    for m, n in cnt.items():
-        tot[m] += n
-share = defaultdict(list)
-major = {}
-for cell, cnt in W["cell_mun_pts"].items():
-    if not cnt:
-        continue
-    major[cell] = mun_ids[cnt.most_common(1)[0][0]]
-    for m, n in cnt.items():
-        share[mun_ids[m]].append((cell, n / tot[m]))
+share, major = comum.parcelas(W["cell_mun_pts"], mun_ids)
 land = [i for i in range(SIZE) if owner[i] >= 0]
 
 
@@ -167,17 +153,8 @@ new = []
 
 
 def lens(id_, name, icon, emoji, unit, fmt_, scale, values, desc, ramp=None, categories=None, higher="neutral", note=None, source="ibge_pib_serie", domain=None):
-    L = {"id": id_, "group": "analysis", "name": name, "icon": icon, "emoji": emoji, "unit": unit, "format": fmt_,
-         "scale": scale, "higher_is": higher, "source": source, "description": desc,
-         "values": [None if owner[i] < 0 else values[i] for i in range(SIZE)]}
-    if categories:
-        L.update(categories=categories, ramp=[c["color"] for c in categories], domain=[0, len(categories) - 1])
-    else:
-        L["ramp"] = ramp
-        L["domain"] = domain or [r(x, 4) for x in pct_dom([v for v in L["values"] if v is not None])]
-    if note:
-        L["note"] = note
-    new.append(L)
+    vals = [None if owner[i] < 0 else values[i] for i in range(SIZE)]
+    new.append(comum.monta_lente(id_, "analysis", name, emoji, icon, unit, fmt_, ramp, higher, source, desc, vals, scale, note, domain, categories))
 
 
 # O PIB per capita de 2023 em reais correntes é a lente "income" (econ_br.py); aqui só a série em reais constantes.
@@ -222,15 +199,10 @@ txt = json.dumps(L, ensure_ascii=False, separators=(",", ":"), default=lambda o:
 (WEB / "lenses.json").write_text(txt)
 
 
-def fileinfo(path: Path, url: str):
-    return {"file": path.name, "url": url, "retrieved": "2026-12-21", "bytes": path.stat().st_size,
-            "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
-
-
+fileinfo = comum.fileinfo
 RA = ROOT / "raw_analysis"
-GH = "https://raw.githubusercontent.com"
-S = [s for s in json.load(open(WEB / "sources.json")) if s["id"] not in ("ibge_pib_serie", "ibge_ipca", "analise_brasilciv")]
-S += [
+GH = comum.GH
+S = [
     {"id": "ibge_pib_serie", "title": "PIB dos Municípios, séries 2002–2009 e 2010–2023", "publisher": "IBGE (espelhos no GitHub)",
      "homepage": "https://www.ibge.gov.br/estatisticas/economicas/contas-nacionais/9088-produto-interno-bruto-dos-municipios.html",
      "license": "Dados públicos do IBGE", "vintage": "2002–2023 (divulgação de dez/2025)",
@@ -249,6 +221,6 @@ S += [
 ]
 if not AVANCADO:
     S = [x for x in S if x["id"] != "analise_brasilciv"]
-json.dump(S, open(WEB / "sources.json", "w"), ensure_ascii=False, separators=(",", ":"))
+comum.grava_fontes(S, remover=("analise_brasilciv",))
 print(f"timeseries.json {(WEB / 'timeseries.json').stat().st_size // 1024} kB; lentes novas: {[l['id'] for l in new]}; avançado={AVANCADO}")
 print(json.dumps(L["analysis"], ensure_ascii=False))

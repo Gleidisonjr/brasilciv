@@ -15,9 +15,7 @@ completa e medianas para o painel web/js/ext/receitas) e a fonte stn_siconfi_rec
 
 from __future__ import annotations
 
-import hashlib
 import json
-import pickle
 import statistics
 import sys
 from collections import defaultdict
@@ -26,11 +24,10 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-from pipeline.core.hexgrid import HexGrid  # noqa: E402
+import comum  # noqa: E402
+from comum import Passo  # noqa: E402
 
 RR, WEB = ROOT / "raw_receitas", ROOT / "web" / "data"
-POPF = ROOT / "raw_ia" / "populacao_2024_2025.csv"
 WF = "https://github.com/Gleidisonjr/brasilciv/blob/main/tools/coleta_receitas.py"
 DOC = "https://github.com/Gleidisonjr/brasilciv/blob/main/docs/metodologia/receitas.md"
 
@@ -39,52 +36,19 @@ if not FILES:
     print("receitas: raw_receitas/receitas_dca_*.csv ausente, pulando")
     sys.exit(0)
 
-W = pickle.load(open(ROOT / "pipeline_br" / "_cache" / "world.pkl", "rb"))
-grid = HexGrid(**W["grid"])
-owner, mun_ids = W["owner"], W["mun_ids"]
-tot = defaultdict(int)
-for cell, cnt in W["cell_mun_pts"].items():
-    for m, n in cnt.items():
-        tot[m] += n
-share = defaultdict(list)
-for cell, cnt in W["cell_mun_pts"].items():
-    for m, n in cnt.items():
-        share[mun_ids[m]].append((cell, n / tot[m]))
-cdoc = json.load(open(WEB / "counties.json"))
-ci = {k: j for j, k in enumerate(cdoc["columns"])}
-for r in cdoc["rows"]:
-    if not share.get(r[ci["geoid"]]) and r[ci["cell"]] is not None:
-        share[r[ci["geoid"]]] = [(r[ci["cell"]], 1.0)]
+passo = Passo("receitas", "raw_receitas")
+cdoc, ci = passo.cdoc, passo.ci
+ratio_lens, fileinfo = passo.ratio_lens, passo.fileinfo
+cols, fields, lenses = passo.cols, passo.fields, passo.lenses
 UF_OF = {r[ci["geoid"]]: r[ci["state"]] for r in cdoc["rows"]}
 GEOS = set(UF_OF)
-US = {l["id"]: l["ramp"] for l in json.load(open(ROOT / "pipeline_br" / "ref" / "us_lenses.json"))["lenses"]}
-
-
-def spread(values: dict) -> list:
-    out = [0.0] * grid.size
-    for cod, v in values.items():
-        for cell, f in share.get(cod, ()):
-            out[cell] += v * f
-    return out
-
-
-def ratio_lens(num: dict, den: dict, scale=1.0, digits=3):
-    """Razão por hex: soma dos numeradores ÷ soma dos denominadores dos municípios que tocam o hex."""
-    a, b = spread(num), spread({k: den[k] for k in num if k in den})
-    return [round(a[i] / b[i] * scale, digits) if owner[i] >= 0 and b[i] > 0 else None for i in range(grid.size)]
-
-
-def pct_rank(vals, lo=0.02, hi=0.98):
-    v = sorted(x for x in vals if x is not None)
-    return [v[int(lo * (len(v) - 1))], v[int(hi * (len(v) - 1))]]
 
 
 # --- 1. dados brutos --------------------------------------------------------------------------------------------
 df = pd.concat([pd.read_csv(f, dtype={"cod": str}) for f in FILES])
 df = df[df.ano.notna() & df.cod.isin(GEOS)].drop_duplicates("cod").fillna(0.0)
 df["ano"] = df.ano.astype(int)
-pop = pd.read_csv(POPF, dtype={"cod": str})
-POP = {(c, int(a)): float(p) for c, a, p in zip(pop.cod, pop.ano, pop["pop"])}
+POP = comum.populacao_estimada()
 
 
 def liq(r, k):
@@ -196,13 +160,13 @@ json.dump(out, open(WEB / "receitas.json", "w"), ensure_ascii=False, separators=
 # --- 4. colunas e lentes --------------------------------------------------------------------------------------------
 lab = f"DCA {ANO}"
 na = sum(n for a, n in n_ano.items() if a != ANO)
-fields, cols, lenses = [], {}, []
+
+
+FONTE = "stn_siconfi_receitas"
 
 
 def add_col(key, label, fmt, unit, desc, values, higher="neutral"):
-    cols[key] = values
-    fields.append({"key": key, "label": label, "format": fmt, "unit": unit, "higher_is": higher, "source": "stn_siconfi_receitas",
-                   "description": desc})
+    passo.add_col(key, label, fmt, unit, FONTE, desc, values, higher)
 
 
 NOTE = (f"Dado declarado pela prefeitura ao Tesouro (SICONFI). {na} municípios usam a DCA de {ANO - 1} por falta da de {ANO}; "
@@ -210,10 +174,7 @@ NOTE = (f"Dado declarado pela prefeitura ao Tesouro (SICONFI). {na} municípios 
 
 
 def add_lens(id_, name, emoji, unit, fmt, ramp, desc, vals, scale="linear", domain=None, higher="neutral"):
-    d = domain or pct_rank([v for v in vals if v is not None and (scale != "log" or v > 0)])
-    lenses.append({"id": id_, "group": "economy", "name": name, "icon": "i-public-admin", "emoji": emoji, "unit": unit,
-                   "format": fmt, "scale": scale, "higher_is": higher, "source": "stn_siconfi_receitas", "ramp": US[ramp],
-                   "domain": [round(d[0], 4), round(d[1], 4)], "description": desc, "values": vals, "note": NOTE})
+    passo.add_lens(id_, name, emoji, "i-public-admin", unit, fmt, ramp, higher, FONTE, desc, vals, scale, NOTE, domain)
 
 
 TOT = {g: x["total"] for g, x in rows.items()}
@@ -265,29 +226,6 @@ add_lens("receita_fpm_pct", f"Dependência do FPM ({ANO})", "🔗", "da receita 
          f"Quanto da receita corrente da prefeitura vem do Fundo de Participação dos Municípios ({lab}, SICONFI). Alto nos "
          "municípios pequenos, que arrecadam pouco por conta própria.", ratio_lens(FPM, TOT), domain=[0, 0.6], higher="bad")
 
-ld = json.load(open(WEB / "lenses.json"))
-ids = {l["id"] for l in lenses}
-ld["lenses"] = [l for l in ld["lenses"] if l["id"] not in ids] + lenses
-json.dump(ld, open(WEB / "lenses.json", "w"), ensure_ascii=False, separators=(",", ":"))
-
-for f in fields:
-    if f["key"] in cdoc["columns"]:
-        j = cdoc["columns"].index(f["key"])
-        cdoc["fields"][j] = f
-        for r in cdoc["rows"]:
-            r[j] = cols[f["key"]].get(r[ci["geoid"]])
-        continue
-    cdoc["columns"].append(f["key"])
-    cdoc["fields"].append(f)
-    for r in cdoc["rows"]:
-        r.append(cols[f["key"]].get(r[ci["geoid"]]))
-json.dump(cdoc, open(WEB / "counties.json", "w"), ensure_ascii=False, separators=(",", ":"))
-
-
-def fileinfo(p, url):
-    return {"file": p.name, "url": url, "retrieved": "2026-12-21", "bytes": p.stat().st_size,
-            "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
-
 
 SRC = {"id": "stn_siconfi_receitas", "title": f"Composição da receita municipal (SICONFI, {lab}, Anexo I-C)",
        "publisher": "Secretaria do Tesouro Nacional (SICONFI)", "homepage": "https://siconfi.tesouro.gov.br/",
@@ -298,7 +236,5 @@ SRC = {"id": "stn_siconfi_receitas", "title": f"Composição da receita municipa
                        f"são cálculo deste projeto (metodologia: {DOC}). Coleta: {WF}."),
        "used_for": ["Painel Receitas e reforma tributária", "Lentes de peso do ISS e do ICMS, receita própria e dependência do FPM"],
        "files": [fileinfo(f, "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca") for f in FILES]}
-src = json.load(open(WEB / "sources.json"))
-src = [s for s in src if s["id"] != SRC["id"]] + [SRC]
-json.dump(src, open(WEB / "sources.json", "w"), ensure_ascii=False, separators=(",", ":"))
+passo.gravar([SRC])
 print(f"receitas: {len(lenses)} lentes, {len(fields)} colunas, receitas.json com {len(rows)} municípios")

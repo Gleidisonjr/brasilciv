@@ -6,105 +6,25 @@ banda larga fixa (Anatel); Cadastro Único (MDS). Cada bloco só roda se o CSV c
 
 from __future__ import annotations
 
-import csv
-import hashlib
-import json
-import pickle
-import sys
-import unicodedata
-from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "pipeline_br"))
-from pipeline.core.hexgrid import HexGrid  # noqa: E402
-from world_br import UF  # noqa: E402
 import comum  # noqa: E402
+from comum import Passo  # noqa: E402
 
 RS, WEB = ROOT / "raw_social", ROOT / "web" / "data"
-W = pickle.load(open(ROOT / "pipeline_br" / "_cache" / "world.pkl", "rb"))
-grid = HexGrid(**W["grid"])
-owner = W["owner"]
-mun_ids = W["mun_ids"]
+passo = Passo("social", "raw_social")
+cdoc, ci, geo6 = passo.cdoc, passo.ci, passo.geo6
+ratio_lens, add_col, add_lens, fileinfo = passo.ratio_lens, passo.add_col, passo.add_lens, passo.fileinfo
+fields, lenses = passo.fields, passo.lenses
 GH = "https://raw.githubusercontent.com"
 
-# --- parcelas município → hex (as mesmas do econ_br) ---------------------------------------------------------------
-tot = defaultdict(int)
-for cell, cnt in W["cell_mun_pts"].items():
-    for m, n in cnt.items():
-        tot[m] += n
-share = defaultdict(list)
-for cell, cnt in W["cell_mun_pts"].items():
-    for m, n in cnt.items():
-        share[mun_ids[m]].append((cell, n / tot[m]))
-cdoc = json.load(open(WEB / "counties.json"))
-ci = {k: j for j, k in enumerate(cdoc["columns"])}
-for r in cdoc["rows"]:  # municípios pequenos demais para a treliça: hex da sede (coluna cell do counties.json)
-    if not share.get(r[ci["geoid"]]) and r[ci["cell"]] is not None:
-        share[r[ci["geoid"]]] = [(r[ci["cell"]], 1.0)]
 pop_mun = {r[ci["geoid"]]: r[ci["population"]] for r in cdoc["rows"] if r[ci["population"]]}
-
-
-def spread(values: dict) -> list:
-    out = [0.0] * grid.size
-    for cod, v in values.items():
-        if v is None:
-            continue
-        for cell, f in share.get(cod, ()):
-            out[cell] += v * f
-    return out
-
-
-def ratio_lens(num: dict, den: dict, scale=1.0, digits=3, min_den=0.0):
-    a, b = spread(num), spread({k: den[k] for k in num if k in den})
-    return [round(a[i] / b[i] * scale, digits) if owner[i] >= 0 and b[i] > min_den else None for i in range(grid.size)]
-
-
-def pct_rank(vals, lo=0.02, hi=0.98):
-    v = sorted(x for x in vals if x is not None)
-    return [v[int(lo * (len(v) - 1))], v[int(hi * (len(v) - 1))]] if v else [0, 1]
-
-
-def norm(s: str) -> str:
-    s = unicodedata.normalize("NFD", s).encode("ascii", "ignore").decode().upper()
-    return "".join(ch for ch in s if ch.isalnum())
-
-
-def fileinfo(name, url):
-    p = RS / name
-    return {"file": name, "url": url, "retrieved": "2026-12-21", "bytes": p.stat().st_size,
-            "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
-
-
-cols = {}   # nova coluna do counties.json → {geoid: valor}
-fields = []  # descrição das colunas novas
-lenses = []
-US = {l["id"]: l["ramp"] for l in json.load(open(ROOT / "pipeline_br" / "ref" / "us_lenses.json"))["lenses"]}
-
-
-def add_col(key, label, fmt, unit, source, desc, values, higher="neutral"):
-    cols[key] = values
-    fields.append({"key": key, "label": label, "format": fmt, "unit": unit, "higher_is": higher, "source": source, "description": desc})
-
-
-def add_lens(id_, name, emoji, icon, unit, fmt, ramp, higher, source, desc, vals, scale="linear", note=None, domain=None):
-    d = domain or pct_rank([x for x in vals if x is not None and (scale != "log" or x > 0)])
-    L = {"id": id_, "group": "recent", "name": name, "icon": icon, "emoji": emoji, "unit": unit, "format": fmt, "scale": scale,
-         "higher_is": higher, "source": source, "ramp": US[ramp], "domain": [round(d[0], 4), round(d[1], 4)],
-         "description": desc, "values": vals}
-    if note:
-        L["note"] = note
-    lenses.append(L)
-
-
-
 
 
 # =================================================================================================================
 import pandas as pd  # noqa: E402
 
-geo6 = {g[:6]: g for g in pop_mun}
 COL = "https://github.com/Gleidisonjr/brasilciv/blob/main/tools/coleta_social.py"
 NEW = []
 
@@ -267,30 +187,8 @@ if (RS / "cadunico.csv").exists():
                 "used_for": ["Lentes do CadÚnico"],
                 "files": [fileinfo("cadunico.csv", "https://aplicacoes.mds.gov.br/sagi/servicos/misocial")]})
 
-# --- gravar ------------------------------------------------------------------------------------------------------
-ld = json.load(open(WEB / "lenses.json"))
-ids = {l["id"] for l in lenses}
-ld["lenses"] = [l for l in ld["lenses"] if l["id"] not in ids] + lenses
-if not any(g["id"] == "recent" for g in ld["groups"]):
-    ld["groups"].append({"id": "recent", "name": "Dados recentes (2023–2026)"})
-json.dump(ld, open(WEB / "lenses.json", "w"), ensure_ascii=False, separators=(",", ":"))
-
-for f in fields:
-    if f["key"] in cdoc["columns"]:
-        j = cdoc["columns"].index(f["key"])
-        cdoc["fields"][j] = f
-        for r in cdoc["rows"]:
-            r[j] = cols[f["key"]].get(r[ci["geoid"]])
-        continue
-    cdoc["columns"].append(f["key"])
-    cdoc["fields"].append(f)
-    for r in cdoc["rows"]:
-        r.append(cols[f["key"]].get(r[ci["geoid"]]))
-json.dump(cdoc, open(WEB / "counties.json", "w"), ensure_ascii=False, separators=(",", ":"))
 
 for s in NEW:
     s["description"] += f" Coleta: {COL}."
-src = json.load(open(WEB / "sources.json"))
-src = [s for s in src if s["id"] not in {s2["id"] for s2 in NEW}] + NEW
-json.dump(src, open(WEB / "sources.json", "w"), ensure_ascii=False, separators=(",", ":"))
+passo.gravar(NEW)
 print(f"{len(lenses)} lentes, {len(fields)} colunas de municípios, {len(NEW)} fontes")
