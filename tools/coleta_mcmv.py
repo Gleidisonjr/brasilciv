@@ -73,8 +73,10 @@ def pagina():
     hrefs = sorted(set(re.findall(r'href="([^"]+\.(?:zip|csv|xlsx?|pdf))"', html, flags=re.I)))
     for h in hrefs:
         log("link:", h)
-    for k, pat in (("subsidiado", "mcmv_subsidiado"), ("fgts", "financ_sintetico"), ("analitico", "financ_analitico")):
-        m = [h for h in hrefs if pat in h.lower()]
+    pats = {"subsidiado": ("mcmv_subsidiado", "dados_abertos_ogu"), "fgts": ("financ_sintetico", "fgts_sintetico"),
+            "analitico": ("financ_analitico", "fgts_analitico")}
+    for k, ps in pats.items():
+        m = sorted((h for h in hrefs if any(p in h.lower() for p in ps)), key=lambda h: re.findall(r"20\d{6}", h) or [""])
         if m:
             LINKS[k] = m[-1]
     upd = re.search(r"Atualizado em\s*</span>\s*<span[^>]*>([^<]+)", html)
@@ -141,7 +143,8 @@ def subsidiado():
     raw, name = baixa("subsidiado")
     df, inner = abre(raw, name)
     descreve(df, "subsidiado")
-    grava(df, "mcmv_subsidiado")
+    keep = [c for c in df.columns if not any(k in c for k in ("cnpj", "endereco", "cep", "construtora"))]
+    grava(df[keep], "mcmv_subsidiado")
     return LINKS["subsidiado"], len(df), inner
 
 
@@ -149,7 +152,16 @@ def fgts():
     raw, name = baixa("fgts")
     df, inner = abre(raw, name)
     descreve(df, "fgts")
-    grava(df, "mcmv_fgts_sintetico")
+    c = {norm(x): x for x in df.columns}
+    num = lambda k: pd.to_numeric(df[c[k]].str.replace(",", ".", regex=False), errors="coerce")  # noqa: E731
+    g = pd.DataFrame({"data_referencia": df[c["data_referencia"]], "cod_ibge": df[c["cod_ibge"]], "uf": df[c["mcmv_fgts_txt_uf"]],
+                      "ano": df[c["num_ano"]], "faixa": df[c["txt_compatibilidade_faixa_renda"]].fillna("sem faixa"),
+                      "qtd_uh_financiadas": num("qtd_uh_financiadas"), "vlr_financiamento": num("vlr_financiamento"),
+                      "vlr_subsidio": num("vlr_subsidio")})
+    agg = g.groupby(["data_referencia", "cod_ibge", "uf", "ano", "faixa"], dropna=False).sum(numeric_only=True).reset_index()
+    log("FGTS total UH", agg.qtd_uh_financiadas.sum(), "por ano", agg.groupby("ano").qtd_uh_financiadas.sum().to_dict())
+    log("FGTS por faixa", agg.groupby("faixa").qtd_uh_financiadas.sum().to_dict())
+    grava(agg, "mcmv_fgts_agg")
     return LINKS["fgts"], len(df), inner
 
 
