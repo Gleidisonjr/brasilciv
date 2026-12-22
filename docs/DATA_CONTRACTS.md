@@ -771,6 +771,14 @@ R$ correntes, líquidos de deduções; `total` = receita corrente líquida; `out
 em fração da receita, mais `total_pc`, `propria_pc`, `propria_pct`, `iss_icms_pct`, `iss_icms_pc`) e `totais_brasil`
 (soma em R$ de cada componente e do total). Colunas `receita_*` e `porte_populacional` entram no counties.json com
 `source: stn_siconfi_receitas`.
+### gasto.json (carregado sob demanda pelo painel web/js/ext/gasto)
+
+Gerado por `pipeline_br/gasto_br.py` (metodologia em `docs/metodologia/gasto.md`). Só estatística descritiva.
+`ano_dca`, `vintage`, `nota`, `grupos` ([{id, label}] de porte populacional), `metricas` ([{key, label, unit, format,
+higher_is, tipo: gasto|resultado, source}]), `columns`/`rows` (um município por linha: `geoid, name, uf, grupo, pop,
+ano_dca`, o valor de cada métrica e `q_<métrica>` = quartil 1–4 dentro do grupo de porte), `resumo` (`brasil`,
+`grupo.<id>`, `uf.<UF>` → métrica → `{n, p25, p50, p75}`), `inconsistentes` (geoids com gasto > receita corrente,
+fora das razões de %), `totais` (R$ de educação e saúde, nº de municípios, matrículas).
 
 ## sources.json
 

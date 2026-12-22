@@ -1,0 +1,50 @@
+/* Painel "Gasto e resultados" (web/js/ext/gasto) */
+.gs-dock { padding: 12px 14px 16px; font-size: 13px; color: var(--ink); overflow-y: auto; }
+.gs-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.gs-title { margin: 0; font: 600 16px var(--serif); color: var(--gold-bright); letter-spacing: .05em; }
+.gs-lead { margin: 6px 0 10px; color: var(--ink-dim); line-height: 1.45; }
+.gs-lead b { color: var(--ink); }
+.gs-err { color: #f08a6a; }
+.gs-hint { font-size: 12px; color: var(--ink-dim); margin: 6px 0; }
+.gs-search { position: relative; }
+.gs-input { width: 100%; box-sizing: border-box; padding: 7px 10px; font: 13px var(--sans); color: var(--ink); background: rgba(0,0,0,.35);
+  border: 1px solid rgba(201,164,92,.5); border-radius: 4px; outline: none; }
+.gs-input:focus { border-color: var(--gold-bright); }
+.gs-results { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 3px); max-height: 260px; overflow-y: auto; background: #18232f;
+  border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 8px 20px rgba(0,0,0,.5); }
+.gs-opt { display: flex; align-items: baseline; gap: 4px; padding: 6px 10px; cursor: pointer; }
+.gs-opt:hover { background: rgba(201,164,92,.16); }
+.gs-opt b { font-family: var(--serif); color: var(--gold-bright); font-weight: normal; }
+.gs-pop { margin-left: auto; color: var(--ink-dim); font-size: 11px; }
+.gs-ctl { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0; }
+.gs-ctl label { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: var(--ink-dim); text-transform: uppercase; letter-spacing: .05em; }
+.gs-ctl label:first-child { grid-column: 1 / -1; }
+.gs-ctl select { background: rgba(0,0,0,.3); color: var(--ink); border: 1px solid rgba(201,164,92,.45); border-radius: 4px; padding: 5px 6px; font: 12.5px var(--sans); text-transform: none; }
+.gs-plot { position: relative; }
+.gs-chart-title { font-size: 12px; color: var(--gold-bright); margin: 6px 0 2px; }
+.gs-svg { width: 100%; height: auto; display: block; }
+.gs-grid { stroke: rgba(201,164,92,.13); stroke-width: 1; }
+.gs-tick { fill: var(--ink-dim); font: 10px var(--sans); }
+.gs-axis { fill: var(--ink-dim); font: 11px var(--sans); }
+.gs-dot { fill: rgba(122,178,214,.55); stroke: #10161e; stroke-width: .8; cursor: pointer; }
+.gs-dot:hover { fill: #cfe6f5; }
+.gs-me { fill: #ffe08a; stroke: #10161e; stroke-width: 2; }
+.gs-med { stroke: #e0b860; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.gs-medl { fill: #e0b860; font: 10px var(--sans); }
+.gs-tip { position: absolute; z-index: 6; pointer-events: none; background: #18232f; border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px;
+  font-size: 11.5px; line-height: 1.4; max-width: 200px; box-shadow: 0 6px 16px rgba(0,0,0,.5); }
+.gs-tip b { color: var(--gold-bright); }
+.gs-name { margin: 12px 0 4px; font: 600 15px var(--serif); color: var(--gold-bright); }
+.gs-name .muted { font: 12px var(--sans); color: var(--ink-dim); }
+.gs-warn { margin: 4px 0; font-size: 12px; color: #f0c36a; }
+.gs-table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+.gs-table th, .gs-table td { padding: 4px 5px; white-space: nowrap; border-bottom: 1px solid rgba(201,164,92,.12); text-align: right; vertical-align: top; }
+.gs-table thead th { color: var(--ink-dim); font-weight: normal; font-size: 10.5px; text-transform: uppercase; letter-spacing: .03em; }
+.gs-table tbody th { text-align: left; font-weight: normal; color: var(--ink); white-space: normal; }
+.gs-table .gs-v { color: var(--gold-bright); }
+.gs-table .gs-v small { display: block; color: var(--ink-dim); font-size: 10px; }
+.gs-table .gs-sec td { text-align: left; color: var(--gold); font: 600 11px var(--sans); text-transform: uppercase; letter-spacing: .06em; padding-top: 8px; }
+.gs-lens { background: none; border: 0; padding: 0 2px; cursor: pointer; font-size: 11px; opacity: .7; }
+.gs-lens:hover { opacity: 1; }
+.gs-fine { margin: 6px 0 0; font-size: 11px; line-height: 1.45; color: var(--ink-dim); }
+.gs-fine a { color: var(--gold-bright); }

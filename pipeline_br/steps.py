@@ -39,6 +39,8 @@ STEPS: list[Step] = [
          "economia recente via GitHub Actions: Novo CAGED 2026, ComexStat 2025–2026, finanças municipais (SICONFI/DCA)"),
     Step("receitas", "receitas_br.py", ("lenses.json", "counties.json", "sources.json", "receitas.json"),
          "composição da receita das prefeituras (SICONFI/DCA 2025, Anexo I-C): ISS, cota-parte do ICMS, FPM, SUS, Fundeb…"),
+    Step("gasto", "gasto_br.py", ("lenses.json", "counties.json", "sources.json", "gasto.json"),
+         "gasto municipal em educação e saúde (SICONFI/DCA I-E) ao lado de IDEB, mortalidade infantil e leitos; medianas e quartis por porte"),
     Step("series", "../analysis/build_dataset.py", (), "série do PIB municipal 2002–2023 em analysis/data/"),
     Step("analysis", "analysis_br.py", ("lenses.json", "timeseries.json", "sources.json"),
          "lentes de análise (tipos de município, LISA, crescimento) e linha do tempo"),

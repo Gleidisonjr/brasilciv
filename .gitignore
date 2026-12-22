@@ -40,3 +40,4 @@ pacote/build/
 *.egg-info/
 notebooks/_cache/
 raw_receitas/
+raw_gasto/

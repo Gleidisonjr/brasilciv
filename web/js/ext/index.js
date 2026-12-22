@@ -5,6 +5,7 @@
 // layers/: static map layers (roads, rail, ports, forts, wonders, trade routes) and their toggles.
 const MODULES = ["./cityView/index.js", "./layers/index.js", "./timeline/index.js", "./dados/index.js", "./pergunte/index.js", "./cartoes/index.js"]; // advisors: ainda não adaptados ao Brasil
 const MODULES = ["./cityView/index.js", "./layers/index.js", "./timeline/index.js", "./dados/index.js", "./pergunte/index.js", "./receitas/index.js"]; // advisors: ainda não adaptados ao Brasil
+const MODULES = ["./cityView/index.js", "./layers/index.js", "./timeline/index.js", "./dados/index.js", "./pergunte/index.js", "./gasto/index.js"]; // advisors: ainda não adaptados ao Brasil
 
 export async function installExtensions(app, list = MODULES) {
   const loads = list.map((spec) => import(spec).then((m) => ({ m }), (err) => ({ err })));
