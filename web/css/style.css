@@ -424,6 +424,7 @@ body.panel-open #lens-area { right: calc(394px + var(--recuo-dir)); }
 .minimap-toggle { display: none; }
 /* Doca estreita (ao lado de um painel): os atalhos ficam só com o ícone. */
 @container (max-width: 900px) { .lens-quick .lens-btn:not(.active) span { display: none; } .lens-quick .lens-btn span { max-width: 130px; } }
+@container (max-width: 620px) { .lens-quick .lens-btn:not(.active) { display: none; } }
 @container (max-width: 520px) { .res-toggle > span { display: none; } }
 @container (max-width: 400px) { .lens-quick { display: none; } }
 

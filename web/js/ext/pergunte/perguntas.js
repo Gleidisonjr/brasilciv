@@ -55,6 +55,7 @@ LIMIT 15`,
   {
     id: "emprego", grupo: "Economia",
     titulo: "Onde o emprego formal mais cresceu (RAIS, 2015 a 2025, mais de 20 mil hab.)",
+    aviso: "Altas muito grandes podem vir de mudança na forma de registro da RAIS, principalmente na administração pública, e não de vagas novas. Não verificamos caso a caso.",
     sql: `SELECT geoid, name AS municipio, state AS uf,
        emprego_rais_2015 AS empregos_2015, emprego_rais_2015 + ss_variacao AS empregos_2025,
        round(ss_variacao / emprego_rais_2015 * 100, 1) AS variacao_pct

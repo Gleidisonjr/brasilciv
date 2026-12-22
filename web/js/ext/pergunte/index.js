@@ -242,9 +242,11 @@ LIMIT 10</textarea>
     const { g, u } = keyCols();
     const clickable = g >= 0 || u >= 0;
     const rows = last.rows.slice(0, MAX_ROWS);
+    const sqlAtual = dock.querySelector(".pg-sql")?.value.trim();
+    const aviso = PERGUNTAS.find((q) => q.aviso && q.sql.trim() === sqlAtual)?.aviso;
     el.innerHTML = `<div class="k-tabw alta"><table class="k-tab"><thead><tr>${last.columns.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead>
       <tbody>${rows.map((r, i) => `<tr data-i="${i}"${clickable ? ' tabindex="0"' : ""}>${r.map((v) => `<td${typeof v === "number" ? ' class="n"' : ""}>${fmtNum(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-      ${clickable ? '<p class="k-nota">Clique numa linha para ir até ela no mapa.</p>' : ""}`;
+      ${clickable ? '<p class="k-nota">Clique numa linha para ir até ela no mapa.</p>' : ""}${aviso ? `<p class="k-nota">${esc(aviso)}</p>` : ""}`;
     if (!clickable) return;
     const focusRow = (tr) => {
       el.querySelectorAll("tr.on").forEach((t) => t.classList.remove("on"));
