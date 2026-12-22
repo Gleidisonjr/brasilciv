@@ -1,0 +1,32 @@
+{
+ "rais2015_SP": {
+  "status": "ok",
+  "url": "ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/2015/",
+  "arquivos": {
+   "SP2015.7z": {
+    "bytes": 779528433,
+    "data": "03-12-26 10:46AM"
+   }
+  },
+  "por_arquivo": {
+   "SP2015.7z": {
+    "ativos": 13697471,
+    "seg_download": 836,
+    "seg_reducao": 37
+   }
+  },
+  "colunas_usadas": {
+   "SP2015.7z": [
+    "Município",
+    "CNAE 2.0 Classe",
+    "Vínculo Ativo 31/12"
+   ]
+  },
+  "linhas": 20604435,
+  "ativos": 13697471,
+  "ativos_por_uf": {
+   "35": 13697471
+  },
+  "municipios": 645
+ }
+}
