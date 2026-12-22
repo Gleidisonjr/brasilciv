@@ -78,12 +78,45 @@ Colunas no `counties.json` (só nas 56 cidades da pesquisa): `fipezap_venda_m2`,
 Mede o valor de avaliação, feito pelos bancos, dos imóveis dados em garantia de financiamentos habitacionais nas
 principais regiões metropolitanas. Mostrado como publicado, sem transformação.
 
-## 5. Minha Casa Minha Vida (pendente)
+## 5. Minha Casa, Minha Vida
 
-O plano era trazer unidades contratadas e entregues por município e faixa (2009–2026) do portal de dados abertos do
-Ministério das Cidades (`dadosabertos.cidades.gov.br`, conjunto “Dados do Programa Minha Casa Minha Vida”, dicionário
-de dados da SNH). O portal respondeu **HTTP 403** a todas as requisições do coletor, que roda nos servidores do GitHub
-fora do Brasil. Fica pendente até haver um acesso autorizado aos arquivos (por exemplo, baixá-los de uma rede no Brasil).
+**Fonte.** Ministério das Cidades, Secretaria Nacional de Habitação (SNH), página oficial “Bases de Dados do Programa
+Minha Casa, Minha Vida” (<https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/bases-de-dados-do-programa-minha-casa-minha-vida>),
+para onde apontam os recursos do conjunto `dados-do-programa-minha-casa-minha-vida-pmcmv` do portal
+`dadosabertos.cidades.gov.br` (este portal responde HTTP 403 a servidores fora do Brasil; os arquivos em `www.gov.br` não).
+Coleta: `tools/coleta_mcmv.py` (GitHub Actions) → `raw_mcmv/`. Bases usadas:
+
+| Base | Unidade de registro | Posição | Campos usados |
+|---|---|---|---|
+| MCMV Subsidiado (OGU) — empreendimentos | um empreendimento | 31/10/2026 (arquivo de 27/11/2026) | `cod_ibge`, `dt_assinatura`, `txt_modalidade`, `txt_situacao_empreendimento`, `qtd_uh`, `qtd_uh_entregues`, `qtd_uh_distratadas` |
+| MCMV Financiado FGTS — sintético | município × ano | 27/11/2026 | `cod_ibge`, `num_ano_financiamento`, `qtd_uh_financiadas` |
+| MCMV Financiado FGTS — sintético (edição anterior) | município × ano × mês × faixa | 24/07/2026 | `txt_compatibilidade_faixa_renda` (só para a divisão por faixa) |
+
+**Contas (todas descritivas).** Com *m* = município, *a* = ano de assinatura (2009 ≤ *a* ≤ 2026) e *D*ₘ = domicílios
+particulares permanentes ocupados no Censo 2022:
+
+- Unidades contratadas: *U*ₘ = Σₐ (`qtd_uh` OGU)ₘ,ₐ + Σₐ (`qtd_uh_financiadas` FGTS)ₘ,ₐ (inclui unidades depois distratadas,
+  que a base OGU mantém em `qtd_uh`; elas são mostradas à parte).
+- Mesma soma restrita a 2023 ≤ *a* ≤ 2026 (fase atual, Lei 14.620/2023).
+- Lentes: *U*ₘ ÷ *D*ₘ × 1.000 (“unidades por mil domicílios”) e entregues OGU ÷ *D*ₘ × 1.000. Em hexágonos que juntam
+  municípios, soma dos numeradores ÷ soma dos denominadores, com a mesma partição município → hexágono das outras lentes.
+- Participações (faixa, modalidade, % entregue) = parte ÷ total.
+
+O código IBGE das bases tem 6 dígitos (sem o verificador, às vezes com ponto: `520.140`); é ligado ao código de 7 dígitos
+pelos 6 primeiros. Todos os registros OGU foram ligados; no FGTS, 4 linhas sem código ficam só no total nacional. Contratos
+OGU com assinatura em 2007–2008 (anteriores à Lei 11.977/2009, incorporados à base) ficam fora do recorte 2009–2026.
+
+**Conferência.** 2009–2026: 2.203.447 unidades OGU (1.750.368 entregues; 55.995 distratadas) + 8.118.112 FGTS = 10.321.559,
+em 5.544 municípios. 2023–2026: 2.726.778 (OGU 329.413 + FGTS 2.397.365). O balanço do Ministério das Cidades de 15/12/2026
+divulgou “cerca de 2,9 milhões de moradias contratadas desde 2023” (número arredondado). A diferença (≈ −6%) tem explicações prováveis, não verificadas uma a uma:
+(i) as bases têm corte em 31/10 (OGU) e 27/11/2026 (FGTS); (ii) o balanço conta como contratação as obras OGU retomadas, que na
+base guardam a data original de assinatura (anterior a 2023); (iii) o balanço inclui linhas que estas bases não detalham
+(por exemplo, financiamentos com recursos do Fundo Social na faixa 4). Os números do painel são os das bases, não os do balanço.
+
+**Faixa de renda.** O subsidiado OGU corresponde à faixa de menor renda (antiga Faixa 1 / atual Faixa 1 urbana e rural),
+descrito por modalidade. No FGTS, a edição de 24/07/2026 traz a compatibilidade com as faixas 1 a 4 (2,03 mi; 4,06 mi;
+1,48 mi; 0,06 mi; 0,22 mi sem faixa); a edição de novembro não tem mais essa coluna, por isso a divisão por faixa é mostrada
+com a posição de julho e não é somada às contas de novembro.
 
 ## Limitações
 
@@ -92,6 +125,9 @@ fora do Brasil. Fica pendente até haver um acesso autorizado aos arquivos (por 
   como publicados e não calcula intervalos.
 - FipeZAP: preços pedidos em anúncios, só em cidades grandes e médias; cidades entram na pesquisa em datas diferentes.
 - IVG-R: cobre só imóveis financiados e regiões metropolitanas selecionadas.
+- MCMV: “unidades por mil domicílios” não é a cobertura do programa (numerador de vários anos, denominador de 2022, e uma
+  família pode aparecer em mais de uma base); a entrega só é informada para o OGU; as bases são revisadas a cada edição
+  trimestral (contratos distratados, retomadas), então os totais de anos passados podem mudar.
 - Percentuais de hexágonos são ponderados pela parte de cada município dentro do hexágono (mesma regra das demais lentes).
 
 ## Referências
@@ -103,3 +139,7 @@ fora do Brasil. Fica pendente até haver um acesso autorizado aos arquivos (por 
 - FIPE. *Índice FipeZAP de preços de imóveis anunciados: notas metodológicas*. São Paulo: Fipe. Disponível em:
   <https://www.fipe.org.br/pt-br/indices/fipezap/>.
 - BANCO CENTRAL DO BRASIL. *Índice de Valores de Garantia de Imóveis Residenciais Financiados (IVG-R)*. SGS, série 21340.
+- BRASIL. Ministério das Cidades. Secretaria Nacional de Habitação. *Bases de Dados do Programa Minha Casa, Minha Vida*
+  (MCMV Subsidiado – Empreendimentos; MCMV Financiado com FGTS – dados sintéticos) e *Dicionários de dados SNH* (2025).
+  Brasília: MCID, 2026. Disponível em: <https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/bases-de-dados-do-programa-minha-casa-minha-vida>. Acesso em: 22 dez. 2026.
+- BRASIL. Lei nº 11.977, de 7 de julho de 2009 (institui o PMCMV); Lei nº 14.620, de 13 de julho de 2023 (novo MCMV).

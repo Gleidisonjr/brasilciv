@@ -48,7 +48,7 @@ STEPS: list[Step] = [
     Step("comex", "comex_br.py", ("lenses.json", "counties.json", "sources.json", "comex.json"),
          "comércio exterior via GitHub Actions: ComexStat município × país × SH4 e URF × país (2025 e 2026 acumulado)"),
     Step("moradia", "moradia_br.py", ("lenses.json", "counties.json", "sources.json", "moradia.json"),
-         "moradia via GitHub Actions: domicílios e condição de ocupação (Censo 2022), déficit habitacional (FJP), FipeZAP e IVG-R"),
+         "moradia via GitHub Actions: domicílios e condição de ocupação (Censo 2022), déficit habitacional (FJP), FipeZAP, IVG-R e Minha Casa, Minha Vida (MCID)"),
     Step("demografia", "demografia_br.py", ("lenses.json", "counties.json", "sources.json", "demografia.json", "demografia_piramides.json"),
          "demografia observada via GitHub Actions: idade e migração (Censos 2010 e 2022), benefícios do INSS 2025"),
     Step("trabalho", "trabalho_br.py", ("lenses.json", "counties.json", "sources.json", "trabalho.json"),

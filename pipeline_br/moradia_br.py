@@ -7,6 +7,8 @@ em raw_moradia/.
   metropolitana (total, relativo, componentes e faixas de renda) e o recorte municipal do Censo 2010 (o único municipal).
 - Índice FipeZAP (Fipe): preço médio anunciado de venda e de aluguel (R$/m²) e rentabilidade do aluguel, mensal, por cidade.
 - IVG-R (Banco Central, SGS 21340): índice de valores de garantia de imóveis residenciais financiados.
+- Minha Casa, Minha Vida (Ministério das Cidades/SNH): unidades subsidiadas (OGU) e financiadas (FGTS) por município e ano
+  (raw_mcmv/, tools/coleta_mcmv.py).
 
 Nada aqui é estimado: as lentes são razões simples entre números publicados (ex.: alugados ÷ domicílios). Metodologia em
 docs/metodologia/moradia.md. Cada bloco só roda se os arquivos existirem.
@@ -400,12 +402,173 @@ if (RMO / "bcb_sgs.csv").exists():
                                "calculada pelo Banco Central. Coleta: " + COL + ".", "used_for": ["Painel Moradia"],
                 "files": [fileinfo("bcb_sgs.csv", "https://api.bcb.gov.br/dados/serie/bcdata.sgs.21340/dados?formato=json")]})
 
-# MCMV: registra a situação da coleta para o painel e a metodologia
-mc = REP.get("mcmv", {})
-OUT["mcmv"] = {"status": mc.get("status", "não coletado"),
-               "nota": "Os dados abertos do Minha Casa Minha Vida (dadosabertos.cidades.gov.br) responderam HTTP 403 ao "
-                       "coletor automático, que roda fora do Brasil; por isso o programa ainda não aparece aqui."
-               if mc.get("status") != "ok" else ""}
+# =================================================================================================================
+# 5. Minha Casa, Minha Vida (Ministério das Cidades/SNH; coleta: tools/coleta_mcmv.py → raw_mcmv/)
+# =================================================================================================================
+RMV = ROOT / "raw_mcmv"
+MCMV_PAG = ("https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/"
+            "bases-de-dados-do-programa-minha-casa-minha-vida")
+COLM = "https://github.com/Gleidisonjr/brasilciv/blob/main/tools/coleta_mcmv.py"
+FAIXA_FGTS = {"1": "Faixa 1", "2": "Faixa 2", "3": "Faixa 3", "4": "Faixa 4", "sem faixa": "Sem faixa informada"}
+by6 = {g[:6]: g for g in known}  # as bases do MCMV usam o código IBGE de 6 dígitos (sem o dígito verificador)
+
+
+def cod7(s: pd.Series) -> pd.Series:
+    return s.astype(str).str.replace(r"\D", "", regex=True).str[:6].map(by6)
+
+
+def brn(s: pd.Series) -> pd.Series:  # número no formato brasileiro (1.234,56)
+    s = s.astype(str).str.strip()
+    br = s.str.contains(",", regex=False) | s.str.fullmatch(r"\d{1,3}(\.\d{3})+")
+    return pd.to_numeric(s.where(~br, s.str.replace(".", "", regex=False).str.replace(",", ".", regex=False)), errors="coerce")
+
+
+def fileinfo_m(name, url):
+    p = RMV / name
+    return {"file": name, "url": url, "retrieved": "2026-12-22", "bytes": p.stat().st_size,
+            "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+
+
+RM = json.load(open(RMV / "coleta.json")) if (RMV / "coleta.json").exists() else {}
+fg_nov = sorted(RMV.glob("mcmv_fgts_agg_20*.csv.gz"))
+fg_jul = sorted(RMV.glob("mcmv_fgts_agg_*-07-2026.csv.gz"))
+if (RMV / "mcmv_subsidiado.csv.gz").exists() and fg_nov and dom:
+    og = pd.read_csv(RMV / "mcmv_subsidiado.csv.gz", dtype=str)
+    og_ref = og.data_referencia.iloc[0]
+    og["cod"] = cod7(og.cod_ibge)
+    for k in ("qtd_uh", "qtd_uh_entregues", "qtd_uh_vigentes", "qtd_uh_distratadas", "val_contratado_total"):
+        og[k] = brn(og[k]).fillna(0)
+    og["ano"] = pd.to_numeric(og.dt_assinatura.str[-4:], errors="coerce")
+    og["modalidade"] = og.txt_modalidade.str.strip().replace({"RURAL": "Rural"})
+    sem_cod = int(og.cod.isna().sum())
+    og = og[og.ano.between(2009, 2026)]  # o programa começa em 2009 (Lei 11.977/2009); 2007–2008 são contratos anteriores
+    fg = pd.read_csv(fg_nov[-1], dtype={"cod_ibge": str, "ano": str})
+    fg_ref = str(fg.data_referencia.iloc[0])
+    fg["cod"] = cod7(fg.cod_ibge)
+    fg["ano"] = pd.to_numeric(fg.ano, errors="coerce")
+    fg = fg[fg.ano.between(2009, 2026)]
+    fg_sem = int(fg.cod.isna().sum())
+
+    def por_mun(df, col, anos=(2009, 2026)):
+        d = df[df.ano.between(*anos) & df.cod.isin(known)]
+        return {k: float(v) for k, v in d.groupby("cod")[col].sum().items()}
+
+    o_uh, o_ent = por_mun(og, "qtd_uh"), por_mun(og, "qtd_uh_entregues")
+    o_dis = por_mun(og, "qtd_uh_distratadas")
+    f_uh, f_uh23 = por_mun(fg, "qtd_uh_financiadas"), por_mun(fg, "qtd_uh_financiadas", (2023, 2026))
+    o_uh23 = por_mun(og, "qtd_uh", (2023, 2026))
+    tot_uh = {k: o_uh.get(k, 0) + f_uh.get(k, 0) for k in set(o_uh) | set(f_uh)}
+    tot23 = {k: o_uh23.get(k, 0) + f_uh23.get(k, 0) for k in set(o_uh23) | set(f_uh23)}
+    for k in known:  # município sem registro na base = 0 unidades (a base lista todas as contratações)
+        tot_uh.setdefault(k, 0.0)
+        tot23.setdefault(k, 0.0)
+    SRC_O, SRC_F = "mcid_mcmv_subsidiado", "mcid_mcmv_fgts"
+    add_col("mcmv_uh_2009_2026", "MCMV: unidades contratadas 2009–2026", "int", "unidades", SRC_O,
+            f"Unidades habitacionais do Minha Casa, Minha Vida contratadas de 2009 a 2026: subsidiadas pelo OGU (posição {og_ref}) "
+            f"+ financiadas pelo FGTS (posição {fg_ref}). Soma de duas bases oficiais do Ministério das Cidades.", tot_uh, "neutral")
+    add_col("mcmv_uh_2023_2026", "MCMV: unidades contratadas 2023–2026", "int", "unidades", SRC_O,
+            "Mesma soma (OGU + FGTS), só contratos assinados de 2023 a 2026 (fase atual do programa, Lei 14.620/2023).", tot23)
+    add_col("mcmv_ogu_uh", "MCMV subsidiado (OGU): unidades contratadas", "int", "unidades", SRC_O,
+            "Unidades contratadas com subsídio do Orçamento Geral da União (FAR, Entidades, Rural, Oferta Pública, FNHIS), "
+            f"2009–2026, incluindo as depois distratadas. Posição {og_ref}.", o_uh)
+    add_col("mcmv_ogu_entregues", "MCMV subsidiado (OGU): unidades entregues", "int", "unidades", SRC_O,
+            f"Unidades entregues das contratações OGU de 2009–2026 (campo qtd_uh_entregues). Posição {og_ref}.", o_ent)
+    add_col("mcmv_ogu_distratadas", "MCMV subsidiado (OGU): unidades distratadas", "int", "unidades", SRC_O,
+            "Unidades de contratos OGU distratados/cancelados (campo qtd_uh_distratadas).", o_dis)
+    add_col("mcmv_fgts_uh", "MCMV financiado (FGTS): unidades financiadas", "int", "unidades", SRC_F,
+            f"Unidades financiadas com recursos do FGTS a pessoas físicas nas faixas de renda do MCMV, 2009–2026. Posição {fg_ref}.", f_uh)
+    lens_desc = ("Unidades do Minha Casa, Minha Vida contratadas no período (subsidiadas pelo OGU + financiadas pelo FGTS) "
+                 "÷ domicílios ocupados do Censo 2022 × 1.000. É uma razão simples para comparar municípios de tamanhos diferentes; "
+                 "não é a parcela de domicílios atendidos (o denominador é de 2022 e o numerador soma vários anos).")
+    add_lens("mcmv_uh_mil_dom", "MCMV: unidades contratadas por mil domicílios (2009–2026)", "🏘️", "l-home", "unidades por mil domicílios",
+             "float", "home", "neutral", SRC_O, lens_desc, ratio_lens(tot_uh, dom, scale=1000, digits=1))
+    add_lens("mcmv_uh_mil_dom_2023", "MCMV: unidades contratadas por mil domicílios (2023–2026)", "🏘️", "l-home",
+             "unidades por mil domicílios", "float", "home", "neutral", SRC_O, lens_desc.replace("no período", "de 2023 a 2026"),
+             ratio_lens(tot23, dom, scale=1000, digits=1))
+    o_ent_all = {k: o_ent.get(k, 0.0) for k in known}
+    add_lens("mcmv_ogu_entregues_mil_dom", "MCMV subsidiado: unidades entregues por mil domicílios", "🔑", "l-home",
+             "unidades por mil domicílios", "float", "homeownership", "neutral", SRC_O,
+             "Unidades subsidiadas pelo OGU (faixa de menor renda) já entregues, contratadas de 2009 a 2026, ÷ domicílios ocupados "
+             "do Censo 2022 × 1.000. Não inclui o FGTS (financiamento: o imóvel é entregue na assinatura ou na conclusão da obra, "
+             "e a base não informa entrega).", ratio_lens(o_ent_all, dom, scale=1000, digits=1))
+
+    # ---- séries e tabelas para o painel (Brasil e UF)
+    ser_o = og.groupby("ano")[["qtd_uh", "qtd_uh_entregues", "qtd_uh_distratadas"]].sum()
+    ser_f = fg.groupby("ano").qtd_uh_financiadas.sum()
+    anos = list(range(2009, 2027))
+    fx = {}
+    if fg_jul:
+        fj = pd.read_csv(fg_jul[-1], dtype={"cod_ibge": str, "ano": str, "faixa": str})
+        fj["ano"] = pd.to_numeric(fj.ano, errors="coerce")
+        fj = fj[fj.ano.between(2009, 2026)]
+        fx = {"posicao": str(fj.data_referencia.iloc[0]),
+              "faixas": [FAIXA_FGTS.get(k, k) for k in ("1", "2", "3", "4", "sem faixa")],
+              "anos": anos,
+              "valores": [[int(fj[(fj.ano == a) & (fj.faixa == k)].qtd_uh_financiadas.sum()) for a in anos]
+                          for k in ("1", "2", "3", "4", "sem faixa")]}
+    og_uf = og.assign(uf=og.cod.map(uf_of)).groupby("uf")[["qtd_uh", "qtd_uh_entregues"]].sum()
+    fg_uf = fg.assign(uf=fg.cod.map(uf_of)).groupby("uf").qtd_uh_financiadas.sum()
+    fg_uf23 = fg[fg.ano >= 2023].assign(uf=lambda d: d.cod.map(uf_of)).groupby("uf").qtd_uh_financiadas.sum()
+    og_uf23 = og[og.ano >= 2023].assign(uf=lambda d: d.cod.map(uf_of)).groupby("uf").qtd_uh.sum()
+    dom_uf = defaultdict(float)
+    for k, v in dom.items():
+        dom_uf[uf_of[k]] += v
+    ufs = {}
+    for u in sorted(dom_uf):
+        o, f = float(og_uf.qtd_uh.get(u, 0)), float(fg_uf.get(u, 0))
+        t23 = float(og_uf23.get(u, 0) + fg_uf23.get(u, 0))
+        ufs[u] = {"ogu": int(o), "ogu_entregues": int(og_uf.qtd_uh_entregues.get(u, 0)), "fgts": int(f), "total": int(o + f),
+                  "total_2023": int(t23), "por_mil_dom": round((o + f) / dom_uf[u] * 1000, 1),
+                  "por_mil_dom_2023": round(t23 / dom_uf[u] * 1000, 1)}
+    mod = og.groupby("modalidade")[["qtd_uh", "qtd_uh_entregues", "qtd_uh_distratadas"]].sum().sort_values("qtd_uh", ascending=False)
+    sit = og.groupby("txt_situacao_empreendimento")[["qtd_uh", "qtd_uh_entregues"]].sum()
+    top = sorted(((k, v) for k, v in tot_uh.items() if v > 0), key=lambda kv: -kv[1])[:15]
+    BR = {"ogu": int(ser_o.qtd_uh.sum()), "ogu_entregues": int(ser_o.qtd_uh_entregues.sum()),
+          "ogu_distratadas": int(ser_o.qtd_uh_distratadas.sum()), "fgts": int(ser_f.sum()),
+          "ogu_2023": int(ser_o.qtd_uh[ser_o.index >= 2023].sum()), "fgts_2023": int(ser_f[ser_f.index >= 2023].sum())}
+    BR["total"], BR["total_2023"] = BR["ogu"] + BR["fgts"], BR["ogu_2023"] + BR["fgts_2023"]
+    OUT["mcmv"] = {
+        "status": "ok", "nota": "", "posicao_ogu": og_ref, "posicao_fgts": fg_ref, "pagina": MCMV_PAG,
+        "brasil": BR, "anos": anos,
+        "serie_ogu": [int(ser_o.qtd_uh.get(a, 0)) for a in anos],
+        "serie_ogu_entregues": [int(ser_o.qtd_uh_entregues.get(a, 0)) for a in anos],
+        "serie_fgts": [int(ser_f.get(a, 0)) for a in anos],
+        "faixas_fgts": fx,
+        "modalidades": [{"nome": m, "uh": int(r.qtd_uh), "entregues": int(r.qtd_uh_entregues), "distratadas": int(r.qtd_uh_distratadas)}
+                        for m, r in mod.iterrows()],
+        "situacao": {k: {"uh": int(r.qtd_uh), "entregues": int(r.qtd_uh_entregues)} for k, r in sit.iterrows()},
+        "uf": ufs,
+        "top_municipios": [{"cod": k, "nome": name_of.get(k), "uf": uf_of.get(k), "uh": int(v),
+                            "por_mil_dom": round(v / dom[k] * 1000, 1) if dom.get(k) else None} for k, v in top],
+        "municipios_com_contrato": sum(1 for v in tot_uh.values() if v > 0),
+        "conferencia": {"oficial_2023": 2_900_000, "oficial_data": "15/12/2026",
+                        "oficial_fonte": "Balanço do Ministério das Cidades divulgado em 15/12/2026 (≈ 2,9 milhões de moradias "
+                                         "contratadas desde 2023; número arredondado, inclui todas as linhas do programa)",
+                        "base_2023": BR["total_2023"]},
+        "sem_codigo": {"ogu": sem_cod, "fgts": fg_sem},
+    }
+    print(f"MCMV: OGU {BR['ogu']:,} UH ({BR['ogu_entregues']:,} entregues) + FGTS {BR['fgts']:,} = {BR['total']:,} (2009–2026); "
+          f"2023–2026: {BR['total_2023']:,}; {OUT['mcmv']['municipios_com_contrato']} municípios; sem código: {sem_cod}/{fg_sem}")
+    NEW.append({"id": SRC_O, "title": f"Minha Casa, Minha Vida — Subsidiado (OGU), empreendimentos (posição {og_ref})",
+                "publisher": "Ministério das Cidades, Secretaria Nacional de Habitação", "homepage": MCMV_PAG,
+                "license": "Creative Commons Atribuição (Plano de Dados Abertos do MCID)", "vintage": og_ref,
+                "description": "Um registro por empreendimento contratado com recursos do Orçamento Geral da União desde o início "
+                               "do programa: município, data de assinatura, modalidade, situação, unidades contratadas, entregues, "
+                               "vigentes e distratadas. Coleta: " + COLM + ".", "used_for": ["Painel Moradia", "Lentes MCMV"],
+                "files": [fileinfo_m("mcmv_subsidiado.csv.gz", RM.get("subsidiado", {}).get("url", MCMV_PAG))]})
+    files_f = [fileinfo_m(fg_nov[-1].name, RM.get("fgts", {}).get("url", MCMV_PAG))]
+    if fg_jul:
+        files_f.append(fileinfo_m(fg_jul[-1].name, RM.get("fgts_faixa", {}).get("url", MCMV_PAG)))
+    NEW.append({"id": SRC_F, "title": f"Minha Casa, Minha Vida — Financiado com FGTS, dados sintéticos (posição {fg_ref})",
+                "publisher": "Ministério das Cidades, Secretaria Nacional de Habitação", "homepage": MCMV_PAG,
+                "license": "Creative Commons Atribuição (Plano de Dados Abertos do MCID)", "vintage": fg_ref,
+                "description": "Unidades financiadas com recursos do FGTS a pessoas físicas nas faixas de renda do MCMV, agrupadas "
+                               "por município e ano de contratação. A divisão por faixa de renda vem da edição de 24/07/2026 "
+                               "(a última que traz essa coluna). Coleta: " + COLM + ".", "used_for": ["Painel Moradia", "Lentes MCMV"],
+                "files": files_f})
+else:
+    OUT["mcmv"] = {"status": "não coletado",
+                   "nota": "Bases do MCMV ausentes (rode tools/coleta_mcmv.py e mova a saída para raw_mcmv/)."}
 
 # =================================================================================================================
 # gravar

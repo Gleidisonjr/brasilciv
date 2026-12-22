@@ -1,7 +1,8 @@
 // Painel "Moradia": dados publicados sobre habitação, só estatística descritiva.
 // - Déficit habitacional (Fundação João Pinheiro, 2022–2024) por região, UF e região metropolitana, com componentes;
 // - Preços anunciados de venda e aluguel (Índice FipeZAP, R$/m²) por cidade e o IVG-R do Banco Central;
-// - Condição de ocupação dos domicílios (Censo 2022) por UF.
+// - Condição de ocupação dos domicílios (Censo 2022) por UF;
+// - Minha Casa, Minha Vida: unidades subsidiadas (OGU) e financiadas (FGTS) por ano, faixa, modalidade e UF.
 // Dados: data/moradia.json (pipeline_br/moradia_br.py). Metodologia: docs/metodologia/moradia.md.
 import { esc } from "../../format.js";
 
@@ -113,11 +114,11 @@ function stackBar(row) {
 export function install(app) {
   injectCss();
   let open = false, dock = null, data = null;
-  const st = { tab: "deficit", ano: null, nivel: "uf", sort: "relativo", cidade: "Brasil (Índice FipeZAP, 50 cidades)", usort: "alugado" };
+  const st = { tab: "deficit", ano: null, nivel: "uf", sort: "relativo", cidade: "Brasil (Índice FipeZAP, 50 cidades)", usort: "alugado", msort: "por_mil_dom" };
 
   const btn = app.ui.addTopButton({
     id: "btn-moradia", icon: "🏠", label: "Moradia",
-    title: "Moradia: déficit habitacional (FJP), preços de imóveis (FipeZAP, IVG-R) e casa própria × aluguel (Censo 2022)",
+    title: "Moradia: déficit habitacional (FJP), preços de imóveis (FipeZAP, IVG-R), casa própria × aluguel (Censo 2022) e Minha Casa, Minha Vida",
     onClick: () => (open ? close() : show()),
   });
 
@@ -154,12 +155,12 @@ export function install(app) {
 
   function render() {
     if (!dock) return;
-    const tabs = [["deficit", "Déficit"], ["precos", "Preços"], ["censo", "Casa própria"], ["sobre", "Sobre"]];
+    const tabs = [["deficit", "Déficit"], ["precos", "Preços"], ["censo", "Casa própria"], ["mcmv", "MCMV"], ["sobre", "Sobre"]];
     dock.innerHTML = `<div class="mo-top"><div class="mo-title"><span>🏠 Moradia</span>
         <button class="mo-x" aria-label="Fechar">✕</button></div>
       <div class="yr-tabs mo-tabs" role="tablist">${tabs.map(([k, n]) =>
         `<button role="tab" data-tab="${k}" aria-selected="${st.tab === k}">${n}</button>`).join("")}</div></div>
-      <div class="mo-body">${{ deficit, precos, censo, sobre }[st.tab]()}</div>`;
+      <div class="mo-body">${{ deficit, precos, censo, mcmv, sobre }[st.tab]()}</div>`;
     dock.querySelector(".mo-x").onclick = close;
     dock.querySelectorAll("[data-tab]").forEach((b) => (b.onclick = () => { st.tab = b.dataset.tab; render(); app.hash.update(); }));
     wire();
@@ -249,6 +250,69 @@ export function install(app) {
         “Moradores por domicílio” (grupo Moradia). Fonte: IBGE, Censo 2022 (SIDRA 4712 e 9928).</p>`;
   }
 
+  // ---------------------------------------------------------------- Minha Casa, Minha Vida
+  // barras anuais empilhadas (OGU + FGTS), sem eixo duplo; dica nativa (title) em cada barra
+  function barrasAno(m) {
+    const W = 380, H = 160, L = 44, R = 6, T = 8, B = 20, n = m.anos.length;
+    const tot = m.anos.map((_, i) => m.serie_ogu[i] + m.serie_fgts[i]);
+    const hi = Math.max(...tot) || 1, bw = (W - L - R) / n;
+    const y = (v) => T + (1 - v / hi) * (H - T - B);
+    const bars = m.anos.map((a, i) => {
+      const x = L + i * bw + 1, w = bw - 2, o = m.serie_ogu[i], f = m.serie_fgts[i];
+      return `<g><title>${a}: ${int(o + f)} unidades (OGU ${int(o)} · FGTS ${int(f)})</title>
+        <rect x="${x}" y="${y(f)}" width="${w}" height="${H - B - y(f)}" fill="#338ced"/>
+        <rect x="${x}" y="${y(o + f)}" width="${w}" height="${y(f) - y(o + f)}" fill="#e76624"/>
+        ${a % 2 === 1 ? `<text x="${x + w / 2}" y="${H - 6}" text-anchor="middle">${String(a).slice(2)}</text>` : ""}</g>`;
+    }).join("");
+    const grid = [0, hi / 2, hi].map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="mo-grid"/>
+      <text x="${L - 4}" y="${y(v) + 3}" text-anchor="end">${(v / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 0 })} mil</text>`).join("");
+    return `<figure class="mo-chart"><figcaption>Unidades contratadas por ano de assinatura</figcaption>
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Unidades do MCMV contratadas por ano">${grid}${bars}</svg>
+      <ul class="mo-legend"><li><i style="background:#e76624"></i>Subsidiado (OGU)</li><li><i style="background:#338ced"></i>Financiado (FGTS)</li></ul></figure>`;
+  }
+
+  function mcmv() {
+    const m = data.mcmv;
+    if (!m || m.status !== "ok") return `<p class="mo-hint">${esc(m?.nota || "Sem dados do Minha Casa, Minha Vida.")}</p>`;
+    const b = m.brasil, c = m.conferencia;
+    const rows = Object.entries(m.uf).sort((x, y) => y[1][st.msort] - x[1][st.msort]);
+    const fx = m.faixas_fgts;
+    const fxTot = fx?.valores ? fx.valores.map((v) => v.reduce((a, x) => a + x, 0)) : [];
+    const fxSum = fxTot.reduce((a, x) => a + x, 0);
+    return `<p class="mo-p">Unidades habitacionais do <b>Minha Casa, Minha Vida</b> por ano de contratação, somando as duas bases
+        oficiais do Ministério das Cidades: <b>subsidiado</b> (Orçamento Geral da União; famílias de menor renda, empreendimentos
+        FAR, Entidades, Rural, Oferta Pública e FNHIS) e <b>financiado</b> (crédito com recursos do FGTS a pessoas físicas, nas faixas de renda do programa).</p>
+      <div class="mo-kpis">
+        <div><small>Contratadas 2009–2026 (OGU + FGTS) ${CALC}</small><b>${int(b.total)}</b><span>OGU ${int(b.ogu)} · FGTS ${int(b.fgts)}</span></div>
+        <div><small>Contratadas 2023–2026 (OGU + FGTS) ${CALC}</small><b>${int(b.total_2023)}</b><span>OGU ${int(b.ogu_2023)} · FGTS ${int(b.fgts_2023)}</span></div>
+        <div><small>Subsidiadas entregues ${OFICIAL}</small><b>${int(b.ogu_entregues)}</b><span>${pct(b.ogu_entregues / b.ogu)} das contratadas OGU ${CALC}</span></div>
+      </div>
+      ${barrasAno(m)}
+      <div class="mo-card"><b>Conferência com o número divulgado</b>
+        <p class="mo-hint">Base: ${int(c.base_2023)} unidades contratadas em 2023–2026 (OGU até ${esc(m.posicao_ogu)}, FGTS até
+          ${esc(m.posicao_fgts)}). ${esc(c.oficial_fonte)}. A diferença (${pct(c.base_2023 / c.oficial_2023 - 1)}) ${CALC} vem das datas
+          de corte e de linhas que o balanço soma e estas bases não trazem (ver metodologia).</p></div>
+      ${fx?.valores ? `<details class="mo-det"><summary>FGTS por faixa de renda (posição ${esc(fx.posicao)})</summary>
+        <table class="mo-t"><tr><th>Faixa</th><th>Unidades 2009–2026</th><th>% do FGTS</th></tr>
+        ${fx.faixas.map((n, i) => `<tr><td>${esc(n)}</td><td>${int(fxTot[i])}</td><td>${pct(fxTot[i] / fxSum)}</td></tr>`).join("")}</table>
+        <p class="mo-hint">Faixa = compatibilidade da renda familiar com as faixas do MCMV, como informada pelo Ministério. A edição
+          mais recente (${esc(m.posicao_fgts)}) não traz mais essa coluna; por isso a divisão usa a de ${esc(fx.posicao)}.</p></details>` : ""}
+      <details class="mo-det"><summary>Subsidiado (OGU) por modalidade</summary>
+        <table class="mo-t"><tr><th>Modalidade</th><th>Contratadas</th><th>Entregues</th><th>Distratadas</th></tr>
+        ${m.modalidades.map((r) => `<tr><td>${esc(r.nome)}</td><td>${int(r.uh)}</td><td>${int(r.entregues)}</td><td>${int(r.distratadas)}</td></tr>`).join("")}</table></details>
+      <details class="mo-det"><summary>Municípios com mais unidades (2009–2026)</summary>
+        <table class="mo-t"><tr><th>Município</th><th>Unidades</th><th>por mil dom.</th></tr>
+        ${m.top_municipios.map((r) => `<tr><td>${esc(r.nome)} (${esc(r.uf)})</td><td>${int(r.uh)}</td><td>${r.por_mil_dom?.toLocaleString("pt-BR") ?? "–"}</td></tr>`).join("")}</table></details>
+      <table class="mo-t mo-sort"><thead><tr><th>UF</th>${[["total", "2009–26"], ["por_mil_dom", "por mil dom."], ["total_2023", "2023–26"], ["por_mil_dom_2023", "por mil dom."]].map(([k, n]) =>
+        `<th data-msort="${k}" class="${st.msort === k ? "on" : ""}">${n}</th>`).join("")}</tr></thead><tbody>
+        ${rows.map(([uf, r]) => `<tr><td>${esc(uf)}</td><td>${int(r.total)}</td><td>${r.por_mil_dom.toLocaleString("pt-BR")}</td><td>${int(r.total_2023)}</td><td>${r.por_mil_dom_2023.toLocaleString("pt-BR")}</td></tr>`).join("")}
+      </tbody></table>
+      <p class="mo-hint">“Por mil domicílios” = unidades contratadas ÷ domicílios ocupados do Censo 2022 × 1.000 ${CALC}: compara
+        lugares de tamanhos diferentes, mas não é a parcela de famílias atendidas. No mapa: lentes “MCMV: unidades contratadas por mil
+        domicílios” (2009–2026 e 2023–2026) e “MCMV subsidiado: unidades entregues por mil domicílios” (grupo Moradia).
+        Fonte: Ministério das Cidades/SNH, Bases de Dados do Programa Minha Casa, Minha Vida.</p>`;
+  }
+
   function sobre() {
     return `<p class="mo-p">Este painel só reúne e descreve números publicados: nada é estimado, previsto ou modelado. As contas feitas
         aqui são razões simples (percentuais e variações), marcadas com ${CALC}; números copiados da fonte levam ${OFICIAL}.</p>
@@ -256,7 +320,8 @@ export function install(app) {
         <li><b>Domicílios</b>: IBGE, Censo Demográfico 2022.</li>
         <li><b>Preços anunciados</b>: Índice FipeZAP (Fipe), até ${esc(data.fipezap?.ultimo_mes || "–")}.</li>
         <li><b>IVG-R</b>: Banco Central do Brasil, série SGS 21340.</li>
-        <li><b>Minha Casa Minha Vida</b>: ${esc(data.mcmv?.nota || "")}</li></ul>
+        <li><b>Minha Casa, Minha Vida</b>: ${data.mcmv?.status === "ok" ? `Ministério das Cidades/SNH, bases Subsidiado (OGU, posição
+          ${esc(data.mcmv.posicao_ogu)}) e Financiado FGTS (posição ${esc(data.mcmv.posicao_fgts)}).` : esc(data.mcmv?.nota || "")}</li></ul>
       <p class="mo-p"><a href="${DOC}" target="_blank" rel="noopener">Metodologia, fórmulas e limitações</a></p>`;
   }
 
@@ -264,6 +329,7 @@ export function install(app) {
     dock.querySelectorAll("select[data-k]").forEach((s) => (s.onchange = () => { st[s.dataset.k] = s.value; render(); }));
     dock.querySelectorAll("th[data-sort]").forEach((th) => (th.onclick = () => { st.sort = th.dataset.sort; render(); }));
     dock.querySelectorAll("th[data-usort]").forEach((th) => (th.onclick = () => { st.usort = th.dataset.usort; render(); }));
+    dock.querySelectorAll("th[data-msort]").forEach((th) => (th.onclick = () => { st.msort = th.dataset.msort; render(); }));
     if (st.tab === "precos") {
       const s = data.fipezap.series[st.cidade] || Object.values(data.fipezap.series)[0];
       const list = [
