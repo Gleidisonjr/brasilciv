@@ -1,0 +1,6 @@
+{
+ "rais2025": {
+  "status": "erro",
+  "erro": "AttributeError(\"'DataFrame' object has no attribute 'str'\")"
+ }
+}
