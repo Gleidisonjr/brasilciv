@@ -1,0 +1,5 @@
+{
+ "status": "erro",
+ "erro": "RuntimeError('nenhuma tabela do Censo 2022 com previdência por município (12 candidatas)')",
+ "seg": 2632
+}
