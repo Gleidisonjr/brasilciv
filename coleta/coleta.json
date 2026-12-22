@@ -1,6 +1,53 @@
 {
- "2025:MG_ES_RJ,NI": {
-  "status": "erro",
-  "erro": "RuntimeError('FTP inacessível')"
+ "rais2025_MG_ES_RJ_NI": {
+  "status": "ok",
+  "url": "ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/2025/",
+  "arquivos": {
+   "RAIS_VINC_PUB_MG_ES_RJ.7z": {
+    "bytes": 766814132,
+    "data": "05-13-26 11:44AM"
+   },
+   "RAIS_VINC_PUB_NI.7z": {
+    "bytes": 209311,
+    "data": "05-13-26 11:44AM"
+   }
+  },
+  "por_arquivo": {
+   "RAIS_VINC_PUB_MG_ES_RJ.7z": {
+    "ativos": 12255362,
+    "seg_download": 3139,
+    "seg_reducao": 19
+   },
+   "RAIS_VINC_PUB_NI.7z": {
+    "ativos": 3065,
+    "seg_download": 4,
+    "seg_reducao": 0
+   }
+  },
+  "colunas_usadas": {
+   "RAIS_VINC_PUB_MG_ES_RJ.7z": [
+    "Município - Código",
+    "CNAE 2.0 Classe - Código",
+    "Ind Vínculo Ativo 31/12 - Código",
+    "Ind Vínculo Abandonado - Código"
+   ],
+   "RAIS_VINC_PUB_NI.7z": [
+    "Município - Código",
+    "CNAE 2.0 Classe - Código",
+    "Ind Vínculo Ativo 31/12 - Código",
+    "Ind Vínculo Abandonado - Código"
+   ]
+  },
+  "linhas": 18654271,
+  "ativos_brutos": 12402385,
+  "ativos_abandonados_excluidos": 143958,
+  "ativos": 12258427,
+  "ativos_por_uf": {
+   "31": 6256666,
+   "32": 1127414,
+   "33": 4871282,
+   "99": 3065
+  },
+  "municipios": 1024
  }
 }
