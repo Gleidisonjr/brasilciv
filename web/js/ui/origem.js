@@ -39,7 +39,7 @@ async function garanteFontes() {
 const acha = (id) => listaFontes().find((s) => s.id === id) || null;
 const curto = (s, n = 90) => (s && s.length > n ? s.slice(0, n - 1).replace(/[\s,;(]+\S*$/, "") + "…" : s || "");
 /** "Ministério do Trabalho (agregado por x)" → "Ministério do Trabalho" */
-const orgao = (s) => String(s?.publisher || "").replace(/\s*[(,;]?\s*(via|coletad|agregad|divulgad|distribu)\b.*$/i, "").replace(/\s*\([^)]*$/, "").trim();
+const orgao = (s) => String(s?.publisher || "").replace(/\s*[(,;]?\s*(via\b|coletad|agregad|divulgad|distribu).*$/i, "").replace(/\s*\([^)]*$/, "").trim();
 const lista = (f) => (Array.isArray(f) ? f : f ? [f] : []);
 
 /** Texto curto de uma linha: órgão, ano e tipo. */

@@ -406,6 +406,7 @@ body.panel-open #lens-area { right: calc(394px + var(--recuo-dir)); }
   display: inline-flex; align-items: center; gap: 7px; flex: none; min-height: 34px; padding: 5px 10px; cursor: pointer; white-space: nowrap;
   font-size: var(--t-2); color: var(--ink); background: none; border: 1px solid transparent; border-radius: var(--raio-p);
 }
+.lens-quick .lens-btn span { max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
 .lens-btn .ic, .lens-btn .icon { color: var(--gold); }
 .lens-btn:hover { background: var(--sup-2); }
 .lens-btn.active { background: var(--ativo); border-color: var(--gold); color: var(--gold-bright); }
@@ -421,7 +422,7 @@ body.panel-open #lens-area { right: calc(394px + var(--recuo-dir)); }
 .map-layers-btn .ml-count { min-width: 18px; padding: 0 4px; border-radius: 9px; background: var(--gold); color: #1a1208; font-size: 12px; line-height: 18px; text-align: center; }
 .minimap-toggle { display: none; }
 /* Doca estreita (ao lado de um painel): os atalhos ficam só com o ícone. */
-@container (max-width: 760px) { .lens-quick .lens-btn:not(.active) span { display: none; } }
+@container (max-width: 760px) { .lens-quick .lens-btn:not(.active) span { display: none; } .lens-quick .lens-btn span { max-width: 130px; } }
 @container (max-width: 520px) { .res-toggle > span { display: none; } }
 @container (max-width: 400px) { .lens-quick { display: none; } }
 
@@ -491,6 +492,7 @@ body.lentes-abertas .legend { display: none; }
 .sl-busca .ic { position: absolute; left: 10px; color: var(--ink-dim); pointer-events: none; }
 .sl-busca input { width: 100%; height: 38px; padding: 0 12px 0 36px; background: rgba(0,0,0,.34); border: 1px solid var(--line); border-radius: var(--raio-p); outline: none; -webkit-appearance: none; appearance: none; }
 .sl-busca input:focus { border-color: var(--gold-bright); box-shadow: 0 0 0 1px var(--gold-bright); }
+.sl-busca input::-webkit-search-cancel-button { filter: grayscale(1) brightness(1.8); }
 .sl-busca input::placeholder { color: var(--ink-dim); opacity: 1; }
 .sl-ativa { display: flex; align-items: center; gap: 8px; padding: 7px 18px; font-size: var(--t-2); color: var(--ink-dim); background: rgba(0,0,0,.22); border-block: 1px solid var(--line-2); }
 .sl-ativa b { color: var(--gold-bright); font-weight: 600; }
@@ -647,7 +649,10 @@ body.lentes-abertas .legend { display: none; }
 
   /* mapa: legenda acima da navegação; camadas e minimapa em botões redondos */
   #lens-area, body.panel-open #lens-area, body.dock-open #lens-area { left: 8px; right: 8px; bottom: calc(var(--nav-h) + 8px); align-items: stretch; }
-  body.panel-open #lens-area, body.dock-open #lens-area, body.hs-on #lens-area { display: none; }
+  body.panel-open #lens-area, body.dock-open #lens-area { display: none; }
+  /* Numa história a legenda continua à vista, só com a escala. */
+  body.hs-on :is(.lens-dock, .lg-hist, .lg-det, .lg-close) { display: none; }
+  body.hs-on .band-mark { top: -3px; }
   .legend { width: auto; }
   .legend .title { font-size: 18px; }
   .lg-hist { height: 24px; }

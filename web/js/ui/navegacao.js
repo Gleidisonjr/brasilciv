@@ -297,12 +297,10 @@ export function createNavegacao() {
     /** acoes: {tema(id), camadas(), lentes(), mapa(), municipio(), temTema(id)} */
     ligar(a) { Object.assign(acoes, a); atualizaTemas(); },
     abre, fecha, abreFolha, fechaFolha,
-    /** O botão visível que representa um item (o próprio, se o menu estiver aberto, ou o título do menu / a barra). */
+    /** O botão sempre visível que representa um item: o título do menu, ou o da barra do celular. */
     ancora(id) {
-      const b = document.getElementById(id);
-      if (b?.getClientRects().length) return b;
       if (fone()) return document.getElementById(id === "btn-municipio" ? "nav-municipio" : GRUPO_DE.get(id) === "ferramentas" ? "nav-mais" : "nav-paineis");
-      return cab(b?.closest(".mn")?.dataset.menu || GRUPO_DE.get(id) || "ferramentas");
+      return cab(document.getElementById(id)?.closest(".mn")?.dataset.menu || GRUPO_DE.get(id) || "ferramentas");
     },
     nomeDe: (id) => TEXTO[id]?.[1] || document.getElementById(id)?.querySelector(".lbl")?.textContent || id,
     aoMudar(f) { ouvintes.add(f); return () => ouvintes.delete(f); },

@@ -72,7 +72,8 @@ function show(mx, my, html) {
   t.hidden = false;
   const r = t.getBoundingClientRect();
   t.style.left = Math.max(4, Math.min(window.innerWidth - r.width - 8, mx + 16)) + "px";
-  t.style.top = Math.max(4, Math.min(window.innerHeight - r.height - 8, my + 16)) + "px";
+  const topo = (document.getElementById("topbar")?.offsetHeight || 0) + 4; // nunca atrás do topo
+  t.style.top = Math.max(topo, Math.min(window.innerHeight - r.height - 8, my + 16)) + "px";
 }
 
 export function hideTooltip() {

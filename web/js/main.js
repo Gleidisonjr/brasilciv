@@ -336,7 +336,7 @@ async function main() {
   };
   const fitScale = () => fitIn(visibleArea(false, false));
   // The furthest zoom-out allowed: a bit beyond the home view, and always far enough that the whole country fits
-  // beside open docks (an advisor dashboard at 1024 px leaves only ~560 px of map).
+  // beside open docks (a 460 px panel at 1024 px leaves only ~560 px of map).
   function updateMinScale(fs = fitScale()) {
     const base = fs * (isPortraitPhone() ? 0.9 : 0.6);
     const d = dockState();
@@ -1107,7 +1107,7 @@ async function main() {
         layer: lh?.layer.id ?? null, item: lh?.item ?? null,
       };
       // A static layer's click(item, ev) returning true consumes the click (e.g. opening its own card). It goes
-      // before the "mapclick" handlers, except while a mode (City View, advisors) is active: the mode owns clicks.
+      // before the "mapclick" handlers, except while a mode (City View) is active: the mode owns clicks.
       const layerClick = () => {
         if (!lh || typeof lh.layer.click !== "function") return false;
         try {
@@ -1314,7 +1314,7 @@ async function main() {
     setLens(ref) {
       const lens = ref == null ? null : typeof ref === "string" ? lensById.get(ref) || null : ref;
       if (lens !== state.lens) setLens(lens);
-      // A mode's own lens (an advisor colouring the map) shows on the lens button but does not take a quick slot.
+      // A mode's own lens shows on the lens button but does not take a quick slot.
       if (lens && !modes.mode) dock.remember(lens.id);
     },
     setBand,

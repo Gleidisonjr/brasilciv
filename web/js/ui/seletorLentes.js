@@ -75,7 +75,7 @@ export function createSeletor(opts) {
     if (q) {
       const r = busca();
       h = r.length ? secao(`${r.length} ${r.length === 1 ? "lente encontrada" : "lentes encontradas"}`, r)
-        : `<p class="sl-vazio">Nenhuma lente com esse texto. Tente uma palavra mais geral, como “renda”, “água” ou “escola”, ou escolha um tema.</p>`;
+        : `<p class="sl-vazio">Nenhuma lente com esse texto. Tente uma palavra mais geral, como “renda”, “chuva” ou “emprego”, ou escolha um tema.</p>`;
     } else if (tema === "inicio") {
       const f = fav.map((id) => byId.get(id)).filter(Boolean);
       const r = rec.filter((id) => !fav.includes(id)).map((id) => byId.get(id)).filter(Boolean).slice(0, 4);

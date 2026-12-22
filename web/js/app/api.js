@@ -506,7 +506,7 @@ export function createMapToggles({ dock, after, area, hash, onChange }) {
     };
   }
 
-  /** Switch a toggle from code (e.g. an advisor's "show forts" button), exactly as the menu would. false if unknown. */
+  /** Switch a toggle from code (e.g. a story), exactly as the menu would. false if unknown. */
   function setToggle(id, on) {
     const t = toggles.get(String(id));
     if (!t) return false;

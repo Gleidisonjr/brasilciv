@@ -35,7 +35,7 @@ const ORGAO = { SICONFI: "Tesouro Nacional", PDET: "Ministério do Trabalho", CN
 export function fonteLente(l, sources = []) {
   const s = sources.find((x) => x.id === l?.source);
   if (!s) return l?.source || "";
-  const p = String(s.publisher || s.title || "").replace(/\s*[(,;]?\s*(via|coletad|agregad|divulgad|distribu)\b.*$/i, "");
+  const p = String(s.publisher || s.title || "").replace(/\s*[(,;]?\s*(via\b|coletad|agregad|divulgad|distribu).*$/i, "");
   const sigla = p.match(/\(([A-Z][A-Za-z]{1,9})(?:[/,][^)]*)?\)/);
   const nome = sigla && p.length > 34 ? sigla[1] : p.replace(/\s*\([^)]*\)?\s*$/, "").split(/[,;]/)[0].trim() || s.title;
   return ORGAO[nome] || nome;

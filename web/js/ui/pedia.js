@@ -105,30 +105,16 @@ export function initPedia(data) {
     "Análises": () => {
       const a = data.lenses?.analysis;
       if (!a) return `${h2("layers", "📊", "Análises")}<p class="muted">Este build não tem as análises.</p>`;
-      const n = (x, d = 3) => (x == null ? "–" : Number(x).toFixed(d).replace(".", ","));
       const p100 = (x, d = 0) => (x == null ? "–" : (x * 100).toFixed(d).replace(".", ",") + "%");
-      const lc = a.lisa_counts || {};
       const ls = (data.lenses.lenses || []).filter((l) => l.group === "analysis");
       return `
       ${h2("layers", "📊", "Análises")}
       <p>Análises com o PIB dos Municípios do IBGE de ${a.years[0]} a ${a.years[1]} (o último ano divulgado), em reais de
-      ${a.price_year} corrigidos pelo IPCA. O código e os notebooks estão na pasta <code>analysis/</code> do repositório.</p>
-      <h4>1. Linha do tempo</h4>
+      ${a.price_year} corrigidos pelo IPCA.</p>
+      <h4>Linha do tempo</h4>
       <p>A <b>Linha do tempo</b>, no menu Explorar, mostra cada ano: o PIB per capita real do Brasil cresceu ${p100(a.pibpc_real_growth)}
       entre ${a.years[0]} e ${a.years[1]} pelo IPCA (o PIB total, ${p100(a.pib_real_growth)}). O IPCA mede o poder de compra do PIB, não o volume
       produzido. Para 2022 e 2023 o IBGE divulgou só o PIB e o PIB per capita, sem os setores.</p>
-      ${a.k == null ? `<p class="muted">As análises além do descritivo (agrupamento, autocorrelação espacial e convergência) estão arquivadas por enquanto.</p>` : `
-      <h4>2. Tipos de município</h4>
-      <p>Um k-means com 10 variáveis padronizadas separa os municípios em ${a.k} tipos (silhueta ${n(a.silhouette, 2)}, a maior entre 4 e 8 grupos).
-      Veja a lente <i>Tipos de município</i>.</p>
-      <h4>3. Polos e bolsões (autocorrelação espacial)</h4>
-      <p>O índice de Moran do PIB per capita é ${n(a.moran_pibpc)} e o do IDHM ${n(a.moran_idhm)} (p = ${n(a.moran_pibpc_p)}): riqueza e
-      desenvolvimento se agrupam no território. O LISA encontra ${lc["Polo rico (alto-alto)"] ?? "–"} municípios em polos ricos e
-      ${lc["Bolsão de pobreza (baixo-baixo)"] ?? "–"} em bolsões de pobreza.</p>
-      <h4>4. Convergência de renda</h4>
-      <p>Municípios mais pobres em ${a.years[0]} cresceram mais rápido: β = ${n(a.beta, 4)} por ano (erro-padrão ${n(a.beta_se, 4)};
-      ${n(a.beta_uf, 4)} comparando dentro de cada UF). No ritmo atual, metade da distância até a média levaria ${n(a.half_life, 0)} anos.
-      A dispersão (σ do log do PIB per capita) caiu de ${n(a.sigma_first)} para ${n(a.sigma_last)}: convergência lenta.</p>`}
       <h4>Lentes desta seção</h4>
       ${ls.map((l) => `<div class="lens-entry"><div class="le-ic">${glyph(l, 26)}</div><div><h4>${esc(l.name)}</h4><p>${esc(l.description)}</p></div></div>`).join("")}`;
     },
