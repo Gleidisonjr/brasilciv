@@ -264,6 +264,39 @@ def check_web(web: Path = WEB) -> list[tuple[str, str]]:
     return out
 
 
+def check_pack(web: Path = WEB) -> list[tuple[str, str]]:
+    """web/data/pack/ (pipeline_br/empacota_br.py): cada arquivo decodifica para o JSON original, sem sobras."""
+    pack = web / "pack"
+    man = pack / "manifest.json"
+    if not man.exists():
+        return [("NOTE", "pacote do site não gerado (python pipeline_br/empacota_br.py; o deploy do Pages gera)")]
+    import empacota_br as E
+    m = json.loads(man.read_text())
+    out, bad = [], []
+    lendo = lambda f: E.decodifica(json.loads((pack / f).read_text())["dados"])  # noqa: E731
+    originais = {p.stem for p in web.glob("*.json")}
+    faltam = sorted(originais - set(m["arquivos"]))
+    if faltam:
+        out.append(("FAIL", f"pacote desatualizado: sem {', '.join(faltam)} (rode python pipeline_br/empacota_br.py)"))
+    for nome, f in m["arquivos"].items():
+        orig = _load(nome, web)
+        if not (pack / f).exists() or orig is None:
+            bad.append(nome)
+            continue
+        obj = lendo(f)
+        if nome == "lenses":
+            obj.pop("_pack", None)
+            grupos = {g: lendo(gf) for g, gf in m.get("lentes", {}).items() if (pack / gf).exists()}
+            obj = E.junta_lentes(obj, grupos)
+        if obj != orig:
+            bad.append(nome)
+    out.append(("FAIL" if bad else "PASS",
+                f"pacote do site: {len(m['arquivos'])} arquivos e {len(m.get('lentes', {}))} grupos de lentes "
+                + (f"diferentes dos JSON: {', '.join(bad)} (rode python pipeline_br/empacota_br.py)" if bad
+                   else "iguais aos JSON de web/data")))
+    return out
+
+
 # --- warehouse ---------------------------------------------------------------------------------------------------
 
 def check_warehouse(db: Path = DB) -> list[tuple[str, str]]:
@@ -306,7 +339,7 @@ def main(strict: bool = False, sem_raw: bool = False) -> int:
     fontes = check_sources()
     if sem_raw:
         fontes = [("NOTE" if lvl == "FAIL" and "ausente" in m else lvl, m) for lvl, m in fontes]
-    report = [("fontes", fontes), ("web/data", check_web()), ("contratos (Pandera)", contratos.validar()),
+    report = [("fontes", fontes), ("web/data", check_web()), ("pacote do site", check_pack()), ("contratos (Pandera)", contratos.validar()),
               ("warehouse", check_warehouse())]
     counts = Counter()
     for title, lines in report:

@@ -55,6 +55,8 @@ export function install(app) {
     if (uf && data?.rais?.uf?.[uf]) { geo = uf; render(); }
   });
 
+  app.on("lens", () => { if (open && data && dock) render(); }); // a lente do pacote chega depois do clique
+
   async function start() {
     open = true;
     dock = app.ui.dock("left", { width: 560, label: "Mercado de trabalho" });

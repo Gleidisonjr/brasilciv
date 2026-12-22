@@ -110,6 +110,12 @@ export async function install(app) {
 
   function show(city, { fit = true } = {}) {
     if (!city) return;
+    // Habitantes por hex usam os valores da lente "density", que vêm do pacote de dados sob demanda.
+    if (app.lensReady && !app.lensReady("density") && app.lensById.get("density")) {
+      app.ensureLenses(["density"]).then(() => { if (app.mode === MODE && app.lensReady("density")) show(city, { fit }); },
+        (err) => console.error("city view: lente density não carregou", err));
+      return;
+    }
     const same = cv.city === city && cv.dock && !cv.dock.hidden;
     cv.city = city;
     const m = buildModel(app, city);

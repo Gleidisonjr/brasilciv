@@ -29,6 +29,8 @@ jobs:
         run: |
           pip install pyarrow
           python pipeline_br/api_br.py
+      - name: Empacotar os dados para carregar rápido (web/data/pack e preload no index.html)
+        run: python pipeline_br/empacota_br.py
       - name: Montar o site (web/ sem páginas de desenvolvimento)
         run: |
           mkdir -p _site

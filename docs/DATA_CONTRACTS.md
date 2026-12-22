@@ -875,6 +875,14 @@ Extensions live in `web/js/ext/<name>/index.js` and export `install(app)`; `ext/
   promise) and sets `app.data[name]`. Emits `"data"` `{name, data}` when it arrives. `infrastructure`, `military`,
   `wonders`, `trade` are requested automatically right after the first frame; `citizens`, `districts`, `disasters` (and
   `counties`) only when something calls `loadData`. `app.loadCounties()` = `app.loadData("counties")`.
+* **Pacote de dados (brasilciv, `pipeline_br/empacota_br.py`, `web/js/app/pack.js`).** Quando o `index.html` tem
+  `<meta name="brasilciv-pack">` (bloco gerado pelo passo `empacota` e no deploy do Pages), os arquivos vêm de
+  `web/data/pack/` em formato colunar e são decodificados de volta para os mesmos objetos de `data/<name>.json`. As
+  lentes chegam **sem `values`** (só metadados); os valores de cada grupo de lentes são baixados quando uma lente do
+  grupo é escolhida (`app.setLens` espera por eles antes de trocar o mapa). Quem lê `lens.values` de uma lente que não
+  é a ativa deve antes `await app.ensureLenses(ids?)` (sem argumento: todas). `app.lensReady(idOrLens)` diz se os
+  valores já estão em memória. Sem o pacote (desenvolvimento local), as duas funções resolvem na hora.
+  Medições e escolhas: `docs/desempenho/README.md`.
 
 **Static map layers** (art that belongs in the cached map, drawn once per cache render):
 

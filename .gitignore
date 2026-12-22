@@ -52,3 +52,5 @@ raw_agro/
 raw_conjuntura/
 raw_regional2/
 raw_mcmv/
+# pacote de carregamento do site: gerado pelo passo empacota (pipeline_br/empacota_br.py) e no deploy do Pages
+web/data/pack/
