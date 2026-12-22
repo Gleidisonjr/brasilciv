@@ -1,0 +1,4 @@
+{
+ "ftp_erro": "RuntimeError('FTP inacessível')",
+ "sidra_erro": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+}
