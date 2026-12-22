@@ -1,0 +1,9 @@
+{
+ "pop2010": {
+  "status": "ok",
+  "url": "https://servicodados.ibge.gov.br/api/v3/agregados/1378/periodos/2010/variaveis/93?localidades=N6[all]",
+  "municipios": 5565,
+  "total": 190755799,
+  "segundos": 20
+ }
+}
