@@ -4,10 +4,9 @@
 
 Alvos independentes (cada um com try/except), gravam arquivos compactos em <saida>/ e o relatório <saida>/coleta.json:
   descobre    lista as tabelas do SIDRA do Censo 2022 sobre migração, naturalidade e idade (metadados), para conferência
-  migracao    Censo 2022 (amostra): migração de data fixa (residência em 31/07/2017) por município e por UF
-  idade       Censo 2022 (universo): população por sexo e grupo de idade por município; Censo 2010: população total
-  projecoes   Projeções da População do IBGE, revisão 2024 (idade simples e indicadores, Brasil e UFs, 2000–2070)
-  inss        Benefícios emitidos pelo INSS por município (Ministério da Previdência, dezembro de 2025)
+  migracao    Censo 2022 (amostra, tabelas 10160/10159): migração de data fixa por município e por UF; Censo 2010 (3207/3206)
+  idade       Censo 2022 (10089) e 2010 (3107): população por sexo e grupo quinquenal de idade por município; estimativas (6579)
+  inss        Benefícios emitidos pelo INSS por município (Ministério da Previdência, 2025; tenta 2026)
 """
 from __future__ import annotations
 
@@ -24,7 +23,7 @@ import requests
 UA = {"User-Agent": "Mozilla/5.0 (brasilciv coleta; +https://github.com/Gleidisonjr/brasilciv)"}
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "coleta")
 OUT.mkdir(parents=True, exist_ok=True)
-ALVOS = sys.argv[2:] or ["descobre", "migracao", "idade", "projecoes", "inss"]
+ALVOS = sys.argv[2:] or ["migracao", "idade", "inss"]
 REPORT: dict = {}
 API = "https://servicodados.ibge.gov.br/api/v3/agregados"
 SIDRA = "https://apisidra.ibge.gov.br/values"
@@ -96,51 +95,114 @@ def descobre():
     return {"candidatas": len(hits), "detalhadas": len(out)}
 
 
+# ------------------------------------------------------------------------------------------------ SIDRA genérico
+UFS = [11, 12, 13, 14, 15, 16, 17, 21, 22, 23, 24, 25, 26, 27, 28, 29, 31, 32, 33, 35, 41, 42, 43, 50, 51, 52, 53]
+TOTAL = re.compile(r"^total$", re.I)
+
+
+def consulta(t, nivel, abrir=(), filtro=None, var=None, periodo="all", por_uf=False):
+    """Monta a consulta /values a partir dos metadados: classificações em `abrir` vêm com todas as categorias
+    (ou as que passam em filtro[nome]); as demais ficam só no Total. Devolve DataFrame (e a URL base)."""
+    m = meta(t)
+    v = var or m["variaveis"][0]["id"]
+    partes = []
+    for c in m.get("classificacoes", []):
+        if any(a.lower() in c["nome"].lower() for a in abrir):
+            f = (filtro or {}).get(next(a for a in abrir if a.lower() in c["nome"].lower()))
+            cats = [k["id"] for k in c["categorias"] if (f is None or f(k["nome"]))]
+            partes.append(f"/c{c['id']}/" + ",".join(map(str, cats)))
+        else:
+            tot = [k["id"] for k in c["categorias"] if TOTAL.match(k["nome"].strip())]
+            partes.append(f"/c{c['id']}/{tot[0] if tot else 'allxt'}")
+    cls = "".join(partes)
+    if por_uf:
+        dfs = []
+        for uf in UFS:
+            dfs.append(sidra(f"/t/{t}/n{nivel}/in n3 {uf}/v/{v}/p/{periodo}{cls}".replace(" ", "%20")))
+        df = pd.concat(dfs, ignore_index=True)
+    else:
+        df = sidra(f"/t/{t}/n{nivel}/all/v/{v}/p/{periodo}{cls}")
+    return df, f"{SIDRA}/t/{t}/n{nivel}/all/v/{v}/p/{periodo}{cls}"
+
+
+def compacta(df, chaves):
+    """Fica só com código, categorias pedidas e valor (inteiro; '-'/'X'/'...' viram vazio)."""
+    cod = [c for c in df.columns if c.endswith("(Código)") and re.search(r"Munic|Unidade da Federa|Brasil", c)][0]
+    out = pd.DataFrame({"cod": df[cod]})
+    for k in chaves:
+        col = [c for c in df.columns if k.lower() in c.lower() and not c.endswith("(Código)")][0]
+        out[k] = df[col]
+    out["valor"] = pd.to_numeric(df["Valor"], errors="coerce")
+    return out
+
+
+def salva(nome, df, url, res, chaves=()):
+    df = compacta(df, chaves)
+    df.to_csv(OUT / f"{nome}.csv", index=False)
+    res[nome] = {"linhas": len(df), "url": url, "soma": float(df["valor"].sum())}
+    log(nome, len(df), df.head(4).to_string())
+
+
+def tenta(res, nome, fn):
+    try:
+        fn()
+    except Exception as e:  # noqa: BLE001
+        traceback.print_exc()
+        res[nome] = {"erro": repr(e)[:400]}
+
+
 # ------------------------------------------------------------------------------------------------ migração
 def migracao():
-    cfg = json.load(open(Path(__file__).with_name("demografia_tabelas.json")))["migracao"]
     res = {}
-    for nome, path in cfg.items():
-        try:
-            df = sidra(path)
-            df.to_csv(OUT / f"mig_{nome}.csv", index=False)
-            res[nome] = {"linhas": len(df), "url": SIDRA + path, "colunas": list(df.columns)}
-            log(nome, len(df), list(df.columns))
-            log(df.head(3).to_string())
-        except Exception as e:  # noqa: BLE001
-            res[nome] = {"erro": repr(e)[:400], "url": SIDRA + path}
-            log("ERRO", nome, e)
+    # 2022: imigrantes de data fixa (não moravam no município 5 anos antes), total por município, UF e Brasil
+    for n in ("6", "3", "1"):
+        tenta(res, f"mig22_imig_n{n}", lambda n=n: salva(f"mig22_imig_n{n}", *consulta(10160, n), res))
+    # 2022: imigrantes interestaduais por UF de residência 5 anos antes (matriz origem × destino entre UFs)
+    tenta(res, "mig22_uf_od", lambda: salva("mig22_uf_od", *consulta(10159, "3", abrir=("Lugar de residência",)), res, ("Lugar de residência",)))
+    # 2022: a mesma abertura por município de destino (para as principais origens de cada município)
+    tenta(res, "mig22_mun_origem", lambda: salva("mig22_mun_origem", *consulta(10159, "6", abrir=("Lugar de residência",), por_uf=True), res,
+                                                ("Lugar de residência",)))
+    # 2010 (comparação): mesmas perguntas com data fixa 31/07/2005
+    for n in ("6", "3", "1"):
+        tenta(res, f"mig10_imig_n{n}", lambda n=n: salva(f"mig10_imig_n{n}", *consulta(3207, n), res))
+    tenta(res, "mig10_uf_od", lambda: salva("mig10_uf_od", *consulta(3206, "3", abrir=("Lugar de residência",)), res, ("Lugar de residência",)))
     return res
 
 
 # ------------------------------------------------------------------------------------------------ idade
+GRUPO5 = re.compile(r"^(\d+) a (\d+) anos$|^(\d+) anos ou mais$")
+
+
+def g5(nome):
+    m = GRUPO5.match(nome.strip())
+    if not m:
+        return False
+    if m.group(3):
+        return True
+    a, b = int(m.group(1)), int(m.group(2))
+    return b - a == 4 and a % 5 == 0
+
+
 def idade():
-    cfg = json.load(open(Path(__file__).with_name("demografia_tabelas.json")))["idade"]
     res = {}
-    for nome, path in cfg.items():
-        try:
-            df = sidra(path)
-            df.to_csv(OUT / f"idade_{nome}.csv", index=False)
-            res[nome] = {"linhas": len(df), "url": SIDRA + path, "colunas": list(df.columns)}
-            log(nome, len(df), list(df.columns))
-            log(df.head(3).to_string())
-        except Exception as e:  # noqa: BLE001
-            res[nome] = {"erro": repr(e)[:400], "url": SIDRA + path}
-            log("ERRO", nome, e)
-    return res
-
-
-# ------------------------------------------------------------------------------------------------ projeções 2024
-FTP_PROJ = "https://ftp.ibge.gov.br/Projecao_da_Populacao/Projecao_da_Populacao_2024/"
-
-
-def projecoes():
-    res = {}
-    for f in ["projecoes_2024_tab1_idade_simples.xlsx", "projecoes_2024_tab4_indicadores.xlsx"]:
-        r = get(FTP_PROJ + f, timeout=600)
-        (OUT / f).write_bytes(r.content)
-        res[f] = {"bytes": len(r.content), "url": FTP_PROJ + f}
-        log(f, len(r.content))
+    # Censo 2022 (universo): população por sexo e grupo quinquenal de idade, por município
+    tenta(res, "idade22_n6", lambda: salva("idade22_n6", *consulta(10089, "6", abrir=("Sexo", "Grupo de idade"), var=93,
+                                                                   filtro={"Sexo": lambda x: x != "Total", "Grupo de idade": g5}, por_uf=True),
+                                          res, ("Sexo", "Grupo de idade")))
+    # Censo 2010 (universo, Sinopse): idem
+    tenta(res, "idade10_n6", lambda: salva("idade10_n6", *consulta(3107, "6", abrir=("Sexo", "Grupo", "Idade"),
+                                                                   filtro={"Sexo": lambda x: x != "Total", "Grupo": g5, "Idade": g5}, por_uf=True),
+                                          res, ("Sexo", "idade")))
+    # População estimada (IBGE, estimativas anuais para o TCU): últimos períodos disponíveis
+    def est():
+        m = meta(6579)
+        log("6579 períodos:", m.get("periodicidade"))
+        df, url = consulta(6579, "6", periodo="-3")
+        out = compacta(df, ())
+        out["ano"] = df["Ano"].values
+        out.to_csv(OUT / "pop_estimada_n6.csv", index=False)
+        res["pop_estimada_n6"] = {"linhas": len(out), "url": url, "anos": sorted(out["ano"].unique().tolist())}
+    tenta(res, "pop_estimada_n6", est)
     return res
 
 
@@ -150,7 +212,7 @@ PREV = "https://www.gov.br/previdencia/pt-br/assuntos/previdencia-social/arquivo
 
 def inss():
     res = {}
-    for f in ["ben_municipios_especie_2025.xlsx", "ben_municipios_clientela_2025.xlsx"]:
+    for f in ["ben_municipios_especie_2026.xlsx", "ben_municipios_clientela_2026.xlsx", "ben_municipios_especie_2025.xlsx", "ben_municipios_clientela_2025.xlsx"]:
         try:
             r = get(PREV + f, timeout=600)
             (OUT / f).write_bytes(r.content)
