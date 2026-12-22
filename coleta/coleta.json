@@ -1,0 +1,21 @@
+{
+ "setores": {
+  "status": "ok",
+  "url": "https://servicodados.ibge.gov.br/api/v3/agregados/5938/periodos/<anos>/variaveis/37|543|498|513|517|525?localidades=N6[N3[<uf>]]",
+  "edicao": "PIB dos Municípios, anos 2021, 2022, 2023",
+  "variaveis": {
+   "pib": 37,
+   "impostos": 543,
+   "vab_total": 498,
+   "vab_agro": 513,
+   "vab_industria": 517,
+   "vab_adm_publica": 525
+  },
+  "linhas": 16710,
+  "anos": [
+   "2021",
+   "2022",
+   "2023"
+  ]
+ }
+}
