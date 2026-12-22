@@ -23,15 +23,12 @@ lentes que recolorem o país por indicador e usinas como recursos. Todo número 
 - **Rendimentos** (barra superior, estandartes, relatórios com rankings): Comida = valor adicionado da agropecuária,
   Produção = indústria, Ouro = PIB, Comércio = serviços privados, Governo = administração pública. Em reais de 2021.
 - **44 lentes** em 8 grupos: densidade, PIB per capita, IDHM, setores, clima, terra, dados recentes de 2023–2026 (IDEB,
-  frota, RAIS 2025, Bolsa Família, rebanhos, leitos…), análises (tipos de município, LISA, crescimento) e a previsão do
-  PIB 2026. A legenda é um histograma que filtra o mapa por faixa.
+  frota, RAIS 2025, Bolsa Família, rebanhos, leitos…), análises (tipos de município, LISA, crescimento). A legenda é um histograma que filtra o mapa por faixa.
 - **Pergunte ao mapa** 🔎: perguntas sobre os 5.564 municípios respondidas com SQL no próprio navegador (DuckDB-WASM,
-  sem servidor e sem chave paga). 15 perguntas prontas em português ("10 municípios com mais bois por habitante",
-  "renda do trabalho vs IDEB por estado", "IDEB acima do esperado para a renda"…), SQL editável, tabela, CSV e os
+  sem servidor e sem chave paga). 12 perguntas prontas em português ("10 municípios com mais bois por habitante",
+  "renda do trabalho vs IDEB por estado"…), SQL editável, tabela, CSV e os
   municípios (ou estados) da resposta realçados no mapa. Modo IA opcional: a pessoa cola a própria chave (Claude ou
   OpenAI) e a pergunta vira SQL; a chave fica só no navegador.
-- **Previsão do PIB municipal 2024–2026** 🔮: nowcast com validação temporal, métricas publicadas e lentes
-  "PIB per capita previsto 2026" e "Crescimento previsto 2023–2026", marcadas como estimativa (detalhes abaixo).
 - **Linha do tempo**: PIB de cada município de 2002 a 2023, em reais de 2025.
 - **[Catálogo dos dados](web/catalogo.html)**: página estática com cada fonte (órgão, edição, licença, link oficial,
   arquivos com sha256) e as lentes e colunas que ela alimenta. 36 fontes hoje.
@@ -44,33 +41,6 @@ lentes que recolorem o país por indicador e usinas como recursos. Todo número 
 | Lente PIB per capita | Perfil econômico | Tela da cidade |
 |---|---|---|
 | ![](docs/media/lente-pib-per-capita.jpg) | ![](docs/media/lente-perfil-economico.jpg) | ![](docs/media/tela-da-cidade.jpg) |
-
-## Previsão (nowcast) do PIB municipal 2024–2026
-
-O IBGE publica o PIB dos Municípios com dois anos de atraso: em dezembro de 2026 o último ano é 2023. O passo
-[`pipeline_br/previsao_br.py`](pipeline_br/previsao_br.py) (notebook [`analysis/05_previsao_pib.ipynb`](analysis/05_previsao_pib.ipynb))
-estima 2024, 2025 e 2026 para os 5.570 municípios:
-
-- **Alvo**: crescimento real do PIB do município (R$ de 2025, IPCA) entre t e t+h, *menos* o crescimento do Brasil.
-  O crescimento do país vem das Contas Nacionais Trimestrais (2024 e 2025 fechados, 2026 pelo acumulado até o 3º
-  trimestre): +3,1%, +3,6% e +2,4% reais, **+9,4% de 2023 a 2026**. O modelo só explica o desvio local.
-- **Variáveis**: trajetória recente, volatilidade, PIB per capita, pesos setoriais, variação da população (estimativas do
-  IBGE 2024–2026), termo *shift-share* (setores × crescimento setorial do país) e UF.
-- **Modelo**: gradient boosting (scikit-learn, perda absoluta), comparado com Ridge e dois modelos ingênuos; previsões
-  encolhidas em direção a "cresce igual ao Brasil" e reconciliadas para somar o PIB nacional; intervalo de 80% por
-  horizonte e porte do município.
-- **Validação temporal** (treino só com o passado de cada ano-origem; fator de encolhimento escolhido em 2012–2016,
-  métricas medidas em 2017–2020, que não participaram da escolha):
-
-| Modelo | Erro mediano do PIB | Erro ponderado pelo PIB | Erro mediano a 3 anos |
-|---|---|---|---|
-| Ingênuo: cresce igual ao Brasil | 7,6% | 10,0% | 8,9% |
-| Ridge | 7,5% | 10,4% | 8,9% |
-| **Gradient boosting (usado)** | **7,3%** | **9,7%** | **8,6%** |
-
-O ganho sobre o ingênuo é real, mas modesto (cerca de 3%): municípios pequenos oscilam muito (safra, royalties, usinas)
-e nenhum indicador anual disponível antecipa esses saltos. O intervalo de 80% cobriu 77% dos casos no teste. As lentes
-de previsão levam a nota "estimativa de modelo, não dado oficial".
 
 ## Dados via API e Python
 
@@ -163,7 +133,7 @@ Os dados prontos já estão em `web/data/`. Para refazer a partir das fontes (ar
 pip install -r requirements-br.txt
 python -m pipeline_br fetch --official   # fontes para raw/ (cache por sha256)
 python -m pipeline_br build              # todos os passos de pipeline_br/steps.py → web/data/
-python -m pipeline_br build previsao     # um passo só (ex.: a previsão do PIB)
+python -m pipeline_br build agro         # um passo só (ex.: agro e crédito rural)
 python -m pipeline_br check              # qualidade (0 FAIL) e: python -m pytest -q tests_br
 ```
 
@@ -201,7 +171,7 @@ dagster definitions validate -m orquestracao.definitions
 ## Limitações conhecidas
 
 - População é a estimativa do IBGE para 2026 (Censo 2022 em colunas próprias); IDHM é de 2010.
-- PIB de 2024–2026 é previsão de modelo (erro mediano de 8,6% a 3 anos no teste), não dado oficial. O "Pergunte ao mapa"
+- O "Pergunte ao mapa"
   baixa o DuckDB-WASM do jsDelivr na primeira consulta e usa a malha municipal de 2010 (5.564 municípios).
 - PIB per capita não é renda: municípios com refinaria, mineração ou usina aparecem muito acima da renda dos moradores.
 - O relevo usa ETOPO1 reamostrado a 10': serras estreitas (Serra do Mar) ficam suavizadas.
@@ -215,7 +185,7 @@ dagster definitions validate -m orquestracao.definitions
 2. 🚧 Engenharia de dados: fontes oficiais (API SIDRA, Censo 2022), cache com proveniência, DuckDB, testes de qualidade, CI.
 3. 🚧 Novos dados: emprego (RAIS), minas (ANM), petróleo e gás (ANP), lavouras (PAM), universidades e parques como maravilhas.
 4. ✅ Análises: série temporal do PIB municipal com controle de tempo, clusters de municípios, autocorrelação espacial (LISA), convergência de renda.
-5. ✅ IA e ciência de dados: "Pergunte ao mapa" (SQL no navegador + modo LLM opcional), previsão do PIB 2024–2026 com validação temporal.
+5. ✅ IA e ciência de dados: "Pergunte ao mapa" (SQL no navegador + modo LLM opcional).
 6. ✅ Catálogo dos dados e atualização automática mensal (GitHub Actions + pull request).
 7. 🚧 Em andamento: mais fontes municipais e melhorias de interface.
 
@@ -226,8 +196,6 @@ dagster definitions validate -m orquestracao.definitions
 - **Análise de dados / economia**: agregação municipal → região → estado, quocientes locacionais, rankings, indicadores ponderados.
 - **Geoespacial**: projeção equivalente, grade hexagonal, amostragem raster, point-in-polygon com STRtree, interseção de biomas.
 - **Frontend de dados**: visualização em Canvas 2D, lentes com histograma interativo, i18n de um app existente.
-- **Machine learning / previsão**: nowcast com validação temporal (rolling origin), comparação honesta com modelos
-  ingênuos, encolhimento, reconciliação top-down com as Contas Nacionais, intervalos calibrados no passado.
 - **SQL analítico e IA aplicada**: DuckDB-WASM no navegador, perguntas em linguagem natural → SQL por LLM com a chave do
   próprio usuário, sem backend.
 - **DataOps**: coleta em GitHub Actions, build incremental conforme as entradas disponíveis, PR automático com relatório.

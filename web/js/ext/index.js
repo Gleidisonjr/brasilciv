@@ -3,18 +3,7 @@
 // console.info and skipped, so an extension can be left out without breaking the app. A failing install() is logged
 // as an error and does not stop the others. Modules are fetched in parallel and installed in list order.
 // layers/: static map layers (roads, rail, ports, forts, wonders, trade routes) and their toggles.
-const MODULES = ["./cityView/index.js", "./layers/index.js", "./timeline/index.js", "./dados/index.js", "./pergunte/index.js", "./cartoes/index.js"]; // advisors: ainda não adaptados ao Brasil
-const MODULES = ["./cityView/index.js", "./layers/index.js", "./timeline/index.js", "./dados/index.js", "./pergunte/index.js", "./receitas/index.js"]; // advisors: ainda não adaptados ao Brasil
-const MODULES = ["./cityView/index.js", "./layers/index.js", "./timeline/index.js", "./dados/index.js", "./pergunte/index.js", "./gasto/index.js"]; // advisors: ainda não adaptados ao Brasil
-const MODULES = ["./cityView/index.js", "./layers/index.js", "./timeline/index.js", "./dados/index.js", "./pergunte/index.js", "./energia/index.js"]; // advisors: ainda não adaptados ao Brasil
-const MODULES = ["./cityView/index.js", "./layers/index.js", "./timeline/index.js", "./dados/index.js", "./pergunte/index.js", "./comex/index.js"]; // advisors: ainda não adaptados ao Brasil
-const MODULES = ["./cityView/index.js", "./layers/index.js", "./timeline/index.js", "./dados/index.js", "./pergunte/index.js", "./moradia/index.js"]; // advisors: ainda não adaptados ao Brasil
-const MODULES = ["./cityView/index.js", "./layers/index.js", "./timeline/index.js", "./dados/index.js", "./pergunte/index.js", "./relatorio/index.js"]; // advisors: ainda não adaptados ao Brasil
-const MODULES = ["./cityView/index.js", "./layers/index.js", "./timeline/index.js", "./dados/index.js", "./pergunte/index.js", "./demografia/index.js"]; // advisors: ainda não adaptados ao Brasil
-const MODULES = ["./cityView/index.js", "./layers/index.js", "./timeline/index.js", "./dados/index.js", "./pergunte/index.js", "./trabalho/index.js"]; // advisors: ainda não adaptados ao Brasil
-const MODULES = ["./cityView/index.js", "./layers/index.js", "./timeline/index.js", "./dados/index.js", "./pergunte/index.js", "./agro/index.js"]; // advisors: ainda não adaptados ao Brasil
-const MODULES = ["./cityView/index.js", "./layers/index.js", "./timeline/index.js", "./dados/index.js", "./pergunte/index.js", "./conjuntura/index.js"]; // advisors: ainda não adaptados ao Brasil
-const MODULES = ["./cityView/index.js", "./layers/index.js", "./timeline/index.js", "./dados/index.js", "./pergunte/index.js", "./regional/index.js"]; // advisors: ainda não adaptados ao Brasil
+const MODULES = ["./cityView/index.js", "./layers/index.js", "./timeline/index.js", "./dados/index.js", "./pergunte/index.js", "./cartoes/index.js", "./conjuntura/index.js", "./regional/index.js", "./trabalho/index.js", "./demografia/index.js", "./receitas/index.js", "./gasto/index.js", "./agro/index.js", "./comex/index.js", "./energia/index.js", "./moradia/index.js", "./relatorio/index.js"]; // advisors: ainda não adaptados ao Brasil
 
 export async function installExtensions(app, list = MODULES) {
   const loads = list.map((spec) => import(spec).then((m) => ({ m }), (err) => ({ err })));

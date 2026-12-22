@@ -517,8 +517,8 @@ cols = ["geoid", "name", "state", "population", "land_km2", "density", "gdp", "i
         "industry_share", "services_share", "government_share", "perfil", "forest", "crop", "pasture", "developed", "cbsa", "cell",
         "pop_censo2022", "unemployment", "work_income", "bachelors", "broadband", "sewer", "formal_jobs"]  # [newdata]
 F = {"geoid": ("Código IBGE", "text", ""), "name": ("Município", "text", ""), "state": ("UF", "text", ""),
-     "population": ("População", "int", "habitantes"), "land_km2": ("Área", "km2", "km²"), "density": ("Densidade", "float", "hab. / km²"),
-     "gdp": ("PIB 2021", "usd", "R$"), "income": ("PIB per capita", "usd", "R$"), "idhm": ("IDHM 2010", "float", "índice"),
+     "population": ("População (estimativa 2026)", "int", "habitantes"), "land_km2": ("Área", "km2", "km²"), "density": ("Densidade", "float", "hab. / km²"),
+     "gdp": ("PIB 2023", "usd", "R$"), "income": ("PIB per capita (PIB 2023 / população 2026)", "usd", "R$"), "idhm": ("IDHM 2010", "float", "índice"),
      "agro_share": ("Peso do agro", "pct", ""), "industry_share": ("Peso da indústria", "pct", ""),
      "services_share": ("Peso dos serviços", "pct", ""), "government_share": ("Peso do setor público", "pct", ""),
      "perfil": ("Perfil econômico", "text", ""), "forest": ("Floresta", "pct", ""), "crop": ("Lavoura", "pct", ""),
@@ -527,7 +527,11 @@ F = {"geoid": ("Código IBGE", "text", ""), "name": ("Município", "text", ""), 
      "work_income": ("Rendimento do trabalho 2022", "usd", "R$ por mês"), "bachelors": ("Ensino superior 2022", "pct", ""),
      "broadband": ("Internet em casa 2022", "pct", ""), "sewer": ("Esgoto por rede 2022", "pct", ""),
      "formal_jobs": ("Empregos formais 2024", "int", "vínculos")}
-fields = [{"key": k, "label": F[k][0], "format": F[k][1], "unit": F[k][2], "higher_is": "neutral", "source": "ibge_pib", "description": F[k][0]} for k in cols]
+SRC = {"population": "ibge_estimativas_pop", "idhm": "ipea_idhm", "forest": "modis_igbp", "crop": "modis_igbp", "pasture": "modis_igbp",
+       "developed": "modis_igbp", "cbsa": "ibge_rm", "pop_censo2022": "ibge_censo2022", "unemployment": "ibge_censo2022",
+       "work_income": "ibge_censo2022", "bachelors": "ibge_censo2022", "broadband": "ibge_censo2022", "sewer": "ibge_censo2022",
+       "formal_jobs": "rais", "land_km2": "ibge_malha", "geoid": "ibge_malha", "name": "ibge_malha", "state": "ibge_malha"}
+fields = [{"key": k, "label": F[k][0], "format": F[k][1], "unit": F[k][2], "higher_is": "neutral", "source": SRC.get(k, "ibge_pib"), "description": F[k][0]} for k in cols]
 def extra_cols(m):  # [newdata]
     X = lambda k: num(m["ind_"].get(k))
     rat = lambda a, b: r3(X(a) / X(b), 4) if X(a) is not None and X(b) else None

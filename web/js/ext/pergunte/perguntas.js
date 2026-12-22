@@ -37,43 +37,6 @@ FROM municipios
 WHERE work_income > 0 AND ideb_2023 IS NOT NULL`,
   },
   {
-    id: "ideb_surpresa", grupo: "Educação",
-    titulo: "IDEB acima do esperado para a renda (top 15, mais de 20 mil hab.)",
-    sql: `WITH r AS (
-  SELECT regr_slope(ideb_2023, ln(work_income)) AS b, regr_intercept(ideb_2023, ln(work_income)) AS a
-  FROM municipios WHERE work_income > 0 AND ideb_2023 IS NOT NULL)
-SELECT geoid, name AS municipio, state AS uf, ideb_2023,
-       round(a + b * ln(work_income), 2) AS ideb_esperado,
-       round(ideb_2023 - (a + b * ln(work_income)), 2) AS acima_do_esperado
-FROM municipios, r
-WHERE work_income > 0 AND ideb_2023 IS NOT NULL AND population > 20000
-ORDER BY acima_do_esperado DESC
-LIMIT 15`,
-  },
-  {
-    id: "prev_cresc", grupo: "Economia",
-    titulo: "Quem mais deve crescer até 2026 (previsão, mais de 100 mil hab.)",
-    sql: `SELECT geoid, name AS municipio, state AS uf,
-       round(cresc_prev_2026 * 100, 1) AS crescimento_previsto_pct,
-       round(pib_prev_2026 / 1e9, 2) AS pib_previsto_2026_bi
-FROM municipios
-WHERE population > 100000 AND cresc_prev_2026 IS NOT NULL
-ORDER BY cresc_prev_2026 DESC
-LIMIT 15`,
-  },
-  {
-    id: "prev_uf", grupo: "Economia",
-    titulo: "PIB previsto 2026 por estado (estimativa)",
-    sql: `SELECT state AS uf,
-       round(sum(pib_prev_2026) / 1e9, 1) AS pib_previsto_2026_bi,
-       round(sum(pib_prev_2026) / sum(population)) AS pib_per_capita_previsto,
-       round((sum(pib_prev_2026) / sum(pib_prev_2026 / (1 + cresc_prev_2026)) - 1) * 100, 1) AS crescimento_2023_2026_pct
-FROM municipios
-WHERE pib_prev_2026 IS NOT NULL
-GROUP BY state
-ORDER BY pib_previsto_2026_bi DESC`,
-  },
-  {
     id: "agro", grupo: "Economia",
     titulo: "Capitais do agro: maior peso da agropecuária (mais de 50 mil hab.)",
     sql: `SELECT geoid, name AS municipio, state AS uf,
