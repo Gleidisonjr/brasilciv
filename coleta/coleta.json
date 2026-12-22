@@ -14,8 +14,15 @@
   "segundos": 4
  },
  "fgts": {
+  "status": "ok",
+  "url": "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/arquivos/view_dados_abertos_fgts_sintetico_20261130.zip",
+  "linhas": 65875,
+  "edicao": "view_dados_abertos_fgts_sintetico_20261130.csv",
+  "segundos": 3
+ },
+ "analitico": {
   "status": "erro",
-  "erro": "KeyError('mcmv_fgts_txt_uf')",
-  "segundos": 2
+  "erro": "HTTPError('403 Client Error: Forbidden for url: https://www.cidades.gov.br/images/stories/ArquivosSNH/ArquivosZIP/view_dados_abertos_fgts_analitico_20261127.zip')",
+  "segundos": 1
  }
 }
