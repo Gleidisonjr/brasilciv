@@ -1,6 +1,6 @@
 {
  "rais2025_SP": {
-  "status": "erro",
+  "status": "ok",
   "url": "ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/2025/",
   "arquivos": {
    "RAIS_VINC_PUB_SP.7z": {
@@ -8,11 +8,28 @@
     "data": "05-13-26 11:55AM"
    }
   },
-  "por_arquivo": {},
-  "erro": "RuntimeError('não baixou RAIS_VINC_PUB_SP.7z')"
- },
- "2025:SP": {
-  "status": "erro",
-  "erro": "RuntimeError('não baixou RAIS_VINC_PUB_SP.7z')"
+  "por_arquivo": {
+   "RAIS_VINC_PUB_SP.7z": {
+    "ativos": 16158390,
+    "seg_download": 1132,
+    "seg_reducao": 40
+   }
+  },
+  "colunas_usadas": {
+   "RAIS_VINC_PUB_SP.7z": [
+    "Município - Código",
+    "CNAE 2.0 Classe - Código",
+    "Ind Vínculo Ativo 31/12 - Código",
+    "Ind Vínculo Abandonado - Código"
+   ]
+  },
+  "linhas": 25497764,
+  "ativos_brutos": 16365074,
+  "ativos_abandonados_excluidos": 206684,
+  "ativos": 16158390,
+  "ativos_por_uf": {
+   "35": 16158390
+  },
+  "municipios": 645
  }
 }
