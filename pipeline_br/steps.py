@@ -51,6 +51,9 @@ STEPS: list[Step] = [
          "moradia via GitHub Actions: domicílios e condição de ocupação (Censo 2022), déficit habitacional (FJP), FipeZAP e IVG-R"),
     Step("demografia", "demografia_br.py", ("lenses.json", "counties.json", "sources.json", "demografia.json", "demografia_piramides.json"),
          "demografia observada via GitHub Actions: idade e migração (Censos 2010 e 2022), benefícios do INSS 2025"),
+    Step("trabalho", "trabalho_br.py", ("lenses.json", "counties.json", "sources.json", "trabalho.json"),
+         "mercado de trabalho descritivo via GitHub Actions: RAIS 2025 (salários por sexo, cor/raça, setor, escolaridade) "
+         "e informalidade (PNAD Contínua)"),
     Step("series", "../analysis/build_dataset.py", (), "série do PIB municipal 2002–2023 em analysis/data/"),
     Step("analysis", "analysis_br.py", ("lenses.json", "timeseries.json", "sources.json"),
          "lentes de análise (tipos de município, LISA, crescimento) e linha do tempo"),
