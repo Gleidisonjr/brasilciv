@@ -1,0 +1,101 @@
+{
+ "gerado_em": "2026-12-21",
+ "conferencias": [
+  {
+   "item": "Atlas 2013–2025: soma das colunas municipais = total do banco",
+   "banco": {
+    "registros": 44595,
+    "reconhecidos": 24621,
+    "mortos": 2308,
+    "desab": 6243605,
+    "prejuizo_bi": 519.65
+   },
+   "colunas": {
+    "registros": 44595,
+    "reconhecidos": 24621,
+    "mortos": 2308,
+    "desab": 6243605,
+    "prejuizo_bi": 519.65
+   },
+   "ok": true,
+   "registros_fora_da_malha": 0,
+   "registros_2026_excluidos": 0
+  },
+  {
+   "item": "IBGE/Cemaden 2010: moradores em áreas de risco",
+   "soma": 8273067,
+   "municipios": 831,
+   "soma_planilha": 8273067,
+   "referencia_ibge": "8.270.127 moradores em 872 municípios (publicação de 2018)"
+  },
+  {
+   "item": "Lista Casa Civil NT 1/2023: municípios e pessoas em áreas de risco",
+   "municipios": 1942,
+   "pessoas": 8904136,
+   "referencia": "1.942 municípios; 8.904.136 pessoas (Tabela 2 da NT 1/2025)",
+   "ok": true
+  },
+  {
+   "item": "Complemento NT 1/2025",
+   "municipios": 153,
+   "pessoas": 22005,
+   "referencia": "153 municípios; 22.005 pessoas (Tabela 3 da NT 1/2025)",
+   "ok": true
+  },
+  {
+   "item": "Cemaden: municípios monitorados",
+   "lista_2021_casados": 1038,
+   "nao_casados": [],
+   "total": 1133,
+   "referencia": "1.038 (2021) + 95 (2024) = 1.133"
+  },
+  {
+   "item": "AdaptaBrasil: municípios por indicador",
+   "n": {
+    "2": 5570,
+    "60001": 5570,
+    "60041": 5570,
+    "5001": 5570
+   }
+  },
+  {
+   "item": "CHIRPS 2024: chuva em % da normal",
+   "hexes": 5254,
+   "celulas": 18238,
+   "mediana_hex_pct": 91.6,
+   "razao_caixa_pct": 91.3
+  },
+  {
+   "item": "CHIRPS 2025: chuva em % da normal",
+   "hexes": 5254,
+   "celulas": 18238,
+   "mediana_hex_pct": 92.5,
+   "razao_caixa_pct": 97.4
+  },
+  {
+   "item": "CHIRPS 2026, jan–nov: chuva em % da normal",
+   "hexes": 5254,
+   "celulas": 18229,
+   "mediana_hex_pct": 94.9,
+   "razao_caixa_pct": 96.4
+  },
+  {
+   "item": "CPC 2024: anomalia de temperatura",
+   "hexes": 5254,
+   "celulas": 4759,
+   "mediana_hex_c": 0.89
+  },
+  {
+   "item": "CPC 2025: anomalia de temperatura",
+   "hexes": 5254,
+   "celulas": 4759,
+   "mediana_hex_c": 0.37
+  },
+  {
+   "item": "CPC 2026, jan–nov: anomalia de temperatura",
+   "hexes": 5254,
+   "celulas": 4759,
+   "mediana_hex_c": 0.7
+  }
+ ]
+}

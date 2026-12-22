@@ -38,7 +38,7 @@ STEPS: list[Step] = [
     Step("economia", "economia_br.py", ("lenses.json", "counties.json", "sources.json"),
          "economia recente via GitHub Actions: Novo CAGED 2026, ComexStat 2025–2026, finanças municipais (SICONFI/DCA)"),
     Step("clima", "clima_br.py", ("lenses.json", "counties.json", "sources.json", "clima_checks.json"),
-         "clima e desastres via GitHub Actions: Atlas de Desastres 2013–2025, população em áreas de risco, AdaptaBrasil, anomalias NOAA CPC"),
+         "clima e desastres via GitHub Actions: Atlas de Desastres 2013–2025, população em áreas de risco, AdaptaBrasil, chuva (CHIRPS) e temperatura (NOAA CPC) vs. normal 1991–2020"),
     Step("series", "../analysis/build_dataset.py", (), "série do PIB municipal 2002–2023 em analysis/data/"),
     Step("analysis", "analysis_br.py", ("lenses.json", "timeseries.json", "sources.json"),
          "lentes de análise (tipos de município, LISA, crescimento) e linha do tempo"),

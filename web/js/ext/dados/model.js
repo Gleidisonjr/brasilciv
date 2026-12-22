@@ -11,6 +11,7 @@ const ID_KEYS = new Set(["geoid", "name", "state", "cbsa", "cell"]);
 
 // Temas na ordem em que aparecem. O primeiro padrão que casar com "chave rótulo fonte" decide o tema.
 export const THEMES = [
+  { id: "clima", name: "Clima e desastres", icon: "g-hazards", re: /desastr|risco|cemaden|suscetiv|adapta|chuva anomal|temp anomal|anomalia/ },
   { id: "pessoas", name: "Pessoas", icon: "g-people", re: /popul|\bpop|densi|idos|fecund|eleitor|nascid|mortalid|habitant|demogra|migra|domicil/ },
   { id: "economia", name: "Economia e renda", icon: "g-prosperity", re: /\bgdp|\bpib|income|renda|share|perfil|unemploy|desocup|\bbf\b|bolsa|emprego|vinculo|formal|salari|\brais\b|empresa|receita|arrecad|despesa|\bfpm\b|transfer|caged|cnpj|\bmei\b|export|import|credito|\bidh|pobreza|gini/ },
   { id: "educacao", name: "Educação", icon: "g-knowledge", re: /ideb|bachelor|escol|educa|alfabet|matric|\benem\b|inep|superior|creche|professor|saeb/ },
