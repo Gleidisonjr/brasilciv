@@ -125,19 +125,15 @@ def sicor():
 
 
 def sicorprobe():
-    """Mede o tempo de consultas do SICOR (diagnóstico)."""
+    """Mede o tamanho de um mês no SICOR e se o $skip funciona (diagnóstico)."""
     rec = "CusteioInvestimentoComercialIndustrialSemFiltros"
-    sel = "codMunicIbge,AnoEmissao,MesEmissao,cdPrograma,Atividade,VlCusteio"
-    for f in ["AnoEmissao eq '2025' and MesEmissao eq '03' and cdEstado eq '51'", "AnoEmissao eq '2025' and MesEmissao eq '03'",
-              "AnoEmissao eq '2026' and MesEmissao eq '10'"]:
-        for top in (1000, 20000):
-            t0 = time.time()
-            try:
-                r = requests.get(f"{OLINDA}/{rec}?$format=json&$top={top}&$select={sel}&$filter={f}", headers=UA, timeout=600)
-                n = len(r.json()["value"]) if r.status_code == 200 else r.text[:200]
-                print(f, top, r.status_code, n, f"{time.time() - t0:.1f}s", flush=True)
-            except Exception as e:  # noqa: BLE001
-                print(f, top, "ERRO", repr(e)[:200], f"{time.time() - t0:.1f}s", flush=True)
+    sel = "codMunicIbge,cdEstado,AnoEmissao,MesEmissao,cdPrograma,Atividade,VlCusteio"
+    f = "AnoEmissao eq '2025' and MesEmissao eq '03'"
+    for skip in (0, 20000, 100000, 200000, 400000, 800000, 1600000):
+        t0 = time.time()
+        r = requests.get(f"{OLINDA}/{rec}?$format=json&$top=3&$skip={skip}&$select={sel}&$filter={f}", headers=UA, timeout=600)
+        v = r.json()["value"] if r.status_code == 200 else r.text[:200]
+        print("skip", skip, r.status_code, v, f"{time.time() - t0:.1f}s", flush=True)
     return OLINDA, 0, "probe"
 
 
