@@ -38,7 +38,7 @@ export function install(app) {
   async function ensure() {
     if (data && model) return;
     loading = loading || Promise.all([
-      fetch("data/receitas.json").then((r) => { if (!r.ok) throw new Error(`data/receitas.json: HTTP ${r.status}`); return r.json(); }),
+      app.loadData("receitas").then((d) => { if (!d) throw new Error("data/receitas.json não carregou"); return d; }),
       app.loadCounties(),
     ]).then(([d, file]) => { data = d; model = createModel(file, app.w); });
     await loading;

@@ -53,7 +53,8 @@ export function install(app) {
 
   async function ensureModel() {
     if (model) return model;
-    loading = loading || app.loadCounties().then((file) => {
+    // Os valores das lentes (pacote de dados) chegam sob demanda: o painel usa todos, então espera por eles.
+    loading = loading || Promise.all([app.loadCounties(), app.ensureLenses?.()]).then(([file]) => {
       if (!file || !Array.isArray(file.rows)) throw new Error("counties.json ausente");
       model = createModel(file, app.w);
       return model;

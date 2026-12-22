@@ -1,0 +1,1034 @@
+{
+ "rotulo": "antes",
+ "data": "2026-12-22 08:44",
+ "runs": 5,
+ "metodo": "Mede o carregamento do site (antes × depois) com Playwright + Chrome, em perfil limpo.",
+ "redes": {
+  "sem_limite": null,
+  "4g_rapido": {
+   "offline": false,
+   "latency": 170,
+   "downloadThroughput": 1125000.0,
+   "uploadThroughput": 187500.0
+  }
+ },
+ "servidor": "tools/desempenho/servidor_pages.py (gzip para texto, ETag, max-age=600, como o GitHub Pages)",
+ "cenarios": {
+  "desktop_sem_limite": {
+   "mediana": {
+    "tempo_ate_mapa_ms": 1119,
+    "bytes_ate_mapa": 1877506,
+    "requisicoes_ate_mapa": 60,
+    "heap_mapa_mb": 21.49,
+    "bytes_total": 2102524,
+    "requisicoes_total": 113,
+    "heap_ocioso_mb": 22.38,
+    "lentes_ms": {
+     "idhm": 159,
+     "forest": 124,
+     "ideb_2023": 142
+    },
+    "bytes_com_paineis": 8705361,
+    "requisicoes_com_paineis": 124,
+    "heap_com_paineis_mb": 66.42,
+    "paineis_ms": {
+     "btn-timeline": 325,
+     "btn-dados": 631,
+     "btn-pergunte": 418,
+     "btn-cartoes": 282,
+     "btn-conjuntura": 599,
+     "btn-regional": 444,
+     "btn-trabalho": 571,
+     "btn-demografia": 8,
+     "btn-receitas": 436,
+     "btn-gasto": 601,
+     "btn-agro": 479,
+     "btn-comex": 597,
+     "btn-moradia": 428,
+     "btn-relatorio": 233
+    },
+    "repetida_tempo_ate_mapa_ms": 808,
+    "repetida_bytes_total": 157,
+    "repetida_requisicoes_total": 1,
+    "repetida_por_status": {
+     "304": 1
+    },
+    "revisita_cache_vencido_dados_ms": 671,
+    "revisita_cache_vencido_bytes": 5833383,
+    "revisita_cache_vencido_requisicoes": 114
+   },
+   "rodadas": [
+    {
+     "tempo_ate_mapa_ms": 1073,
+     "bytes_ate_mapa": 1877506,
+     "requisicoes_ate_mapa": 60,
+     "heap_mapa_mb": 21.27,
+     "bytes_total": 2102524,
+     "requisicoes_total": 113,
+     "heap_ocioso_mb": 22.39,
+     "lentes_ms": {
+      "idhm": 131,
+      "forest": 124,
+      "ideb_2023": 153
+     },
+     "bytes_com_paineis": 8705361,
+     "requisicoes_com_paineis": 124,
+     "heap_com_paineis_mb": 66.56,
+     "paineis_ms": {
+      "btn-timeline": 182,
+      "btn-dados": 631,
+      "btn-pergunte": 394,
+      "btn-cartoes": 282,
+      "btn-conjuntura": 551,
+      "btn-regional": 414,
+      "btn-trabalho": 570,
+      "btn-demografia": 8,
+      "btn-receitas": 405,
+      "btn-gasto": 584,
+      "btn-agro": 456,
+      "btn-comex": 610,
+      "btn-moradia": 413,
+      "btn-relatorio": 212
+     },
+     "repetida_tempo_ate_mapa_ms": 760,
+     "repetida_bytes_total": 157,
+     "repetida_requisicoes_total": 1,
+     "repetida_por_status": {
+      "304": 1
+     },
+     "http_erros": [],
+     "falhas_rede": [
+      [
+       "https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/+esm",
+       "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ]
+     ],
+     "erros_console": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to fetch dynamically imported module: https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/+esm"
+     ],
+     "revisita_cache_vencido_dados_ms": 546,
+     "revisita_cache_vencido_bytes": 5833383,
+     "revisita_cache_vencido_requisicoes": 114
+    },
+    {
+     "tempo_ate_mapa_ms": 1119,
+     "bytes_ate_mapa": 1877506,
+     "requisicoes_ate_mapa": 60,
+     "heap_mapa_mb": 21.49,
+     "bytes_total": 2102524,
+     "requisicoes_total": 113,
+     "heap_ocioso_mb": 22.38,
+     "lentes_ms": {
+      "idhm": 189,
+      "forest": 159,
+      "ideb_2023": 114
+     },
+     "bytes_com_paineis": 8705361,
+     "requisicoes_com_paineis": 124,
+     "heap_com_paineis_mb": 66.41,
+     "paineis_ms": {
+      "btn-timeline": 313,
+      "btn-dados": 552,
+      "btn-pergunte": 403,
+      "btn-cartoes": 271,
+      "btn-conjuntura": 638,
+      "btn-regional": 467,
+      "btn-trabalho": 609,
+      "btn-demografia": 8,
+      "btn-receitas": 481,
+      "btn-gasto": 625,
+      "btn-agro": 479,
+      "btn-comex": 582,
+      "btn-moradia": 489,
+      "btn-relatorio": 225
+     },
+     "repetida_tempo_ate_mapa_ms": 808,
+     "repetida_bytes_total": 157,
+     "repetida_requisicoes_total": 1,
+     "repetida_por_status": {
+      "304": 1
+     },
+     "http_erros": [],
+     "falhas_rede": [
+      [
+       "https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/+esm",
+       "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ]
+     ],
+     "erros_console": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to fetch dynamically imported module: https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/+esm"
+     ],
+     "revisita_cache_vencido_dados_ms": 605,
+     "revisita_cache_vencido_bytes": 5833383,
+     "revisita_cache_vencido_requisicoes": 114
+    },
+    {
+     "tempo_ate_mapa_ms": 1160,
+     "bytes_ate_mapa": 1877506,
+     "requisicoes_ate_mapa": 60,
+     "heap_mapa_mb": 21.48,
+     "bytes_total": 2102524,
+     "requisicoes_total": 113,
+     "heap_ocioso_mb": 22.37,
+     "lentes_ms": {
+      "idhm": 159,
+      "forest": 120,
+      "ideb_2023": 103
+     },
+     "bytes_com_paineis": 8705361,
+     "requisicoes_com_paineis": 124,
+     "heap_com_paineis_mb": 66.37,
+     "paineis_ms": {
+      "btn-timeline": 365,
+      "btn-dados": 597,
+      "btn-pergunte": 418,
+      "btn-cartoes": 278,
+      "btn-conjuntura": 599,
+      "btn-regional": 444,
+      "btn-trabalho": 557,
+      "btn-demografia": 7,
+      "btn-receitas": 420,
+      "btn-gasto": 601,
+      "btn-agro": 404,
+      "btn-comex": 597,
+      "btn-moradia": 417,
+      "btn-relatorio": 233
+     },
+     "repetida_tempo_ate_mapa_ms": 789,
+     "repetida_bytes_total": 157,
+     "repetida_requisicoes_total": 1,
+     "repetida_por_status": {
+      "304": 1
+     },
+     "http_erros": [],
+     "falhas_rede": [
+      [
+       "https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/+esm",
+       "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ]
+     ],
+     "erros_console": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to fetch dynamically imported module: https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/+esm"
+     ],
+     "revisita_cache_vencido_dados_ms": 686,
+     "revisita_cache_vencido_bytes": 5833383,
+     "revisita_cache_vencido_requisicoes": 114
+    },
+    {
+     "tempo_ate_mapa_ms": 1034,
+     "bytes_ate_mapa": 1877506,
+     "requisicoes_ate_mapa": 60,
+     "heap_mapa_mb": 21.9,
+     "bytes_total": 2102524,
+     "requisicoes_total": 113,
+     "heap_ocioso_mb": 22.39,
+     "lentes_ms": {
+      "idhm": 159,
+      "forest": 158,
+      "ideb_2023": 142
+     },
+     "bytes_com_paineis": 8705361,
+     "requisicoes_com_paineis": 124,
+     "heap_com_paineis_mb": 66.43,
+     "paineis_ms": {
+      "btn-timeline": 325,
+      "btn-dados": 717,
+      "btn-pergunte": 496,
+      "btn-cartoes": 284,
+      "btn-conjuntura": 598,
+      "btn-regional": 433,
+      "btn-trabalho": 617,
+      "btn-demografia": 5,
+      "btn-receitas": 460,
+      "btn-gasto": 612,
+      "btn-agro": 506,
+      "btn-comex": 570,
+      "btn-moradia": 428,
+      "btn-relatorio": 284
+     },
+     "repetida_tempo_ate_mapa_ms": 871,
+     "repetida_bytes_total": 157,
+     "repetida_requisicoes_total": 1,
+     "repetida_por_status": {
+      "304": 1
+     },
+     "http_erros": [],
+     "falhas_rede": [
+      [
+       "https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/+esm",
+       "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ]
+     ],
+     "erros_console": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to fetch dynamically imported module: https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/+esm"
+     ],
+     "revisita_cache_vencido_dados_ms": 671,
+     "revisita_cache_vencido_bytes": 5833383,
+     "revisita_cache_vencido_requisicoes": 114
+    },
+    {
+     "tempo_ate_mapa_ms": 1194,
+     "bytes_ate_mapa": 1877506,
+     "requisicoes_ate_mapa": 60,
+     "heap_mapa_mb": 21.96,
+     "bytes_total": 2102524,
+     "requisicoes_total": 113,
+     "heap_ocioso_mb": 22.37,
+     "lentes_ms": {
+      "idhm": 143,
+      "forest": 121,
+      "ideb_2023": 168
+     },
+     "bytes_com_paineis": 8705361,
+     "requisicoes_com_paineis": 124,
+     "heap_com_paineis_mb": 66.42,
+     "paineis_ms": {
+      "btn-timeline": 381,
+      "btn-dados": 714,
+      "btn-pergunte": 505,
+      "btn-cartoes": 364,
+      "btn-conjuntura": 603,
+      "btn-regional": 449,
+      "btn-trabalho": 571,
+      "btn-demografia": 10,
+      "btn-receitas": 436,
+      "btn-gasto": 575,
+      "btn-agro": 524,
+      "btn-comex": 640,
+      "btn-moradia": 472,
+      "btn-relatorio": 234
+     },
+     "repetida_tempo_ate_mapa_ms": 902,
+     "repetida_bytes_total": 157,
+     "repetida_requisicoes_total": 1,
+     "repetida_por_status": {
+      "304": 1
+     },
+     "http_erros": [],
+     "falhas_rede": [
+      [
+       "https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/+esm",
+       "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ]
+     ],
+     "erros_console": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to fetch dynamically imported module: https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/+esm"
+     ],
+     "revisita_cache_vencido_dados_ms": 686,
+     "revisita_cache_vencido_bytes": 5833383,
+     "revisita_cache_vencido_requisicoes": 114
+    }
+   ]
+  },
+  "desktop_4g_rapido": {
+   "mediana": {
+    "tempo_ate_mapa_ms": 3769,
+    "bytes_ate_mapa": 1811560,
+    "requisicoes_ate_mapa": 49,
+    "heap_mapa_mb": 21.57,
+    "bytes_total": 2102524,
+    "requisicoes_total": 113,
+    "heap_ocioso_mb": 22.38,
+    "lentes_ms": {
+     "idhm": 149,
+     "forest": 135,
+     "ideb_2023": 160
+    },
+    "bytes_com_paineis": 8705361,
+    "requisicoes_com_paineis": 124,
+    "heap_com_paineis_mb": 66.42,
+    "paineis_ms": {
+     "btn-timeline": 672,
+     "btn-dados": 3752,
+     "btn-pergunte": 478,
+     "btn-cartoes": 292,
+     "btn-conjuntura": 616,
+     "btn-regional": 524,
+     "btn-trabalho": 597,
+     "btn-demografia": 191,
+     "btn-receitas": 494,
+     "btn-gasto": 610,
+     "btn-agro": 946,
+     "btn-comex": 943,
+     "btn-moradia": 474,
+     "btn-relatorio": 201
+    },
+    "repetida_tempo_ate_mapa_ms": 1066,
+    "repetida_bytes_total": 157,
+    "repetida_requisicoes_total": 1,
+    "repetida_por_status": {
+     "304": 1
+    }
+   },
+   "rodadas": [
+    {
+     "tempo_ate_mapa_ms": 3819,
+     "bytes_ate_mapa": 1811560,
+     "requisicoes_ate_mapa": 49,
+     "heap_mapa_mb": 21.82,
+     "bytes_total": 2102524,
+     "requisicoes_total": 113,
+     "heap_ocioso_mb": 22.38,
+     "lentes_ms": {
+      "idhm": 188,
+      "forest": 135,
+      "ideb_2023": 166
+     },
+     "bytes_com_paineis": 8705361,
+     "requisicoes_com_paineis": 124,
+     "heap_com_paineis_mb": 66.44,
+     "paineis_ms": {
+      "btn-timeline": 718,
+      "btn-dados": 3810,
+      "btn-pergunte": 400,
+      "btn-cartoes": 275,
+      "btn-conjuntura": 579,
+      "btn-regional": 471,
+      "btn-trabalho": 571,
+      "btn-demografia": 192,
+      "btn-receitas": 495,
+      "btn-gasto": 610,
+      "btn-agro": 955,
+      "btn-comex": 943,
+      "btn-moradia": 502,
+      "btn-relatorio": 240
+     },
+     "repetida_tempo_ate_mapa_ms": 1079,
+     "repetida_bytes_total": 157,
+     "repetida_requisicoes_total": 1,
+     "repetida_por_status": {
+      "304": 1
+     },
+     "http_erros": [],
+     "falhas_rede": [
+      [
+       "https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/+esm",
+       "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ]
+     ],
+     "erros_console": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to fetch dynamically imported module: https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/+esm"
+     ]
+    },
+    {
+     "tempo_ate_mapa_ms": 3757,
+     "bytes_ate_mapa": 1811560,
+     "requisicoes_ate_mapa": 49,
+     "heap_mapa_mb": 21.52,
+     "bytes_total": 2102524,
+     "requisicoes_total": 113,
+     "heap_ocioso_mb": 22.38,
+     "lentes_ms": {
+      "idhm": 149,
+      "forest": 172,
+      "ideb_2023": 160
+     },
+     "bytes_com_paineis": 8705361,
+     "requisicoes_com_paineis": 124,
+     "heap_com_paineis_mb": 66.45,
+     "paineis_ms": {
+      "btn-timeline": 709,
+      "btn-dados": 3752,
+      "btn-pergunte": 478,
+      "btn-cartoes": 310,
+      "btn-conjuntura": 628,
+      "btn-regional": 459,
+      "btn-trabalho": 568,
+      "btn-demografia": 194,
+      "btn-receitas": 466,
+      "btn-gasto": 685,
+      "btn-agro": 941,
+      "btn-comex": 993,
+      "btn-moradia": 473,
+      "btn-relatorio": 215
+     },
+     "repetida_tempo_ate_mapa_ms": 1078,
+     "repetida_bytes_total": 157,
+     "repetida_requisicoes_total": 1,
+     "repetida_por_status": {
+      "304": 1
+     },
+     "http_erros": [],
+     "falhas_rede": [
+      [
+       "https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/+esm",
+       "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ]
+     ],
+     "erros_console": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to fetch dynamically imported module: https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/+esm"
+     ]
+    },
+    {
+     "tempo_ate_mapa_ms": 3788,
+     "bytes_ate_mapa": 1811560,
+     "requisicoes_ate_mapa": 49,
+     "heap_mapa_mb": 21.57,
+     "bytes_total": 2102524,
+     "requisicoes_total": 113,
+     "heap_ocioso_mb": 22.38,
+     "lentes_ms": {
+      "idhm": 124,
+      "forest": 162,
+      "ideb_2023": 119
+     },
+     "bytes_com_paineis": 8705361,
+     "requisicoes_com_paineis": 124,
+     "heap_com_paineis_mb": 66.42,
+     "paineis_ms": {
+      "btn-timeline": 672,
+      "btn-dados": 3762,
+      "btn-pergunte": 480,
+      "btn-cartoes": 297,
+      "btn-conjuntura": 616,
+      "btn-regional": 524,
+      "btn-trabalho": 625,
+      "btn-demografia": 189,
+      "btn-receitas": 494,
+      "btn-gasto": 564,
+      "btn-agro": 951,
+      "btn-comex": 945,
+      "btn-moradia": 505,
+      "btn-relatorio": 199
+     },
+     "repetida_tempo_ate_mapa_ms": 1006,
+     "repetida_bytes_total": 157,
+     "repetida_requisicoes_total": 1,
+     "repetida_por_status": {
+      "304": 1
+     },
+     "http_erros": [],
+     "falhas_rede": [
+      [
+       "https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/+esm",
+       "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ]
+     ],
+     "erros_console": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to fetch dynamically imported module: https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/+esm"
+     ]
+    },
+    {
+     "tempo_ate_mapa_ms": 3769,
+     "bytes_ate_mapa": 1811560,
+     "requisicoes_ate_mapa": 49,
+     "heap_mapa_mb": 21.78,
+     "bytes_total": 2102524,
+     "requisicoes_total": 113,
+     "heap_ocioso_mb": 22.38,
+     "lentes_ms": {
+      "idhm": 156,
+      "forest": 116,
+      "ideb_2023": 131
+     },
+     "bytes_com_paineis": 8705361,
+     "requisicoes_com_paineis": 124,
+     "heap_com_paineis_mb": 66.42,
+     "paineis_ms": {
+      "btn-timeline": 672,
+      "btn-dados": 3730,
+      "btn-pergunte": 443,
+      "btn-cartoes": 292,
+      "btn-conjuntura": 585,
+      "btn-regional": 525,
+      "btn-trabalho": 597,
+      "btn-demografia": 191,
+      "btn-receitas": 488,
+      "btn-gasto": 633,
+      "btn-agro": 937,
+      "btn-comex": 936,
+      "btn-moradia": 474,
+      "btn-relatorio": 201
+     },
+     "repetida_tempo_ate_mapa_ms": 1066,
+     "repetida_bytes_total": 157,
+     "repetida_requisicoes_total": 1,
+     "repetida_por_status": {
+      "304": 1
+     },
+     "http_erros": [],
+     "falhas_rede": [
+      [
+       "https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/+esm",
+       "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ]
+     ],
+     "erros_console": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to fetch dynamically imported module: https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/+esm"
+     ]
+    },
+    {
+     "tempo_ate_mapa_ms": 3767,
+     "bytes_ate_mapa": 1811560,
+     "requisicoes_ate_mapa": 49,
+     "heap_mapa_mb": 21.13,
+     "bytes_total": 2102524,
+     "requisicoes_total": 113,
+     "heap_ocioso_mb": 22.38,
+     "lentes_ms": {
+      "idhm": 141,
+      "forest": 121,
+      "ideb_2023": 173
+     },
+     "bytes_com_paineis": 8705361,
+     "requisicoes_com_paineis": 124,
+     "heap_com_paineis_mb": 66.39,
+     "paineis_ms": {
+      "btn-timeline": 668,
+      "btn-dados": 3699,
+      "btn-pergunte": 479,
+      "btn-cartoes": 284,
+      "btn-conjuntura": 633,
+      "btn-regional": 536,
+      "btn-trabalho": 610,
+      "btn-demografia": 190,
+      "btn-receitas": 504,
+      "btn-gasto": 602,
+      "btn-agro": 946,
+      "btn-comex": 936,
+      "btn-moradia": 460,
+      "btn-relatorio": 200
+     },
+     "repetida_tempo_ate_mapa_ms": 1048,
+     "repetida_bytes_total": 157,
+     "repetida_requisicoes_total": 1,
+     "repetida_por_status": {
+      "304": 1
+     },
+     "http_erros": [],
+     "falhas_rede": [
+      [
+       "https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/+esm",
+       "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ]
+     ],
+     "erros_console": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to fetch dynamically imported module: https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/+esm"
+     ]
+    }
+   ]
+  },
+  "celular_4g_rapido": {
+   "mediana": {
+    "tempo_ate_mapa_ms": 3736,
+    "bytes_ate_mapa": 1811560,
+    "requisicoes_ate_mapa": 49,
+    "heap_mapa_mb": 20.97,
+    "bytes_total": 2102524,
+    "requisicoes_total": 113,
+    "heap_ocioso_mb": 22.24,
+    "lentes_ms": {
+     "idhm": 151,
+     "forest": 102,
+     "ideb_2023": 138
+    },
+    "paineis_ms": {},
+    "repetida_tempo_ate_mapa_ms": 916,
+    "repetida_bytes_total": 157,
+    "repetida_requisicoes_total": 1,
+    "repetida_por_status": {
+     "304": 1
+    }
+   },
+   "rodadas": [
+    {
+     "tempo_ate_mapa_ms": 3612,
+     "bytes_ate_mapa": 1811560,
+     "requisicoes_ate_mapa": 49,
+     "heap_mapa_mb": 21.39,
+     "bytes_total": 2102524,
+     "requisicoes_total": 113,
+     "heap_ocioso_mb": 22.24,
+     "lentes_ms": {
+      "idhm": 158,
+      "forest": 102,
+      "ideb_2023": 140
+     },
+     "paineis_ms": {},
+     "repetida_tempo_ate_mapa_ms": 903,
+     "repetida_bytes_total": 157,
+     "repetida_requisicoes_total": 1,
+     "repetida_por_status": {
+      "304": 1
+     },
+     "http_erros": [],
+     "falhas_rede": [],
+     "erros_console": []
+    },
+    {
+     "tempo_ate_mapa_ms": 3697,
+     "bytes_ate_mapa": 1811560,
+     "requisicoes_ate_mapa": 49,
+     "heap_mapa_mb": 21.01,
+     "bytes_total": 2102524,
+     "requisicoes_total": 113,
+     "heap_ocioso_mb": 22.24,
+     "lentes_ms": {
+      "idhm": 108,
+      "forest": 90,
+      "ideb_2023": 133
+     },
+     "paineis_ms": {},
+     "repetida_tempo_ate_mapa_ms": 854,
+     "repetida_bytes_total": 157,
+     "repetida_requisicoes_total": 1,
+     "repetida_por_status": {
+      "304": 1
+     },
+     "http_erros": [],
+     "falhas_rede": [],
+     "erros_console": []
+    },
+    {
+     "tempo_ate_mapa_ms": 3747,
+     "bytes_ate_mapa": 1811560,
+     "requisicoes_ate_mapa": 49,
+     "heap_mapa_mb": 20.97,
+     "bytes_total": 2102524,
+     "requisicoes_total": 113,
+     "heap_ocioso_mb": 22.24,
+     "lentes_ms": {
+      "idhm": 117,
+      "forest": 110,
+      "ideb_2023": 105
+     },
+     "paineis_ms": {},
+     "repetida_tempo_ate_mapa_ms": 916,
+     "repetida_bytes_total": 157,
+     "repetida_requisicoes_total": 1,
+     "repetida_por_status": {
+      "304": 1
+     },
+     "http_erros": [],
+     "falhas_rede": [],
+     "erros_console": []
+    },
+    {
+     "tempo_ate_mapa_ms": 3736,
+     "bytes_ate_mapa": 1811560,
+     "requisicoes_ate_mapa": 49,
+     "heap_mapa_mb": 20.95,
+     "bytes_total": 2102524,
+     "requisicoes_total": 113,
+     "heap_ocioso_mb": 22.24,
+     "lentes_ms": {
+      "idhm": 151,
+      "forest": 105,
+      "ideb_2023": 138
+     },
+     "paineis_ms": {},
+     "repetida_tempo_ate_mapa_ms": 1060,
+     "repetida_bytes_total": 157,
+     "repetida_requisicoes_total": 1,
+     "repetida_por_status": {
+      "304": 1
+     },
+     "http_erros": [],
+     "falhas_rede": [],
+     "erros_console": []
+    },
+    {
+     "tempo_ate_mapa_ms": 3756,
+     "bytes_ate_mapa": 1811560,
+     "requisicoes_ate_mapa": 49,
+     "heap_mapa_mb": 20.97,
+     "bytes_total": 2102524,
+     "requisicoes_total": 113,
+     "heap_ocioso_mb": 22.24,
+     "lentes_ms": {
+      "idhm": 152,
+      "forest": 97,
+      "ideb_2023": 141
+     },
+     "paineis_ms": {},
+     "repetida_tempo_ate_mapa_ms": 1061,
+     "repetida_bytes_total": 157,
+     "repetida_requisicoes_total": 1,
+     "repetida_por_status": {
+      "304": 1
+     },
+     "http_erros": [],
+     "falhas_rede": [],
+     "erros_console": []
+    }
+   ]
+  }
+ },
+ "arquivos_data": {
+  "data/agro.json": {
+   "bytes": 2610607,
+   "bytes_enviados_pages": 837486,
+   "gzip": true
+  },
+  "data/cities.json": {
+   "bytes": 359439,
+   "bytes_enviados_pages": 68594,
+   "gzip": true
+  },
+  "data/clima_checks.json": {
+   "bytes": 2300,
+   "bytes_enviados_pages": 785,
+   "gzip": true
+  },
+  "data/comex.json": {
+   "bytes": 2325557,
+   "bytes_enviados_pages": 812294,
+   "gzip": true
+  },
+  "data/conjuntura.json": {
+   "bytes": 123818,
+   "bytes_enviados_pages": 35276,
+   "gzip": true
+  },
+  "data/counties.json": {
+   "bytes": 9929652,
+   "bytes_enviados_pages": 3730608,
+   "gzip": true
+  },
+  "data/demografia.json": {
+   "bytes": 36377,
+   "bytes_enviados_pages": 12880,
+   "gzip": true
+  },
+  "data/demografia_piramides.json": {
+   "bytes": 1803482,
+   "bytes_enviados_pages": 722746,
+   "gzip": true
+  },
+  "data/energia_usinas.json": {
+   "bytes": 349005,
+   "bytes_enviados_pages": 37066,
+   "gzip": true
+  },
+  "data/gasto.json": {
+   "bytes": 716565,
+   "bytes_enviados_pages": 266747,
+   "gzip": true
+  },
+  "data/infrastructure.json": {
+   "bytes": 120002,
+   "bytes_enviados_pages": 27052,
+   "gzip": true
+  },
+  "data/lenses.json": {
+   "bytes": 10299676,
+   "bytes_enviados_pages": 1247845,
+   "gzip": true
+  },
+  "data/moradia.json": {
+   "bytes": 316646,
+   "bytes_enviados_pages": 91578,
+   "gzip": true
+  },
+  "data/nation.json": {
+   "bytes": 3834,
+   "bytes_enviados_pages": 1639,
+   "gzip": true
+  },
+  "data/power.json": {
+   "bytes": 253553,
+   "bytes_enviados_pages": 52599,
+   "gzip": true
+  },
+  "data/receitas.json": {
+   "bytes": 729067,
+   "bytes_enviados_pages": 320202,
+   "gzip": true
+  },
+  "data/regional.json": {
+   "bytes": 200605,
+   "bytes_enviados_pages": 60349,
+   "gzip": true
+  },
+  "data/regional_mun.json": {
+   "bytes": 733721,
+   "bytes_enviados_pages": 267003,
+   "gzip": true
+  },
+  "data/relatorio/AC.json": {
+   "bytes": 15552,
+   "bytes_enviados_pages": 6204,
+   "gzip": true
+  },
+  "data/relatorio/AL.json": {
+   "bytes": 62346,
+   "bytes_enviados_pages": 23480,
+   "gzip": true
+  },
+  "data/relatorio/AM.json": {
+   "bytes": 39316,
+   "bytes_enviados_pages": 15063,
+   "gzip": true
+  },
+  "data/relatorio/AP.json": {
+   "bytes": 11947,
+   "bytes_enviados_pages": 4857,
+   "gzip": true
+  },
+  "data/relatorio/BA.json": {
+   "bytes": 247897,
+   "bytes_enviados_pages": 89781,
+   "gzip": true
+  },
+  "data/relatorio/CE.json": {
+   "bytes": 111094,
+   "bytes_enviados_pages": 40929,
+   "gzip": true
+  },
+  "data/relatorio/DF.json": {
+   "bytes": 3370,
+   "bytes_enviados_pages": 1421,
+   "gzip": true
+  },
+  "data/relatorio/ES.json": {
+   "bytes": 49657,
+   "bytes_enviados_pages": 19078,
+   "gzip": true
+  },
+  "data/relatorio/GO.json": {
+   "bytes": 145435,
+   "bytes_enviados_pages": 52729,
+   "gzip": true
+  },
+  "data/relatorio/MA.json": {
+   "bytes": 130133,
+   "bytes_enviados_pages": 47465,
+   "gzip": true
+  },
+  "data/relatorio/MG.json": {
+   "bytes": 496317,
+   "bytes_enviados_pages": 177377,
+   "gzip": true
+  },
+  "data/relatorio/MS.json": {
+   "bytes": 49582,
+   "bytes_enviados_pages": 18967,
+   "gzip": true
+  },
+  "data/relatorio/MT.json": {
+   "bytes": 85612,
+   "bytes_enviados_pages": 31843,
+   "gzip": true
+  },
+  "data/relatorio/PA.json": {
+   "bytes": 88876,
+   "bytes_enviados_pages": 33291,
+   "gzip": true
+  },
+  "data/relatorio/PB.json": {
+   "bytes": 129171,
+   "bytes_enviados_pages": 46316,
+   "gzip": true
+  },
+  "data/relatorio/PE.json": {
+   "bytes": 112359,
+   "bytes_enviados_pages": 41496,
+   "gzip": true
+  },
+  "data/relatorio/PI.json": {
+   "bytes": 129189,
+   "bytes_enviados_pages": 46119,
+   "gzip": true
+  },
+  "data/relatorio/PR.json": {
+   "bytes": 237083,
+   "bytes_enviados_pages": 86060,
+   "gzip": true
+  },
+  "data/relatorio/RJ.json": {
+   "bytes": 59786,
+   "bytes_enviados_pages": 23033,
+   "gzip": true
+  },
+  "data/relatorio/RN.json": {
+   "bytes": 98068,
+   "bytes_enviados_pages": 35870,
+   "gzip": true
+  },
+  "data/relatorio/RO.json": {
+   "bytes": 33563,
+   "bytes_enviados_pages": 12965,
+   "gzip": true
+  },
+  "data/relatorio/RR.json": {
+   "bytes": 11355,
+   "bytes_enviados_pages": 4596,
+   "gzip": true
+  },
+  "data/relatorio/RS.json": {
+   "bytes": 291601,
+   "bytes_enviados_pages": 104948,
+   "gzip": true
+  },
+  "data/relatorio/SC.json": {
+   "bytes": 174894,
+   "bytes_enviados_pages": 63810,
+   "gzip": true
+  },
+  "data/relatorio/SE.json": {
+   "bytes": 46565,
+   "bytes_enviados_pages": 17688,
+   "gzip": true
+  },
+  "data/relatorio/SP.json": {
+   "bytes": 386229,
+   "bytes_enviados_pages": 140641,
+   "gzip": true
+  },
+  "data/relatorio/TO.json": {
+   "bytes": 81435,
+   "bytes_enviados_pages": 29574,
+   "gzip": true
+  },
+  "data/resources.json": {
+   "bytes": 92083,
+   "bytes_enviados_pages": 17304,
+   "gzip": true
+  },
+  "data/sources.json": {
+   "bytes": 111825,
+   "bytes_enviados_pages": 33341,
+   "gzip": true
+  },
+  "data/states.json": {
+   "bytes": 44550,
+   "bytes_enviados_pages": 8192,
+   "gzip": true
+  },
+  "data/territorios.json": {
+   "bytes": 278461,
+   "bytes_enviados_pages": 101049,
+   "gzip": true
+  },
+  "data/timeseries.json": {
+   "bytes": 913757,
+   "bytes_enviados_pages": 376470,
+   "gzip": true
+  },
+  "data/trabalho.json": {
+   "bytes": 218792,
+   "bytes_enviados_pages": 56201,
+   "gzip": true
+  },
+  "data/wonders.json": {
+   "bytes": 16106,
+   "bytes_enviados_pages": 3420,
+   "gzip": true
+  },
+  "data/world.json": {
+   "bytes": 864550,
+   "bytes_enviados_pages": 183900,
+   "gzip": true
+  }
+ }
+}

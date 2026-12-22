@@ -19,11 +19,18 @@ import { resourceFilterSig, layerActive, layerError, Z as LAYER_Z } from "./rend
 import { installExtensions } from "./ext/index.js";
 import { initShare } from "./app/share.js";
 import { initHelp } from "./app/help.js";
+import { packEnabled, loadPacked, adoptLenses, ensureLensValues, lensPending, currentFiles } from "./app/pack.js";
 
 const { drawStatic, drawOverlay, OCEAN_BG } = mapRender;
 
+// With the data pack (web/data/pack/, pipeline_br/empacota_br.py; see app/pack.js) files come from there, decoded
+// back to the very same objects as data/<name>.json; otherwise (or for a file the pack lacks) from data/ directly.
 async function loadJSON(name, optional = false) {
   try {
+    if (packEnabled) {
+      const d = await loadPacked(name);
+      if (d !== undefined) return d;
+    }
     const r = await fetch(`data/${name}.json`);
     if (!r.ok) throw new Error(`data/${name}.json: HTTP ${r.status}`);
     return await r.json();
@@ -54,7 +61,7 @@ async function main() {
     loadJSON("world"), loadJSON("cities"), loadJSON("nation"),
     loadJSON("lenses", true), loadJSON("sources", true), loadJSON("resources", true), loadJSON("states", true),
   ]);
-  const lensFile = lenses && Array.isArray(lenses.lenses) ? lenses : { vintage: "", groups: [], lenses: [] };
+  const lensFile = lenses && Array.isArray(lenses.lenses) ? adoptLenses(lenses) : { vintage: "", groups: [], lenses: [] };
   const w = prepareWorld(world, cities, { resources });
   const state = {
     cities, lens: null, band: null, hoverCell: -1, selectedCity: null, selectedState: null, showResources: !!w.resources,
@@ -503,7 +510,28 @@ async function main() {
     requestAnimationFrame(() => { minimapQueued = false; minimap.rebuild(); });
   };
 
+  // A lens from the data pack arrives without its values; they load (per group of lenses) the first time the lens is
+  // picked, and only then does the map switch to it. pendingLens is the lens being loaded (the URL keeps it).
+  let pendingLens = null;
   function setLens(lens) {
+    if (lens && lensPending(lens)) {
+      pendingLens = lens;
+      ensureLensValues([lens], lensById).then(() => {
+        if (pendingLens === lens) { pendingLens = null; applyLensNow(lens); }
+      }, (err) => {
+        if (pendingLens === lens) pendingLens = null;
+        console.error(`lente ${lens.id}: valores não carregaram`, err);
+        ui?.toast?.(`Não foi possível carregar a lente ${lens.name}.`);
+      });
+      return;
+    }
+    pendingLens = null;
+    applyLensNow(lens);
+  }
+  const ensureLenses = (ids) => ensureLensValues(ids == null ? lensFile.lenses
+    : (Array.isArray(ids) ? ids : [ids]).map((x) => (typeof x === "string" ? lensById.get(x) : x)).filter(Boolean), lensById);
+
+  function applyLensNow(lens) {
     const changed = lens !== state.lens;
     state.lens = lens;
     state.band = null;
@@ -615,7 +643,7 @@ async function main() {
           state: stateHashRef && stateHashRef.idx === state.selectedState ? stateHashRef.raw : w.raw.states[state.selectedState]?.fips,
         } : {};
       return {
-        lens: state.lens?.id || null,
+        lens: (pendingLens || state.lens)?.id || null,
         ...sel,
         // at = [x km, y km, log2(scale / home-fit scale)]; during a flight, where it will land.
         at: userMoved ? (cam.flight ? [cam.flight.x1, cam.flight.y1, Math.log2(cam.flight.s1 / fitScale())]
@@ -1121,7 +1149,7 @@ async function main() {
     else if (k === "l") {
       const all = [null, ...lensFile.lenses];
       const step = e.shiftKey ? -1 : 1;
-      setLens(all[(all.indexOf(state.lens) + step + all.length) % all.length]);
+      setLens(all[(all.indexOf(pendingLens || state.lens) + step + all.length) % all.length]);
     } else if (k === "r" && w.resources) resBtn?.click();
   });
   window.addEventListener("keyup", (e) => {
@@ -1171,6 +1199,10 @@ async function main() {
     data: { world, cities, states, nation, lenses: lensFile, resources, sources: sources || [], counties: null },
     loadData,
     loadCounties: () => loadData("counties"),
+    // Lens values from the data pack load per group on demand: await ensureLenses(ids?) (all lenses without ids)
+    // before reading lens.values of a lens that is not the active one. Resolves at once without the pack.
+    ensureLenses,
+    lensReady: (ref) => { const l = typeof ref === "string" ? lensById.get(ref) : ref; return !!l && !lensPending(l); },
     w, cam, state, cityById, lensById,
     // drawing
     requestDraw,
@@ -1253,6 +1285,16 @@ async function main() {
   });
   window.__app = app;
 
+  // Pack lenses: start downloading a lens group as soon as the pointer (or keyboard focus) reaches its button in the
+  // dock or the picker, so the click usually finds the values already there.
+  const prefetchLens = (e) => {
+    const b = e.target.closest?.("button[data-id]");
+    const l = b && lensById.get(b.dataset.id);
+    if (l && lensPending(l)) ensureLensValues([l], lensById).catch(() => {});
+  };
+  document.getElementById("lens-area")?.addEventListener("pointerover", prefetchLens);
+  document.getElementById("lens-area")?.addEventListener("focusin", prefetchLens);
+
   // --- go --------------------------------------------------------------------------------------------------------
   renderTopbar(nation);
   resize();
@@ -1268,6 +1310,17 @@ async function main() {
   setTimeout(kickEager, 400);
   // Extensions load after the first frame is on its way; a missing extension folder is fine.
   installExtensions(app);
+  // Repeat visits: the Service Worker (sw.js) keeps the pack's content-hashed files, so they are not downloaded or
+  // revalidated again; it is told which files are current so it can drop old versions.
+  if (packEnabled && "serviceWorker" in navigator && location.protocol !== "file:") {
+    setTimeout(() => {
+      navigator.serviceWorker.register("sw.js").then(async (reg) => {
+        const files = await currentFiles();
+        const sw = reg.active || reg.waiting || reg.installing;
+        sw?.postMessage({ tipo: "manter", arquivos: files.map((f) => new URL(f, location.href).href) });
+      }).catch((err) => console.info("service worker não registrado", err?.message || err));
+    }, 1500);
+  }
 }
 
 main().catch((err) => {
