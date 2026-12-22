@@ -157,7 +157,7 @@ jobs:
       - name: Relatório
         if: always()
         run: |
-          git diff --stat -- web/data analysis/data > mudancas.txt || true
+          git diff --stat -- web/data > mudancas.txt || true
           python tools/atualiza.py relatorio --numero "${{ github.run_number }}" >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
@@ -167,7 +167,7 @@ jobs:
           path: |
             web/data/
             data/marts/
-            analysis/data/
+            analysis/data/*.csv
             coletas-aplicadas.json
             pr-body.md
           if-no-files-found: ignore

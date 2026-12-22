@@ -20,13 +20,14 @@ if [ "${ABRIR:-true}" != "true" ]; then
   exit 0
 fi
 
-if git diff --quiet -- web/data analysis/data && [ -z "$(git status --porcelain -- web/data analysis/data)" ]; then
+if [ -z "$(git status --porcelain -- web/data)" ]; then
   echo "Os dados não mudaram: não há pull request a abrir." | tee -a "$resumo"; exit 0
 fi
 git config user.name "github-actions[bot]"
 git config user.email "github-actions[bot]@users.noreply.github.com"
 git checkout -q -B "$branch"
-git add -- web/data analysis/data        # web/data/pack e os .parquet estão no .gitignore
+git add -A -- web/data                   # web/data/pack está no .gitignore
+if [ -n "$(git ls-files -- 'analysis/data/*.csv')" ]; then git add -u -- 'analysis/data/*.csv'; fi   # só os que já são versionados
 git commit -qm "dados: atualização automática (${GITHUB_RUN_NUMBER:-local})"
 git push -q -f origin "$branch"
 

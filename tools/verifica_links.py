@@ -62,7 +62,7 @@ def pede(url: str, inteiro=False) -> tuple[str, str, bytes]:
                     return "sumiu", f"HTTP {e.code}", b""
                 if e.code == 416:  # arquivo existe, só não aceita pedaço
                     return "ok", "416", b""
-                if e.code in (401, 403, 405, 406, 429):
+                if e.code in (400, 401, 403, 405, 406, 429):  # 400: endereço de API, pede a consulta completa
                     return "recusa", f"HTTP {e.code}", b""
                 det = f"HTTP {e.code}"
             except ftplib.error_perm as e:
@@ -126,7 +126,7 @@ def main() -> int:
     L += [f"**Links das fontes oficiais:** {len(por['ok'])} de {len(res)} responderam normalmente.", ""]
     textos = {"sumiu": ("Página ou arquivo não existe mais", "Vale trocar o endereço na fonte (o órgão mudou o arquivo de lugar)."),
               "fora": ("Não responderam hoje", "Comum em sites do governo, que às vezes barram acessos de fora do Brasil. Só preocupa se repetir por várias semanas."),
-              "recusa": ("Respondem, mas barram verificação automática", "Normal: abrem no navegador.")}
+              "recusa": ("Respondem, mas não a uma verificação automática", "Normal: abrem no navegador, ou são endereços de API que pedem a consulta completa.")}
     for st, (tit, exp) in textos.items():
         if por[st]:
             L += [f"<details{' open' if st == 'sumiu' else ''}><summary><b>{tit}: {len(por[st])}</b></summary>", "", exp, "",
