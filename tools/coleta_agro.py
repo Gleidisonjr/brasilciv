@@ -251,71 +251,96 @@ def precos():
 CKAN = "https://dados.agricultura.gov.br/api/3/action/package_show?id=sisser3"
 
 
-PSR_DIRETO = [("PSR - 2025", "https://dados.agricultura.gov.br/dataset/baefdc68-9bad-4204-83e8-f2888b79ab48/resource/"
-                            "ac7e4351-974f-4958-9294-627c5cbf289a/download/dados_abertos_psr_2025csv.csv")]
+PSR_DIRETO = [("PSR 2021-2025", "https://dados.agricultura.gov.br/dataset/baefdc68-9bad-4204-83e8-f2888b79ab48/resource/"
+                                "685be178-e946-4956-820e-27c10e40305d/download/sisser_apolices_2021_2025.csv"),
+              ("PSR 2026-2030", "https://dados.agricultura.gov.br/dataset/baefdc68-9bad-4204-83e8-f2888b79ab48/resource/"
+                                "ff8e07b8-3e37-46c3-bab9-54687c993d03/download/sisser_apolices_2026_2030.csv"),
+              ("Base Indenizadas 2006-2025", "https://dados.agricultura.gov.br/dataset/baefdc68-9bad-4204-83e8-f2888b79ab48/resource/"
+                                             "23306c84-5f54-49b5-bd70-16ab261f2ba6/download/base_indenizadas_2006-2025.csv")]
+
+
+def baixar(u):
+    dest = TMP / re.sub(r"[^\w.]", "_", u.rsplit("/", 1)[1])
+    for i in range(3):
+        try:
+            with requests.get(u, headers=UA, timeout=1800, stream=True) as r, open(dest, "wb") as f:
+                r.raise_for_status()
+                for ch in r.iter_content(1 << 20):
+                    f.write(ch)
+            return dest
+        except Exception as e:  # noqa: BLE001
+            print("  tentativa", i, repr(e)[:200], flush=True)
+            time.sleep(20)
+    raise RuntimeError(f"falhou {u}")
+
+
+def ler_csv(dest):
+    head = dest.open("rb").read(200000)
+    enc = "utf-8" if b"\xc3" in head else "latin-1"
+    sep = ";" if head[:3000].count(b";") > head[:3000].count(b",") else ","
+    return pd.read_csv(dest, sep=sep, encoding=enc, dtype=str, low_memory=False, on_bad_lines="warn")
+
+
+def numero(x):
+    x = x.fillna("").astype(str).str.strip()
+    v = pd.to_numeric(x, errors="coerce")
+    alt = pd.to_numeric(x.str.replace(".", "", regex=False).str.replace(",", ".", regex=False), errors="coerce")
+    return v.where(v.notna(), alt)
 
 
 def psr():
     try:
         pk = get(CKAN, timeout=120, tries=2).json()["result"]
         res = [(r.get("name") or "", r["url"]) for r in pk["resources"]]
+        print(json.dumps(res, ensure_ascii=False, indent=1), flush=True)
     except Exception as e:  # noqa: BLE001
-        print("CKAN indisponível, usando URL direta:", repr(e)[:200], flush=True)
+        print("CKAN indisponível, usando URLs diretas:", repr(e)[:200], flush=True)
         res = PSR_DIRETO
-    print(json.dumps(res, ensure_ascii=False, indent=1), flush=True)
-    alvo = [(n, u) for n, u in res if re.search(r"2025|2026", n + u) and u.lower().split("?")[0].endswith((".csv", ".zip"))]
-    if not alvo:
-        alvo = [(n, u) for n, u in res if re.search(r"2016 a 202[45]", n)]
-    aggs = []
-    for n, u in alvo:
-        dest = TMP / re.sub(r"[^\w.]", "_", u.rsplit("/", 1)[1])
-        with requests.get(u, headers=UA, timeout=1800, stream=True) as r, open(dest, "wb") as f:
-            r.raise_for_status()
-            for ch in r.iter_content(1 << 20):
-                f.write(ch)
+    apol = [(n, u) for n, u in res if re.search(r"PSR 2021-2025|PSR 2026", n) and u.endswith(".csv")] or PSR_DIRETO[:2]
+    inden = [(n, u) for n, u in res if "ndeniz" in n and u.endswith(".csv")][:1] or PSR_DIRETO[2:]
+    aggs, culturas = [], []
+    for n, u in apol:
+        dest = baixar(u)
         print(n, u, dest.stat().st_size, flush=True)
-        if zipfile.is_zipfile(dest):
-            z = zipfile.ZipFile(dest); inner = z.namelist()[0]; raw = z.read(inner)
-        else:
-            raw = dest.read_bytes()
-        enc = "utf-8" if b"\xc3" in raw[:200000] else "latin-1"
-        sep = ";" if raw[:2000].count(b";") > raw[:2000].count(b",") else ","
-        df = pd.read_csv(io.BytesIO(raw), sep=sep, encoding=enc, dtype=str, low_memory=False)
-        print(df.columns.tolist(), df.shape, flush=True)
-        print(df.head(3).T.to_string(), flush=True)
-        nc = {norm(c): c for c in df.columns}
-
-        def pick(*keys):
-            for k in keys:
-                for nk, c in nc.items():
-                    if nk == k:
-                        return c
-            for k in keys:
-                for nk, c in nc.items():
-                    if k in nk:
-                        return c
-            return None
-        cg = pick("cdgeocmu", "geocmu", "cdibge", "codibge")
-        ca = pick("anoapolice", "anoapolice")
-        cols = {"area_ha": pick("nrareatotal", "areatotal"), "premio": pick("vlpremioliq", "premioliq"),
-                "subvencao": pick("vlsubvencaofederal", "subvencao"), "lim_garantia": pick("vllimitegarantia", "limitegarantia"),
-                "indenizacao": pick("valorindenizacao", "indeniz")}
-        cult = pick("nmcultura", "cultura")
-        print("colunas escolhidas", cg, ca, cols, cult, flush=True)
-        d = pd.DataFrame({"cod": df[cg].str.replace(r"\D", "", regex=True).str[:7], "ano": df[ca]})
-        for k, c in cols.items():
-            d[k] = pd.to_numeric(df[c].str.replace(".", "", regex=False).str.replace(",", ".", regex=False), errors="coerce") if c else None
-            if c and d[k].isna().mean() > 0.5:  # já veio com ponto decimal
-                d[k] = pd.to_numeric(df[c], errors="coerce")
-        d["apolices"] = 1
-        aggs.append(d.groupby(["cod", "ano"], dropna=False).sum(numeric_only=True).reset_index())
-        if cult:
-            print(df.groupby(cult).size().sort_values().tail(15), flush=True)
+        df = ler_csv(dest)
         dest.unlink()
-    g = pd.concat(aggs).groupby(["cod", "ano"], dropna=False).sum().reset_index()
+        df = df[df["ANO_APOLICE"].isin(["2025", "2026"])]
+        d = pd.DataFrame({"uf": df["SG_UF_PROPRIEDADE"].str.strip(), "municipio": df["NM_MUNICIPIO_PROPRIEDADE"].str.strip(),
+                          "ano": df["ANO_APOLICE"], "area_ha": numero(df["NR_AREA_TOTAL"]), "premio": numero(df["VL_PREMIO_LIQUIDO"]),
+                          "subvencao": numero(df["VL_SUBVENCAO_FEDERAL"]), "lim_garantia": numero(df["VL_LIMITE_GARANTIA"])})
+        d["apolices"] = 1
+        aggs.append(d.groupby(["uf", "municipio", "ano"], dropna=False).sum(numeric_only=True).reset_index())
+        c = df.assign(sub=numero(df["VL_SUBVENCAO_FEDERAL"]), area=numero(df["NR_AREA_TOTAL"]))
+        culturas.append(c.groupby(["ANO_APOLICE", "NM_CULTURA_GLOBAL"]).agg(apolices=("sub", "size"), subvencao=("sub", "sum"),
+                                                                             area_ha=("area", "sum")).reset_index())
+        print(n, "anos 2025–2026:", len(df), flush=True)
+    g = pd.concat(aggs).groupby(["uf", "municipio", "ano"], dropna=False).sum().reset_index()
     g.to_csv(OUT / "psr_mun.csv", index=False)
-    print(g.groupby("ano").sum(numeric_only=True), flush=True)
-    return "; ".join(u for _, u in alvo), len(g), "PSR " + "/".join(sorted(g.ano.dropna().astype(str).unique())[-3:])
+    pd.concat(culturas).to_csv(OUT / "psr_culturas.csv", index=False)
+    print(g.groupby("ano").sum(numeric_only=True).to_string(), flush=True)
+    # indenizações pagas (base separada)
+    for n, u in inden:
+        try:
+            dest = baixar(u)
+            df = ler_csv(dest); dest.unlink()
+            print("indenizadas", df.columns.tolist(), df.shape, flush=True)
+            print(df.head(3).T.to_string(), flush=True)
+            nc = {norm(c): c for c in df.columns}
+            cano = next((c for k, c in nc.items() if k.startswith("ano")), None)
+            cuf = next((c for k, c in nc.items() if k.startswith("sguf")), None)
+            cmu = next((c for k, c in nc.items() if k.startswith("nmmunicipio")), None)
+            cval = next((c for k, c in nc.items() if "indeniz" in k and k.startswith("vl")), None)
+            print("indenizadas colunas", cano, cuf, cmu, cval, flush=True)
+            d = pd.DataFrame({"uf": df[cuf].str.strip(), "municipio": df[cmu].str.strip(), "ano": df[cano].astype(str).str[:4],
+                              "indenizacao": numero(df[cval])})
+            d = d[d.ano.isin(["2024", "2025", "2026"])]
+            d["sinistros"] = 1
+            gi = d.groupby(["uf", "municipio", "ano"]).sum(numeric_only=True).reset_index()
+            gi.to_csv(OUT / "psr_indenizacoes_mun.csv", index=False)
+            print(gi.groupby("ano").sum(numeric_only=True), flush=True)
+        except Exception as e:  # noqa: BLE001
+            print("indenizadas falhou", repr(e)[:400], flush=True)
+    return "; ".join(u for _, u in apol), len(g), "PSR apólices 2025–2026 (SISSER/MAPA)"
 
 
 # ====================================================================== Garantia-Safra (Portal da Transparência)
