@@ -13,6 +13,7 @@ import { icon } from "../../ui/icon.js";
 import { esc, semAcento } from "../kit/fmt.js";
 import { injetarCss } from "../kit/painel.js";
 import { createModel } from "../dados/model.js";
+import { showCellTooltip, hideTooltip } from "../../ui/tooltip.js";
 import { popShort } from "../../format.js";
 import { instalarPagina } from "./pagina.js";
 
@@ -207,8 +208,19 @@ export function install(app) {
     const g = ev.city ? noHex(ev.city.cell) : noHex(ev.cell);
     if (!g) return false;
     set(g, { origem: "mapa" });
-    return !!app._paineis?.atual?.municipal(); // com um painel municipal aberto, o clique é dele
+    if (ev.pointerType && ev.pointerType !== "mouse" && app.isMobile()) dicaDoToque(ev.cell);
+    const at = app._paineis?.atual; // com um painel que usa o município aberto, o clique é dele
+    return !!at && (at.municipal() || !!at.cfg.captura?.(at.aba));
   });
+  // No celular não há passar o mouse: o toque mostra a dica do hex (terreno, valor da lente) logo abaixo do chip.
+  let relogio = 0;
+  function dicaDoToque(cell) {
+    setTimeout(() => {
+      showCellTooltip(-8, 80, app.w, cell, app.state.lens, app.state.showResources);
+      clearTimeout(relogio);
+      relogio = setTimeout(hideTooltip, 4500);
+    }, 40);
+  }
   app.on("select", (sel) => {
     if (sel?.kind !== "city") return;
     const g = noHex(sel.city.cell);

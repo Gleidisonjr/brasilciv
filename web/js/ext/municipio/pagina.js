@@ -3,7 +3,7 @@
 // quê. As tabelas pesadas (agro, comércio, receitas…) só são baixadas quando a seção delas chega à tela.
 import { icon } from "../../ui/icon.js";
 import { fmtValue, unitOf, downloadCsv, slug } from "../dados/model.js";
-import { criarPainel, celular, esc, int, num, ate, pct, pctv, reais, brl, usd, ord, sinal, mediana, origem, etiqueta, cartoes, secao, vazio, esqueleto, erro, nota, detalhes,
+import { criarPainel, carregarDados, celular, esc, int, num, ate, pct, pctv, reais, brl, usd, ord, sinal, mediana, origem, etiqueta, cartoes, secao, vazio, esqueleto, erro, nota, detalhes,
   composicao, barras, piramide, noTempo, tabela, CORES, NEUTRA } from "../kit/index.js";
 import { SECOES, camposDa, nomeEAno, tipoDe, porque, frases } from "./indicadores.js";
 import { SEGS, rowOf } from "../receitas/muni.js";
@@ -76,7 +76,7 @@ export function instalarPagina(app) {
     const pop = ds.find((d) => d.f.key === "population"), nasc = model.value(m, "perfil");
     const setores = [["services_share", "serviços"], ["industry_share", "indústria"], ["government_share", "setor público"], ["agro_share", "agropecuária"]]
       .map(([k, n]) => [model.value(m, k), n]).filter(([v]) => v != null).sort((a, b) => b[0] - a[0]);
-    const f1 = pop?.r ? `${esc(m.name)} tem <b>${esc(int(pop.v))}</b> habitantes, ${pop.r.ufN > 1 ? `${ord(pop.r.uf)} município mais populoso ${esc(m.uf === "DF" ? "do" : "de")} ${esc(nomeDaUf(m.uf))} e ` : ""}${ord(pop.r.nat)} do Brasil.${
+    const f1 = pop?.r ? `${esc(m.name)} tem <b>${esc(int(pop.v))}</b> habitantes, ${pop.r.ufN > 1 ? `${pop.r.uf === 1 ? "o" : ord(pop.r.uf)} município mais populoso ${esc(m.uf === "DF" ? "do" : "de")} ${esc(nomeDaUf(m.uf))} e ` : ""}${ord(pop.r.nat)} do Brasil.${
       setores.length ? ` O maior setor da economia é ${setores[0][1]}, com ${pct(setores[0][0], 0)} do valor adicionado (2021).` : nasc ? ` Perfil econômico: ${esc(nasc)}.` : ""}` : "";
     const fs = [f1, ...frases(m, model, (f, v) => esc(fmtValue(f, v)))].filter(Boolean);
     return `<div class="mu-frases">${fs.map((t) => `<p>${t}</p>`).join("")}</div>
@@ -92,7 +92,7 @@ export function instalarPagina(app) {
     if (!ufDocs.has(uf)) ufDocs.set(uf, fetch(`data/relatorio/${uf}.json`).then((r) => { if (!r.ok) throw new Error(`série do PIB de ${uf}: HTTP ${r.status}`); return r.json(); }).catch((e) => { ufDocs.delete(uf); throw e; }));
     return ufDocs.get(uf);
   };
-  const arquivo = (n) => app.loadData(n).then((d) => { if (!d) throw new Error(`data/${n}.json não carregou`); return d; });
+  const arquivo = (n) => carregarDados(app, n);
 
   const EXTRA = {
     async economia(el, m) {
@@ -144,7 +144,7 @@ export function instalarPagina(app) {
       if (q == null) return el.replaceChildren();
       const partes = [["Próprio quitado", q - pg], ["Próprio pagando", pg], ["Alugado", v("pct_alugado_2022")], ["Cedido", v("pct_cedido_2022")]];
       const resto = 1 - partes.reduce((a, [, x]) => a + (x || 0), 0);
-      el.innerHTML = `<p class="k-graf-t">Como as famílias moram, Censo 2022</p>${composicao([...partes.map(([nome, x]) => ({ nome, v: x || 0 })), { nome: "Outra condição", v: Math.max(0, resto), cor: NEUTRA }], { fmt: (x) => pct(x), total: 1 }).replace(/ <small>[^<]*<\/small>/g, "")}`;
+      el.innerHTML = `<p class="k-graf-t">Como as famílias moram, Censo 2022</p>${composicao([...partes.map(([nome, x]) => ({ nome, v: x || 0 })), { nome: "Outra condição", v: Math.max(0, resto), cor: NEUTRA }], { fmt: null, total: 1 })}`;
     },
     async energia(el, m) {
       const cl = [["Residencial", "residencial"], ["Comercial", "comercial"], ["Industrial", "industrial"], ["Rural", "rural"], ["Outras", "outras"]].map(([nome, k]) => ({ nome, v: model.value(m, `gd_solar_kw_${k}`) || 0 }));

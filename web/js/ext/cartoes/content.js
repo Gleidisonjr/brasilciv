@@ -87,7 +87,7 @@ export function muniContent(app, model, m, n = 8) {
     sub: `${st?.name || m.uf} · código IBGE ${m.geoid}`,
     items, sources: sourcesLine(app, items.map((x) => x.source)),
     note: "Posição: 1º = maior valor entre os municípios com dado." + (items.some((x) => x.calc) ? " * razão calculada pelo brasilciv a partir dos dados oficiais." : ""),
-    link: `${SITE}#dados=ficha.${m.geoid}`,
+    link: `${SITE}#municipio=${m.geoid}`,
     highlight: { geoid: m.geoid, uf: m.uf, cell: m.cell },
     file: `brasilciv-${slug(m.name)}-${m.uf.toLowerCase()}`,
   };

@@ -16,11 +16,10 @@ LIMIT 10`,
   },
   {
     id: "renda_ideb", grupo: "Educação",
-    titulo: "Renda do trabalho vs IDEB, por estado",
+    titulo: "Renda do trabalho e IDEB, por estado",
     sql: `SELECT state AS uf,
        round(sum(work_income * pop_censo2022) / sum(pop_censo2022)) AS renda_trabalho_2022,
-       round(sum(ideb_2023 * population) / sum(population), 2) AS ideb_2023,
-       round(corr(work_income, ideb_2023), 2) AS correlacao_entre_municipios
+       round(sum(ideb_2023 * population) / sum(population), 2) AS ideb_2023
 FROM municipios
 WHERE work_income IS NOT NULL AND ideb_2023 IS NOT NULL
 GROUP BY state
@@ -28,13 +27,19 @@ ORDER BY renda_trabalho_2022 DESC`,
   },
   {
     id: "renda_ideb_geral", grupo: "Educação",
-    titulo: "A renda explica o IDEB? (correlação e reta)",
-    sql: `SELECT count(*) AS municipios,
-       round(corr(ln(work_income), ideb_2023), 3) AS correlacao_log_renda_ideb,
-       round(regr_slope(ideb_2023, ln(work_income)), 2) AS ideb_a_mais_por_log_renda,
-       round(regr_r2(ideb_2023, ln(work_income)), 3) AS r2
-FROM municipios
-WHERE work_income > 0 AND ideb_2023 IS NOT NULL`,
+    titulo: "IDEB do município do meio em cada faixa de renda",
+    // Comparação descritiva: municípios em cinco grupos de mesmo tamanho pela renda. Não indica causa.
+    sql: `WITH faixas AS (
+  SELECT work_income, ideb_2023, ntile(5) OVER (ORDER BY work_income) AS faixa
+  FROM municipios
+  WHERE work_income IS NOT NULL AND ideb_2023 IS NOT NULL
+)
+SELECT faixa AS faixa_de_renda, count(*) AS municipios,
+       round(min(work_income)) AS renda_de, round(max(work_income)) AS renda_ate,
+       round(median(ideb_2023), 1) AS ideb_mediano_2023
+FROM faixas
+GROUP BY faixa
+ORDER BY faixa`,
   },
   {
     id: "agro", grupo: "Economia",
@@ -91,7 +96,7 @@ LIMIT 15`,
     id: "regioes", grupo: "Social",
     titulo: "Resumo por região",
     sql: `SELECT regiao, count(*) AS municipios, sum(population) AS populacao,
-       round(sum(gdp) / sum(population)) AS pib_per_capita_2021,
+       round(sum(gdp) / sum(pop_censo2022)) AS pib_per_capita_2023,
        round(sum(bf_familias) / sum(population) * 100, 1) AS bolsa_familia_por_100_hab,
        round(sum(veiculos_2026) / sum(population) * 100, 1) AS veiculos_por_100_hab
 FROM municipios
@@ -121,14 +126,13 @@ ORDER BY veiculos_por_100_hab DESC`,
   },
   {
     id: "internet", grupo: "Pessoas",
-    titulo: "Internet em casa vs ensino superior (correlação por região)",
+    titulo: "Internet em casa e ensino superior, por região",
     sql: `SELECT regiao, count(*) AS municipios,
-       round(corr(broadband, bachelors), 2) AS correlacao,
        round(avg(broadband) * 100, 1) AS internet_media_pct,
        round(avg(bachelors) * 100, 1) AS superior_medio_pct
 FROM municipios
 GROUP BY regiao
-ORDER BY correlacao DESC`,
+ORDER BY internet_media_pct DESC`,
   },
 ];
 

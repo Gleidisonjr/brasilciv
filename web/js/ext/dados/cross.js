@@ -1,8 +1,7 @@
 // Cruzar duas lentes: dispersão (por hex ou por município) com correlação, e o mapa bivariado 3×3 (tercis de cada lente).
 import { esc, numericLenses, lensValueForMuni, pearson, spearman, describeR, quantileBreaks } from "./model.js";
 import { formatLensValue } from "../../ui/lenses.js";
-import { icon } from "../../ui/icon.js";
-import { int } from "../../format.js";
+import { int, num, nota, vazio, controles, segmentos, ligar } from "../kit/index.js";
 
 // Paleta bivariada 3×3 (Joshua Stevens): índice = linhaY * 3 + colunaX; X cresce para o vermelho, Y para o azul.
 export const BIV = ["#e8e8e8", "#e4acac", "#c85a5a", "#b0d5df", "#ad9ea5", "#985356", "#64acbe", "#627f8c", "#574249"];
@@ -57,7 +56,7 @@ export function bivariateLens(app, a, b) {
     id: `${BIV_PREFIX}${a.id}+${b.id}`, group: "analysis", name: `${a.name} × ${b.name}`, icon: "layers", emoji: "🔀",
     unit: "", format: "category", scale: "linear", higher_is: "neutral", source: a.source, categories, ramp: BIV, domain: [0, 8], values,
     description: `Mapa bivariado: cada hex é pintado pelo tercil de ${a.name} (do cinza ao vermelho) e pelo de ${b.name} (do cinza ao azul). Tercis calculados sobre os hexes do Brasil com as duas lentes.`,
-    note: "Correlação não é causalidade.", _biv: { a: a.id, b: b.id, bx, by },
+    note: "Mostra onde os dois números são altos ou baixos juntos; não indica causa.", _biv: { a: a.id, b: b.id, bx, by },
   };
 }
 
@@ -70,7 +69,7 @@ export function renderCross(el, ctx) {
   if (!byId.has(st.b) || st.b === st.a) st.b = lenses.find((l) => l.id !== st.a && (l.id === "idhm" || l.id === "bachelors"))?.id || lenses.find((l) => l.id !== st.a)?.id;
   const a = byId.get(st.a), b = byId.get(st.b);
   if (!a || !b) {
-    el.innerHTML = `<p class="dd-hint">É preciso ter ao menos duas lentes numéricas em lenses.json.</p>`;
+    el.innerHTML = vazio("É preciso ter ao menos duas lentes numéricas");
     return;
   }
   const groups = app.data.lenses.groups || [];
@@ -81,27 +80,22 @@ export function renderCross(el, ctx) {
     return [...byG].map(([g, ls]) => `<optgroup label="${esc(g)}">${ls.map((l) => `<option value="${esc(l.id)}" ${l.id === sel ? "selected" : ""}>${esc(l.name)}</option>`).join("")}</optgroup>`).join("");
   };
   const bivOn = app.state.lens?.id === `${BIV_PREFIX}${a.id}+${b.id}`;
+  const daMuni = st.unit === "muni";
   el.innerHTML = `
-    <div class="dd-form">
-      <label><span><i class="dd-sw" style="background:${BIV[2]}"></i>Lente X (horizontal)</span><select class="dd-a">${opts(a.id)}</select></label>
-      <button class="icon-btn dd-swap" title="Trocar X e Y" aria-label="Trocar X e Y">⇅</button>
-      <label><span><i class="dd-sw" style="background:${BIV[6]}"></i>Lente Y (vertical)</span><select class="dd-b">${opts(b.id)}</select></label>
-    </div>
-    <div class="dd-ctl">
-      <div class="yr-modes" role="group" aria-label="Unidade">
-        <button data-u="hex" aria-pressed="${st.unit === "hex"}">Por hex</button><button data-u="muni" aria-pressed="${st.unit === "muni"}">Por município</button>
-      </div>
-      <button class="btn dd-biv ${bivOn ? "active" : ""}" aria-pressed="${bivOn}">${icon("layers", "▦", { size: 13 })}<span>${bivOn ? "Mapa bivariado ligado" : "Pintar mapa bivariado"}</span></button>
-    </div>
-    <div class="dd-stats"></div>
+    <div class="dd-form"><label class="k-esc"><span><i class="k-am" style="background:${BIV[2]}"></i>Lente X (horizontal)</span><select class="dd-a">${opts(a.id)}</select></label>
+      <button type="button" class="k-btn dd-swap" title="Trocar X e Y" aria-label="Trocar X e Y">⇅</button>
+      <label class="k-esc"><span><i class="k-am" style="background:${BIV[6]}"></i>Lente Y (vertical)</span><select class="dd-b2">${opts(b.id)}</select></label></div>
+    ${controles(segmentos("unit", [["hex", "Por hex"], ["muni", "Por município"]], st.unit, "Unidade"), `<button type="button" class="k-btn dd-biv" aria-pressed="${bivOn}">${bivOn ? "Mapa das duas ligado" : "Pintar as duas no mapa"}</button>`)}
+    <div class="k-kpis dd-stats"></div>
+    <p class="k-aviso">Correlação mede só se os dois números andam juntos. Não indica que um cause o outro.</p>
     <div class="dd-plot"><canvas class="dd-scatter" role="img"></canvas><div class="dd-key"></div></div>
-    <div class="dd-pt muted">${app.isMobile() ? "Toque" : "Passe o mouse"} num ponto para ver o ${st.unit === "muni" ? "município" : "hex"}${st.unit === "muni" ? "; clique para abrir a ficha" : ""}.</div>
-    <p class="cp-foot">Cores dos pontos e do mapa: tercis de cada lente (3×3). Pearson usa a escala do mapa (log quando a lente é log); Spearman usa só a ordem. ${st.unit === "muni" ? "Por município: a coluna de mesmo nome em counties.json quando existe; senão, o valor do hex do município." : "Por hex: cada hexágono do Brasil com as duas lentes."} Correlação não é causalidade.</p>`;
+    <p class="k-nota dd-pt" aria-live="polite">${app.isMobile() ? "Toque" : "Passe o mouse"} num ponto para ver o ${daMuni ? "município" : "hex"}; ${app.isMobile() ? "toque de novo" : "clique"} para escolher o município.</p>
+    ${nota(`Cores dos pontos e do mapa: tercis de cada lente (3×3). Pearson usa a escala do mapa (log quando a lente é log); Spearman usa só a ordem. ${daMuni ? "Por município: a coluna de mesmo nome em counties.json quando existe; senão, o valor do hex do município." : "Por hex: cada hexágono do Brasil com as duas lentes."}`)}`;
   const onSel = (k) => (e) => { st[k] = e.target.value; if (st.a === st.b) st[k === "a" ? "b" : "a"] = null; ctx.refreshBiv(); ctx.rerender(); };
   el.querySelector(".dd-a").onchange = onSel("a");
-  el.querySelector(".dd-b").onchange = onSel("b");
+  el.querySelector(".dd-b2").onchange = onSel("b");
   el.querySelector(".dd-swap").onclick = () => { [st.a, st.b] = [st.b, st.a]; ctx.refreshBiv(); ctx.rerender(); };
-  el.querySelectorAll("[data-u]").forEach((x) => (x.onclick = () => { st.unit = x.dataset.u; ctx.rerender(); }));
+  ligar(app, el, { segmento: (_, v) => { st.unit = v; ctx.rerender(); } });
   el.querySelector(".dd-biv").onclick = () => {
     if (bivOn) app.setLens(null);
     else app.setLens(bivariateLens(app, a, b));
@@ -111,19 +105,16 @@ export function renderCross(el, ctx) {
   const pts = points(ctx, a, b, st.unit);
   const r = pearson(pts.map((p) => p.tx), pts.map((p) => p.ty));
   const rho = spearman(pts.map((p) => p.x), pts.map((p) => p.y));
-  const f2 = (v) => (v == null ? "–" : v.toFixed(2).replace(".", ",").replace("-", "−"));
-  el.querySelector(".dd-stats").innerHTML = `
-    <div><span>Pearson r</span><b>${f2(r)}</b></div>
-    <div><span>Spearman ρ</span><b>${f2(rho)}</b></div>
-    <div><span>${st.unit === "muni" ? "Municípios" : "Hexes"}</span><b>${int(pts.length)}</b></div>
-    <p class="dd-verdict">${esc(describeR(rho ?? r))[0].toUpperCase() + esc(describeR(rho ?? r)).slice(1)}${r != null ? ` (r² = ${f2(r * r)})` : ""}.</p>`;
+  const f2 = (v) => num(v, 2).replace("-", "−"), frase = describeR(rho ?? r);
+  el.querySelector(".dd-stats").innerHTML = `<div class="k-kpi"><span class="k-kpi-r">Pearson r</span><b>${f2(r)}</b></div><div class="k-kpi"><span class="k-kpi-r">Spearman ρ</span><b>${f2(rho)}</b></div>
+    <div class="k-kpi"><span class="k-kpi-r">${daMuni ? "Municípios" : "Hexes"}</span><b>${int(pts.length)}</b></div><div class="k-kpi forte"><span>${esc(frase)[0].toUpperCase()}${esc(frase).slice(1)}.</span></div>`;
   drawScatter(el, ctx, a, b, pts);
 }
 
 function drawScatter(el, ctx, a, b, pts) {
   const cv = el.querySelector(".dd-scatter");
   const key = el.querySelector(".dd-key");
-  const W = Math.max(240, Math.min(420, cv.parentElement.clientWidth || 360)), H = Math.round(W * 0.78);
+  const W = Math.max(240, Math.min(460, cv.parentElement.clientWidth || 360)), H = Math.round(W * 0.78);
   const dpr = window.devicePixelRatio || 1;
   cv.width = W * dpr;
   cv.height = H * dpr;
@@ -132,12 +123,12 @@ function drawScatter(el, ctx, a, b, pts) {
   cv.setAttribute("aria-label", `Dispersão de ${a.name} (X) contra ${b.name} (Y), ${pts.length} pontos`);
   const g = cv.getContext("2d");
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const L = 46, R = 10, T = 10, B = 34;
+  const L = 74, R = 10, T = 10, B = 42;
   g.fillStyle = "rgba(0,0,0,.28)";
   g.fillRect(0, 0, W, H);
   if (pts.length < 3) {
     g.fillStyle = "#b9ab88";
-    g.font = "13px sans-serif";
+    g.font = "14px system-ui, sans-serif";
     g.fillText("Sem pontos suficientes com as duas lentes.", 14, H / 2);
     key.innerHTML = "";
     return;
@@ -172,40 +163,20 @@ function drawScatter(el, ctx, a, b, pts) {
     g.fill();
   }
   g.globalAlpha = 1;
-  // reta de tendência (mínimos quadrados na escala do mapa)
-  const n = pts.length;
-  let mx = 0, my = 0;
-  for (const p of pts) { mx += p.tx; my += p.ty; }
-  mx /= n; my /= n;
-  let sxy = 0, sxx = 0;
-  for (const p of pts) { sxy += (p.tx - mx) * (p.ty - my); sxx += (p.tx - mx) ** 2; }
-  if (sxx > 0) {
-    const k = sxy / sxx;
-    g.strokeStyle = "#ecd08e";
-    g.lineWidth = 1.6;
-    g.beginPath();
-    g.save();
-    g.rect(L, T, W - L - R, H - T - B);
-    g.clip();
-    g.moveTo(px(x0), py(my + k * (x0 - mx)));
-    g.lineTo(px(x1), py(my + k * (x1 - mx)));
-    g.stroke();
-    g.restore();
-  }
   // eixos
   g.strokeStyle = "rgba(201,164,92,.7)";
   g.beginPath();
   g.moveTo(L, T); g.lineTo(L, H - B); g.lineTo(W - R, H - B);
   g.stroke();
   g.fillStyle = "#b9ab88";
-  g.font = "10.5px sans-serif";
+  g.font = "12px system-ui, sans-serif";
   const ia = inv(a), ib = inv(b);
   const tick = (l, v) => formatLensValue(l, v).replace(/ (habitantes|hab\. \/ km²).*$/, "");
   g.textAlign = "center";
   for (const q of [0, 0.5, 1]) {
     const t = x0 + q * (x1 - x0);
     g.textAlign = q === 0 ? "left" : q === 1 ? "right" : "center";
-    g.fillText(tick(a, ia(t)), px(t), H - B + 13);
+    g.fillText(tick(a, ia(t)), px(t), H - B + 16);
   }
   g.textAlign = "right";
   for (const q of [0, 0.5, 1]) {
@@ -216,19 +187,19 @@ function drawScatter(el, ctx, a, b, pts) {
     g.restore();
   }
   g.fillStyle = "#ecd08e";
-  g.font = "11.5px Georgia, serif";
+  g.font = "12px system-ui, sans-serif";
   g.textAlign = "center";
-  g.fillText(`${a.name}${a.scale === "log" ? " (log)" : ""} →`, L + (W - L - R) / 2, H - 6);
+  g.fillText(`${a.name}${a.scale === "log" ? " (log)" : ""}`, L + (W - L - R) / 2, H - 6);
   g.save();
-  g.translate(11, T + (H - T - B) / 2);
+  g.translate(12, T + (H - T - B) / 2);
   g.rotate(-Math.PI / 2);
-  g.fillText(`${b.name}${b.scale === "log" ? " (log)" : ""} →`, 0, 0);
+  g.fillText(`${b.name}${b.scale === "log" ? " (log)" : ""}`, 0, 0);
   g.restore();
 
   // legenda 3×3
   key.innerHTML = `<div class="dd-key-grid" aria-label="Legenda do mapa bivariado">${[6, 7, 8, 3, 4, 5, 0, 1, 2].map((k) =>
     `<i style="background:${BIV[k]}" title="${esc(`${a.name} ${LVL[k % 3]} · ${b.name} ${LVL[Math.floor(k / 3)]}`)}"></i>`).join("")}</div>
-    <div class="dd-key-txt">Cor do ponto e do mapa: tercil de <b>${esc(a.name)}</b> (→ vermelho) e de <b>${esc(b.name)}</b> (↑ azul); os dois altos ficam escuros.</div>`;
+    <div class="k-nota">Cor do ponto e do mapa: tercil de <b>${esc(a.name)}</b> (→ vermelho) e de <b>${esc(b.name)}</b> (↑ azul); os dois altos ficam escuros.</div>`;
 
   // passar o mouse / tocar
   const info = el.querySelector(".dd-pt");
@@ -241,7 +212,7 @@ function drawScatter(el, ctx, a, b, pts) {
     return best;
   };
   const label = (p) => {
-    const where = p.muni ? `<b>${esc(p.muni.name)}</b> · ${esc(p.muni.uf)}` : `<b>Hex ${p.cell}</b>${muniName(ctx, p.cell)}`;
+    const where = p.muni ? `<b>${esc(p.muni.name)}</b> (${esc(p.muni.uf)})` : `<b>Hex ${p.cell}</b>${muniName(ctx, p.cell)}`;
     return `${where}: ${esc(a.name)} ${esc(formatLensValue(a, p.x))} · ${esc(b.name)} ${esc(formatLensValue(b, p.y))}`;
   };
   const pick = (e) => {
@@ -252,7 +223,6 @@ function drawScatter(el, ctx, a, b, pts) {
     const p = pick(e);
     if (!p) return;
     info.innerHTML = label(p);
-    info.classList.remove("muted");
     if (p.cell != null) ctx.app.setHighlight({ cells: new Set([p.cell]), color: "#ffe08a" });
   };
   cv.onpointerleave = () => ctx.restoreHighlight();
@@ -260,11 +230,11 @@ function drawScatter(el, ctx, a, b, pts) {
     const p = pick(e);
     if (!p) return;
     const m = p.muni || ctx.model.atCell(p.cell)[0];
-    if (m) { ctx.openFicha(m, { fly: true }); ctx.setTab("ficha"); }
+    if (m) ctx.app.municipio.set(m.geoid, { origem: "grafico", voar: true });
   };
 }
 
 function muniName(ctx, cell) {
   const m = ctx.model.atCell(cell)[0];
-  return m ? ` <span class="muted">(${esc(m.name)}, ${esc(m.uf)})</span>` : "";
+  return m ? ` (${esc(m.name)}, ${esc(m.uf)})` : "";
 }

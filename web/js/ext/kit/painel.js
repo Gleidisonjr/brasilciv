@@ -29,6 +29,18 @@ export function injetarCss(href = CSS) {
 
 export const celular = () => matchMedia("(max-width: 700px)").matches;
 
+/**
+ * app.loadData guarda também a falha; aqui uma nova tentativa busca o arquivo de novo, para "Tentar de novo" funcionar.
+ * Rejeita com uma mensagem legível quando não há dados.
+ */
+export async function carregarDados(app, nome) {
+  const d = app.data[nome] || (await app.loadData(nome));
+  if (d) return d;
+  const r = await fetch(`data/${nome}.json`).catch(() => null);
+  if (!r?.ok) throw new Error(`O arquivo data/${nome}.json não chegou${r ? ` (HTTP ${r.status})` : ". Verifique a conexão"}.`);
+  return (app.data[nome] = await r.json());
+}
+
 /** Estado compartilhado por todos os painéis (um por app). */
 function gerente(app) {
   if (app._paineis) return app._paineis;
@@ -158,7 +170,7 @@ export function criarPainel(app, cfg) {
       document.body.classList.add("painel-aberto");
       btn?.setAttribute("aria-expanded", "true");
       btn?.classList.add("active");
-      if (novo || !corpo) moldura();
+      if (novo || !corpo) moldura(); else marcaAbas();
       cfg.aoAbrir?.(p);
       app.emit("painel", { id: cfg.id });
       p.redesenhar();

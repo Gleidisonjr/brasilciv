@@ -20,7 +20,7 @@ export const legenda = (itens) => `<ul class="k-leg">${itens.map((s) =>
   `<li><i class="${s.traco ? "traco" : ""}" style="background:${s.cor}"></i><span>${esc(s.nome)}${s.valor != null ? ` <b>${s.valor}</b>` : ""}${s.sub ? ` <small>${s.sub}</small>` : ""}</span></li>`).join("")}</ul>`;
 
 /**
- * Composição de um total. partes: [{nome, v, cor?, sub?}]; fmt(v) escreve o valor. A barra mostra a parcela quando cabe;
+ * Composição de um total. partes: [{nome, v, cor?, sub?}]; fmt(v) escreve o valor (null: só a parcela). A barra mostra a parcela quando cabe;
  * a legenda traz nome, valor e parcela de cada parte.
  */
 export function composicao(partes, { fmt = (v) => num(v), total = null, rotulo = "Composição", legenda: comLegenda = true, fina = false } = {}) {
@@ -29,8 +29,8 @@ export function composicao(partes, { fmt = (v) => num(v), total = null, rotulo =
   if (!(tot > 0)) return "";
   return `<div class="k-comp${fina ? " fina" : ""}" role="img" aria-label="${esc(`${rotulo}: ${ps.map((p) => `${p.nome} ${pct(p.v / tot)}`).join(", ")}`)}">${ps.map((p) => {
     const f = p.v / tot;
-    return `<i style="flex:${f} 1 0;background:${p.cor};color:${tinta(p.cor)}" title="${esc(`${p.nome}: ${fmt(p.v)} (${pct(f)})`)}">${!fina && f >= 0.12 ? pct(f, 0) : ""}</i>`;
-  }).join("")}</div>${comLegenda ? legenda(ps.map((p) => ({ nome: p.nome, cor: p.cor, valor: esc(fmt(p.v)), sub: `${pct(p.v / tot)}${p.sub ? ` · ${esc(p.sub)}` : ""}` }))) : ""}`;
+    return `<i style="flex:${f} 1 0;background:${p.cor};color:${tinta(p.cor)}" title="${esc(fmt ? `${p.nome}: ${fmt(p.v)} (${pct(f)})` : `${p.nome}: ${pct(f)}`)}">${!fina && f >= 0.12 ? pct(f, 0) : ""}</i>`;
+  }).join("")}</div>${comLegenda ? legenda(ps.map((p) => ({ nome: p.nome, cor: p.cor, valor: fmt ? esc(fmt(p.v)) : pct(p.v / tot), sub: `${fmt ? pct(p.v / tot) : ""}${p.sub ? `, ${esc(p.sub)}` : ""}` }))) : ""}`;
 }
 
 /**
