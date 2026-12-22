@@ -76,9 +76,9 @@ export function instalarPagina(app) {
     const pop = ds.find((d) => d.f.key === "population"), nasc = model.value(m, "perfil");
     const setores = [["services_share", "serviços"], ["industry_share", "indústria"], ["government_share", "setor público"], ["agro_share", "agropecuária"]]
       .map(([k, n]) => [model.value(m, k), n]).filter(([v]) => v != null).sort((a, b) => b[0] - a[0]);
-    const f1 = pop?.r ? `${esc(m.name)} tem <b>${esc(int(pop.v))}</b> habitantes, ${pop.r.ufN > 1 ? `${pop.r.uf === 1 ? "o" : ord(pop.r.uf)} município mais populoso ${esc(m.uf === "DF" ? "do" : "de")} ${esc(nomeDaUf(m.uf))} e ` : ""}${ord(pop.r.nat)} do Brasil.${
+    const f1 = pop?.r ? `${esc(m.name)} tem <b>${esc(int(pop.v))}</b> habitantes, ${pop.r.ufN > 1 ? `${pop.r.uf === 1 ? "o" : ord(pop.r.uf)} município mais populoso ${esc(m.uf === "DF" ? "do" : "de")} ${esc(nomeDaUf(m.uf))} e ` : ""}${pop.r.nat === 1 ? "o maior" : ord(pop.r.nat)} do Brasil.${
       setores.length ? ` O maior setor da economia é ${setores[0][1]}, com ${pct(setores[0][0], 0)} do valor adicionado (2021).` : nasc ? ` Perfil econômico: ${esc(nasc)}.` : ""}` : "";
-    const fs = [f1, ...frases(m, model, (f, v) => esc(fmtValue(f, v)))].filter(Boolean);
+    const fs = [f1, ...frases(m, model, (f, v) => esc(fmtValue(f, v)) + (/^%/.test(f.unit || "") ? "%" : ""))].filter(Boolean);
     return `<div class="mu-frases">${fs.map((t) => `<p>${t}</p>`).join("")}</div>
       <div class="mu-cards">${ds.map((d) => `<div class="mu-card"><span class="mu-nome">${esc(d.nome)}</span><span class="mu-ano">${esc(d.ano)}</span><b>${esc(d.f.key === "population" || EMPREGO.includes(d.f.key) ? int(d.v) : fmtValue(d.f, d.v))}</b>
         ${d.r ? `<span class="mu-pos">${posicao(d.r, m.uf)}</span><span class="mu-med">Mediana: ${esc(m.uf)} ${esc(fmtValue(d.f, d.mu))}, Brasil ${esc(fmtValue(d.f, d.mb))}</span>` : `<span class="mu-pos">Sem dado: ${porque(d.f)}.</span>`}

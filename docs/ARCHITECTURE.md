@@ -59,6 +59,50 @@ flowchart LR
 | Contrato | `docs/DATA_CONTRACTS.md`, `docs/DADOS.md` | Formato de cada JSON, compartilhado entre pipeline e navegador |
 | Apresentação | `web/` | ES modules sem build; Canvas 2D; tudo desenhado em código |
 
+## Painéis e kit (`web/js/ext/`)
+
+Todo painel lateral usa a mesma moldura. Um módulo descreve o que tem de próprio; o kit cuida do resto.
+
+| Arquivo | O que faz |
+|---|---|
+| `kit/painel.js` | `criarPainel(app, {...})`: cabeçalho, abas, município atual, corpo rolável, rodapé de fontes, Esc, foco, aria, botão do menu, link `#chave=valor`, carregando (esqueleto) e erro com "Tentar de novo" |
+| `kit/pecas.js` | Peças em HTML: cartão de número, etiqueta *oficial*/*cálculo*, origem (usa `ui/origem.js`), seção, tabela, controles, lentes, estado vazio |
+| `kit/graficos.js` | Barras, linha, colunas, pirâmide, dispersão e composição. A paleta passou no `validate_palette.js` da skill dataviz sobre a superfície do painel (`#141f2b`) |
+| `kit/fmt.js` | Formatação única em português: `int`, `num`, `pct`, `reais`, `brl`, `usd`, `sinal` |
+| `css/kit.css` | Aparência de tudo isso (prefixo `k-`), com 12 px como menor letra. Os `css/<painel>.css` só têm o que o kit não tem |
+| `municipio/index.js` | Município atual (carregado antes dos outros) e o chip sobre o mapa |
+| `municipio/pagina.js`, `indicadores.js` | A página do município e a lista do que entra em cada seção |
+
+Regras:
+
+- **Um painel por vez, à direita.** Abrir um fecha o outro. No celular é uma folha inferior, que se arrasta entre meia tela e
+  tela cheia. A largura sai em `--painel-w`, no `:root` (`0px` fechado ou no celular); a casca usa isso para afastar lentes e legenda.
+- **Município atual é estado global.** `app.municipio.get()` devolve o código IBGE ou `null`; `set(geoid | null, {origem, voar})`
+  troca; `app.on("municipio", fn)` avisa com `{geoid, nome, uf, origem}` ou `null`. Painel com `municipal: true` (nele ou na aba)
+  mostra a busca no cabeçalho, recebe o clique no mapa e se redesenha sozinho.
+- **Links.** `#municipio=<geoid>` abre a página; `#municipio=<geoid>.mapa` só deixa o município escolhido. Os links antigos
+  (`#agro=`, `#gasto=`, `#dados=ficha.<geoid>`…) continuam valendo.
+- **Falta de dado se explica.** Número ausente vira "–" e a página diz o motivo (`porque()` em `indicadores.js`), nunca zero.
+- **Dados sob demanda.** `carregarDados(app, nome)` busca o arquivo quando o painel abre; na página, quando a seção chega à tela.
+
+Painel mínimo:
+
+```js
+import { criarPainel, carregarDados, secao, int } from "../kit/index.js";
+export function install(app) {
+  let d = null;
+  criarPainel(app, {
+    id: "exemplo", botao: "btn-exemplo", icone: "map", rotulo: "Exemplo", titulo: "Exemplo", chave: "exemplo", municipal: true,
+    carregar: async () => { d = await carregarDados(app, "exemplo"); },
+    desenhar(el) { el.innerHTML = secao("Total", int(d.total)); },
+    fontes: () => "<p>Fonte e data.</p>",
+  });
+}
+```
+
+A **região da cidade** (`cityView/`) é outra coisa: a tela de uma cidade do mapa, com todos os municípios da região
+metropolitana. Uma leva à outra ("Ver a região" na página; o nome de cada município na região).
+
 ## Decisões
 
 - **Site estático + JSON**: zero custo de hospedagem, versão do dado = versão do código, fácil de auditar.
