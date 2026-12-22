@@ -84,10 +84,15 @@ def download(path, name):
 
 
 def pick(cols):
-    nc = {c: norm(c) for c in cols}
-    mun = next((c for c, n in nc.items() if n == "municipio"), None) or next((c for c, n in nc.items() if n.startswith("municipio")), None)
-    cnae = next((c for c, n in nc.items() if n == "cnae 2.0 classe"), None) or next((c for c, n in nc.items() if n.startswith("cnae 2.0 classe")), None)
-    ativo = next((c for c, n in nc.items() if n.startswith("vinculo ativo 31/12")), None) or next((c for c, n in nc.items() if n.startswith("vinculo ativo")), None)
+    """Acha as três colunas pelo nome normalizado. 2015: "Município", "CNAE 2.0 Classe", "Vínculo Ativo 31/12";
+    2025: "Município - Código", "CNAE 2.0 Classe - Código", "Ind Vínculo Ativo 31/12 - Código" (entre aspas)."""
+    def base(c):
+        n = norm(c).strip('"').strip()
+        return re.sub(r"\s*-\s*codigo$", "", n)
+    nc = {c: base(c) for c in cols}
+    mun = next((c for c, n in nc.items() if n == "municipio"), None)
+    cnae = next((c for c, n in nc.items() if n == "cnae 2.0 classe"), None)
+    ativo = next((c for c, n in nc.items() if "vinculo ativo 31/12" in n), None)
     return mun, cnae, ativo
 
 
@@ -95,7 +100,7 @@ def reduce_file(arc: Path, agg: dict, st: dict):
     head = subprocess.run(f"7z e -so '{arc}' 2>/dev/null | head -c 20000", shell=True, capture_output=True).stdout
     first = head.split(b"\n")[0].decode("latin-1").rstrip("\r")
     sep = ";" if first.count(";") >= first.count(",") else ","
-    cols = first.split(sep)
+    cols = [c.strip().strip('"') for c in first.split(sep)]
     mun, cnae, ativo = pick(cols)
     print("  colunas:", cols, "\n  →", mun, "|", cnae, "|", ativo, "| sep", sep, flush=True)
     st.setdefault("colunas_usadas", {})[arc.name] = [mun, cnae, ativo]
@@ -105,7 +110,7 @@ def reduce_file(arc: Path, agg: dict, st: dict):
     it = pd.read_csv(p.stdout, sep=sep, encoding="latin-1", dtype=str, usecols=[mun, cnae, ativo],
                      chunksize=2_000_000, on_bad_lines="warn")
     for ch in it:
-        a = ch[ativo].str.strip() == "1"
+        a = ch[ativo].str.strip().str.lstrip("0") == "1"
         st["linhas"] = st.get("linhas", 0) + len(ch)
         st["ativos"] = st.get("ativos", 0) + int(a.sum())
         m = ch.loc[a, mun].str.strip().str[:6]
