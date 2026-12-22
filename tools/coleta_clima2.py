@@ -395,7 +395,28 @@ def t_clima():
                        "modo": {k: v for k, v in modo.items() if v != "opendap"}}
 
 
-TARGETS = {"atlas": t_atlas, "s2id": t_s2id, "risco": t_risco, "cemaden": t_cemaden, "adapta": t_adapta, "clima": t_clima}
+# --------------------------------------------------------------------------------------------------------- pop2010
+POP2010 = "https://servicodados.ibge.gov.br/api/v3/agregados/1378/periodos/2010/variaveis/93?localidades=N6[all]"
+
+
+def t_pop2010():
+    """População residente do Censo 2010 por município (SIDRA, tabela 1378, variável 93), denominador da população
+    em áreas de risco de 2010 (IBGE/Cemaden)."""
+    j = get(POP2010, timeout=300).json()
+    rows = []
+    for r in j[0]["resultados"]:
+        for s in r["series"]:
+            rows.append({"cod": s["localidade"]["id"], "pop2010": s["serie"].get("2010")})
+        log("classificações:", r.get("classificacoes"))
+        break  # primeira combinação de classificações = totais
+    df = pd.DataFrame(rows)
+    df.to_csv(OUT / "pop2010.csv", index=False)
+    tot = pd.to_numeric(df.pop2010, errors="coerce").sum()
+    log("pop2010:", len(df), "municípios, total", tot)
+    REPORT["pop2010"] = {"status": "ok", "url": POP2010, "municipios": len(df), "total": int(tot)}
+
+
+TARGETS = {"pop2010": t_pop2010, "atlas": t_atlas, "s2id": t_s2id, "risco": t_risco, "cemaden": t_cemaden, "adapta": t_adapta, "clima": t_clima}
 
 if __name__ == "__main__":
     sel = sys.argv[2:] or list(TARGETS)
