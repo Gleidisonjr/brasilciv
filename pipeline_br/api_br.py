@@ -94,10 +94,15 @@ def indicator_meta(fields: list, lenses: dict, sources: list) -> list[dict]:
         fonte = lens.get("source") if lens.get("source") in src else f.get("source")
         s = src.get(fonte, {})
         fmt = f.get("format") or "float"
+        # a coluna pode ser um total e a lente de mesmo id uma taxa (homicídios × homicídios por 100 mil): vale a descrição
+        # da coluna; a da lente só entra quando a coluna não tem mais que o próprio rótulo
+        desc = f.get("description") or ""
+        if desc.strip() in ("", (f.get("label") or "").strip()):
+            desc = lens.get("description") or desc
         out.append({
             "id": k,
             "nome": f.get("label") or k,
-            "descricao": lens.get("description") or f.get("description") or "",
+            "descricao": desc,
             "nota": lens.get("note"),
             "unidade": f.get("unit") or "",
             "formato": fmt,
@@ -120,10 +125,10 @@ def indicator_meta(fields: list, lenses: dict, sources: list) -> list[dict]:
 def aliases_for(meta: list[dict], lenses: dict) -> dict:
     """Apelidos legíveis (slug do rótulo e do nome da lente de mesmo id), só os sem ambiguidade."""
     ids = {m["id"] for m in meta}
-    lens_name = {l["id"]: l.get("name") for l in lenses.get("lenses", [])}
+    nomes = {l["id"]: (l.get("name"), l.get("nome_curto")) for l in lenses.get("lenses", [])}
     cand: dict[str, set] = {}
     for m in meta:
-        for name in (m["nome"], lens_name.get(m["id"])):
+        for name in (m["nome"], *nomes.get(m["id"], ())):
             a = slug(name or "")
             if a and a not in ids:
                 cand.setdefault(a, set()).add(m["id"])

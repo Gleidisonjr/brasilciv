@@ -206,7 +206,7 @@ _r25 = comum.rais_oficial_2025()
 rais = {r[ci["geoid"]]: sum(_r25[r[ci["geoid"]][:6]].values()) for r in cdoc["rows"] if r[ci["geoid"]][:6] in _r25}
 add_col("vinculos_rais_2025", "Empregos formais (RAIS 2025)", "int", "vínculos", "rais_2025",
         "Vínculos formais ativos em 31/12/2025 nos estabelecimentos do município, pela definição oficial do MTE (sem os vínculos abandonados). Brasil: 59.967.880 nos municípios, mais 3.065 sem município informado = 59.970.945.", rais)
-add_lens("empregos_hab_2025", "Empregos formais (2025)", "💼", "i-management", "vínculos por 100 hab.", "float", "income", "good", "rais_2025",
+add_lens("empregos_hab_2025", "Empregos formais (2025)", "💼", "i-management", "empregos por 100 hab.", "float", "income", "good", "rais_2025",
          "Vínculos formais ativos em 31/12/2025 (RAIS 2025) por 100 habitantes, contados onde fica o estabelecimento.",
          ratio_lens(rais, pop_mun, scale=100, digits=1),
          note="Emprego formal é contado no endereço do estabelecimento, não onde o trabalhador mora.")
