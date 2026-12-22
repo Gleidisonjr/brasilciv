@@ -57,4 +57,6 @@ STEPS: list[Step] = [
          "previsão (nowcast) do PIB municipal 2024–2026 com validação temporal (precisa de series e raw_ia/)"),
     Step("api", "api_br.py", ("../api/v1/index.json", "../api/v1/brasilciv.parquet"),
          "API estática em web/api/v1/ (JSON, CSV, Parquet, OpenAPI) a partir de counties.json, lenses.json e sources.json"),
+    Step("relatorio", "relatorio_br.py", ("relatorio/MT.json", "sources.json"),
+         "relatório municipal em PDF: série do PIB 2002–2023 por município e VAB por setor (SIDRA 5938; precisa de series)"),
 ]
