@@ -43,4 +43,7 @@ STEPS: list[Step] = [
     # Novos passos: acrescente abaixo, na ordem de dependência.
     Step("previsao", "previsao_br.py", ("lenses.json", "counties.json", "sources.json", "previsao.json"),
          "previsão (nowcast) do PIB municipal 2024–2026 com validação temporal (precisa de series e raw_ia/)"),
+    Step("conjuntura", "conjuntura_br.py", ("conjuntura.json", "sources.json"),
+         "painel de conjuntura mensal (dados oficiais, sem projeções): Selic, IPCA, PTAX, IBC-Br/IBCR, crédito, "
+         "PNAD Contínua e Novo CAGED por UF"),
 ]
