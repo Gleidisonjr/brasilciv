@@ -20,9 +20,11 @@
   "edicao": "view_dados_abertos_fgts_sintetico_20261130.csv",
   "segundos": 3
  },
- "analitico": {
-  "status": "erro",
-  "erro": "HTTPError('403 Client Error: Forbidden for url: https://www.cidades.gov.br/images/stories/ArquivosSNH/ArquivosZIP/view_dados_abertos_fgts_analitico_20261127.zip')",
-  "segundos": 1
+ "fgts_faixa": {
+  "status": "ok",
+  "url": "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/arquivos/mcmv_financ_sintetico_20260724_v2.zip",
+  "linhas": 795684,
+  "edicao": "mcmv_financ_sintetico_20260724_v2.csv",
+  "segundos": 19
  }
 }
