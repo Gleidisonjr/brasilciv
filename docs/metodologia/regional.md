@@ -242,3 +242,15 @@ As colunas novas aparecem também no painel *Dados* (ficha, comparar, baixar CSV
 * BRASIL. Ministério do Trabalho e Emprego. *RAIS 2025: sumário executivo*. Brasília: MTE, 2026.
 * IBGE. *Produto Interno Bruto dos Municípios 2002–2023*. Rio de Janeiro: IBGE.
 * IBGE/CONCLA. *Classificação Nacional de Atividades Econômicas – CNAE 2.0*. Rio de Janeiro: IBGE, 2007.
+
+## 8. Resultados do build atual (para conferência)
+
+* **RAIS 2025:** soma dos microdados (vínculos ativos em 31/12, sem os marcados como “vínculo abandonado”) = **59.970.945**,
+  igual ao total do Sumário Executivo do MTE; as 27 UFs batem com a tabela 5 (diferença máxima < 0,001%). Os microdados de
+  2025 trazem 720.825 vínculos ativos marcados como *abandonados* (campo do eSocial); o estoque oficial os exclui, e
+  aqui também. 3.065 vínculos do arquivo “NI” não têm município e ficam fora das contas municipais.
+* **RAIS 2015:** soma = **48.060.807**, igual ao total divulgado.
+* **Shift-share 2015→2025:** o Brasil ganhou 11,9 milhões de vínculos (r = 24,8%). Por região, o efeito diferencial foi
+  positivo no Centro-Oeste, Norte e Nordeste e negativo no Sudeste e no Sul (ver aba *Shift-share*).
+* **Desigualdade do PIB per capita entre municípios:** Gini 0,402 (2002) → 0,364 (2023); Theil T 0,272 → 0,241; a parcela
+  “entre UFs” do Theil caiu de 44% para 34%.
