@@ -105,6 +105,21 @@ bc.fontes()                       # fontes oficiais e edições
 A API é gerada pelo passo `api` (`pipeline_br/api_br.py`) direto de `web/data/counties.json`, sem lista fixa de
 indicadores, e de novo a cada publicação do site. Regras de derivação (ano, natureza, somas por UF) e limitações em
 [docs/metodologia/api.md](docs/metodologia/api.md).
+## Notebooks didáticos: como usar os dados
+
+A pasta [`notebooks/`](notebooks/) ensina a usar a tabela municipal do brasilciv com Python e SQL, só com análise
+**descritiva** (sem modelos, previsão ou inferência causal). Cada notebook está salvo já executado, com textos em português:
+
+| Notebook | O que ensina |
+|---|---|
+| [`01_comecando.ipynb`](notebooks/01_comecando.ipynb) | carregar `counties.json`, `lenses.json` e `sources.json` (local ou pela URL do site), dicionário de campos, fontes e edições, conferência com totais oficiais |
+| [`02_rankings.ipynb`](notebooks/02_rankings.ipynb) | rankings nacionais e por UF (PIB per capita, IDHM, Bolsa Família, emprego, exportações), top/bottom e armadilhas (municípios minúsculos, total × per capita, PIB × renda, dados faltando) |
+| [`03_comparando_ufs.ipynb`](notebooks/03_comparando_ufs.ipynb) | agregação por UF e região: razão das somas e média ponderada pela população (e por que não usar média simples) |
+| [`04_sql_duckdb.ipynb`](notebooks/04_sql_duckdb.ipynb) | as mesmas perguntas em SQL com DuckDB, consultando o JSON direto; `RANK`, `PERCENT_RANK`, `SUM() OVER`, CTEs |
+| [`05_mapas.ipynb`](notebooks/05_mapas.ipynb) | mapas coropléticos com geopandas (malha municipal, join pelo código IBGE, quantis, armadilha da área) |
+
+Para refazer: `pip install pandas matplotlib duckdb geopandas nbconvert ipykernel` e `python notebooks/make_notebooks.py`
+(gera e executa os cinco). As funções de apoio ficam em [`notebooks/brasilciv_dados.py`](notebooks/brasilciv_dados.py).
 
 ## Fontes de dados
 
