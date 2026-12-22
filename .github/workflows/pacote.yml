@@ -1,0 +1,56 @@
+# Pacote Python brasilciv (pacote/): testes e construção do wheel e do sdist.
+# Publicação no PyPI NÃO é feita aqui: ver pacote/README.md, seção "Publicar no PyPI".
+name: pacote
+
+on:
+  push:
+    paths: ["pacote/**", "pipeline_br/api_br.py", "tests_br/test_api.py", ".github/workflows/pacote.yml"]
+  pull_request:
+    paths: ["pacote/**", "pipeline_br/api_br.py", "tests_br/test_api.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Testes do pacote (API falsa em disco, sem rede)
+        working-directory: pacote
+        run: |
+          pip install -e ".[teste]"
+          pytest -q
+      - name: Teste de integração (gera a API a partir de web/data e lê com o pacote)
+        if: matrix.python == '3.12'
+        run: pytest -q tests_br/test_api.py
+
+  construir:
+    needs: testar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Construir wheel e sdist
+        working-directory: pacote
+        run: |
+          pip install build twine
+          python -m build
+          twine check dist/*
+      - name: Instalar o wheel num ambiente limpo e importar
+        run: |
+          python -m venv /tmp/v && /tmp/v/bin/pip install pacote/dist/*.whl
+          /tmp/v/bin/python -c "import brasilciv as bc; print(bc.__version__, bc.configurar()['url'])"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brasilciv-dist
+          path: pacote/dist/

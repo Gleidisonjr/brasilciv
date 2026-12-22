@@ -43,4 +43,6 @@ STEPS: list[Step] = [
     # Novos passos: acrescente abaixo, na ordem de dependência.
     Step("previsao", "previsao_br.py", ("lenses.json", "counties.json", "sources.json", "previsao.json"),
          "previsão (nowcast) do PIB municipal 2024–2026 com validação temporal (precisa de series e raw_ia/)"),
+    Step("api", "api_br.py", ("../api/v1/index.json", "../api/v1/brasilciv.parquet"),
+         "API estática em web/api/v1/ (JSON, CSV, Parquet, OpenAPI) a partir de counties.json, lenses.json e sources.json"),
 ]
