@@ -138,8 +138,9 @@ def funcao(shard="0", nshard="1"):
 # ---------------------------------------------------------------- Censo Escolar: matrículas da rede municipal
 def censo():
     erros = []
-    for ano in (2025, 2024):
-        u = f"https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_{ano}.zip"
+    for ano, u in ((2025, "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2025_.zip"),
+                   (2025, "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2025.zip"),
+                   (2024, "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2024.zip")):
         raw = None
         for verify in (True, False):
             try:
