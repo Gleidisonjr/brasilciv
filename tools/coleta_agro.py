@@ -180,6 +180,19 @@ def sidra_alvo():
     return f"{SIDRA}/t/5457,74", sum(feitos.values()), "PAM 2025 (5457), PPM 2025 (74)"
 
 
+def sidra2023():
+    """Valor da produção de 2023 (mesmo ano do PIB municipal mais recente) para a razão valor da produção / PIB."""
+    out = []
+    for t, extra, nome in [("5457", "v/215/p/2023/c782/0", "pam"), ("74", "v/215/p/2023/c80/0", "ppm_animal"),
+                           ("3940", "v/215/p/2023", "aquicultura"), ("291", "v/143/p/2023", "silvicultura"),
+                           ("289", "v/145/p/2023", "extracao")]:
+        d = tidy(sidra(f"t/{t}/n6/all/{extra}")); d["tipo"] = nome; out.append(d)
+        b = sidra(f"t/{t}/n1/all/{extra}")
+        print(nome, "Brasil:", b["Valor"].tolist(), "soma municípios:", pd.to_numeric(d.valor, errors="coerce").sum(), flush=True)
+    d = pd.concat(out); d.to_csv(OUT / "valor_producao_2023.csv", index=False)
+    return f"{SIDRA}/t/5457,74,3940,291,289", len(d), "PAM/PPM/PEVS 2023"
+
+
 # ====================================================================== preços
 CEPEA = "https://www.cepea.org.br/br/indicador"
 CEPEA_PROD = ["soja", "milho", "boi-gordo", "cafe", "acucar", "etanol", "algodao", "trigo", "arroz"]
