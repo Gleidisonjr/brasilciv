@@ -67,29 +67,25 @@ def metadata():
     (OUT / "sicor_metadata.xml").write_text(x)
 
 
-def odata_page_all(recurso, filt, select, top=20000):
-    rows, skip = [], 0
-    while True:
-        url = f"{OLINDA}/{recurso}?$format=json&$top={top}&$skip={skip}&$select={select}&$filter={filt}"
-        v = None
-        for i in range(6):
-            try:
-                r = requests.get(url, headers=UA, timeout=600)
-                if r.status_code == 200:
-                    v = r.json()["value"]
-                    break
-                print(f"   HTTP {r.status_code} (tentativa {i + 1}) skip={skip}", flush=True)
-            except Exception as e:  # noqa: BLE001
-                print(f"   {repr(e)[:150]} (tentativa {i + 1})", flush=True)
-            time.sleep(30 * (i + 1))
-        if v is None:
-            raise RuntimeError(f"{recurso} {filt} skip={skip}: sem resposta")
-        rows += v
-        if len(v) < top:
-            return rows
-        skip += top
-        if skip > 3_000_000:
-            raise RuntimeError("paginação sem fim")
+def odata_page_all(recurso, filt, select, top=300000):
+    """Uma consulta por filtro: o Olinda do SICOR responde HTTP 500 a qualquer $skip, então não há paginação; um mês
+    tem cerca de 35 mil linhas, bem abaixo do $top."""
+    url = f"{OLINDA}/{recurso}?$format=json&$top={top}&$select={select}&$filter={filt}"
+    for i in range(5):
+        try:
+            r = requests.get(url, headers=UA, timeout=900)
+            if r.status_code == 200:
+                v = r.json()["value"]
+                if len(v) >= top:
+                    raise RuntimeError("resposta no limite do $top: dividir o filtro")
+                return v
+            print(f"   HTTP {r.status_code} (tentativa {i + 1})", flush=True)
+        except RuntimeError:
+            raise
+        except Exception as e:  # noqa: BLE001
+            print(f"   {repr(e)[:150]} (tentativa {i + 1})", flush=True)
+        time.sleep(20 * (i + 1))
+    raise RuntimeError(f"{recurso} {filt}: sem resposta")
 
 
 def sicor():
