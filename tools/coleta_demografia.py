@@ -104,6 +104,8 @@ def consulta(t, nivel, abrir=(), filtro=None, var=None, periodo="all", por_uf=Fa
     """Monta a consulta /values a partir dos metadados: classificações em `abrir` vêm com todas as categorias
     (ou as que passam em filtro[nome]); as demais ficam só no Total. Devolve DataFrame (e a URL base)."""
     m = meta(t)
+    for c in m.get("classificacoes", []):
+        log(f"  {t} c{c['id']} {c['nome']}: " + "; ".join(k["nome"] for k in c["categorias"][:40]))
     v = var or m["variaveis"][0]["id"]
     partes = []
     for c in m.get("classificacoes", []):
@@ -121,7 +123,7 @@ def consulta(t, nivel, abrir=(), filtro=None, var=None, periodo="all", por_uf=Fa
             dfs.append(sidra(f"/t/{t}/n{nivel}/in n3 {uf}/v/{v}/p/{periodo}{cls}".replace(" ", "%20")))
         df = pd.concat(dfs, ignore_index=True)
     else:
-        df = sidra(f"/t/{t}/n{nivel}/all/v/{v}/p/{periodo}{cls}")
+        df = sidra(f"/t/{t}/n{nivel}/all/v/{v}/p/{periodo}{cls}".replace(" ", "%20"))
     return df, f"{SIDRA}/t/{t}/n{nivel}/all/v/{v}/p/{periodo}{cls}"
 
 
@@ -130,7 +132,7 @@ def compacta(df, chaves):
     cod = [c for c in df.columns if c.endswith("(Código)") and re.search(r"Munic|Unidade da Federa|Brasil", c)][0]
     out = pd.DataFrame({"cod": df[cod]})
     for k in chaves:
-        col = [c for c in df.columns if k.lower() in c.lower() and not c.endswith("(Código)")][0]
+        col = [c for c in df.columns if k.lower() in c.lower() and not c.endswith("(Código)") and c != "Unidade de Medida"][0]
         out[k] = df[col]
     out["valor"] = pd.to_numeric(df["Valor"], errors="coerce")
     return out
@@ -178,7 +180,7 @@ def g5(nome):
     if not m:
         return False
     if m.group(3):
-        return True
+        return int(m.group(3)) == 100  # só o grupo aberto final (evita somar "80 anos ou mais" junto com 80–84, 85–89…)
     a, b = int(m.group(1)), int(m.group(2))
     return b - a == 4 and a % 5 == 0
 
@@ -188,7 +190,7 @@ def idade():
     # Censo 2022 (universo): população por sexo e grupo quinquenal de idade, por município
     tenta(res, "idade22_n6", lambda: salva("idade22_n6", *consulta(10089, "6", abrir=("Sexo", "Grupo de idade"), var=93,
                                                                    filtro={"Sexo": lambda x: x != "Total", "Grupo de idade": g5}, por_uf=True),
-                                          res, ("Sexo", "Grupo de idade")))
+                                          res, ("Sexo", "idade")))
     # Censo 2010 (universo, Sinopse): idem
     tenta(res, "idade10_n6", lambda: salva("idade10_n6", *consulta(3107, "6", abrir=("Sexo", "Grupo", "Idade"),
                                                                    filtro={"Sexo": lambda x: x != "Total", "Grupo": g5, "Idade": g5}, por_uf=True),
@@ -197,7 +199,7 @@ def idade():
     def est():
         m = meta(6579)
         log("6579 períodos:", m.get("periodicidade"))
-        df, url = consulta(6579, "6", periodo="-3")
+        df, url = consulta(6579, "6", periodo="last 3")
         out = compacta(df, ())
         out["ano"] = df["Ano"].values
         out.to_csv(OUT / "pop_estimada_n6.csv", index=False)
