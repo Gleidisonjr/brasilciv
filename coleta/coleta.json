@@ -4,27 +4,27 @@
   "url": "https://balanca.economia.gov.br/balanca/bd/tabelas/PAIS.csv (cadeia TLS incompleta no servidor: verificação desligada só para este host)",
   "linhas": 8,
   "edicao": "tabelas auxiliares (versão corrente)",
-  "seg": 20
+  "seg": 21
  },
  "api": {
   "status": "ok",
   "url": "https://api-comexstat.mdic.gov.br/general",
   "linhas": 7,
   "edicao": "2025 e jan–11/2026",
-  "seg": 30
+  "seg": 31
  },
  "mun": {
   "status": "ok",
   "url": "https://balanca.economia.gov.br/balanca/bd/comexstat-bd/mun/EXP_2025_MUN.csv (cadeia TLS incompleta no servidor: verificação desligada só para este host)",
   "linhas": 1628646,
   "edicao": "2025 e jan–11/2026",
-  "seg": 41
+  "seg": 45
  },
  "urf": {
   "status": "ok",
   "url": "https://balanca.economia.gov.br/balanca/bd/comexstat-bd/ncm/EXP_2025.csv (cadeia TLS incompleta no servidor: verificação desligada só para este host)",
   "linhas": 3,
   "edicao": "2025 e jan–11/2026",
-  "seg": 22
+  "seg": 24
  }
 }
