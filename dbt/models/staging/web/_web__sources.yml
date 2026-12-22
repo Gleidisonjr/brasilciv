@@ -1,0 +1,45 @@
+version: 2
+
+sources:
+  - name: web
+    description: >
+      JSON versionados em web/data/ (o contrato do site, docs/DATA_CONTRACTS.md), copiados sem regra de negócio
+      para o esquema `web` por pipeline_br/dbt_carga.py. É a fonte que existe em qualquer ambiente, inclusive na CI.
+    schema: web
+    meta:
+      carregado_por: pipeline_br/dbt_carga.py
+    tables:
+      - name: municipios
+        description: "web/data/counties.json `rows`: um município por linha, uma coluna por campo de `fields` (texto ou DOUBLE)."
+        meta: {arquivo: web/data/counties.json}
+        columns:
+          - name: geoid
+            description: Código IBGE do município (7 dígitos).
+            data_tests: [not_null, unique]
+      - name: municipios_campos
+        description: "web/data/counties.json `fields`: catálogo das colunas (rótulo, formato, unidade, sentido, fonte)."
+        meta: {arquivo: web/data/counties.json}
+      - name: cidades
+        description: "web/data/cities.json: cidades do mapa (RMs, aglomerações e municípios isolados grandes)."
+        meta: {arquivo: web/data/cities.json}
+      - name: cidades_municipios
+        description: "web/data/cities.json `counties`: municípios que compõem cada cidade."
+        meta: {arquivo: web/data/cities.json}
+      - name: ufs
+        description: "web/data/states.json: as 27 unidades da federação."
+        meta: {arquivo: web/data/states.json}
+      - name: fontes
+        description: "web/data/sources.json: catálogo de fontes com URL oficial, edição e licença."
+        meta: {arquivo: web/data/sources.json}
+      - name: lentes
+        description: "web/data/lenses.json `lenses`: metadados das lentes do mapa (sem os valores por hex)."
+        meta: {arquivo: web/data/lenses.json}
+      - name: recursos
+        description: "web/data/resources.json `items`: recursos e usinas desenhados no mapa."
+        meta: {arquivo: web/data/resources.json}
+      - name: recursos_tipos
+        description: "web/data/resources.json `types`: tipos de recurso, com unidade, regra de corte e fonte."
+        meta: {arquivo: web/data/resources.json}
+      - name: hexes
+        description: "web/data/world.json: uma linha por hex da grade (13.843), com dono, município dominante, água, relevo e cobertura."
+        meta: {arquivo: web/data/world.json}

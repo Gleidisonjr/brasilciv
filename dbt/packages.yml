@@ -1,0 +1,4 @@
+# Instalado por git (o hub.getdbt.com não é alcançável em todos os ambientes do projeto).
+packages:
+  - git: "https://github.com/dbt-labs/dbt-utils.git"
+    revision: "1.3.0"

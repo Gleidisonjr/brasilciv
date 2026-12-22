@@ -1,0 +1,7 @@
+# Engenharia de dados (docs/ENGENHARIA.md): dbt sobre DuckDB, orquestração com Dagster, contratos com Pandera.
+# pip install -r requirements-br.txt -r requirements-engenharia.txt
+dbt-core>=1.10,<2
+dbt-duckdb>=1.10,<2
+dagster>=1.11
+dagster-dbt>=0.27
+pandera>=0.24

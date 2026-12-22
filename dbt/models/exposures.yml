@@ -1,0 +1,84 @@
+version: 2
+
+# Quem consome os dados. Os JSON de web/data/ são gerados pelos passos de pipeline_br/ e são a fonte `web` deste
+# projeto; os marts abaixo são a visão relacional e testada exatamente desses arquivos. Se um teste dos marts
+# falha, a parte do site listada aqui mostra dado errado.
+exposures:
+  - name: mapa_lentes_municipais
+    label: Mapa — lentes e painel de município
+    type: application
+    maturity: high
+    url: https://gleidisonjr.github.io/brasilciv/
+    description: >
+      Mapa hexagonal do site (web/js): lentes coloridas por hex (lenses.json) e ficha do município ao clicar
+      (counties.json). Lê data/counties.json, data/lenses.json, data/world.json e data/sources.json.
+    depends_on:
+      - ref('dim_municipio')
+      - ref('fct_indicador_municipio')
+      - ref('dim_indicador')
+      - ref('dim_fonte')
+      - ref('bridge_municipio_hex')
+    owner:
+      name: brasilciv
+    meta:
+      arquivos: [web/data/counties.json, web/data/lenses.json, web/data/world.json, web/data/sources.json]
+
+  - name: painel_dados
+    label: Painel Dados (ficha, comparar, cruzar, baixar)
+    type: application
+    maturity: medium
+    url: https://gleidisonjr.github.io/brasilciv/
+    description: Módulo web/js/ext/dados. Tabelas e downloads por município a partir de data/counties.json.
+    depends_on:
+      - ref('dim_municipio')
+      - ref('fct_indicador_municipio')
+      - ref('dim_indicador')
+      - ref('dim_uf')
+    owner:
+      name: brasilciv
+    meta:
+      arquivos: [web/data/counties.json, web/data/states.json]
+
+  - name: pergunte_duckdb_wasm
+    label: Pergunte (SQL no navegador com DuckDB-WASM)
+    type: application
+    maturity: medium
+    url: https://gleidisonjr.github.io/brasilciv/
+    description: >
+      Módulo web/js/ext/pergunte: monta a tabela `municipios` (as colunas de counties.json + região) e roda SQL no
+      navegador. Equivale a pivotar fct_indicador_municipio de volta para o formato largo.
+    depends_on:
+      - ref('dim_municipio')
+      - ref('fct_indicador_municipio')
+    owner:
+      name: brasilciv
+    meta:
+      arquivos: [web/data/counties.json]
+
+  - name: cidades_e_estados
+    label: Painéis de cidade e de estado
+    type: application
+    maturity: high
+    url: https://gleidisonjr.github.io/brasilciv/
+    description: Painéis de cidade (cities.json) e de estado (states.json) do site.
+    depends_on:
+      - ref('dim_cidade')
+      - ref('bridge_cidade_municipio')
+      - ref('dim_uf')
+    owner:
+      name: brasilciv
+    meta:
+      arquivos: [web/data/cities.json, web/data/states.json]
+
+  - name: camada_energia
+    label: Camada de energia (usinas)
+    type: application
+    maturity: medium
+    url: https://gleidisonjr.github.io/brasilciv/
+    description: Ícones de usinas no mapa (resources.json, tipos de categoria energy da ANEEL).
+    depends_on:
+      - ref('fct_usina')
+    owner:
+      name: brasilciv
+    meta:
+      arquivos: [web/data/resources.json]

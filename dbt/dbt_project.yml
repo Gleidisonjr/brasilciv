@@ -1,0 +1,53 @@
+# Projeto dbt do brasilciv: transforma as fontes carregadas por pipeline_br/dbt_carga.py (esquemas `web` e `bruto`
+# do DuckDB data/warehouse/dbt.duckdb) em staging → intermediate → marts, com testes e documentação.
+# Rodar: python -m pipeline_br dbt tudo   (ou, dentro de dbt/: dbt deps && dbt build)
+name: brasilciv
+version: "1.0.0"
+config-version: 2
+profile: brasilciv
+
+flags:
+  send_anonymous_usage_stats: false
+  use_colors: false
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # true quando raw/ existe e o esquema `bruto` foi carregado (python -m pipeline_br dbt detecta sozinho)
+  com_brutos: false
+  n_municipios: 5571   # malha municipal do IBGE 2022 + Boa Esperança do Norte (MT), instalado em 2025
+  n_ufs: 27
+  # colunas numéricas de counties.json que são identificadores, não indicadores
+  campos_nao_indicadores: [cell]
+
+models:
+  brasilciv:
+    +persist_docs:
+      relation: true
+      columns: true
+    staging:
+      +schema: staging
+      +materialized: view
+      bruto:
+        +enabled: "{{ var('com_brutos', false) }}"
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+      bruto:
+        +enabled: "{{ var('com_brutos', false) }}"
+
+seeds:
+  brasilciv:
+    +schema: referencia
+
+data_tests:
+  brasilciv:
+    +severity: error

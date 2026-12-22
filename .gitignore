@@ -26,3 +26,11 @@ raw_social/
 raw_economia/
 raw_infra/
 raw_ia/
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+logs/
+.venv/
+dbt/.user.yml

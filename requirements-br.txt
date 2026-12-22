@@ -14,3 +14,5 @@ statsmodels>=0.14
 libpysal>=4.10
 esda>=2.5
 requests>=2.31
+# contratos de dados de web/data (python -m pipeline_br check)
+pandera>=0.24

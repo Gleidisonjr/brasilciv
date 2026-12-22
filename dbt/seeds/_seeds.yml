@@ -1,0 +1,32 @@
+version: 2
+
+seeds:
+  - name: regioes
+    description: Grandes regiões do IBGE (1º dígito do código da UF).
+    columns:
+      - name: cod_regiao
+        description: Código da região.
+        data_tests: [not_null, unique]
+      - name: regiao
+        description: Nome.
+      - name: sigla_regiao
+        description: Sigla.
+  - name: indicadores_referencia
+    description: >
+      Exceções justificadas ao catálogo automático de indicadores: ano de referência quando a chave e o rótulo não
+      o trazem (ou trazem errado), e faixas fora do padrão (pct em [0; 1], demais ≥ 0).
+    config:
+      column_types: {chave: varchar, ano_referencia: integer, minimo: double, maximo: double, observacao: varchar}
+    columns:
+      - name: chave
+        description: Chave do campo em counties.json.
+        data_tests: [not_null, unique]
+      - name: ano_referencia
+        description: Ano de referência do dado.
+      - name: minimo
+        description: Menor valor aceito (vazio = sem limite).
+      - name: maximo
+        description: Maior valor aceito (vazio = sem limite).
+      - name: observacao
+        description: Justificativa (obrigatória).
+        data_tests: [not_null]

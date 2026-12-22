@@ -1,0 +1,294 @@
+version: 2
+
+models:
+  - name: dim_uf
+    description: Unidades da federação com a grande região.
+    data_tests:
+      - contagem_de_linhas:
+          arguments:
+            esperado: "{{ var('n_ufs') }}"
+    columns:
+      - name: cod_uf
+        description: Código IBGE da UF (2 dígitos).
+        data_tests: [not_null, unique]
+      - name: sigla
+        description: Sigla da UF.
+        data_tests: [not_null, unique]
+      - name: nome
+        description: Nome da UF.
+        data_tests: [not_null]
+      - name: regiao
+        description: Grande região (seed regioes).
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [Norte, Nordeste, Sudeste, Sul, Centro-Oeste]
+      - name: sigla_regiao
+        description: Sigla da região.
+      - name: idhm_2010
+        description: IDHM 2010 da UF (Atlas do Desenvolvimento Humano).
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+
+  - name: dim_municipio
+    description: Um município por linha, com atributos descritivos. As métricas ficam em fct_indicador_municipio.
+    data_tests:
+      - contagem_de_linhas:
+          arguments:
+            esperado: "{{ var('n_municipios') }}"
+    columns:
+      - name: cod_municipio
+        description: Código IBGE do município (7 dígitos).
+        data_tests:
+          - not_null
+          - unique
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "~ '^[1-5][0-9]{6}$'"
+      - name: nome
+        description: Nome oficial.
+        data_tests: [not_null]
+      - name: uf
+        description: Sigla da UF.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_uf')
+                field: sigla
+      - name: cod_uf
+        description: Código da UF (2 primeiros dígitos do código do município).
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_uf')
+                field: cod_uf
+      - name: regiao
+        description: Grande região.
+        data_tests: [not_null]
+      - name: id_cidade
+        description: Cidade do mapa que contém o município (nulo fora de cidades).
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_cidade')
+                field: id_cidade
+      - name: cell_sede
+        description: Hex da sede municipal.
+      - name: area_km2
+        description: Área territorial (km²).
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: false
+      - name: perfil_economico
+        description: Perfil econômico (setor dominante do VAB 2021).
+      - name: n_hexes_dominantes
+        description: Hexes em que o município é o dominante (0 para municípios menores que um hex).
+      - name: capital_federal
+        description: Verdadeiro para Brasília.
+
+  - name: dim_indicador
+    description: Catálogo dos indicadores do fato (ver int_indicador_catalogo).
+    columns:
+      - name: indicador
+        description: Chave do indicador (coluna de counties.json).
+        data_tests: [not_null, unique]
+      - name: id_fonte
+        description: Fonte do indicador.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_fonte')
+                field: id_fonte
+      - name: rotulo
+        description: Rótulo exibido no site.
+      - name: formato
+        description: Formato de exibição.
+      - name: unidade
+        description: Unidade de medida.
+      - name: sentido
+        description: good, bad ou neutral.
+      - name: ano_referencia
+        description: Ano de referência do dado (nulo quando o campo não declara).
+      - name: natureza
+        description: dado oficial ou estimativa do projeto.
+
+  - name: dim_fonte
+    description: Fontes de dados com URL oficial, edição e licença (sources.json).
+    columns:
+      - name: id_fonte
+        description: Identificador da fonte.
+        data_tests: [not_null, unique]
+      - name: titulo
+        description: Título.
+        data_tests: [not_null]
+      - name: pagina
+        description: Página oficial.
+        data_tests: [not_null]
+      - name: edicao
+        description: Edição ou período.
+        data_tests: [not_null]
+
+  - name: dim_cidade
+    description: Cidades do mapa (RMs, aglomerações e municípios grandes isolados).
+    columns:
+      - name: id_cidade
+        description: Identificador da cidade.
+        data_tests: [not_null, unique]
+      - name: n_municipios
+        description: Municípios da cidade.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 1
+      - name: populacao
+        description: População somada.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: false
+
+  - name: bridge_cidade_municipio
+    description: Ligação muitos-para-muitos entre cidades e municípios.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [id_cidade, cod_municipio]
+    columns:
+      - name: id_cidade
+        description: Cidade.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_cidade')
+                field: id_cidade
+      - name: cod_municipio
+        description: Município.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_municipio')
+                field: cod_municipio
+
+  - name: bridge_municipio_hex
+    description: >
+      Hex → município dominante (world.json). Cada hex aparece uma vez; municípios menores que um hex não aparecem.
+    columns:
+      - name: cell
+        description: Hex.
+        data_tests: [not_null, unique]
+      - name: cod_municipio
+        description: Município dominante do hex.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_municipio')
+                field: cod_municipio
+      - name: uf
+        description: UF dona do hex.
+      - name: superficie
+        description: terra, costa, lago ou oceano.
+
+  - name: fct_indicador_municipio
+    description: >
+      Fato em formato longo (município × indicador): todos os campos numéricos de counties.json, com ano de
+      referência, fonte e natureza (dado oficial ou estimativa do projeto). Genérico: novos campos entram sozinhos.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [cod_municipio, indicador]
+    columns:
+      - name: cod_municipio
+        description: Código IBGE do município.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_municipio')
+                field: cod_municipio
+      - name: indicador
+        description: Chave do indicador.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_indicador')
+                field: indicador
+      - name: ano
+        description: Ano de referência do indicador (nulo quando o campo não declara).
+      - name: valor
+        description: Valor numérico, na unidade de dim_indicador.
+        data_tests:
+          - not_null
+          - dentro_da_faixa_do_indicador:
+              arguments:
+                catalogo: ref('dim_indicador')
+          - dbt_utils.accepted_range:
+              name: populacao_positiva
+              arguments:
+                min_value: 0
+                inclusive: false
+              config:
+                where: "indicador = 'population'"
+      - name: fonte
+        description: Fonte (dim_fonte).
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_fonte')
+                field: id_fonte
+      - name: natureza
+        description: dado oficial ou estimativa do projeto.
+
+  - name: fct_usina
+    description: >
+      Usinas desenhadas no mapa (resources.json, ANEEL SIGA) com o corte de porte do site. Eólicas, solares e
+      biomassa são somadas por hex. Município = dominante do hex da usina.
+    columns:
+      - name: id_usina
+        description: Identificador (R + posição em resources.json).
+        data_tests: [not_null, unique]
+      - name: tipo
+        description: Tipo de geração.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [hydro, nuclear, gas_plant, coal_plant, oil_plant, biomass, wind, solar]
+      - name: nome_tipo
+        description: Nome do tipo.
+      - name: nome
+        description: Nome da usina (ou do hex, nas somadas).
+      - name: capacidade_mw
+        description: Potência em MW.
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: false
+      - name: ano_inicio
+        description: Ano de entrada em operação, quando o detalhe informa.
+      - name: cell
+        description: Hex da usina.
+      - name: uf
+        description: UF.
+      - name: cod_municipio
+        description: Município dominante do hex.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_municipio')
+                field: cod_municipio
+      - name: detalhe
+        description: Texto de detalhe do site.

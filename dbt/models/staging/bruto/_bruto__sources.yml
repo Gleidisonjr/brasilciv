@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: bruto
+    description: >
+      Arquivos brutos de raw/ (CSV do IBGE, XLS de RMs, SIGA da ANEEL reduzido) e o cache geográfico
+      pipeline_br/_cache/world.pkl, registrados por warehouse.register_raw no esquema `bruto`. Só existem onde o
+      pipeline completo rodou; os modelos que dependem deles são ligados pela variável `com_brutos`.
+    schema: bruto
+    config:
+      enabled: "{{ var('com_brutos', false) }}"
+    tables:
+      - name: raw_pib_municipal
+        description: raw/pib_municipios_2021.csv (PIB e VAB por setor 2021, em R$ mil).
+      - name: raw_siga
+        description: raw/aneel_siga.txt reduzido (usinas grandes e células somadas de eólica, solar e biomassa).
+      - name: raw_usina_hex
+        description: Hex e município de cada usina (hex de terra mais próximo, regra do econ_br).
+      - name: raw_rm
+        description: raw/Composicao_RMs_RIDEs_AglomUrbanas_2021_v2.xls (composição de RMs e aglomerações urbanas).
+      - name: raw_municipio_hex
+        description: Pontos de amostra de cada município em cada hex (cache world.pkl).

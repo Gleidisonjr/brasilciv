@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: int_indicador_catalogo
+    description: >
+      Catálogo dos indicadores municipais: cada campo numérico de counties.json (exceto identificadores da variável
+      `campos_nao_indicadores`), com ano de referência, faixa esperada e natureza (dado oficial × estimativa do projeto).
+    columns:
+      - name: indicador
+        description: Chave do campo em counties.json.
+        data_tests: [not_null, unique]
+      - name: ordem
+        description: Posição do campo em counties.json.
+      - name: rotulo
+        description: Rótulo exibido no site.
+      - name: formato
+        description: Formato de exibição (int, float, pct, usd, money, km2).
+      - name: unidade
+        description: Unidade de medida.
+      - name: sentido
+        description: good, bad ou neutral.
+      - name: id_fonte
+        description: Fonte em sources.json.
+      - name: descricao
+        description: Descrição do campo.
+      - name: ano_referencia
+        description: >
+          Ano de referência: do seed indicadores_referencia; senão o último ano (19xx/20xx) da chave; senão o do
+          rótulo; senão nulo (campo sem ano declarado, ex. cobertura do solo).
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 2000
+                max_value: 2030
+      - name: origem_ano
+        description: De onde veio o ano (seed, chave, rotulo) ou nulo.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [seed, chave, rotulo]
+      - name: minimo
+        description: Menor valor aceito nos testes (nulo = sem limite).
+      - name: maximo
+        description: Maior valor aceito nos testes (nulo = sem limite).
+      - name: observacao
+        description: Justificativa do seed para ano ou faixa fora do padrão.
+      - name: natureza
+        description: "'dado oficial' (publicado por órgão público, ou derivado direto dele) ou 'estimativa do projeto' (modelo do brasilciv)."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [dado oficial, estimativa do projeto]
+  - name: int_indicador_municipio_longo
+    description: counties.json empilhado em (cod_municipio, indicador, valor), sem valores nulos.
+    columns:
+      - name: cod_municipio
+        description: Código IBGE do município.
+      - name: indicador
+        description: Chave do indicador.
+      - name: valor
+        description: Valor numérico como publicado em counties.json.

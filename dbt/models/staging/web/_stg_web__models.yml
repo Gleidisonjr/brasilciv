@@ -1,0 +1,248 @@
+version: 2
+
+models:
+  - name: stg_web__municipios
+    description: >
+      Municípios de counties.json com os identificadores renomeados. As demais colunas (indicadores) passam como
+      vieram: o catálogo `stg_web__campos` descreve cada uma, e `int_indicador_municipio_longo` as empilha.
+    columns:
+      - name: cod_municipio
+        description: Código IBGE do município (7 dígitos, texto).
+        data_tests: [not_null, unique]
+      - name: nome
+        description: Nome oficial do município.
+        data_tests: [not_null]
+      - name: uf
+        description: Sigla da UF.
+        data_tests: [not_null]
+      - name: id_cidade
+        description: Cidade do mapa (cities.json) que contém o município; nulo fora de cidades.
+      - name: cell_sede
+        description: Hex onde fica a sede municipal.
+      - name: land_km2
+        description: Área territorial em km² (malha municipal do IBGE); também é indicador no fato.
+      - name: perfil_economico
+        description: Perfil econômico do município (setor dominante do VAB 2021).
+  - name: stg_web__campos
+    description: Catálogo de campos de counties.json, um por linha.
+    columns:
+      - name: ordem
+        description: Posição da coluna em counties.json.
+        data_tests: [not_null, unique]
+      - name: chave
+        description: Nome da coluna em counties.json (ex. population, ideb_2023).
+        data_tests: [not_null, unique]
+      - name: rotulo
+        description: Rótulo mostrado no site.
+      - name: formato
+        description: Formato de exibição (text, int, float, pct, usd, money, km2).
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [text, int, float, pct, usd, money, km2]
+      - name: unidade
+        description: Unidade de medida (nula quando adimensional).
+      - name: sentido
+        description: Se valores maiores são bons (good), ruins (bad) ou neutros (neutral).
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [good, bad, neutral]
+      - name: id_fonte
+        description: Fonte (sources.json) do campo.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_web__fontes')
+                field: id_fonte
+      - name: descricao
+        description: Descrição do campo.
+  - name: stg_web__cidades
+    description: Cidades do mapa (cities.json).
+    columns:
+      - name: id_cidade
+        description: Identificador da cidade (código de RM/AU do IBGE ou do município isolado).
+        data_tests: [not_null, unique]
+      - name: nome
+        description: Nome curto.
+      - name: nome_completo
+        description: Nome completo (ex. Região Metropolitana de São Paulo).
+      - name: metropolitana
+        description: Verdadeiro para RMs e aglomerações urbanas.
+      - name: capital_federal
+        description: Verdadeiro para Brasília.
+      - name: capital_estadual
+        description: Verdadeiro se contém uma capital estadual.
+      - name: ufs
+        description: Siglas das UFs da cidade, separadas por vírgula.
+      - name: populacao
+        description: População somada dos municípios da cidade.
+      - name: pib
+        description: PIB somado dos municípios da cidade (R$ correntes).
+      - name: idhm_2010
+        description: IDHM 2010 ponderado pela população.
+      - name: cell
+        description: Hex do centro da cidade.
+      - name: rank_populacao
+        description: Posição por população entre as cidades.
+      - name: rank_pib
+        description: Posição por PIB entre as cidades.
+  - name: stg_web__cidades_municipios
+    description: Municípios de cada cidade (cities.json `counties`).
+    columns:
+      - name: id_cidade
+        description: Cidade.
+        data_tests: [not_null]
+      - name: cod_municipio
+        description: Município membro.
+        data_tests: [not_null]
+      - name: ordem
+        description: Posição do município na lista da cidade.
+  - name: stg_web__ufs
+    description: Unidades da federação (states.json).
+    columns:
+      - name: cod_uf
+        description: Código IBGE da UF (2 dígitos).
+        data_tests: [not_null, unique]
+      - name: sigla
+        description: Sigla da UF.
+        data_tests: [not_null, unique]
+      - name: nome
+        description: Nome da UF.
+      - name: cod_regiao
+        description: Grande região (1º dígito do código da UF).
+      - name: populacao
+        description: População da UF como publicada em states.json.
+      - name: pib
+        description: PIB da UF como publicado em states.json (R$ correntes).
+      - name: idhm_2010
+        description: IDHM 2010 da UF.
+  - name: stg_web__fontes
+    description: Catálogo de fontes (sources.json).
+    columns:
+      - name: id_fonte
+        description: Identificador da fonte.
+        data_tests: [not_null, unique]
+      - name: titulo
+        description: Título da fonte.
+      - name: publicador
+        description: Órgão publicador (e espelho, se houver).
+      - name: pagina
+        description: Página oficial.
+      - name: licenca
+        description: Licença de uso.
+      - name: edicao
+        description: Edição ou período de referência.
+      - name: descricao
+        description: Como a fonte é usada e suas ressalvas.
+      - name: usada_em
+        description: Partes do site que usam a fonte.
+      - name: n_arquivos
+        description: Arquivos baixados com hash registrado.
+  - name: stg_web__lentes
+    description: Metadados das lentes do mapa (lenses.json).
+    columns:
+      - name: id_lente
+        description: Identificador da lente.
+        data_tests: [not_null, unique]
+      - name: grupo
+        description: Grupo da lente no menu.
+      - name: nome
+        description: Nome exibido.
+      - name: unidade
+        description: Unidade.
+      - name: formato
+        description: Formato de exibição.
+      - name: escala
+        description: Escala de cor (linear, log, categórica...).
+      - name: sentido
+        description: good, bad ou neutral.
+      - name: id_fonte
+        description: Fonte da lente.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_web__fontes')
+                field: id_fonte
+      - name: rampa
+        description: Rampa de cor (ids de pipeline_br/ref/us_lenses.json).
+      - name: n_valores
+        description: Número de valores por hex (= número de hexes da grade).
+  - name: stg_web__recursos
+    description: Recursos e usinas desenhados no mapa (resources.json `items`).
+    columns:
+      - name: ordem
+        description: Posição do item no arquivo (chave estável dentro de uma versão).
+        data_tests: [not_null, unique]
+      - name: tipo
+        description: Tipo do recurso.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_web__recursos_tipos')
+                field: tipo
+      - name: nome
+        description: Nome do item (usina, refinaria) ou do hex.
+      - name: cell
+        description: Hex do item.
+      - name: valor
+        description: Magnitude na unidade do tipo (MW, ha, bbl/dia, m³/dia).
+      - name: detalhe
+        description: Texto de detalhe (ano de início, municípios).
+      - name: uf
+        description: UF do item.
+      - name: id_cidade
+        description: Cidade do mapa do hex, se houver.
+  - name: stg_web__recursos_tipos
+    description: Tipos de recurso (resources.json `types`).
+    columns:
+      - name: tipo
+        description: Identificador do tipo.
+        data_tests: [not_null, unique]
+      - name: nome
+        description: Nome do tipo.
+      - name: categoria
+        description: energy ou agri.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [energy, agri]
+      - name: unidade
+        description: Unidade da magnitude.
+      - name: id_fonte
+        description: Fonte.
+      - name: descricao
+        description: Regra de corte e explicação.
+  - name: stg_web__hexes
+    description: Hexes da grade (world.json).
+    columns:
+      - name: cell
+        description: Índice do hex (linha × colunas + coluna).
+        data_tests: [not_null, unique]
+      - name: col
+        description: Coluna na grade.
+      - name: linha
+        description: Linha na grade.
+      - name: uf
+        description: UF dona do hex (nula para mar e exterior).
+      - name: estrangeiro
+        description: Verdadeiro para hexes de países vizinhos.
+      - name: cod_municipio
+        description: Município dominante do hex (mais pontos de amostra); nulo fora do Brasil.
+      - name: tipo_agua
+        description: Código de água do world.json (0 terra, 1 oceano, 2 costa, 3 lago).
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1, 2, 3]
+                quote: false
+      - name: superficie
+        description: Rótulo do código de água.
+      - name: elevacao_m
+        description: Elevação média em metros (ETOPO1).
+      - name: relevo
+        description: Classe de relevo (world.json `tables.relief`).
+      - name: cobertura
+        description: Classe de cobertura do solo (world.json `tables.cover`).

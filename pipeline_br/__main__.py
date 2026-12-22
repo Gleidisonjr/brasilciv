@@ -3,7 +3,8 @@
   fetch      baixa as fontes para raw/ (cache por sha256; --official tenta antes as APIs oficiais, edição mais nova)
   build      roda os passos de steps.py (todos, ou os nomeados) e grava web/data/
   warehouse  carrega raw/ + web/data/ no DuckDB (data/warehouse/brasilciv.duckdb) e exporta marts em Parquet
-  check      verificações de qualidade; sai com código 1 se houver FAIL
+  check      verificações de qualidade (inclui contratos Pandera de web/data); sai com código 1 se houver FAIL
+  dbt        carrega web/data (+ raw/, se houver) em data/warehouse/dbt.duckdb e roda o projeto dbt/ (build, docs)
   all        fetch + build + warehouse + check
 """
 
@@ -67,6 +68,30 @@ def cmd_check(a) -> int:
     return quality.main(strict=a.strict)
 
 
+def cmd_dbt(a) -> int:
+    import dbt_carga
+    t0 = time.time()
+    if a.acao == "docs" and dbt_carga.DB.exists():  # docs sobre o banco do último build (precisa das relações)
+        brutos = dbt_carga.tem_esquema_bruto() and not a.sem_brutos
+    else:
+        brutos = dbt_carga.carregar(log=log, brutos=False if a.sem_brutos else None)
+    if a.acao == "carga":
+        return 0
+    if a.acao in ("build", "tudo"):
+        rc = dbt_carga.rodar_dbt(["build"], brutos, log=log)
+        if rc:
+            log(f"dbt build FALHOU (código {rc})")
+            return rc
+    if a.acao in ("docs", "tudo"):
+        rc = dbt_carga.rodar_dbt(["docs", "generate"], brutos, log=log)
+        if rc:
+            return rc
+        if a.publicar:
+            dbt_carga.publicar_docs(log=log)
+    log(f"dbt ok ({time.time() - t0:.1f}s)")
+    return 0
+
+
 def cmd_list(a) -> int:
     import sources
     from steps import STEPS
@@ -95,6 +120,10 @@ def main(argv=None) -> int:
     al = sub.add_parser("all")
     al.add_argument("--official", action="store_true")
     al.add_argument("--strict", action="store_true")
+    d = sub.add_parser("dbt")
+    d.add_argument("acao", nargs="?", default="build", choices=["carga", "build", "docs", "tudo"])
+    d.add_argument("--sem-brutos", action="store_true", help="ignora raw/ mesmo se existir (igual à CI)")
+    d.add_argument("--publicar", action="store_true", help="copia o site de docs para web/dbt/")
     sub.add_parser("list")
     a = p.parse_args(argv)
     if a.cmd == "all":
@@ -105,7 +134,8 @@ def main(argv=None) -> int:
             if rc:
                 return rc
         return 0
-    return {"fetch": cmd_fetch, "build": cmd_build, "warehouse": cmd_warehouse, "check": cmd_check, "list": cmd_list}[a.cmd](a)
+    return {"fetch": cmd_fetch, "build": cmd_build, "warehouse": cmd_warehouse, "check": cmd_check, "dbt": cmd_dbt,
+            "list": cmd_list}[a.cmd](a)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,9 @@
+# Perfil local (DuckDB em arquivo). O caminho vem de BRASILCIV_DUCKDB; python -m pipeline_br dbt já o define.
+brasilciv:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('BRASILCIV_DUCKDB', '../data/warehouse/dbt.duckdb') }}"
+      schema: main
+      threads: 2

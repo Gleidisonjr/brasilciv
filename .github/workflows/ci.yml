@@ -1,0 +1,72 @@
+# CI de engenharia de dados: roda em cada pull request (e em push na main).
+#   1. contratos Pandera + verificações de qualidade (python -m pipeline_br check)
+#   2. pytest (tests_br/)
+#   3. dbt build sobre o DuckDB gerado dos dados versionados em web/data/ (raw/ não existe aqui, então os modelos
+#      do esquema bruto ficam desligados; ver docs/ENGENHARIA.md)
+#   4. validação das definições do Dagster
+#   5. site de documentação do dbt como artefato
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dados:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DO_NOT_TRACK: "1"
+      DAGSTER_HOME: ${{ github.workspace }}/.dagster
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements-br.txt
+            requirements-engenharia.txt
+
+      - name: Instalar dependências
+        run: pip install -r requirements-br.txt -r requirements-engenharia.txt
+
+      - name: Contratos (Pandera) e qualidade de web/data
+        run: python -m pipeline_br check | tee quality-report.txt
+
+      - name: Testes (pytest)
+        run: python -m pytest -q tests_br
+
+      - name: dbt build (staging → intermediate → marts + testes)
+        run: python -m pipeline_br dbt build --sem-brutos
+
+      - name: dbt docs generate
+        run: python -m pipeline_br dbt docs --sem-brutos
+
+      - name: Dagster (validação das definições)
+        run: |
+          mkdir -p "$DAGSTER_HOME"
+          dagster definitions validate -m orquestracao.definitions
+
+      - name: Artefatos (relatório de qualidade e docs do dbt)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-${{ github.run_number }}
+          path: |
+            quality-report.txt
+            dbt/target/index.html
+            dbt/target/manifest.json
+            dbt/target/catalog.json
+            dbt/target/run_results.json
+          if-no-files-found: ignore

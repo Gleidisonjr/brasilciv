@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: stg_bruto__pib_municipal
+    description: PIB dos Municípios 2021 (IBGE) com VAB por setor, em reais (o arquivo vem em R$ mil).
+    columns:
+      - name: cod_municipio
+        description: Código IBGE (7 dígitos).
+        data_tests: [not_null, unique]
+      - name: nome
+        description: Nome sem o sufixo de UF.
+      - name: ano
+        description: Ano de referência (2021).
+      - name: pib
+        description: PIB a preços correntes (R$).
+      - name: vab_agro
+        description: VAB da agropecuária (R$).
+      - name: vab_industria
+        description: VAB da indústria (R$).
+      - name: vab_servicos
+        description: VAB dos serviços exceto administração pública (R$).
+      - name: vab_adm_publica
+        description: VAB da administração pública, defesa, educação e saúde públicas (R$).
+      - name: impostos
+        description: Impostos líquidos de subsídios sobre produtos (R$).
+      - name: populacao
+        description: População estimada usada pelo IBGE no PIB per capita de 2021.
+      - name: vab_negativo
+        description: Verdadeiro se algum VAB setorial é negativo.
+  - name: stg_bruto__usinas_siga
+    description: Usinas do SIGA (ANEEL) no formato reduzido do pipeline.
+    columns:
+      - name: id_usina
+        description: Identificador sequencial (S = usina, C = célula somada).
+        data_tests: [not_null, unique]
+      - name: nome
+        description: Nome da usina ou da célula.
+      - name: capacidade_mw
+        description: Potência outorgada (MW).
+      - name: lat
+        description: Latitude.
+      - name: lon
+        description: Longitude.
+      - name: combustivel
+        description: Tipo de geração.
+      - name: ano_inicio
+        description: Ano de entrada em operação.
+      - name: proprietario
+        description: Municípios do empreendimento (campo do SIGA).
+      - name: n_usinas
+        description: Usinas somadas na célula (1 para usina individual).
+  - name: stg_bruto__usina_hex
+    description: Hex e município de cada usina.
+    columns:
+      - name: id_usina
+        description: Usina.
+        data_tests: [not_null, unique]
+      - name: cell
+        description: Hex.
+      - name: cod_municipio
+        description: Município do hex.
+  - name: stg_bruto__rm
+    description: Composição de RMs e aglomerações urbanas (IBGE 2021).
+    columns:
+      - name: tipo
+        description: RM ou AU.
+      - name: cod_categoria
+        description: Código da RM/AU.
+      - name: nome_categoria
+        description: Nome da RM/AU.
+      - name: cod_municipio
+        description: Município membro.
+  - name: stg_bruto__municipio_hex
+    description: Pontos de amostra de cada município em cada hex.
+    columns:
+      - name: cod_municipio
+        description: Município.
+      - name: cell
+        description: Hex.
+      - name: n_pontos
+        description: Pontos de amostra do município no hex.

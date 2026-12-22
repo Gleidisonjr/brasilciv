@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: fct_pib_municipal_2021
+    description: PIB 2021 e VAB por setor (IBGE), em reais. Só com raw/ (var com_brutos).
+    columns:
+      - name: cod_municipio
+        description: Município.
+        data_tests: [not_null, unique]
+      - name: ano
+        description: "Ano de referência (2021)."
+      - name: pib
+        description: PIB (R$).
+      - name: pib_per_capita
+        description: PIB / população (R$ por habitante).
+      - name: vab_total
+        description: Soma dos quatro VAB setoriais (R$).
+      - name: vab_negativo
+        description: Algum VAB setorial negativo.
+  - name: fct_usina_siga
+    description: Cadastro do SIGA (ANEEL) no formato reduzido, com hex e município. Só com raw/.
+    columns:
+      - name: id_usina
+        description: Usina.
+        data_tests: [not_null, unique]
+      - name: capacidade_mw
+        description: Potência (MW).
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+  - name: bridge_municipio_hex_pontos
+    description: Repartição de cada município pelos hexes (pontos de amostra). Só com raw/.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [cod_municipio, cell]
+    columns:
+      - name: parcela_do_municipio
+        description: Fração dos pontos do município que caem no hex.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+      - name: parcela_do_hex
+        description: Fração dos pontos do hex que pertencem ao município.
+  - name: dim_regiao_metropolitana
+    description: RMs e aglomerações urbanas (IBGE 2021). Só com raw/.
+    columns:
+      - name: id_rm
+        description: Tipo + código da RM/AU.
+        data_tests: [not_null, unique]
+  - name: bridge_municipio_rm
+    description: Municípios de cada RM/AU. Só com raw/.
+    columns:
+      - name: id_rm
+        description: RM/AU.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_regiao_metropolitana')
+                field: id_rm

@@ -301,7 +301,9 @@ def check_warehouse(db: Path = DB) -> list[tuple[str, str]]:
 
 
 def main(strict: bool = False) -> int:
-    report = [("fontes", check_sources()), ("web/data", check_web()), ("warehouse", check_warehouse())]
+    import contratos
+    report = [("fontes", check_sources()), ("web/data", check_web()), ("contratos (Pandera)", contratos.validar()),
+              ("warehouse", check_warehouse())]
     counts = Counter()
     for title, lines in report:
         print(f"== {title}")
