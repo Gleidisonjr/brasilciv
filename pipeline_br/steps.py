@@ -60,7 +60,7 @@ STEPS: list[Step] = [
          "economia regional descritiva: quociente locacional, shift-share 2015–2025 (RAIS via Actions), HHI, entropia, Gini e Theil"),
     Step("series", "../analysis/build_dataset.py", (), "série do PIB municipal 2002–2023 em analysis/data/"),
     Step("analysis", "analysis_br.py", ("lenses.json", "timeseries.json", "sources.json"),
-         "lentes de análise (tipos de município, LISA, crescimento) e linha do tempo"),
+         "linha do tempo e lentes de PIB per capita e crescimento (k-means, LISA e convergência arquivados: BRASILCIV_AVANCADO=1)"),
     # Novos passos: acrescente abaixo, na ordem de dependência.
     Step("relatorio", "relatorio_br.py", ("relatorio/MT.json", "sources.json"),
          "relatório municipal em PDF: série do PIB 2002–2023 por município e VAB por setor (SIDRA 5938; precisa de series)"),

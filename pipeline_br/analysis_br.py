@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
 import pickle
 import sys
 from collections import Counter, defaultdict
@@ -126,30 +127,35 @@ timeseries = {
 json.dump(timeseries, open(WEB / "timeseries.json", "w"), ensure_ascii=False, separators=(",", ":"))
 
 # --- 2–4. tipos de município, LISA e convergência ------------------------------------------------------------------
-lab, prof, scores, k = lib.run_clusters()
-F = lib.features()
-mg_pc, _, lisa_pc = lib.lisa(np.log(F["pibpc"]))
-mg_idh, _, lisa_idh = lib.lisa(F["idhm"])
-conv = lib.convergence()
+# Análises além do descritivo (k-means, LISA, convergência β) ficam ARQUIVADAS: só rodam com BRASILCIV_AVANCADO=1.
+# Decisão de dez/2026: por ora o site mostra só análise descritiva.
+AVANCADO = os.environ.get("BRASILCIV_AVANCADO") == "1"
+# --- ------------------------------------------------------------------
+if AVANCADO:
+    lab, prof, scores, k = lib.run_clusters()
+    F = lib.features()
+    mg_pc, _, lisa_pc = lib.lisa(np.log(F["pibpc"]))
+    mg_idh, _, lisa_idh = lib.lisa(F["idhm"])
+    conv = lib.convergence()
 
-CL_COLORS = {"Metrópoles e grandes centros urbanos": "#9887ef", "Polos industriais e extrativos": "#e76624",
-             "Agronegócio rico": "#d28e05", "Municípios da floresta": "#0aac23",
-             "Pobres e dependentes do setor público": "#e24d8b", "Cidades médias de serviços": "#338ced",
-             "Interior agropecuário": "#00a888", "Interior de economia mista": "#8fa6bd"}
-order = list(prof.sort_values("pibpc_mediano", ascending=False).index)
-cats = []
-for n in order:
-    base = n.split(" (")[0]
-    p = prof.loc[n]
-    cats.append({"id": len(cats), "name": n, "color": CL_COLORS.get(base, "#8fa6bd"),
-                 "description": f"{int(p['municipios'])} municípios, {p['pop'] / 1e6:.1f} milhões de habitantes; PIB per capita mediano de R$ {p['pibpc_mediano'] / 1e3:.1f} mil (2023, R$ de 2025)".replace(".", ",", 1)})
-cidx = {c["name"]: c["id"] for c in cats}
-sil = float(scores.loc[scores.k == k, "silhouette"].iloc[0])
-LISA_ORDER = ["Polo rico (alto-alto)", "Bolsão de pobreza (baixo-baixo)", "Rico cercado de pobres (alto-baixo)",
-              "Pobre cercado de ricos (baixo-alto)", "Não significativo"]
-LISA_COL = ["#d7301f", "#2c7bb6", "#fdae61", "#abd9e9", "#4a4f57"]
-lcats = [{"id": i, "name": n, "color": c} for i, (n, c) in enumerate(zip(LISA_ORDER, LISA_COL))]
-lidx = {n: i for i, n in enumerate(LISA_ORDER)}
+    CL_COLORS = {"Metrópoles e grandes centros urbanos": "#9887ef", "Polos industriais e extrativos": "#e76624",
+                 "Agronegócio rico": "#d28e05", "Municípios da floresta": "#0aac23",
+                 "Pobres e dependentes do setor público": "#e24d8b", "Cidades médias de serviços": "#338ced",
+                 "Interior agropecuário": "#00a888", "Interior de economia mista": "#8fa6bd"}
+    order = list(prof.sort_values("pibpc_mediano", ascending=False).index)
+    cats = []
+    for n in order:
+        base = n.split(" (")[0]
+        p = prof.loc[n]
+        cats.append({"id": len(cats), "name": n, "color": CL_COLORS.get(base, "#8fa6bd"),
+                     "description": f"{int(p['municipios'])} municípios, {p['pop'] / 1e6:.1f} milhões de habitantes; PIB per capita mediano de R$ {p['pibpc_mediano'] / 1e3:.1f} mil (2023, R$ de 2025)".replace(".", ",", 1)})
+    cidx = {c["name"]: c["id"] for c in cats}
+    sil = float(scores.loc[scores.k == k, "silhouette"].iloc[0])
+    LISA_ORDER = ["Polo rico (alto-alto)", "Bolsão de pobreza (baixo-baixo)", "Rico cercado de pobres (alto-baixo)",
+                  "Pobre cercado de ricos (baixo-alto)", "Não significativo"]
+    LISA_COL = ["#d7301f", "#2c7bb6", "#fdae61", "#abd9e9", "#4a4f57"]
+    lcats = [{"id": i, "name": n, "color": c} for i, (n, c) in enumerate(zip(LISA_ORDER, LISA_COL))]
+    lidx = {n: i for i, n in enumerate(LISA_ORDER)}
 
 
 def fmt(x, d=2):
@@ -182,35 +188,39 @@ lens("growth_pibpc", f"Crescimento real {lib.FIRST}–{lib.LAST}", "l-income", "
      [None if not (owner[i] >= 0 and math.isfinite(growth_cells[i]) and growth_cells[i] > -1) else r((1 + growth_cells[i]) ** (1 / (lib.LAST - lib.FIRST)) - 1, 4) for i in range(SIZE)],
      f"Crescimento médio anual do PIB per capita real (R$ de {lib.PRICE_YEAR}) entre {lib.FIRST} e {lib.LAST}, somando os municípios do hex.",
      ramp=["#5e1742", "#a83f5f", "#d9836b", "#f2d0a0", "#9fd38a", "#2f9e5b"], higher="good")
-lens("tipos", "Tipos de município", "g-people", "🧩", "grupo (k-means)", "category", "linear",
-     by_major(lab.map(cidx)),
-     f"Agrupamento k-means de {len(lab)} municípios em {k} tipos por 10 variáveis padronizadas: PIB per capita {lib.LAST} (log), peso de agro, indústria, "
-     f"serviços e setor público ({lib.LAST_SECTORS}), IDHM, densidade (log) e parcelas de floresta, agropecuária e área urbana. k = {k} tem a maior "
-     f"silhueta entre 4 e 8 ({fmt(sil)}). Cada hex mostra o tipo do município que ocupa a maior parte dele.",
-     categories=cats, source="analise_brasilciv")
-lens("lisa_pibpc", "Polos e bolsões: PIB per capita", "g-prosperity", "🎯", "LISA (p < 0,05)", "category", "linear",
-     by_major(lisa_pc.map(lidx)),
-     f"Moran local (LISA) do log do PIB per capita {lib.LAST}, com os 8 vizinhos mais próximos de cada sede e 999 permutações. "
-     f"Moran global I = {fmt(mg_pc.I, 3)} (p = {fmt(mg_pc.p_sim, 3)}): municípios ricos ficam perto de ricos e pobres perto de pobres.",
-     categories=lcats, source="analise_brasilciv", note="Associação espacial, não causa. Valores do município que ocupa a maior parte do hex.")
-lens("lisa_idhm", "Polos e bolsões: IDHM", "l-bachelors", "🎯", "LISA (p < 0,05)", "category", "linear",
-     by_major(lisa_idh.map(lidx)),
-     f"Moran local (LISA) do IDHM 2010, com os 8 vizinhos mais próximos e 999 permutações. Moran global I = {fmt(mg_idh.I, 3)} (p = {fmt(mg_idh.p_sim, 3)}).",
-     categories=lcats, source="analise_brasilciv", note="IDHM do Censo 2010: o novo, com o Censo 2022, ainda não está disponível aqui.")
+if AVANCADO:
+    lens("tipos", "Tipos de município", "g-people", "🧩", "grupo (k-means)", "category", "linear",
+         by_major(lab.map(cidx)),
+         f"Agrupamento k-means de {len(lab)} municípios em {k} tipos por 10 variáveis padronizadas: PIB per capita {lib.LAST} (log), peso de agro, indústria, "
+         f"serviços e setor público ({lib.LAST_SECTORS}), IDHM, densidade (log) e parcelas de floresta, agropecuária e área urbana. k = {k} tem a maior "
+         f"silhueta entre 4 e 8 ({fmt(sil)}). Cada hex mostra o tipo do município que ocupa a maior parte dele.",
+         categories=cats, source="analise_brasilciv")
+    lens("lisa_pibpc", "Polos e bolsões: PIB per capita", "g-prosperity", "🎯", "LISA (p < 0,05)", "category", "linear",
+         by_major(lisa_pc.map(lidx)),
+         f"Moran local (LISA) do log do PIB per capita {lib.LAST}, com os 8 vizinhos mais próximos de cada sede e 999 permutações. "
+         f"Moran global I = {fmt(mg_pc.I, 3)} (p = {fmt(mg_pc.p_sim, 3)}): municípios ricos ficam perto de ricos e pobres perto de pobres.",
+         categories=lcats, source="analise_brasilciv", note="Associação espacial, não causa. Valores do município que ocupa a maior parte do hex.")
+    lens("lisa_idhm", "Polos e bolsões: IDHM", "l-bachelors", "🎯", "LISA (p < 0,05)", "category", "linear",
+         by_major(lisa_idh.map(lidx)),
+         f"Moran local (LISA) do IDHM 2010, com os 8 vizinhos mais próximos e 999 permutações. Moran global I = {fmt(mg_idh.I, 3)} (p = {fmt(mg_idh.p_sim, 3)}).",
+         categories=lcats, source="analise_brasilciv", note="IDHM do Censo 2010: o novo, com o Censo 2022, ainda não está disponível aqui.")
 
 L = json.load(open(WEB / "lenses.json"))
 L["lenses"] = [l for l in L["lenses"] if l.get("group") != "analysis"] + new
 L["groups"] = [g for g in L["groups"] if g["id"] != "analysis"] + [{"id": "analysis", "name": "Análises"}]
 L["analysis"] = {
-    "moran_pibpc": r(mg_pc.I, 3), "moran_pibpc_p": r(mg_pc.p_sim, 3), "moran_idhm": r(mg_idh.I, 3), "moran_idhm_p": r(mg_idh.p_sim, 3),
-    "k": k, "silhouette": r(sil, 3), "beta": r(conv["beta"], 4), "beta_se": r(float(conv["model"].bse["ly0"]), 4),
-    "beta_uf": r(conv["beta_uf"], 4), "half_life": r(conv["half_life"], 1), "r2": r(conv["model"].rsquared, 3),
-    "sigma_first": r(float(conv["sigma"][lib.FIRST]), 3), "sigma_last": r(float(conv["sigma"][lib.LAST]), 3),
     "pib_real_growth": r(ts_nation["pib"][-1] / ts_nation["pib"][0] - 1, 3),
     "pibpc_real_growth": r((ts_nation["pib"][-1] / ts_nation["pop"][-1]) / (ts_nation["pib"][0] / ts_nation["pop"][0]) - 1, 3),
-    "lisa_counts": {k_: int(v_) for k_, v_ in lisa_pc.value_counts().items()},
     "years": [lib.FIRST, lib.LAST], "price_year": lib.PRICE_YEAR,
 }
+if AVANCADO:
+    L["analysis"].update({
+        "moran_pibpc": r(mg_pc.I, 3), "moran_pibpc_p": r(mg_pc.p_sim, 3), "moran_idhm": r(mg_idh.I, 3), "moran_idhm_p": r(mg_idh.p_sim, 3),
+        "k": k, "silhouette": r(sil, 3), "beta": r(conv["beta"], 4), "beta_se": r(float(conv["model"].bse["ly0"]), 4),
+        "beta_uf": r(conv["beta_uf"], 4), "half_life": r(conv["half_life"], 1), "r2": r(conv["model"].rsquared, 3),
+        "sigma_first": r(float(conv["sigma"][lib.FIRST]), 3), "sigma_last": r(float(conv["sigma"][lib.LAST]), 3),
+        "lisa_counts": {k_: int(v_) for k_, v_ in lisa_pc.value_counts().items()},
+    })
 txt = json.dumps(L, ensure_ascii=False, separators=(",", ":"), default=lambda o: o.item() if hasattr(o, "item") else str(o))
 (WEB / "lenses.json").write_text(txt)
 
@@ -240,6 +250,8 @@ S += [
      "description": "Agrupamento k-means (scikit-learn), Moran global e local (PySAL esda) e regressões de convergência (statsmodels); código e notebooks na pasta analysis/.",
      "used_for": ["Lentes de análise"], "files": []},
 ]
+if not AVANCADO:
+    S = [x for x in S if x["id"] != "analise_brasilciv"]
 json.dump(S, open(WEB / "sources.json", "w"), ensure_ascii=False, separators=(",", ":"))
-print(f"timeseries.json {(WEB / 'timeseries.json').stat().st_size // 1024} kB; lentes novas: {[l['id'] for l in new]}; k={k}")
+print(f"timeseries.json {(WEB / 'timeseries.json').stat().st_size // 1024} kB; lentes novas: {[l['id'] for l in new]}; avançado={AVANCADO}")
 print(json.dumps(L["analysis"], ensure_ascii=False))

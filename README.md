@@ -23,7 +23,7 @@ lentes que recolorem o país por indicador e usinas como recursos. Todo número 
 - **Rendimentos** (barra superior, estandartes, relatórios com rankings): Comida = valor adicionado da agropecuária,
   Produção = indústria, Ouro = PIB, Comércio = serviços privados, Governo = administração pública. Em reais de 2021.
 - **44 lentes** em 8 grupos: densidade, PIB per capita, IDHM, setores, clima, terra, dados recentes de 2023–2026 (IDEB,
-  frota, RAIS 2025, Bolsa Família, rebanhos, leitos…), análises (tipos de município, LISA, crescimento). A legenda é um histograma que filtra o mapa por faixa.
+  frota, RAIS 2025, Bolsa Família, rebanhos, leitos…), linha do tempo do PIB 2002–2023. A legenda é um histograma que filtra o mapa por faixa.
 - **Pergunte ao mapa** 🔎: perguntas sobre os 5.564 municípios respondidas com SQL no próprio navegador (DuckDB-WASM,
   sem servidor e sem chave paga). 12 perguntas prontas em português ("10 municípios com mais bois por habitante",
   "renda do trabalho vs IDEB por estado"…), SQL editável, tabela, CSV e os
@@ -206,3 +206,10 @@ Gleidison — [GitHub](https://github.com/Gleidisonjr) · [LinkedIn](https://www
 
 Código sob licença MIT (ver [LICENSE](LICENSE)), mantendo o crédito a Andrej Karpathy pelo usaciv. Os dados seguem as
 licenças das fontes listadas acima.
+
+## Análises arquivadas
+
+Por decisão do projeto, o site mostra só análise descritiva. As análises estatísticas que já existiram
+(previsão do PIB 2024–2026, tipos de município por k-means, autocorrelação espacial LISA e convergência β)
+estão guardadas na branch `arquivo/analises-avancadas`; k-means, LISA e convergência também rodam no passo
+`analysis` com `BRASILCIV_AVANCADO=1`.
