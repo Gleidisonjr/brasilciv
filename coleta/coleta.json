@@ -8,16 +8,14 @@
  },
  "subsidiado": {
   "status": "ok",
-  "url": "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/arquivos/mcmv_subsidiado_202606302.zip",
-  "linhas": 26111,
-  "edicao": "mcmv_subsidiado_20260630.csv",
+  "url": "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/arquivos/view_dados_abertos_ogu_20261127.zip",
+  "linhas": 27474,
+  "edicao": "view_dados_abertos_ogu_20261127.csv",
   "segundos": 4
  },
  "fgts": {
-  "status": "ok",
-  "url": "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/arquivos/mcmv_financ_sintetico_20260724_v2.zip",
-  "linhas": 795684,
-  "edicao": "mcmv_financ_sintetico_20260724_v2.csv",
-  "segundos": 22
+  "status": "erro",
+  "erro": "KeyError('mcmv_fgts_txt_uf')",
+  "segundos": 2
  }
 }
