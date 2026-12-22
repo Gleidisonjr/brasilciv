@@ -143,7 +143,7 @@ def sniff(path: Path):
 
 def br(s):
     return pd.to_numeric(s.astype(str).str.replace(".", "", regex=False).str.replace(",", ".", regex=False), errors="coerce") \
-        if s.dtype == object else pd.to_numeric(s, errors="coerce")
+        if not pd.api.types.is_numeric_dtype(s) else pd.to_numeric(s, errors="coerce")
 
 
 # ---------------------------------------------------------------- 1. geração distribuída ------------------------------
