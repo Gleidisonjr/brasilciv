@@ -1,0 +1,5 @@
+{
+ "status": "erro",
+ "erro": "RuntimeError(\"campos ausentes ['ID_EQUIPE']\")",
+ "seg": 7
+}
