@@ -1,0 +1,5 @@
+{
+ "status": "erro",
+ "erro": "RuntimeError('coluna mun ausente: [\\'\"Bairros SP - Código\",\"Bairros Fortaleza - Código\",\"Bairros RJ - Código\",\"Causa Afastamento 1 - Código\",\"Causa Afastamento 2 - Código\",\"Causa Afastamento 3 - Código\",\"Motivo Desligamento - Código\",\"CBO 2002 Ocupação - Código\",\"CNAE 2.0 Classe - Código\",\"CNAE 95 Classe - Código\",\"Distritos SP - Código\",\"Ind Vínculo Ativo 31/12 - Código\",\"Faixa Etária - Código\",\"Faixa Rem Média (SM) - Código\",\"Faixa Hora Contrat - Código\",\"Faixa Rem Dez (SM) - Código\",\"Faixa Tempo Emprego - Código\",\"Escolaridade Após 2005 - Código\",\"Qtd Hora Contr\",\"Idade\",\"Ind CEI Vinculado - Código\",\"Ind Estabelecimento Participante SIMPLES - Código\",\"Mês Admissão - Código\",\"Mês Desligamento - Código\",\"Município Trab - Código\",\"Município - Código\",\"Nacionalidade - Código\",\"Natureza Jurídica - Código\",\"Ind Portador Defic - Código\",\"Qtd Dias Afastamento\",\"Raça Cor - Código\",\"Região Adm DF - Código\",\"Vl Rem Dezembro Nom\",\"Vl Rem Dezembro (SM)\",\"Vl Rem Média Nom\",\"Vl Rem Média (SM)\",\"CN",
+ "seg": 423
+}
