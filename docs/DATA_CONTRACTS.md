@@ -881,3 +881,18 @@ when renaming a field in those files.
 
 **Lenses.** Legend ticks print numbers only (plus short units: %, $, min, /km²); a longer `unit` is printed once under
 the ticks, so keep `unit` a plain phrase ("adherents per 100 residents"), not part of the number. `lens.note` is shown in the legend; `format: "category"` lenses get a swatch legend (see lenses.json).
+
+### agro.json (carregado sob demanda pelo painel web/js/ext/agro)
+
+Gerado por `pipeline_br/agro_br.py` (metodologia em `docs/metodologia/agro.md`). Só estatística descritiva.
+`vintage`, `ano_producao`, `ano_credito`, `nota`; `columns`/`rows` (um município por linha: `geoid, name, uf, pop,
+land_km2`, valor da produção total e por origem — `vpa, lavouras, animal, aquicultura, silvicultura, extracao` em R$ —,
+`area_lavoura` e `pasto_ha` em ha, `vpa_pib_2023` em %, crédito rural do ano (`credito, contratos`, por finalidade
+`custeio…industrializacao` e `<finalidade>_n`, por programa `pronaf, pronamp, demais` e `<programa>_n`, por atividade
+`agricola, pecuaria`), `credito_2026`/`contratos_2026` (ano incompleto), razões `credito_ha` (R$/ha) e `pronaf_pct` (%),
+seguro rural `psr_*` e `psr_area_pct` (%), Garantia-Safra `gs_valor, gs_pagamentos`, `top_produtos` ([[nome, R$]] até 5)
+e `animal_detalhe` ({produto: R$})); `null` = sem dado. `resumo` (`brasil`, `uf.<UF>` → razão → `{n, p25, p50, p75}`),
+`partes_vpa`, `produtos_brasil`, `animal_brasil`, `credito` (`anos.<ano>` totais do Brasil e `meses`, `programas`
+código → nome, `finalidades`), `psr.<ano>`, `garantia_safra.<ano>`, `precos` ([{id, nome, indicador, unidade, fonte,
+meses ["AAAA-MM"], valores, obs, ultimo}] médias mensais CEPEA), `precos_uf` (Conab: `<produto>.uf.<UF>` = [["AAAA-MM", R$]]),
+`totais`, `conferencia` (nome → {calculado, oficial, unidade, dif_pct}).
