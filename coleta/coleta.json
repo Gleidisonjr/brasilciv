@@ -1,0 +1,317 @@
+{
+ "rais2015_AC_AL_AM_AP_BA_CE_DF_GO_MA_MS_MT_PA_PB_PE_PI_RN_RO_RR_SE_TO": {
+  "status": "ok",
+  "url": "ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/2015/",
+  "arquivos": {
+   "AC2015.7z": {
+    "bytes": 5545547,
+    "data": "09-16-16 05:44PM"
+   },
+   "AL2015.7z": {
+    "bytes": 20891582,
+    "data": "09-16-16 05:44PM"
+   },
+   "AM2015.7z": {
+    "bytes": 28911533,
+    "data": "03-12-26 10:44AM"
+   },
+   "AP2015.7z": {
+    "bytes": 5241152,
+    "data": "03-12-26 10:44AM"
+   },
+   "BA2015.7z": {
+    "bytes": 107438864,
+    "data": "03-12-26 10:44AM"
+   },
+   "CE2015.7z": {
+    "bytes": 66606094,
+    "data": "03-12-26 10:44AM"
+   },
+   "DF2015.7z": {
+    "bytes": 54492170,
+    "data": "09-16-16 05:38PM"
+   },
+   "GO2015.7z": {
+    "bytes": 81068551,
+    "data": "09-16-16 05:38PM"
+   },
+   "MA2015.7z": {
+    "bytes": 28269732,
+    "data": "09-16-16 05:39PM"
+   },
+   "MS2015.7z": {
+    "bytes": 35593084,
+    "data": "09-16-16 05:39PM"
+   },
+   "MT2015.7z": {
+    "bytes": 48095950,
+    "data": "09-16-16 05:39PM"
+   },
+   "PA2015.7z": {
+    "bytes": 54273590,
+    "data": "03-12-26 10:45AM"
+   },
+   "PB2015.7z": {
+    "bytes": 25582997,
+    "data": "03-12-26 10:45AM"
+   },
+   "PE2015.7z": {
+    "bytes": 75698676,
+    "data": "03-12-26 10:45AM"
+   },
+   "PI2015.7z": {
+    "bytes": 17693037,
+    "data": "03-12-26 10:45AM"
+   },
+   "RN2015.7z": {
+    "bytes": 26217427,
+    "data": "09-16-16 05:41PM"
+   },
+   "RO2015.7z": {
+    "bytes": 17584908,
+    "data": "09-16-16 05:41PM"
+   },
+   "RR2015.7z": {
+    "bytes": 4007707,
+    "data": "09-16-16 05:41PM"
+   },
+   "SE2015.7z": {
+    "bytes": 17691649,
+    "data": "09-16-16 05:42PM"
+   },
+   "TO2015.7z": {
+    "bytes": 12542455,
+    "data": "09-16-16 05:44PM"
+   }
+  },
+  "por_arquivo": {
+   "AC2015.7z": {
+    "ativos": 136011,
+    "seg_download": 8,
+    "seg_reducao": 1
+   },
+   "AL2015.7z": {
+    "ativos": 509275,
+    "seg_download": 28,
+    "seg_reducao": 2
+   },
+   "AM2015.7z": {
+    "ativos": 611161,
+    "seg_download": 31,
+    "seg_reducao": 2
+   },
+   "AP2015.7z": {
+    "ativos": 121913,
+    "seg_download": 10,
+    "seg_reducao": 1
+   },
+   "BA2015.7z": {
+    "ativos": 2312404,
+    "seg_download": 115,
+    "seg_reducao": 6
+   },
+   "CE2015.7z": {
+    "ativos": 1542759,
+    "seg_download": 79,
+    "seg_reducao": 5
+   },
+   "DF2015.7z": {
+    "ativos": 1263872,
+    "seg_download": 61,
+    "seg_reducao": 4
+   },
+   "GO2015.7z": {
+    "ativos": 1501397,
+    "seg_download": 85,
+    "seg_reducao": 5
+   },
+   "MA2015.7z": {
+    "ativos": 722866,
+    "seg_download": 31,
+    "seg_reducao": 2
+   },
+   "MS2015.7z": {
+    "ativos": 645620,
+    "seg_download": 38,
+    "seg_reducao": 2
+   },
+   "MT2015.7z": {
+    "ativos": 800822,
+    "seg_download": 50,
+    "seg_reducao": 3
+   },
+   "PA2015.7z": {
+    "ativos": 1125629,
+    "seg_download": 63,
+    "seg_reducao": 3
+   },
+   "PB2015.7z": {
+    "ativos": 667030,
+    "seg_download": 28,
+    "seg_reducao": 2
+   },
+   "PE2015.7z": {
+    "ativos": 1670335,
+    "seg_download": 82,
+    "seg_reducao": 5
+   },
+   "PI2015.7z": {
+    "ativos": 460776,
+    "seg_download": 20,
+    "seg_reducao": 2
+   },
+   "RN2015.7z": {
+    "ativos": 608866,
+    "seg_download": 29,
+    "seg_reducao": 2
+   },
+   "RO2015.7z": {
+    "ativos": 358661,
+    "seg_download": 23,
+    "seg_reducao": 2
+   },
+   "RR2015.7z": {
+    "ativos": 96564,
+    "seg_download": 9,
+    "seg_reducao": 1
+   },
+   "SE2015.7z": {
+    "ativos": 404968,
+    "seg_download": 26,
+    "seg_reducao": 2
+   },
+   "TO2015.7z": {
+    "ativos": 274645,
+    "seg_download": 18,
+    "seg_reducao": 1
+   }
+  },
+  "colunas_usadas": {
+   "AC2015.7z": [
+    "Município",
+    "CNAE 2.0 Classe",
+    "Vínculo Ativo 31/12"
+   ],
+   "AL2015.7z": [
+    "Município",
+    "CNAE 2.0 Classe",
+    "Vínculo Ativo 31/12"
+   ],
+   "AM2015.7z": [
+    "Município",
+    "CNAE 2.0 Classe",
+    "Vínculo Ativo 31/12"
+   ],
+   "AP2015.7z": [
+    "Município",
+    "CNAE 2.0 Classe",
+    "Vínculo Ativo 31/12"
+   ],
+   "BA2015.7z": [
+    "Município",
+    "CNAE 2.0 Classe",
+    "Vínculo Ativo 31/12"
+   ],
+   "CE2015.7z": [
+    "Município",
+    "CNAE 2.0 Classe",
+    "Vínculo Ativo 31/12"
+   ],
+   "DF2015.7z": [
+    "Município",
+    "CNAE 2.0 Classe",
+    "Vínculo Ativo 31/12"
+   ],
+   "GO2015.7z": [
+    "Município",
+    "CNAE 2.0 Classe",
+    "Vínculo Ativo 31/12"
+   ],
+   "MA2015.7z": [
+    "Município",
+    "CNAE 2.0 Classe",
+    "Vínculo Ativo 31/12"
+   ],
+   "MS2015.7z": [
+    "Município",
+    "CNAE 2.0 Classe",
+    "Vínculo Ativo 31/12"
+   ],
+   "MT2015.7z": [
+    "Município",
+    "CNAE 2.0 Classe",
+    "Vínculo Ativo 31/12"
+   ],
+   "PA2015.7z": [
+    "Município",
+    "CNAE 2.0 Classe",
+    "Vínculo Ativo 31/12"
+   ],
+   "PB2015.7z": [
+    "Município",
+    "CNAE 2.0 Classe",
+    "Vínculo Ativo 31/12"
+   ],
+   "PE2015.7z": [
+    "Município",
+    "CNAE 2.0 Classe",
+    "Vínculo Ativo 31/12"
+   ],
+   "PI2015.7z": [
+    "Município",
+    "CNAE 2.0 Classe",
+    "Vínculo Ativo 31/12"
+   ],
+   "RN2015.7z": [
+    "Município",
+    "CNAE 2.0 Classe",
+    "Vínculo Ativo 31/12"
+   ],
+   "RO2015.7z": [
+    "Município",
+    "CNAE 2.0 Classe",
+    "Vínculo Ativo 31/12"
+   ],
+   "RR2015.7z": [
+    "Município",
+    "CNAE 2.0 Classe",
+    "Vínculo Ativo 31/12"
+   ],
+   "SE2015.7z": [
+    "Município",
+    "CNAE 2.0 Classe",
+    "Vínculo Ativo 31/12"
+   ],
+   "TO2015.7z": [
+    "Município",
+    "CNAE 2.0 Classe",
+    "Vínculo Ativo 31/12"
+   ]
+  },
+  "linhas": 23156162,
+  "ativos": 15835574,
+  "ativos_por_uf": {
+   "11": 358661,
+   "12": 136011,
+   "13": 611161,
+   "14": 96564,
+   "15": 1125629,
+   "16": 121913,
+   "17": 274645,
+   "21": 722866,
+   "22": 460776,
+   "23": 1542759,
+   "24": 608866,
+   "25": 667030,
+   "26": 1670335,
+   "27": 509275,
+   "28": 404968,
+   "29": 2312404,
+   "50": 645620,
+   "51": 800822,
+   "52": 1501397,
+   "53": 1263872
+  },
+  "municipios": 2710
+ }
+}
