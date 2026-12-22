@@ -1,0 +1,42 @@
+[
+ {
+  "id": "9928",
+  "nome": "Domicílios particulares permanentes ocupados, por tipo de material das paredes externas, condição de ocupação do domicílio e tipo do domicílio",
+  "anos": [
+   "2022"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N6",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    137,
+    "Tipo de material das paredes externas",
+    8
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    10
+   ],
+   [
+    125,
+    "Tipo de domicílio",
+    7
+   ]
+  ],
+  "variaveis": [
+   [
+    381,
+    "Domicílios particulares permanentes ocupados"
+   ],
+   [
+    1000381,
+    "Domicílios particulares permanentes ocupados - percentual do total geral"
+   ]
+  ]
+ }
+]

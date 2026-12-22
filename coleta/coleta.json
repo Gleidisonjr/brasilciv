@@ -1,0 +1,9 @@
+{
+ "censo_ocupacao": {
+  "status": "ok",
+  "url": "https://apisidra.ibge.gov.br/values/t/9928/n6/all/v/381/p/2022/c137/13233/c63/all/c125/2932",
+  "linhas": 5570,
+  "edicao": "Censo 2022 (tabela 9928: Domicílios particulares permanentes ocupados, por tipo de material das paredes externas, condição de ocupação do domicílio e tipo do domicílio; variável Domicílios particulares permanentes ocupados)",
+  "segundos": 7
+ }
+}
