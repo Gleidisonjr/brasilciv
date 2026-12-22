@@ -293,6 +293,41 @@ def sidra(*tabs):
     return SIDRA, len(feitos), "SIDRA"
 
 
+def censo_tab(t="10264", manter="previd,sexo"):
+    """Baixa uma tabela do Censo 2022 por município, UF a UF (o SIDRA limita 100 mil valores por consulta), mantendo
+    todas as categorias das classificações cujo nome contém algum termo de `manter` e só o Total das demais."""
+    md = get_json(f"{AGR}/{t}/metadados")
+    print(t, md.get("nome"), flush=True)
+    for v in md.get("variaveis", []):
+        print("  v", v["id"], v["nome"], v.get("unidade"), flush=True)
+    keep = [norm(k) for k in manter.split(",")]
+    cl = ""
+    for c in md.get("classificacoes", []):
+        cats = [(x["id"], x["nome"]) for x in c["categorias"]]
+        print("  c", c["id"], c["nome"], cats[:30], flush=True)
+        if any(k in norm(c["nome"]) for k in keep):
+            cl += f"/c{c['id']}/all"
+        else:
+            tot = next((i for i, n in cats if norm(n) == "total"), None)
+            if tot is None:
+                raise RuntimeError(f"classificação {c['id']} sem Total")
+            cl += f"/c{c['id']}/{tot}"
+    partes = []
+    for uf in sorted(int(k) for k in (11, 12, 13, 14, 15, 16, 17, 21, 22, 23, 24, 25, 26, 27, 28, 29, 31, 32, 33, 35, 41,
+                                      42, 43, 50, 51, 52, 53)):
+        rows = get_json(f"{SIDRA}/t/{t}/n6/in%20n3%20{uf}/v/all/p/2022{cl}/f/a")
+        partes.append(pd.DataFrame(rows[1:]).rename(columns=rows[0]))
+        time.sleep(1)
+    df = pd.concat(partes)
+    df.to_csv(OUT / f"censo_{t}_n6.csv.gz", index=False)
+    rows = get_json(f"{SIDRA}/t/{t}/n1/all/v/all/p/2022{cl}/f/a")
+    pd.DataFrame(rows[1:]).rename(columns=rows[0]).to_csv(OUT / f"censo_{t}_n1.csv.gz", index=False)
+    print(f"  {t}: {len(df)} linhas; colunas {list(df.columns)}", flush=True)
+    (OUT / "censo_feitas.json").write_text(json.dumps([{"tabela": t, "nome": md.get("nome"), "linhas": len(df)}],
+                                                      ensure_ascii=False, indent=1))
+    return f"{SIDRA}/t/{t}", int(df.iloc[:, 5].nunique()) if len(df.columns) > 5 else len(df), "Censo 2022"
+
+
 def censo(*tabs):
     """Procura no catálogo as tabelas do Censo Demográfico com período 2022 sobre previdência/posição na ocupação e
     baixa as que têm nível município (n6)."""
