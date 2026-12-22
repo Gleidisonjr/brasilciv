@@ -1,0 +1,9 @@
+{
+ "descobrir": {
+  "status": "ok",
+  "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca",
+  "linhas": 354,
+  "edicao": "DCA 2019–2025 (amostra)",
+  "seg": 26
+ }
+}
