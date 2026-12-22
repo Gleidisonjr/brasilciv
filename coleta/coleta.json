@@ -1,0 +1,18 @@
+{
+ "rais2025_SP": {
+  "status": "erro",
+  "url": "ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/2025/",
+  "arquivos": {
+   "RAIS_VINC_PUB_SP.7z": {
+    "bytes": 1107305918,
+    "data": "05-13-26 11:55AM"
+   }
+  },
+  "por_arquivo": {},
+  "erro": "RuntimeError('não baixou RAIS_VINC_PUB_SP.7z')"
+ },
+ "2025:SP": {
+  "status": "erro",
+  "erro": "RuntimeError('não baixou RAIS_VINC_PUB_SP.7z')"
+ }
+}
