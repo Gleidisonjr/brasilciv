@@ -1,16 +1,12 @@
 {
- "idade": {
+ "idade10": {
   "status": "ok",
-  "idade22_n6": {
-   "erro": "RuntimeError('https://servicodados.ibge.gov.br/api/v3/agregados/10089/metadados: HTTP 403: <!DOCTYPE html>\\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\\n<!--[if IE 8]>    <html class=\"no-')"
-  },
   "idade10_n6": {
-   "erro": "RuntimeError('https://servicodados.ibge.gov.br/api/v3/agregados/3107/metadados: HTTP 403: <!DOCTYPE html>\\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\\n<!--[if IE 8]>    <html class=\"no-')"
+   "linhas": 233730,
+   "url": "https://apisidra.ibge.gov.br/values/t/3107/n6/all/v/93/p/all/c1/0/c2/4,5/c58/1140,1141,1142,1143,1144,1145,1146,1147,1148,1149,1150,1151,1152,1153,1154,1155,6802,6803,92963,92964,92965",
+   "soma": 190755799.0
   },
-  "pop_estimada_n6": {
-   "erro": "RuntimeError('https://servicodados.ibge.gov.br/api/v3/agregados/6579/metadados: HTTP 403: <!DOCTYPE html>\\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\\n<!--[if IE 8]>    <html class=\"no-')"
-  },
-  "segundos": 151,
-  "coletado_em": "2026-12-22 02:42 UTC"
+  "segundos": 38,
+  "coletado_em": "2026-12-22 02:44 UTC"
  }
 }
