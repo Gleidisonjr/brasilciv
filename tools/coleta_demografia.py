@@ -5,7 +5,8 @@
 Alvos independentes (cada um com try/except), gravam arquivos compactos em <saida>/ e o relatório <saida>/coleta.json:
   descobre    lista as tabelas do SIDRA do Censo 2022 sobre migração, naturalidade e idade (metadados), para conferência
   migracao    Censo 2022 (amostra, tabelas 10160/10159): migração de data fixa por município e por UF; Censo 2010 (3207/3206)
-  idade       Censo 2022 (10089) e 2010 (3107): população por sexo e grupo quinquenal de idade por município; estimativas (6579)
+  idade       Censo 2022 (tabela 10089): população por sexo e grupo quinquenal de idade por município
+  idade10     Censo 2010 (tabela 3107, Sinopse): idem, para comparação
   inss        Benefícios emitidos pelo INSS por município (Ministério da Previdência, 2025; tenta 2026)
 """
 from __future__ import annotations
@@ -23,7 +24,7 @@ import requests
 UA = {"User-Agent": "Mozilla/5.0 (brasilciv coleta; +https://github.com/Gleidisonjr/brasilciv)"}
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "coleta")
 OUT.mkdir(parents=True, exist_ok=True)
-ALVOS = sys.argv[2:] or ["migracao", "idade", "inss"]
+ALVOS = sys.argv[2:] or ["migracao", "idade", "idade10", "inss"]
 REPORT: dict = {}
 API = "https://servicodados.ibge.gov.br/api/v3/agregados"
 SIDRA = "https://apisidra.ibge.gov.br/values"
@@ -33,7 +34,7 @@ def log(*a):
     print(*a, flush=True)
 
 
-def get(url, timeout=300, tries=4, **kw):
+def get(url, timeout=300, tries=6, **kw):
     last = ""
     for i in range(tries):
         try:
@@ -44,7 +45,7 @@ def get(url, timeout=300, tries=4, **kw):
         except Exception as e:  # noqa: BLE001
             last = repr(e)
         log("  retry", url, last)
-        time.sleep(5 * (i + 1))
+        time.sleep((60 if " 403" in last else 5) * (i + 1))
     raise RuntimeError(f"{url}: {last}")
 
 
@@ -191,20 +192,15 @@ def idade():
     tenta(res, "idade22_n6", lambda: salva("idade22_n6", *consulta(10089, "6", abrir=("Sexo", "Grupo de idade"), var=93,
                                                                    filtro={"Sexo": lambda x: x != "Total", "Grupo de idade": g5}, por_uf=True),
                                           res, ("Sexo", "idade")))
+    return res
+
+
+def idade10():
+    res = {}
     # Censo 2010 (universo, Sinopse): idem
     tenta(res, "idade10_n6", lambda: salva("idade10_n6", *consulta(3107, "6", abrir=("Sexo", "Grupo", "Idade"),
                                                                    filtro={"Sexo": lambda x: x != "Total", "Grupo": g5, "Idade": g5}, por_uf=True),
                                           res, ("Sexo", "idade")))
-    # População estimada (IBGE, estimativas anuais para o TCU): últimos períodos disponíveis
-    def est():
-        m = meta(6579)
-        log("6579 períodos:", m.get("periodicidade"))
-        df, url = consulta(6579, "6", periodo="last 3")
-        out = compacta(df, ())
-        out["ano"] = df["Ano"].values
-        out.to_csv(OUT / "pop_estimada_n6.csv", index=False)
-        res["pop_estimada_n6"] = {"linhas": len(out), "url": url, "anos": sorted(out["ano"].unique().tolist())}
-    tenta(res, "pop_estimada_n6", est)
     return res
 
 
