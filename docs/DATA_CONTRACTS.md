@@ -881,3 +881,18 @@ when renaming a field in those files.
 
 **Lenses.** Legend ticks print numbers only (plus short units: %, $, min, /km²); a longer `unit` is printed once under
 the ticks, so keep `unit` a plain phrase ("adherents per 100 residents"), not part of the number. `lens.note` is shown in the legend; `format: "category"` lenses get a swatch legend (see lenses.json).
+
+### demografia.json (lazy, painel População)
+
+Gerado por `pipeline_br/demografia_br.py` (metodologia em `docs/metodologia/demografia.md`).
+- `brasil`: `pop2010`, `pop2022` (Censos), `pop2026` (estimativa IBGE, base ajustada), `cresc_2010_2022` (fração ao ano),
+  `ind2010`/`ind2022` (`pop`, `pop5`, `jovens` 0–14, `ativos` 15–64, `idosos` 65+, `envelhecimento`, `dependencia`,
+  `dep_jovens`, `dep_idosos`, `razao_sexo`), `piramide` (`grupos`: 21 rótulos; `"2022"`/`"2010"`: `[homens[21], mulheres[21]]`),
+  `inss` (`beneficios_dez2025`, `valor_2025` R$, `por_100hab`, `valor_hab` R$, `pct_pib` fração), `migrantes_interestaduais_<ano>`.
+- `ufs[]`: `uf`, `nome`, `cod`, `cell` (hex da capital), os mesmos campos de população/idade, `piramide2022`/`piramide2010`,
+  `mig2022`/`mig2010` (`imigrantes`, `emigrantes`, `saldo`, `taxa_liquida` ‰ da pop. de 5+ anos, `do_exterior`), `inss`.
+- `fluxos["2022"|"2010"]`: os 30 maiores fluxos entre UFs (`de`, `para`, `pessoas`, `cell_de`, `cell_para`).
+
+### demografia_piramides.json (lazy, só quando o painel mostra um município)
+
+`{grupos[21], ordem, mun: {geoid: [h2022×21, m2022×21, h2010×21, m2010×21]}}`; municípios criados depois de 2010 têm só 42 valores.
