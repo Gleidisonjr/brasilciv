@@ -107,7 +107,7 @@ export const HISTORIAS = [
         camera: { uf: "MT" },
         lente: "vpa_km2_2025",
         painel: { id: "agro", arg: "ranking" },
-        texto: "Só Mato Grosso respondeu por <b>{mt_vpa_pct}</b> do valor da produção agropecuária do Brasil. No painel <b>Agro</b> ao lado está o ranking completo; escolha a métrica e a UF para comparar.",
+        texto: "Só Mato Grosso respondeu por <b>{mt_vpa_pct}</b> do valor da produção agropecuária do Brasil. No painel <b>Agro</b>, aberto agora, está o ranking completo; escolha a métrica e a UF para comparar.",
         fonte: "IBGE: PAM, PPM e PEVS 2025",
       },
     ],
