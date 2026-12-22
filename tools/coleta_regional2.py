@@ -166,11 +166,41 @@ def rais(ano: int, filtro: str):
     print(key, "ativos", st["ativos"], "municípios", st["municipios"], flush=True)
 
 
+def diag(ano: int, filtro: str):
+    """Diagnóstico: entre os vínculos ativos em 31/12, conta por UF × colunas que podem explicar diferenças com o total
+    oficial (vínculo abandonado, trabalho intermitente, tipo de vínculo, categoria do trabalhador)."""
+    path = f"{BASE}/{ano}"
+    names = [l.split(None, 3)[3] for l in listdir(path) if len(l.split(None, 3)) == 4]
+    sel = [n for n in names if "VINC" in n.upper() and re.sub(r"(?i)^RAIS_VINC_PUB_?|\.(7z|zip)$", "", n).upper() in filtro.upper().split(",")]
+    out = REPORT.setdefault(f"diag{ano}_{filtro}", {"arquivos": sel})
+    for n in sel:
+        arc = download(path, n)
+        head = subprocess.run(f"7z e -so '{arc}' 2>/dev/null | head -c 20000", shell=True, capture_output=True).stdout
+        cols = [c.strip().strip('"') for c in head.split(b"\n")[0].decode("latin-1").rstrip("\r").split(";")]
+        mun, cnae, ativo = pick(cols)
+        extra = [c for c in cols if any(k in norm(c) for k in ("abandonado", "intermitente", "tipo vinculo", "categoria trabalhador", "parcial"))]
+        print("diag colunas", extra, flush=True)
+        p = subprocess.Popen(["7z", "e", "-so", str(arc)], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        acc: dict = defaultdict(int)
+        for ch in pd.read_csv(p.stdout, sep=";", encoding="latin-1", dtype=str, usecols=[mun, ativo] + extra, chunksize=2_000_000):
+            ch = ch[ch[ativo].str.strip().str.lstrip("0") == "1"]
+            uf = ch[mun].str[:2]
+            for c in extra:
+                for (u, v), k in pd.DataFrame({"u": uf, "v": ch[c].str.strip()}).value_counts().items():
+                    acc[f"{c}|{u}|{v}"] += int(k)
+        p.wait(); arc.unlink()
+        out[n] = dict(sorted(acc.items()))
+        save()
+
+
 for alvo in ALVOS:
     try:
         if alvo == "probe":
             for p in [BASE, f"{BASE}/2025", f"{BASE}/2015"]:
                 REPORT.setdefault("probe", {})[p] = listdir(p)
+        elif alvo.startswith("diag"):
+            ano, filtro = alvo[4:].split(":", 1)
+            diag(int(ano), filtro)
         else:
             ano, filtro = alvo.split(":", 1)
             rais(int(ano), filtro)
