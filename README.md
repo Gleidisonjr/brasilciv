@@ -11,7 +11,7 @@ celular, sem cadastro e sem servidor.
 
 ## O que dá para fazer
 
-- **Colorir o mapa** com <!--n:lentes-->145<!--/n--> lentes organizadas por tema. A legenda é um histograma e serve de filtro.
+- **Colorir o mapa** com <!--n:lentes-->143<!--/n--> lentes organizadas por tema. A legenda é um histograma e serve de filtro.
 - **Abrir um município** e ver a ficha completa, comparar com outros, cruzar dois indicadores e baixar tudo em CSV.
 - **Explorar por assunto** em painéis próprios: conjuntura, economia regional, trabalho, agro, comércio exterior, finanças das
   prefeituras, população e previdência, moradia.

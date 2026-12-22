@@ -19,7 +19,7 @@ não mede**.
 
 ## 1. O percurso de um dado: o PIB per capita de Cuiabá
 
-Você clica em Cuiabá e o site mostra um PIB per capita de R$ <!--n:mun:5103403:income-->55.873<!--/n-->. De onde saiu?
+Você clica em Cuiabá e o site mostra um PIB per capita de R$ <!--n:mun:5103403:income-->59.997<!--/n-->. De onde saiu?
 
 **1. A fonte.** O IBGE publica o PIB de cada município uma vez por ano. O de 2023 é o mais recente. Para Cuiabá (código
 IBGE 5103403) são R$ <!--n:mun:5103403:gdp:bi-->39,1<!--/n--> bilhões. A população é a estimativa do IBGE para 2026:

@@ -81,6 +81,8 @@ async function main() {
   };
   const states = Array.isArray(statesData) ? statesData : null;
   const lensById = new Map(lensFile.lenses.map((l) => [l.id, l]));
+  // ids antigos (links já compartilhados) apontam para a lente que ficou
+  for (const [velho, novo] of Object.entries(lensFile.aliases || {})) if (!lensById.has(velho) && lensById.has(novo)) lensById.set(velho, lensById.get(novo));
   const cityById = new Map(cities.map((c) => [c.id, c]));
   const overlays = []; // app.registerOverlay(), sorted by z
   const staticLayers = []; // app.registerStaticLayer(), sorted by z (stable): drawn inside the cached static map

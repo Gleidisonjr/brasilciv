@@ -119,7 +119,7 @@ São cerca de 120 testes (o número cresce sozinho com os indicadores):
 | singulares (`dbt/tests/`) | regras de negócio | população dos municípios = população da UF (±0,5%); PIB 2021 somado = R$ 9,012 tri do IBGE (±1%, com `raw/`) |
 
 Avisos conhecidos (severidade `warn`, não quebram o build): Boa Esperança do Norte (MT, 5101837, instalado em 2025)
-não tem população em `counties.json`, porque a base do passo econ é anterior à instalação.
+tem população, mas vários indicadores ficam vazios, porque as bases são anteriores à instalação. Vazio não é zero.
 
 ### Contratos de dados (Pandera)
 

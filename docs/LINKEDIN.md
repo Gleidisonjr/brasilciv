@@ -7,7 +7,7 @@ copiar do texto já renderizado no GitHub. Ponha o link do mapa no primeiro come
 
 Eu queria comparar cidades brasileiras sem abrir dez planilhas. Acabei montando um mapa.
 
-O brasilciv junta <!--n:fontes-->94<!--/n--> fontes públicas (IBGE, RAIS, DATASUS, Banco Central, INPE, Tesouro e outras) e mostra os <!--n:municipios-->5.571<!--/n--> municípios num mapa de hexágonos, com cara de jogo de estratégia. São <!--n:lentes-->145<!--/n--> lentes: PIB per capita, emprego formal, crédito rural, aluguel, leitos, desmatamento, envelhecimento da população.
+O brasilciv junta <!--n:fontes-->94<!--/n--> fontes públicas (IBGE, RAIS, DATASUS, Banco Central, INPE, Tesouro e outras) e mostra os <!--n:municipios-->5.571<!--/n--> municípios num mapa de hexágonos, com cara de jogo de estratégia. São <!--n:lentes-->143<!--/n--> lentes: PIB per capita, emprego formal, crédito rural, aluguel, leitos, desmatamento, envelhecimento da população.
 
 O que mais me deu trabalho não foi o desenho. Foi conferir se a soma dos municípios bate com o total que cada órgão divulga, escrever de que ano é cada número e deixar claro o que ele não mede. PIB per capita, por exemplo, não é renda.
 

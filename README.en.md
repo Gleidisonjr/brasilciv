@@ -11,7 +11,7 @@ here. The site is static: it opens on a phone, with no sign-up and no server. Th
 
 ## What you can do
 
-- **Colour the map** with <!--n:lentes@en-->145<!--/n--> lenses grouped by theme. The legend is a histogram that doubles as a filter.
+- **Colour the map** with <!--n:lentes@en-->143<!--/n--> lenses grouped by theme. The legend is a histogram that doubles as a filter.
 - **Open a municipality** to see its full profile, compare it with others, cross two indicators and download everything as CSV.
 - **Explore by topic**: economic indicators, regional economics, labour, agriculture, foreign trade, municipal finance, population
   and social security, housing.

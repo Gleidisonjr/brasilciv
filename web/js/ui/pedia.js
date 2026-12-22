@@ -101,41 +101,6 @@ export function initPedia(data) {
           <span class="muted">Escala: ${l.scale === "log" ? "logarítmica" : "linear"}${l.format === "category" ? "" : `, ${l.domain[0].toLocaleString("pt-BR")}–${l.domain[1].toLocaleString("pt-BR")} ${esc(l.unit)}`}${
             l.higher_is === "good" ? " · maior é melhor" : l.higher_is === "bad" ? " · maior é pior" : ""}${l.source ? " · " + esc(srcName(l.source)) : ""}</span></p></div></div>`).join("")}`;
       }).join("")}`,
-    "Análises": () => {
-      const a = data.lenses?.analysis;
-      if (!a) return `${h2("layers", "📊", "Análises")}<p class="muted">Este build não tem as análises.</p>`;
-      const p100 = (x, d = 0) => (x == null ? "–" : (x * 100).toFixed(d).replace(".", ",") + "%");
-      const ls = (data.lenses.lenses || []).filter((l) => l.group === "analysis");
-      return `
-      ${h2("layers", "📊", "Análises")}
-      <p>Análises com o PIB dos Municípios do IBGE de ${a.years[0]} a ${a.years[1]} (o último ano divulgado), em reais de
-      ${a.price_year} corrigidos pelo IPCA.</p>
-      <h4>Linha do tempo</h4>
-      <p>A <b>Linha do tempo</b>, no menu Explorar, mostra cada ano: o PIB per capita real do Brasil cresceu ${p100(a.pibpc_real_growth)}
-      entre ${a.years[0]} e ${a.years[1]} pelo IPCA (o PIB total, ${p100(a.pib_real_growth)}). O IPCA mede o poder de compra do PIB, não o volume
-      produzido. Para 2022 e 2023 o IBGE divulgou só o PIB e o PIB per capita, sem os setores.</p>
-      <h4>Lentes desta seção</h4>
-      ${ls.map((l) => `<div class="lens-entry"><div class="le-ic">${glyph(l, 26)}</div><div><h4>${esc(l.name)}</h4><p>${esc(l.description)}</p></div></div>`).join("")}`;
-    },
-    "Dados recentes": () => {
-      const ls = (data.lenses.lenses || []).filter((l) => l.group === "recent");
-      return `
-      ${h2("layers", "▤", "Dados recentes (2023–2026)")}
-      <p>Lentes com as edições mais novas que encontramos de cada base pública, todas por município e espalhadas pelos
-      hexes como as outras lentes (a lente é a razão das somas, então é uma média ponderada correta). Também viram colunas
-      da tabela de municípios na tela da cidade.</p>
-      <table>
-        <tr><td><b>IDEB 2023</b></td><td>INEP, anos iniciais da rede municipal, ponderado pelas matrículas do 5º ano. O IDEB 2025 ainda não tinha saído por município.</td></tr>
-        <tr><td><b>Coleta de lixo e coleta seletiva</b></td><td>SINISA 2025, ano de referência 2024 (Ministério das Cidades). Só municípios que responderam.</td></tr>
-        <tr><td><b>Veículos e idade da frota</b></td><td>SENATRAN, outubro de 2026: 136 milhões de veículos registrados.</td></tr>
-        <tr><td><b>Empregos formais 2025</b></td><td>RAIS 2025, vínculos ativos em 31/12/2025, contados onde fica o estabelecimento.</td></tr>
-        <tr><td><b>Idosos 65+</b></td><td>População por idade de 2025 (IBGE).</td></tr>
-        <tr><td><b>Fecundidade</b></td><td>Nascidos vivos de 2024 (SINASC/DATASUS) ÷ mulheres de 15 a 49 anos (IBGE).</td></tr>
-        <tr><td><b>Eleitores</b></td><td>TSE, junho de 2026: só a contagem por município, na tabela da cidade. Nada sobre votos.</td></tr>
-      </table>
-      ${ls.map((l) => `<div class="lens-entry"><div class="le-ic">${glyph(l, 26)}</div><div><h4>${esc(l.name)}</h4><p>${esc(l.description)}${
-        l.note ? `<br><span class="muted">${esc(l.note)}</span>` : ""}</p></div></div>`).join("")}`;
-    },
     Recursos: () => {
       const r = data.resources;
       if (!r?.types?.length) return `${h2("resources", "⛏️", "Recursos")}<p class="muted">Este build não tem a camada de recursos.</p>`;

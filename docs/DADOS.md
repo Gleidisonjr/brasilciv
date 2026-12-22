@@ -2,8 +2,8 @@
 
 O que existe em `web/data/` e onde procurar cada coisa. O formato campo a campo está em [DATA_CONTRACTS.md](DATA_CONTRACTS.md).
 
-Hoje são <!--n:municipios-->5.571<!--/n--> municípios, <!--n:indicadores-->230<!--/n--> indicadores por município, <!--n:lentes-->145<!--/n--> lentes
-em <!--n:temas-->18<!--/n--> temas e <!--n:fontes-->94<!--/n--> fontes.
+Hoje são <!--n:municipios-->5.571<!--/n--> municípios, <!--n:indicadores-->229<!--/n--> indicadores por município, <!--n:lentes-->143<!--/n--> lentes
+em <!--n:temas-->14<!--/n--> temas e <!--n:fontes-->94<!--/n--> fontes.
 
 ## Convenções
 
