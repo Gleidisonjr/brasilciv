@@ -804,6 +804,43 @@ higher_is, tipo: gasto|resultado, source}]), `columns`/`rows` (um município por
 ano_dca`, o valor de cada métrica e `q_<métrica>` = quartil 1–4 dentro do grupo de porte), `resumo` (`brasil`,
 `grupo.<id>`, `uf.<UF>` → métrica → `{n, p25, p50, p75}`), `inconsistentes` (geoids com gasto > receita corrente,
 fora das razões de %), `totais` (R$ de educação e saúde, nº de municípios, matrículas).
+### conjuntura.json (lazy, painel Conjuntura)
+
+Gerado por `pipeline_br/conjuntura_br.py` a partir de `raw_conjuntura/` (`tools/coleta_conjuntura.py`); carregado só quando
+o painel abre (`app.loadData("conjuntura")`). Só dados oficiais observados, sem expectativas nem projeções
+(metodologia: `docs/metodologia/conjuntura.md`).
+
+```jsonc
+{
+  "versao": 1,
+  "atualizado": "2026-12-21",          // data mais recente entre as séries do SGS
+  "nota": "...",
+  "cartoes": ["selic", "ipca_mes", ...],   // ids de `series`, na ordem dos cartões do Resumo
+  "graficos": [{"id": "juros", "titulo": "Juros e inflação", "tipo": "linha" | "barra", "series": ["selic", "ipca_12m"],
+                "unidade": "%", "nota": "..."}],  // todas as séries de um gráfico têm a mesma unidade (um eixo só)
+  "series": [{
+    "id": "selic", "nome": "Selic meta (Copom)", "unidade": "% a.a." | "%" | "R$/US$" | "R$ bilhões" | "vagas" | "índice (2002 = 100)",
+    "tipo": "taxa" | "nivel" | "fluxo",   // taxa: variações em p.p.; nivel: em %; fluxo: somas no ano e em 12 meses
+    "freq": "M" | "TM" | "T",             // mensal, trimestre móvel (data = último mês), trimestral ("2026T3")
+    "fonte": "Banco Central do Brasil (SGS)", "codigo": "SGS 432", "url": "https://...", "nota": "..." | null,
+    "decimais": 2,
+    "datas": ["2015-01", ...], "valores": [12.25, ...],   // dado oficial (Selic: último dia do mês; crédito ÷ 1000)
+    "rotulos": ["dez-jan-fev 2015", ...],                  // só na desocupação em trimestre móvel
+    "ultimo": {"data": "2026-11", "valor": 15.0,
+               "destaques": [{"rotulo": "vs. mês anterior", "valor": 0.0, "unidade": "p.p." | "%" | "vagas" | "R$/US$"}]}
+               // destaques = CÁLCULOS do projeto (diferenças, variações, somas, acumulado em 12 meses)
+  }],
+  "uf": [{
+    "id": "desocupacao_uf" | "ibcr_uf_12m" | "ipca_rm_12m" | "ipca_rm_mes" | "caged_uf" | "caged_uf_12m",
+    "nome": "...", "unidade": "%", "escala": "seq" | "div", "freq": "M" | "T", "fonte": "...", "url": "...",
+    "nota": "..." | null, "decimais": 1,
+    "datas": ["2015T1", ...], "valores": {"SP": [7.4, ...], ...},   // só as UFs com dado; null = sem dado no período
+    "nomes": {"SP": "São Paulo"}             // opcional: área do IPCA (RM/capital) ou código SGS do IBCR de cada UF
+  }],
+  "coleta": {"sgs": {"ok": true, "edicao": "...", "url": "..."}, ...},
+  "caged_origem": ["caged_uf_2020.csv (desde jan/2020)", "caged_uf_recente.csv"]
+}
+```
 
 ## sources.json
 

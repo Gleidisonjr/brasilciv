@@ -4,7 +4,9 @@
 #   1. raw/            fontes geográficas e do IBGE (python -m pipeline_br fetch, espelhos fixos), com cache
 #   2. raw_analysis/   série do PIB municipal 2002–2023 e IPCA (espelhos no GitHub)
 #   3. raw_coleta/     tools/coleta.py (Bolsa Família, PPM, PEVS, leitos...)
-#      raw_<nome>/     cada tools/coleta_<nome>.py (ex.: coleta_ia.py → raw_ia/, PIB trimestral e população)
+#      raw_<nome>/     cada tools/coleta_<nome>.py (ex.: coleta_ia.py → raw_ia/, PIB trimestral e população;
+#                      coleta_conjuntura.py → raw_conjuntura/: SGS/BCB, SIDRA e Novo CAGED dos últimos ~2 anos, que o
+#                      passo conjuntura junta aos meses antigos do web/data/conjuntura.json versionado)
 #   4. raw_new/ e raw_more/ (insumos montados à mão uma vez) vêm do release "insumos", se existir
 #      (ver tools/insumos.sh); sem ele, os passos que dependem deles são pulados e o web/data versionado continua valendo
 #   5. tools/build_disponivel.py roda os passos possíveis; check, testes, artefato e PR

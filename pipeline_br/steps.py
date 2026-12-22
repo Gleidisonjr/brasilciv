@@ -66,4 +66,7 @@ STEPS: list[Step] = [
          "API estática em web/api/v1/ (JSON, CSV, Parquet, OpenAPI) a partir de counties.json, lenses.json e sources.json"),
     Step("relatorio", "relatorio_br.py", ("relatorio/MT.json", "sources.json"),
          "relatório municipal em PDF: série do PIB 2002–2023 por município e VAB por setor (SIDRA 5938; precisa de series)"),
+    Step("conjuntura", "conjuntura_br.py", ("conjuntura.json", "sources.json"),
+         "painel de conjuntura mensal (dados oficiais, sem projeções): Selic, IPCA, PTAX, IBC-Br/IBCR, crédito, "
+         "PNAD Contínua e Novo CAGED por UF"),
 ]
