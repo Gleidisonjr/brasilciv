@@ -1,0 +1,29 @@
+# Verificação semanal: o site no ar e os links das fontes oficiais respondem? O relatório fica no resumo da execução.
+# Só fica vermelho se o próprio site estiver com problema; site do governo fora do ar não reprova.
+name: saude
+
+on:
+  schedule:
+    - cron: "41 9 * * 1"   # segunda-feira, 09:41 UTC (06:41 em Brasília)
+  workflow_dispatch:
+  push:
+    paths: ["tools/verifica_links.py", ".github/workflows/saude.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verificar
+        shell: bash
+        run: |
+          rc=0; python tools/verifica_links.py --saida relatorio.md || rc=$?
+          cat relatorio.md >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
