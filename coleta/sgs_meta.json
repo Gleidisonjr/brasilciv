@@ -1,0 +1,502 @@
+{
+ "433": {
+  "id": "ipca_mes",
+  "esperado": "Índice nacional de preços ao consumidor-amplo (IPCA)",
+  "titulo_catalogo": null,
+  "notas": "catálogo indisponível: RuntimeError('https://dadosabertos.bcb.gov.br/api/3/action/package_show?id=433-sgs → HTTP 404: {\"help\": \"https://dadosabertos.bcb.gov.br/api/3/action/help_show?name=package_show",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2015",
+  "n": 143,
+  "inicio": "2015-01-01",
+  "fim": "2026-11-01"
+ },
+ "13522": {
+  "id": "ipca_12m",
+  "esperado": "Índice nacional de preços ao consumidor - amplo (IPCA) - em 12 meses",
+  "titulo_catalogo": null,
+  "notas": "catálogo indisponível: RuntimeError('https://dadosabertos.bcb.gov.br/api/3/action/package_show?id=13522-sgs → HTTP 404: {\"help\": \"https://dadosabertos.bcb.gov.br/api/3/action/help_show?name=package_sh",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados?formato=json&dataInicial=01/01/2015",
+  "n": 143,
+  "inicio": "2015-01-01",
+  "fim": "2026-11-01"
+ },
+ "1": {
+  "id": "ptax_venda_dia",
+  "esperado": "Taxa de câmbio - Livre - Dólar americano (venda) - diário",
+  "titulo_catalogo": null,
+  "notas": "catálogo indisponível: RuntimeError('https://dadosabertos.bcb.gov.br/api/3/action/package_show?id=1-sgs → HTTP 404: {\"help\": \"https://dadosabertos.bcb.gov.br/api/3/action/help_show?name=package_show\",",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?formato=json&dataInicial=01/01/2017",
+  "n": 2501,
+  "inicio": "2017-01-02",
+  "fim": "2026-12-21"
+ },
+ "3698": {
+  "id": "ptax_venda_mes",
+  "esperado": "Taxa de câmbio - Livre - Dólar americano (venda) - Média de período - mensal",
+  "titulo_catalogo": null,
+  "notas": "catálogo indisponível: RuntimeError('https://dadosabertos.bcb.gov.br/api/3/action/package_show?id=3698-sgs → HTTP 404: {\"help\": \"https://dadosabertos.bcb.gov.br/api/3/action/help_show?name=package_sho",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.3698/dados?formato=json&dataInicial=01/01/2015",
+  "n": 143,
+  "inicio": "2015-01-01",
+  "fim": "2026-11-01"
+ },
+ "3696": {
+  "id": "ptax_venda_fim",
+  "esperado": "Taxa de câmbio - Livre - Dólar americano (venda) - Fim de período - mensal",
+  "titulo_catalogo": null,
+  "notas": "catálogo indisponível: RuntimeError('https://dadosabertos.bcb.gov.br/api/3/action/package_show?id=3696-sgs → HTTP 404: {\"help\": \"https://dadosabertos.bcb.gov.br/api/3/action/help_show?name=package_sho",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.3696/dados?formato=json&dataInicial=01/01/2015",
+  "n": 143,
+  "inicio": "2015-01-01",
+  "fim": "2026-11-01"
+ },
+ "24363": {
+  "id": "ibcbr",
+  "esperado": "Índice de Atividade Econômica do Banco Central (IBC-Br)",
+  "titulo_catalogo": null,
+  "notas": "catálogo indisponível: RuntimeError('https://dadosabertos.bcb.gov.br/api/3/action/package_show?id=24363-sgs → HTTP 404: {\"help\": \"https://dadosabertos.bcb.gov.br/api/3/action/help_show?name=package_sh",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.24363/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "24364": {
+  "id": "ibcbr_dessaz",
+  "esperado": "Índice de Atividade Econômica do Banco Central (IBC-Br) - com ajuste sazonal",
+  "titulo_catalogo": null,
+  "notas": "catálogo indisponível: RuntimeError('https://dadosabertos.bcb.gov.br/api/3/action/package_show?id=24364-sgs → HTTP 404: {\"help\": \"https://dadosabertos.bcb.gov.br/api/3/action/help_show?name=package_sh",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.24364/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "20539": {
+  "id": "credito_total",
+  "esperado": "Saldo da carteira de crédito - Total",
+  "titulo_catalogo": null,
+  "notas": "catálogo indisponível: RuntimeError('https://dadosabertos.bcb.gov.br/api/3/action/package_show?id=20539-sgs → HTTP 404: {\"help\": \"https://dadosabertos.bcb.gov.br/api/3/action/help_show?name=package_sh",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.20539/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "20540": {
+  "id": "credito_pj",
+  "esperado": "Saldo da carteira de crédito - Pessoas jurídicas - Total",
+  "titulo_catalogo": null,
+  "notas": "catálogo indisponível: RuntimeError('https://dadosabertos.bcb.gov.br/api/3/action/package_show?id=20540-sgs → HTTP 404: {\"help\": \"https://dadosabertos.bcb.gov.br/api/3/action/help_show?name=package_sh",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.20540/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "20541": {
+  "id": "credito_pf",
+  "esperado": "Saldo da carteira de crédito - Pessoas físicas - Total",
+  "titulo_catalogo": null,
+  "notas": "catálogo indisponível: RuntimeError('https://dadosabertos.bcb.gov.br/api/3/action/package_show?id=20541-sgs → HTTP 404: {\"help\": \"https://dadosabertos.bcb.gov.br/api/3/action/help_show?name=package_sh",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.20541/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "21082": {
+  "id": "inad_total",
+  "esperado": "Inadimplência da carteira de crédito - Total",
+  "titulo_catalogo": null,
+  "notas": "catálogo indisponível: RuntimeError('https://dadosabertos.bcb.gov.br/api/3/action/package_show?id=21082-sgs → HTTP 404: {\"help\": \"https://dadosabertos.bcb.gov.br/api/3/action/help_show?name=package_sh",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.21082/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "21083": {
+  "id": "inad_pj",
+  "esperado": "Inadimplência da carteira de crédito - Pessoas jurídicas - Total",
+  "titulo_catalogo": null,
+  "notas": "catálogo indisponível: RuntimeError('https://dadosabertos.bcb.gov.br/api/3/action/package_show?id=21083-sgs → HTTP 404: {\"help\": \"https://dadosabertos.bcb.gov.br/api/3/action/help_show?name=package_sh",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.21083/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "21084": {
+  "id": "inad_pf",
+  "esperado": "Inadimplência da carteira de crédito - Pessoas físicas - Total",
+  "titulo_catalogo": null,
+  "notas": "catálogo indisponível: RuntimeError('https://dadosabertos.bcb.gov.br/api/3/action/package_show?id=21084-sgs → HTTP 404: {\"help\": \"https://dadosabertos.bcb.gov.br/api/3/action/help_show?name=package_sh",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.21084/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "28763": {
+  "id": "caged_saldo_br",
+  "esperado": "Novo Caged - saldo",
+  "titulo_catalogo": null,
+  "notas": "catálogo indisponível: RuntimeError('https://dadosabertos.bcb.gov.br/api/3/action/package_show?id=28763-sgs → HTTP 404: {\"help\": \"https://dadosabertos.bcb.gov.br/api/3/action/help_show?name=package_sh",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.28763/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25379": {
+  "id": "ibcr_25379",
+  "esperado": "Índice de Atividade Econômica Regional - Minas Gerais - IBCR-MG",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Minas Gerais - IBCR-MG",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25379/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25380": {
+  "id": "ibcr_25380",
+  "esperado": "Índice de Atividade Econômica Regional - Minas Gerais - IBCR-MG - com ajuste sazonal",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Minas Gerais - IBCR-MG - com ajuste sazonal",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25380/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25381": {
+  "id": "ibcr_25381",
+  "esperado": "Índice de Atividade Econômica Regional - Região Centro-Oeste - IBCR-CO",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Região Centro-Oeste - IBCR-CO",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25381/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25382": {
+  "id": "ibcr_25382",
+  "esperado": "Índice de Atividade Econômica Regional - Região Centro-Oeste - IBCR-CO - com ajuste sazonal",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Região Centro-Oeste - IBCR-CO - com ajuste sazonal",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25382/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25383": {
+  "id": "ibcr_25383",
+  "esperado": "Índice de Atividade Econômica Regional - Goiás - IBCR-GO",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Goiás - IBCR-GO",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25383/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25384": {
+  "id": "ibcr_25384",
+  "esperado": "Índice de Atividade Econômica Regional - Goiás - IBCR-GO - com ajuste sazonal",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Goiás - IBCR-GO - com ajuste sazonal",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25384/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25388": {
+  "id": "ibcr_25388",
+  "esperado": "Índice de Atividade Econômica Regional - Nordeste - IBCR-NE",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Nordeste - IBCR-NE",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25388/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25389": {
+  "id": "ibcr_25389",
+  "esperado": "Índice de Atividade Econômica Regional - Nordeste - IBCR-NE - com ajuste sazonal",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Nordeste - IBCR-NE - com ajuste sazonal",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25389/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25390": {
+  "id": "ibcr_25390",
+  "esperado": "Índice de Atividade Econômica Regional - Ceará - IBCR-CE",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Ceará - IBCR-CE",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25390/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25391": {
+  "id": "ibcr_25391",
+  "esperado": "Índice de Atividade Econômica Regional - Ceará - IBCR-CE - com ajuste sazonal",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Ceará - IBCR-CE - com ajuste sazonal",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25391/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25392": {
+  "id": "ibcr_25392",
+  "esperado": "Índice de Atividade Econômica Regional - São Paulo - IBCR-SP",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - São Paulo - IBCR-SP",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25392/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25393": {
+  "id": "ibcr_25393",
+  "esperado": "Índice de Atividade Econômica Regional - Região Sudeste - IBCR-SE",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Região Sudeste - IBCR-SE",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25393/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25394": {
+  "id": "ibcr_25394",
+  "esperado": "Índice de Atividade Econômica Regional - São Paulo - IBCR-SP - com ajuste sazonal",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - São Paulo - IBCR-SP - com ajuste sazonal",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25394/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25395": {
+  "id": "ibcr_25395",
+  "esperado": "Índice de Atividade Econômica Regional - Região Sudeste - IBCR-SE - com ajuste sazonal",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Região Sudeste - IBCR-SE - com ajuste sazonal",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25395/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25396": {
+  "id": "ibcr_25396",
+  "esperado": "Índice de Atividade Econômica Regional - Rio de Janeiro - IBCR-RJ",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Rio de Janeiro - IBCR-RJ",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25396/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25397": {
+  "id": "ibcr_25397",
+  "esperado": "Índice de Atividade Econômica Regional - Rio de Janeiro - IBCR-RJ - com ajuste sazonal",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Rio de Janeiro - IBCR-RJ - com ajuste sazonal",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25397/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25398": {
+  "id": "ibcr_25398",
+  "esperado": "Índice de Atividade Econômica Regional - Espírito Santo - IBCR-ES",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Espírito Santo - IBCR-ES",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25398/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25399": {
+  "id": "ibcr_25399",
+  "esperado": "Índice de Atividade Econômica Regional - Espírito Santo - IBCR-ES - com ajuste sazonal",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Espírito Santo - IBCR-ES - com ajuste sazonal",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25399/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25400": {
+  "id": "ibcr_25400",
+  "esperado": "Índice de Atividade Econômica Regional - Região Sul - IBCR-S",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Região Sul - IBCR-S",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25400/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25401": {
+  "id": "ibcr_25401",
+  "esperado": "Índice de Atividade Econômica Regional - Rio Grande do Sul - IBCR-RS",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Rio Grande do Sul - IBCR-RS",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25401/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25402": {
+  "id": "ibcr_25402",
+  "esperado": "Índice de Atividade Econômica Regional - Santa Catarina - IBCR-SC",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Santa Catarina - IBCR-SC",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25402/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25403": {
+  "id": "ibcr_25403",
+  "esperado": "Índice de Atividade Econômica Regional - Região Sul - IBCR-S - com ajuste sazonal",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Região Sul - IBCR-S - com ajuste sazonal",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25403/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25404": {
+  "id": "ibcr_25404",
+  "esperado": "Índice de Atividade Econômica Regional - Rio Grande do Sul - IBCR-RS - com ajuste sazonal",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Rio Grande do Sul - IBCR-RS - com ajuste sazonal",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25404/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25405": {
+  "id": "ibcr_25405",
+  "esperado": "Índice de Atividade Econômica Regional - Santa Catarina - IBCR-SC - com ajuste sazonal",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Santa Catarina - IBCR-SC - com ajuste sazonal",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25405/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25406": {
+  "id": "ibcr_25406",
+  "esperado": "Índice de Atividade Econômica Regional - Região Norte - IBCR-N",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Região Norte - IBCR-N",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25406/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25407": {
+  "id": "ibcr_25407",
+  "esperado": "Índice de Atividade Econômica Regional - Região Norte - IBCR-N - com ajuste sazonal",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Região Norte - IBCR-N - com ajuste sazonal",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25407/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25408": {
+  "id": "ibcr_25408",
+  "esperado": "Índice de Atividade Econômica Regional - Paraná - IBCR-PR",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Paraná - IBCR-PR",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25408/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25409": {
+  "id": "ibcr_25409",
+  "esperado": "Índice de Atividade Econômica Regional - Pará - IBCR-PA",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Pará - IBCR-PA",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25409/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25410": {
+  "id": "ibcr_25410",
+  "esperado": "Índice de Atividade Econômica Regional - Pará - IBCR-PA - com ajuste sazonal",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Pará - IBCR-PA - com ajuste sazonal",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25410/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25411": {
+  "id": "ibcr_25411",
+  "esperado": "Índice de Atividade Econômica Regional - Amazonas - IBCR-AM",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Amazonas - IBCR-AM",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25411/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25412": {
+  "id": "ibcr_25412",
+  "esperado": "Índice de Atividade Econômica Regional - Amazonas - IBCR-AM - com ajuste sazonal",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Amazonas - IBCR-AM - com ajuste sazonal",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25412/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25413": {
+  "id": "ibcr_25413",
+  "esperado": "Índice de Atividade Econômica Regional - Paraná - IBCR-PR - com ajuste sazonal",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Paraná - IBCR-PR - com ajuste sazonal",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25413/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25415": {
+  "id": "ibcr_25415",
+  "esperado": "Índice de Atividade Econômica Regional - Bahia - IBCR-BA",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Bahia - IBCR-BA",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25415/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25416": {
+  "id": "ibcr_25416",
+  "esperado": "Índice de Atividade Econômica Regional - Bahia - IBCR-BA - com ajuste sazonal",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Bahia - IBCR-BA - com ajuste sazonal",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25416/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25417": {
+  "id": "ibcr_25417",
+  "esperado": "Índice de Atividade Econômica Regional - Pernambuco - IBCR-PE",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Pernambuco - IBCR-PE",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25417/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ },
+ "25418": {
+  "id": "ibcr_25418",
+  "esperado": "Índice de Atividade Econômica Regional - Pernambuco - IBCR-PE - com ajuste sazonal",
+  "titulo_catalogo": "Índice de Atividade Econômica Regional - Pernambuco - IBCR-PE - com ajuste sazonal",
+  "notas": "",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25418/dados?formato=json&dataInicial=01/01/2015",
+  "n": 142,
+  "inicio": "2015-01-01",
+  "fim": "2026-10-01"
+ }
+}

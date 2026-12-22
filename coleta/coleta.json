@@ -1,0 +1,26 @@
+{
+ "sgs": {
+  "ok": true,
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados",
+  "linhas": 50,
+  "edicao": "até 2026-12-21; falhas: ['432: RuntimeError(\\'https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&dataInicial=01/01/2015 → HTTP 406: {\"error\":\"O sistema aceita uma janela de consulta de, no máximo, 10 anos em s']",
+  "seg": 430
+ },
+ "focus": {
+  "ok": false,
+  "erro": "RuntimeError('https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais → HTTP 400: /*{\\n  \"codigo\" : 400,\\n  \"mensagem\" : \"The types \\'Edm.Boolean\\' and \\'Edm.String\\' are not compatible.\"\\n}*/')",
+  "seg": 109
+ },
+ "sidra": {
+  "ok": true,
+  "url": "https://apisidra.ibge.gov.br/values/t/7060/n1/all/n7/all/n6/all/v/63,2265/p/all/c315/7169 https://apisidra.ibge.gov.br/values/t/6381/n1/all/v/4099/p/all https://apisidra.ibge.gov.br/values/t/4099/n1/all/n3/all/v/4099/p/all",
+  "linhas": 3,
+  "edicao": "ver CSVs",
+  "seg": 8
+ },
+ "caged": {
+  "ok": false,
+  "erro": "RuntimeError('planilha de tabelas do Novo CAGED não encontrada: https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged/2026/dezembro HTTP 404; https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged/2026/novembro HTTP 404; https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged/2026/outubro HTTP 404; https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged/2026/setembro HTTP 404; https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged/2026/agosto",
+  "seg": 14
+ }
+}
