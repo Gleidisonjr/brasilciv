@@ -1,0 +1,29 @@
+{
+ "linhas": 4924864,
+ "gerado": "2026-12-21",
+ "data_max": "2026-12-09",
+ "coluna_data": "DthAtualizaCadastralEmpreend",
+ "sem_municipio": 0,
+ "por_tipo": {
+  "?": {
+   "n": 154,
+   "kw": 11523.1
+  },
+  "UFV": {
+   "n": 4923953,
+   "kw": 56673117.1
+  },
+  "UTE": {
+   "n": 585,
+   "kw": 197816.7
+  },
+  "CGH": {
+   "n": 92,
+   "kw": 94322.7
+  },
+  "EOL": {
+   "n": 80,
+   "kw": 17449.5
+  }
+ }
+}
