@@ -176,13 +176,15 @@ def diag(ano: int, filtro: str):
     for n in sel:
         arc = download(path, n)
         head = subprocess.run(f"7z e -so '{arc}' 2>/dev/null | head -c 20000", shell=True, capture_output=True).stdout
-        cols = [c.strip().strip('"') for c in head.split(b"\n")[0].decode("latin-1").rstrip("\r").split(";")]
+        first = head.split(b"\n")[0].decode("latin-1").rstrip("\r")
+        sep = ";" if first.count(";") >= first.count(",") else ","
+        cols = [c.strip().strip('"') for c in first.split(sep)]
         mun, cnae, ativo = pick(cols)
         extra = [c for c in cols if any(k in norm(c) for k in ("abandonado", "intermitente", "tipo vinculo", "categoria trabalhador", "parcial"))]
         print("diag colunas", extra, flush=True)
         p = subprocess.Popen(["7z", "e", "-so", str(arc)], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
         acc: dict = defaultdict(int)
-        for ch in pd.read_csv(p.stdout, sep=";", encoding="latin-1", dtype=str, usecols=[mun, ativo] + extra, chunksize=2_000_000):
+        for ch in pd.read_csv(p.stdout, sep=sep, encoding="latin-1", dtype=str, usecols=[mun, ativo] + extra, chunksize=2_000_000):
             ch = ch[ch[ativo].str.strip().str.lstrip("0") == "1"]
             uf = ch[mun].str[:2]
             for c in extra:
