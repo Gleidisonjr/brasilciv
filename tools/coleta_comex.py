@@ -67,7 +67,7 @@ def mes_corte():
             d = requests.get(f"{API}/general/dates/updated", headers=UA, timeout=60).json()
             print("API dates/updated:", d, flush=True)
             dd = d.get("data", d)
-            STATE["mes"] = int(dd["month"]) if int(dd["year"]) == 2026 else 12
+            STATE["mes"] = int(dd.get("monthNumber") or dd.get("month")) if int(dd["year"]) == 2026 else 12
         except Exception as e:  # noqa: BLE001
             print("dates/updated falhou:", e, flush=True)
     return STATE.get("mes")
@@ -138,6 +138,11 @@ def api():
 # ------------------------------------------------------------------ município × país × SH4
 def mun():
     mes = mes_corte()
+    if not mes:  # sem a API: o corte vem do próprio arquivo de 2026 (lido antes de 2025)
+        _, raw = bulk_get("comexstat-bd/mun/EXP_2026_MUN.csv")
+        mes = int(pd.read_csv(io.BytesIO(raw), sep=";", usecols=["CO_MES"]).CO_MES.max())
+        del raw
+    print("mês de corte 2026:", mes, flush=True)
     urls, tot = [], {}
     for fl in ("EXP", "IMP"):
         for ano in ANOS:
