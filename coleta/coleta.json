@@ -1,0 +1,40 @@
+{
+ "rais2025_NORDESTE": {
+  "status": "ok",
+  "url": "ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/2025/",
+  "arquivos": {
+   "RAIS_VINC_PUB_NORDESTE.7z": {
+    "bytes": 639823548,
+    "data": "05-13-26 11:48AM"
+   }
+  },
+  "por_arquivo": {
+   "RAIS_VINC_PUB_NORDESTE.7z": {
+    "ativos": 11822766,
+    "seg_download": 946,
+    "seg_reducao": 16
+   }
+  },
+  "colunas_usadas": {
+   "RAIS_VINC_PUB_NORDESTE.7z": [
+    "Município - Código",
+    "CNAE 2.0 Classe - Código",
+    "Ind Vínculo Ativo 31/12 - Código"
+   ]
+  },
+  "linhas": 16641624,
+  "ativos": 11822766,
+  "ativos_por_uf": {
+   "21": 1073852,
+   "22": 643554,
+   "23": 2068766,
+   "24": 751897,
+   "25": 914955,
+   "26": 2097987,
+   "27": 718513,
+   "28": 510658,
+   "29": 3042584
+  },
+  "municipios": 1794
+ }
+}
