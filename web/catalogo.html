@@ -3,109 +3,106 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Catálogo dos dados — brasilciv</title>
+  <title>Catálogo dos dados do brasilciv</title>
   <meta name="description" content="Todas as fontes de dados do brasilciv: órgão, edição, licença, link oficial, arquivos com sha256 e as lentes do mapa que cada uma alimenta.">
   <meta name="theme-color" content="#131e2a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Catálogo dos dados do brasilciv">
+  <meta property="og:description" content="Cada fonte do mapa: órgão, edição, licença, link oficial e arquivos.">
+  <meta property="og:image" content="https://gleidisonjr.github.io/brasilciv/og-image.jpg">
+  <meta property="og:url" content="https://gleidisonjr.github.io/brasilciv/catalogo.html">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23120d06'/%3E%3Ccircle cx='32' cy='32' r='29' fill='%23c9a45c'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%23238a4f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/paginas.css">
   <style>
-    :root { --ink: #efe4c6; --dim: #b9ab88; --gold: #c9a45c; --gold-b: #ecd08e; --bg: #0f1822; --card: #16222f; --line: rgba(201,164,92,.35);
-            --serif: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; --sans: -apple-system, "Segoe UI", system-ui, sans-serif; }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 var(--sans); }
-    a { color: var(--gold-b); }
-    header { padding: 28px 20px 12px; max-width: 1180px; margin: 0 auto; }
-    h1 { font: 600 28px var(--serif); letter-spacing: .04em; color: var(--gold-b); margin: 0 0 6px; }
-    .lead { color: var(--dim); max-width: 820px; margin: 0; }
-    .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 0; }
-    .bar input, .bar select { background: rgba(0,0,0,.3); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 7px 10px; font: 14px var(--sans); }
-    .bar input { flex: 1 1 260px; }
-    .stats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-    .stat { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; min-width: 120px; }
-    .stat b { display: block; font: 600 22px var(--serif); color: var(--gold-b); }
-    .stat span { color: var(--dim); font-size: 12px; }
-    main { max-width: 1180px; margin: 0 auto; padding: 8px 20px 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
-    .src { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
-    .src h2 { font: 600 16px var(--serif); margin: 0; color: var(--gold-b); }
-    .meta { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 12.5px; margin: 2px 0; }
+    .barra { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; }
+    .barra input, .barra select { background: rgba(0,0,0,.3); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 11px 12px; font: 16px var(--sans); min-width: 0; }
+    .barra input { flex: 1 1 260px; }
+    .barra select { flex: 0 1 auto; }
+    #conta { color: var(--dim); font-size: 14px; margin: 12px 0; }
+    #conta:empty { margin: 14px 0 0; }
+    #list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 12px; align-items: start; }
+    .src { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; font-size: 14px; line-height: 1.5; scroll-margin-top: 64px; }
+    .src:target { border-color: var(--gold-b); }
+    .src h2 { font-size: 17px; margin: 0; }
+    .meta { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0; }
     .meta dt { color: var(--dim); }
     .meta dd { margin: 0; overflow-wrap: anywhere; }
-    .desc { color: var(--ink); font-size: 13px; margin: 0; }
-    .chips { display: flex; flex-wrap: wrap; gap: 5px; }
-    .chip { font-size: 12px; padding: 2px 8px; border-radius: 10px; border: 1px solid var(--line); background: rgba(201,164,92,.08); color: var(--ink); text-decoration: none; }
+    .desc { margin: 0; overflow-wrap: anywhere; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .chip { font-size: 13px; padding: 3px 10px; border-radius: 12px; border: 1px solid var(--line); background: rgba(201,164,92,.08); color: var(--ink); text-decoration: none; }
     a.chip:hover { background: rgba(201,164,92,.22); }
     .chip.col { border-style: dashed; color: var(--dim); }
-    .lbl { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .06em; margin-top: 4px; }
-    details { font-size: 12px; color: var(--dim); }
-    details summary { cursor: pointer; }
-    details li { word-break: break-all; margin: 3px 0; }
-    code { font-size: 11px; color: var(--gold-b); }
-    .warn { border-color: #b8781f; }
-    .tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 8px; background: #5a4a24; color: var(--gold-b); margin-left: 6px; vertical-align: middle; }
-    footer { max-width: 1180px; margin: 0 auto; padding: 0 20px 30px; color: var(--dim); font-size: 12px; }
+    details { border-top: 1px solid rgba(201,164,92,.18); padding-top: 6px; }
+    details summary { cursor: pointer; color: var(--gold-b); padding: 4px 0; }
+    details ul { margin: 6px 0 0; padding-left: 18px; }
+    details li { word-break: break-all; margin: 4px 0; font-size: 13px; }
+    code { font-size: 12px; color: var(--gold-b); }
     .empty { color: var(--dim); grid-column: 1 / -1; }
   </style>
 </head>
 <body>
-  <header>
+  <nav class="nav" aria-label="Páginas do site"><div class="wrap">
+    <a class="marca" href="./">brasilciv</a><a href="./">Mapa</a><a href="sobre.html">Sobre</a><a href="catalogo.html" aria-current="page">Catálogo</a><a href="api/">API</a>
+  </div></nav>
+  <main class="wrap">
     <h1>Catálogo dos dados</h1>
-    <p class="lead">Cada fonte usada pelo <a href="./">mapa do brasilciv</a>: quem publica, a edição, a licença, o link oficial, os
-      arquivos baixados (com sha256 para conferir) e as lentes e colunas que ela alimenta. A página lê os próprios arquivos do site
-      (<code>data/sources.json</code>, <code>data/lenses.json</code> e <code>data/counties.json</code>), então está sempre em dia com o mapa.</p>
-    <div class="bar">
-      <input id="q" type="search" placeholder="Filtrar por fonte, órgão, lente ou ano… (ex.: IBGE, 2026, saúde)" aria-label="Filtrar fontes">
+    <p class="lead">De onde vem cada número do <a href="./">mapa</a>: quem publica, a edição, a licença, o link oficial, os arquivos baixados e o que
+      cada fonte alimenta. A página lê os próprios dados do site, então está sempre em dia com ele.</p>
+    <div class="stats" id="stats"></div>
+    <div class="barra">
+      <input id="q" type="search" placeholder="Filtrar: IBGE, saúde, 2026…" aria-label="Filtrar fontes por nome, órgão, lente ou ano">
       <select id="ord" aria-label="Ordenar">
-        <option value="pub">Ordenar por órgão</option>
+        <option value="pub">Por órgão</option>
         <option value="lentes">Mais lentes primeiro</option>
-        <option value="titulo">Título (A–Z)</option>
+        <option value="titulo">Por título (A–Z)</option>
       </select>
     </div>
-    <div class="stats" id="stats"></div>
-  </header>
-  <main id="list"><p class="empty">Carregando…</p></main>
-  <footer>Dados públicos; as transformações estão no código do <a href="https://github.com/Gleidisonjr/brasilciv">repositório</a>
-    (pasta <code>pipeline_br/</code>). Estimativas de modelo estão marcadas como tal.</footer>
+    <p id="conta" role="status"></p>
+    <div id="list"><p class="empty">Carregando…</p></div>
+  </main>
+  <footer><div class="wrap">Dados públicos, com a licença de cada fonte. O que é feito com eles está no
+    <a href="https://github.com/Gleidisonjr/brasilciv/tree/main/pipeline_br">código</a> e na
+    <a href="https://github.com/Gleidisonjr/brasilciv/tree/main/docs/metodologia">metodologia</a>. O sha256 serve para conferir se um arquivo é o mesmo que foi usado aqui.</div></footer>
   <script type="module">
-    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    const kb = (n) => (n == null ? "" : n > 1e6 ? `${(n / 1e6).toFixed(1).replace(".", ",")} MB` : `${Math.max(1, Math.round(n / 1e3))} kB`);
-    const get = (n) => fetch(`data/${n}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-    const [sources, lenses, counties] = await Promise.all([get("sources"), get("lenses"), get("counties")]);
+    import { dado, lentes, indicadores, num, esc } from "./js/paginas.js";
+    const kb = (n) => (n == null ? "" : n > 1e6 ? `${num(n / 1e6, 1)} MB` : `${num(Math.max(1, Math.round(n / 1e3)))} kB`);
+    const links = (h) => h.replace(/https?:\/\/[^\s<)]+[^\s<).,;]/g, (u) => `<a href="${u}" rel="noopener">${u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]}</a>`);
     const list = document.getElementById("list");
-    if (!sources) { list.innerHTML = '<p class="empty">Não foi possível ler data/sources.json.</p>'; throw new Error("sources"); }
-    const L = (lenses?.lenses || []).map(({ values, ...l }) => l);
-    const groups = new Map((lenses?.groups || []).map((g) => [g.id, g.name]));
+    const [sources, lens, ind] = await Promise.all([dado("sources").catch(() => null), lentes().catch(() => null), indicadores().catch(() => null)]);
+    if (!sources) { list.innerHTML = '<p class="empty">Não foi possível ler a lista de fontes. Recarregue a página.</p>'; throw new Error("sources"); }
+    const L = lens?.lentes || [], groups = lens?.grupos || new Map();
     const lensBy = new Map(), colBy = new Map();
     for (const l of L) { if (!lensBy.has(l.source)) lensBy.set(l.source, []); lensBy.get(l.source).push(l); }
-    for (const f of counties?.fields || []) { if (!f.source) continue; if (!colBy.has(f.source)) colBy.set(f.source, []); colBy.get(f.source).push(f); }
-    const isEstimate = (s) => /estimativa|previs/i.test(`${s.title} ${s.description}`) && s.publisher === "este projeto";
+    for (const f of ind?.indicadores || []) { if (!f.fonte) continue; if (!colBy.has(f.fonte)) colBy.set(f.fonte, []); colBy.get(f.fonte).push(f); }
 
-    const stats = document.getElementById("stats");
-    const pubs = new Set(sources.map((s) => s.publisher.split(/[ (,]/)[0]));
     const nFiles = sources.reduce((a, s) => a + (s.files?.length || 0), 0);
-    stats.innerHTML = [[sources.length, "fontes"], [pubs.size, "órgãos e projetos"], [L.length, "lentes no mapa"],
-      [counties?.columns?.length ?? "–", "colunas por município"], [nFiles, "arquivos com sha256"]]
-      .map(([n, t]) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("");
+    document.getElementById("stats").innerHTML = [[sources.length, "fontes"], [L.length || null, "lentes no mapa"],
+      [ind?.indicadores.length, "indicadores por município"], [nFiles, "arquivos com sha256"]]
+      .map(([n, t]) => `<div class="stat"><b>${n == null ? "–" : num(n)}</b><span>${t}</span></div>`).join("");
 
     function card(s) {
       const ls = lensBy.get(s.id) || [], cs = colBy.get(s.id) || [];
       const files = (s.files || []).map((f) => `<li><a href="${esc(f.url)}" rel="noopener">${esc(f.file)}</a> · ${kb(f.bytes)}${f.retrieved ? ` · baixado em ${esc(f.retrieved)}` : ""}${f.sha256 ? `<br><code>sha256 ${esc(f.sha256.slice(0, 16))}…</code>` : ""}</li>`).join("");
-      return `<article class="src${isEstimate(s) ? " warn" : ""}" id="${esc(s.id)}">
-        <h2>${esc(s.title)}${isEstimate(s) ? '<span class="tag">estimativa</span>' : ""}</h2>
+      const plural = (n, um, varios) => `${num(n)} ${n > 1 ? varios : um}`;
+      return `<article class="src" id="${esc(s.id)}">
+        <h2>${esc(s.title)}</h2>
         <dl class="meta">
           <dt>Órgão</dt><dd>${esc(s.publisher)}</dd>
           <dt>Edição</dt><dd>${esc(s.vintage)}</dd>
           <dt>Licença</dt><dd>${esc(s.license)}</dd>
-          <dt>Oficial</dt><dd><a href="${esc(s.homepage)}" rel="noopener">${esc(s.homepage.replace(/^https?:\/\//, "").slice(0, 60))}${s.homepage.length > 68 ? "…" : ""}</a></dd>
+          <dt>Oficial</dt><dd><a href="${esc(s.homepage)}" rel="noopener">${esc(s.homepage.replace(/^https?:\/\/(www\.)?/, "").split("/")[0])}</a></dd>
         </dl>
-        <p class="desc">${esc(s.description)}</p>
-        ${s.used_for?.length ? `<div class="lbl">Usada em</div><div class="chips">${s.used_for.map((u) => `<span class="chip">${esc(u)}</span>`).join("")}</div>` : ""}
-        ${ls.length ? `<div class="lbl">Lentes (${ls.length})</div><div class="chips">${ls.map((l) => `<a class="chip" href="./#lens=${encodeURIComponent(l.id)}" title="${esc(groups.get(l.group) || "")}">${esc(l.emoji || "")} ${esc(l.name)}</a>`).join("")}</div>` : ""}
-        ${cs.length ? `<div class="lbl">Colunas da tabela de municípios (${cs.length})</div><div class="chips">${cs.map((f) => `<span class="chip col" title="${esc(f.description || "")}">${esc(f.key)}</span>`).join("")}</div>` : ""}
-        ${files ? `<details><summary>${s.files.length} arquivo${s.files.length > 1 ? "s" : ""} baixado${s.files.length > 1 ? "s" : ""}</summary><ul>${files}</ul></details>` : ""}
+        <p class="desc">${links(esc(s.description))}</p>
+        ${ls.length ? `<div class="chips" aria-label="Lentes do mapa">${ls.map((l) => `<a class="chip" href="./#lens=${encodeURIComponent(l.id)}" title="Abrir no mapa (${esc(groups.get(l.group) || "lente")})">${esc(l.emoji || "")} ${esc(l.name)}</a>`).join("")}</div>` : ""}
+        ${!ls.length && s.used_for?.length ? `<div class="chips" aria-label="Usada em">${s.used_for.map((u) => `<span class="chip">${esc(u)}</span>`).join("")}</div>` : ""}
+        ${cs.length ? `<details><summary>${plural(cs.length, "indicador por município", "indicadores por município")}</summary><div class="chips">${cs.map((f) => `<span class="chip col" title="${esc(f.descricao || "")}">${esc(f.nome || f.id)}</span>`).join("")}</div></details>` : ""}
+        ${files ? `<details><summary>${plural(s.files.length, "arquivo baixado", "arquivos baixados")}</summary><ul>${files}</ul></details>` : ""}
       </article>`;
     }
     const norm = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     const hay = new Map(sources.map((s) => [s.id, norm([s.id, s.title, s.publisher, s.vintage, s.license, s.description, ...(s.used_for || []),
-      ...(lensBy.get(s.id) || []).map((l) => l.name), ...(colBy.get(s.id) || []).map((f) => `${f.key} ${f.label}`)].join(" "))]));
+      ...(lensBy.get(s.id) || []).map((l) => l.name), ...(colBy.get(s.id) || []).map((f) => `${f.id} ${f.nome}`)].join(" "))]));
     const q = document.getElementById("q"), ord = document.getElementById("ord");
     function draw() {
       const words = norm(q.value).split(/\s+/).filter(Boolean);
@@ -113,6 +110,7 @@
       const by = { pub: (a, b) => a.publisher.localeCompare(b.publisher, "pt-BR") || a.title.localeCompare(b.title, "pt-BR"),
         lentes: (a, b) => (lensBy.get(b.id)?.length || 0) - (lensBy.get(a.id)?.length || 0), titulo: (a, b) => a.title.localeCompare(b.title, "pt-BR") };
       v = v.sort(by[ord.value]);
+      document.getElementById("conta").textContent = words.length ? `${num(v.length)} de ${num(sources.length)} fontes` : "";
       list.innerHTML = v.length ? v.map(card).join("") : '<p class="empty">Nenhuma fonte com esse filtro.</p>';
     }
     q.addEventListener("input", draw);
@@ -120,7 +118,12 @@
     const p0 = new URLSearchParams(location.search).get("q");
     if (p0) q.value = p0;
     draw();
-    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    const vaiPara = () => { // link direto: catalogo.html#ibge_pib
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (id) document.getElementById(id)?.scrollIntoView();
+    };
+    addEventListener("hashchange", vaiPara);
+    vaiPara();
   </script>
 </body>
 </html>
