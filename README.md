@@ -125,6 +125,21 @@ disponível (`tools/build_disponivel.py`), roda qualidade e testes e abre um pul
 montados à mão uma vez (`raw_new/`, `raw_more/`) vão para o release `insumos` com `bash tools/insumos.sh`; sem ele, os
 passos que dependem deles são pulados e os dados versionados continuam valendo.
 
+### Engenharia de dados (dbt, Dagster, contratos, CI)
+
+Os JSON de `web/data/` também viram um modelo dimensional testado em DuckDB com **dbt** (staging → intermediate →
+marts: `dim_municipio`, `dim_uf`, `fct_indicador_municipio` em formato longo, `fct_usina`, `bridge_municipio_hex`),
+orquestrado por **Dagster**, com **contratos Pandera** no `check` e **CI** em cada pull request.
+Documentação do dbt com o grafo de linhagem: **[gleidisonjr.github.io/brasilciv/dbt/](https://gleidisonjr.github.io/brasilciv/dbt/)**
+([web/dbt/](web/dbt/index.html)). Arquitetura e como rodar: [docs/ENGENHARIA.md](docs/ENGENHARIA.md).
+
+```bash
+pip install -r requirements-br.txt -r requirements-engenharia.txt
+python -m pipeline_br dbt build                        # carga no DuckDB + dbt build (modelos e testes)
+python -m pipeline_br dbt docs --publicar              # site de docs do dbt → web/dbt/
+dagster definitions validate -m orquestracao.definitions
+```
+
 ## O que mudou em relação ao usaciv
 
 - Projeção Albers do IBGE (paralelos −2° e −22°) passada ao frontend em `world.json` → `projection.albers`.

@@ -10,7 +10,7 @@ name: ci
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, feat/dbt]
   workflow_dispatch:
 
 permissions:
