@@ -54,3 +54,12 @@ raw_regional2/
 raw_mcmv/
 # pacote de carregamento do site: gerado pelo passo empacota (pipeline_br/empacota_br.py) e no deploy do Pages
 web/data/pack/
+# sobras do workflow mensal (tools/atualiza.py)
+artefatos/
+saida/
+_anterior/
+coletas-aplicadas.json
+build-plano.md
+pr-body.md
+mudancas.txt
+quality-report.txt
