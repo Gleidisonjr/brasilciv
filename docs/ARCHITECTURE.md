@@ -1,67 +1,57 @@
 # Arquitetura
 
+Visão geral de como um dado sai da fonte e chega ao mapa. A parte de DuckDB, dbt, Dagster e CI está em [ENGENHARIA.md](ENGENHARIA.md);
+o formato de cada arquivo, em [DATA_CONTRACTS.md](DATA_CONTRACTS.md).
+
 ```mermaid
-flowchart LR
-  subgraph Fontes["Fontes públicas (raw/)"]
-    IBGE["IBGE<br/>PIB dos Municípios 2021<br/>RMs/RIDEs/AUs 2021<br/>malha municipal, biomas"]
-    IPEA["PNUD/Ipea/FJP<br/>IDHM 2010"]
-    NOAA["NOAA ETOPO1 (10')"]
-    NASA["NASA MODIS MCD12C1<br/>Köppen-Geiger"]
-    NE["Natural Earth<br/>países, rios, lagos,<br/>rodovias, ferrovias,<br/>portos, aeroportos"]
-    WRI["WRI Global Power<br/>Plant Database"]
+flowchart TB
+  subgraph coleta["1. Coleta"]
+    api["Fontes oficiais<br/>IBGE, MTE, DATASUS, BCB, INPE..."]
+    act["GitHub Actions<br/>tools/coleta_*.py"]
+    raw[("raw/ e raw_*/<br/>fora do git")]
+    api --> act --> raw
   end
-
-  subgraph Pipeline["Pipeline Python (pipeline_br/)"]
-    W["world_br.py<br/>projeção Albers IBGE<br/>grade hexagonal<br/>terra/água, relevo,<br/>cobertura, rios"]
-    C[("_cache/world.pkl<br/>amostras por hex,<br/>município por ponto")]
-    E["econ_br.py<br/>municípios → hex<br/>cidades, estados, país<br/>lentes, recursos, fontes"]
-    I["infra_br.py<br/>linhas → ligações<br/>entre hexes"]
+  subgraph pipe["2. Pipeline (pipeline_br/)"]
+    world["world<br/>grade, terra e água,<br/>relevo, cobertura"]
+    econ["econ<br/>municípios, cidades,<br/>estados e país"]
+    temas["um passo por tema<br/>infra, social, agro, comex,<br/>trabalho, regional..."]
+    world --> econ --> temas
   end
-
-  subgraph Dados["Contratos JSON (web/data/)"]
-    WJ[world.json]
-    CJ[cities.json]
-    SJ[states.json]
-    NJ[nation.json]
-    LJ[lenses.json]
-    MJ[counties.json]
-    RJ[resources.json]
-    IJ[infrastructure.json]
-    FJ[sources.json]
+  subgraph dados["3. Dados publicados"]
+    web[("web/data/*.json")]
+    check{"check<br/>qualidade e contratos"}
+    web --> check
   end
-
-  subgraph Front["Site estático (web/)"]
-    M["main.js<br/>câmera, Canvas 2D,<br/>estado na URL"]
-    R["render/<br/>terreno, água, cidades,<br/>estandartes (arte em código)"]
-    U["ui/<br/>barra, painéis, lentes,<br/>relatórios, Almanaque"]
-    X["ext/<br/>tela da cidade,<br/>camadas do mapa,<br/>linha do tempo, Dados"]
+  subgraph uso["4. Uso"]
+    site["Site estático<br/>web/js, Canvas 2D"]
+    apiout["API estática e<br/>pacote Python"]
+    dw["DuckDB + dbt"]
   end
-
-  IBGE & NOAA & NASA & NE --> W
-  W --> C --> E & I
-  IBGE & IPEA & WRI --> E
-  NE --> I
-  W --> WJ
-  E --> CJ & SJ & NJ & LJ & MJ & RJ & FJ
-  I --> IJ
-  Dados --> M --> R & U & X
-  Front --> Pages["GitHub Pages<br/>(.github/workflows/pages.yml)"]
+  raw --> world
+  temas --> web
+  check --> site & apiout & dw
 ```
 
 ## Camadas
 
-| Camada | Onde | Responsabilidade |
+| Camada | Onde | O que faz |
 |---|---|---|
-| Fontes | `raw/` (fora do git) | Arquivos originais, cada um com URL e sha256 em `web/data/sources.json` |
-| Geometria | `pipeline_br/world_br.py` | Projeção, grade, dono de cada hex (7 pontos de amostra), relevo, cobertura (treliça de 4 km), rios |
-| Economia | `pipeline_br/econ_br.py` | Parcela de cada município em cada hex, agregação para hex, cidade, estado e país; lentes; usinas |
-| Infraestrutura | `pipeline_br/infra_br.py` | Rasterização de linhas em ligações entre hexes vizinhos; portos e aeroportos |
-| Contrato | `docs/DATA_CONTRACTS.md`, `docs/DADOS.md` | Formato de cada JSON, compartilhado entre pipeline e navegador |
-| Apresentação | `web/` | ES modules sem build; Canvas 2D; tudo desenhado em código |
+| Fontes | `raw/`, `raw_*/` (fora do git) | Arquivos como foram publicados; URL, data e sha256 de cada um vão para `web/data/sources.json` |
+| Geometria | `pipeline_br/world_br.py`, `pipeline/` | Projeção de Albers, grade de hexágonos, dono de cada hex, relevo, cobertura da terra, rios |
+| Base econômica | `pipeline_br/econ_br.py` | Parcela de cada município em cada hex; soma para hex, cidade, estado e país |
+| Temas | `pipeline_br/*_br.py` | Um passo por assunto; cada um acrescenta colunas, lentes e fontes aos mesmos arquivos |
+| Ordem dos passos | `pipeline_br/steps.py` | Lista única, usada pelo comando `build` e pelo Dagster |
+| Contratos | `docs/DATA_CONTRACTS.md`, `pipeline_br/contratos.py` | O que cada JSON tem de ter; o segundo testa o que o primeiro promete |
+| Site | `web/` | Módulos ES sem build; `main.js` cuida de câmera e estado, `render/` desenha, `ui/` cuida dos menus, `ext/` traz os painéis |
+| Empacotamento | `pipeline_br/empacota_br.py` | Versão compacta dos JSON, gerada no deploy, para abrir rápido no celular ([medições](desempenho/README.md)) |
 
 ## Decisões
 
-- **Site estático + JSON**: zero custo de hospedagem, versão do dado = versão do código, fácil de auditar.
-- **Contratos explícitos**: o frontend do usaciv foi reaproveitado sem reescrita porque o pipeline novo produz os mesmos formatos.
-- **Proveniência**: cada arquivo de fonte é registrado com URL, data e sha256 e aparece no Almanaque.
-- **`null` ≠ 0**: dado ausente fica nulo, nunca vira zero.
+- **Site estático com JSON pronto.** Não há servidor para manter nem pagar, e a versão do dado é a versão do código: dá para voltar a
+  qualquer data pelo git.
+- **Uma tabela larga de municípios que se descreve.** `counties.json` traz, ao lado dos valores, o rótulo, a unidade e a fonte de
+  cada coluna. Coluna nova aparece no painel Dados, na API e no dbt sem mudar o código deles.
+- **Um passo por tema.** Se uma fonte sai do ar, só aquele passo deixa de rodar e o dado publicado antes continua valendo.
+- **Reaproveitar o desenho do usaciv.** O pipeline gera o mesmo formato que o mapa americano lia, então a parte visual pôde ser
+  mantida e adaptada aos poucos. Por isso algumas chaves internas seguem em inglês.
+- **`null` não é zero.** Dado ausente fica nulo do começo ao fim.

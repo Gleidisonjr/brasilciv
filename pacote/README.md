@@ -1,6 +1,6 @@
 # brasilciv (Python)
 
-Indicadores dos 5.570 municípios brasileiros (IBGE, Censo 2022, RAIS, Novo CAGED, SICONFI, INPE, DATASUS, MDS,
+Indicadores dos <!--n:municipios-->5.571<!--/n--> municípios brasileiros (IBGE, Censo 2022, RAIS, Novo CAGED, SICONFI, INPE, DATASUS, MDS,
 Anatel, ComexStat...) em `pandas.DataFrame`, lidos da **API estática** do projeto
 [brasilciv](https://gleidisonjr.github.io/brasilciv/) — arquivos JSON/CSV/Parquet publicados no GitHub Pages, sem
 servidor e sem chave.
@@ -50,8 +50,8 @@ x.merge(y, on="geoid").plot.scatter("pib_pc", "ideb", logx=True)
 - `null`/`NaN` = **sem dado**, nunca zero.
 - Formato `pct`: **fração de 0 a 1** (multiplique por 100 para ler em %).
 - `natureza`: `oficial` (dado publicado pela fonte, ou razão simples entre dados oficiais), `calculo` (cálculo do
-  projeto sobre dados oficiais, com metodologia em `docs/`) ou `estimativa` (saída de modelo estatístico do projeto,
-  **não é dado observado**, ex.: PIB previsto 2026).
+  projeto sobre dados oficiais, com metodologia em `docs/`). O valor `estimativa` (saída de modelo) existe no formato, mas
+  hoje nenhum indicador publicado é estimativa do projeto.
 - `ano`: ano de referência citado no nome do indicador (`None` quando o nome não cita; veja `fonte_edicao`).
 - `bc.uf()` é **descritiva** (n, mínimo, mediana, máximo dos municípios; soma só para contagens e valores absolutos),
   não substitui o total oficial da UF publicado pela fonte.

@@ -1,96 +1,88 @@
-# brasilciv — Brazil as a strategy-game map
+# brasilciv
 
-**Real-world Brazil drawn as a 4X (Civilization-style) map, built only from public data.**
-Hex terrain from elevation and land cover, cities with "yields" taken from municipal GDP, lenses that recolour the
-country by an indicator, and power plants as resources. Every number is sourced in the in-app Almanac.
+[Português](README.md) · **[Open the map](https://gleidisonjr.github.io/brasilciv/)** · [Data catalog](https://gleidisonjr.github.io/brasilciv/catalogo.html) · [API](https://gleidisonjr.github.io/brasilciv/api/)
 
-[Versão em português](README.md) · Demo: **https://gleidisonjr.github.io/brasilciv/** · [Data catalog](https://gleidisonjr.github.io/brasilciv/catalogo.html) · Code: [github.com/Gleidisonjr/brasilciv](https://github.com/Gleidisonjr/brasilciv)
+**An interactive dataset of Brazil.** Economy, jobs, health, housing, climate and territory for all
+<!--n:municipios@en-->5,571<!--/n--> municipalities, from <!--n:fontes@en-->94<!--/n--> public sources, on a hex map that looks like a
+strategy game. Every number says where it came from, which year it refers to, and whether it is official data or a calculation made
+here. The site is static: it opens on a phone, with no sign-up and no server. The interface is in Portuguese.
 
-![Hex map of Brazil with city banners](docs/media/hero.jpg)
+[![Hex map of Brazil with city banners and the indicator bar](docs/media/mapa.jpg)](https://gleidisonjr.github.io/brasilciv/)
 
-> A fork of Andrej Karpathy's [usaciv](https://karpathy.ai/usaciv/) (MIT). The frontend, the code-drawn art and the
-> idea are his; this project swaps the US data for Brazilian data, rewrites the data pipeline, and translates and adapts the UI.
+## What you can do
 
-## Features
+- **Colour the map** with <!--n:lentes@en-->145<!--/n--> lenses grouped by theme. The legend is a histogram that doubles as a filter.
+- **Open a municipality** to see its full profile, compare it with others, cross two indicators and download everything as CSV.
+- **Explore by topic**: economic indicators, regional economics, labour, agriculture, foreign trade, municipal finance, population
+  and social security, housing.
+- **Go back in time** with each municipality's GDP from 2002 to 2023, adjusted for inflation.
+- **Ask in SQL**, right in the browser, starting from ready-made questions.
+- **Use the data elsewhere**: a [static API](https://gleidisonjr.github.io/brasilciv/api/) (JSON, CSV, Parquet), a
+  [Python package](pacote/README.md) and [five notebooks](notebooks/).
 
-- **Map**: 109×127 hexes of 25 km radius (5,203 in Brazil), IBGE Albers projection, 27 federative units, ETOPO1 relief,
-  MODIS land cover split by biome, rivers and reservoirs, roads, railways, ports and airports.
-- **Cities**: 245 banners — 74 IBGE metropolitan regions/RIDEs/urban agglomerations with 150k+ people, plus 80k+
-  municipalities outside them and every state capital.
-- **Yields**: Food = agriculture value added, Production = industry, Gold = GDP, Commerce = private services,
-  Government = public administration (2021 BRL).
-- **44 lenses** in 8 groups: density, GDP per capita, HDI, sectors, climate, land, recent 2023–2026 data (school quality,
-  vehicles, formal jobs, cash transfers, cattle, hospital beds…), analyses (municipality types, LISA, growth) and the 2026 GDP forecast.
-- **Ask the map** 🔎: questions about the 5,564 municipalities answered with SQL in the browser (DuckDB-WASM, no server,
-  no paid key). 15 ready-made questions in Portuguese become SQL; results show as a table, download as CSV and light up
-  the matching municipalities (or states) on the map. Optional AI mode: paste your own Claude/OpenAI key (kept in the
-  browser only) and a plain-language question becomes SQL.
-- **Municipal GDP nowcast 2024–2026** 🔮: gradient boosting with time-based validation; target = municipal real growth
-  minus national growth (national 2024–2026 from IBGE quarterly accounts: +9.4% real 2023→2026); shrinkage toward the
-  national rate and top-down reconciliation. Test origins 2017–2020: median error 7.3% of GDP (naive 7.6%), GDP-weighted
-  error 9.7% (naive 10.0%), 3-year median error 8.6%; 80% intervals covered 77%. Lenses are flagged as estimates.
-- **Timeline** of every municipality's GDP 2002–2023 (2025 BRL).
-- **[Data catalog](web/catalogo.html)**: a static page listing every source (publisher, edition, licence, official link,
-  files with sha256) and the lenses and columns it feeds — 36 sources today.
-- **Monthly automated refresh**: a GitHub Actions workflow collects official sources, rebuilds the data and opens a PR.
-- 🚧 More work in progress (new municipal sources, UI improvements).
-- **City screen**, **resources** (136 power plants), **Almanac** with methodology and every source (URL + checksum).
+| A lens | A city | On a phone |
+|---|---|---|
+| ![GDP per capita lens with its histogram legend](docs/media/lente.jpg) | ![City panel](docs/media/cidade.jpg) | ![The map on a phone](docs/media/celular.jpg) |
 
-## Data sources
+## Sources
 
-IBGE (municipal GDP 2021, metro regions, municipal boundaries, biomes), PNUD/Ipea/FJP (HDI 2010), NOAA ETOPO1,
-NASA MODIS MCD12C1, Beck et al. Köppen-Geiger, Natural Earth, WRI Global Power Plant Database.
-Full table in [README.md](README.md#fontes-de-dados) and per-file details in [docs/DADOS.md](docs/DADOS.md).
+Mostly Brazilian public agencies: IBGE (GDP, 2022 Census, farm surveys, boundaries), the Labour Ministry (RAIS, CAGED), the Central
+Bank, the Treasury, DATASUS (health), INEP (education), INPE (deforestation, fires), ANEEL and EPE (energy), MDIC (trade), plus NASA,
+NOAA and Natural Earth for terrain. The [catalog](https://gleidisonjr.github.io/brasilciv/catalogo.html) lists each one with edition,
+licence, official link and the sha256 of every file. Formulas are in [docs/metodologia/](docs/metodologia/) (Portuguese).
 
-## Architecture
+## How it works
 
-```
-public sources (raw/) → Python pipeline (pipeline_br/) → static JSON (web/data/) → static site (web/, ES modules + Canvas 2D)
+```mermaid
+flowchart LR
+  F[Public sources] -->|monthly collection<br/>GitHub Actions| R[(raw files)]
+  R -->|pipeline_br<br/>Python and pandas| J[(web/data<br/>JSON)]
+  J --> Q{quality<br/>and contracts}
+  Q --> S[static site<br/>Canvas 2D]
+  Q --> A[API and<br/>Python package]
+  J --> D[DuckDB + dbt<br/>dimensional model]
 ```
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). No framework, no build step; deployed to GitHub Pages by
-`.github/workflows/pages.yml`.
+The pipeline moves each municipal figure onto a grid of <!--n:hexes@en-->5,254<!--/n--> hexes (25 km radius). The site reads the resulting
+JSON and draws everything on Canvas, with no framework and no build step. The same data also becomes a tested dimensional model in
+DuckDB, documented with dbt ([lineage](https://gleidisonjr.github.io/brasilciv/dbt/)).
 
-## Run
+## Run it
 
 ```bash
-cd web && python3 -m http.server 8765
-# rebuild data:
-pip install -r requirements-br.txt
-python -m pipeline_br fetch --official && python -m pipeline_br build && python -m pipeline_br check
+cd web && python3 -m http.server 8765      # http://127.0.0.1:8765, using the data in the repository
+
+pip install -r requirements-br.txt         # pipeline, Python 3.12
+python -m pipeline_br fetch
+python -m pipeline_br build
+python -m pipeline_br check && python -m pytest -q tests_br
 ```
 
-Government endpoints are collected in GitHub Actions (`tools/coleta.py`, `tools/coleta_*.py`); the monthly
-[`data.yml`](.github/workflows/data.yml) workflow runs them, rebuilds every step whose inputs are available
-(`tools/build_disponivel.py`), runs quality checks and tests and opens a pull request.
+A full `build` also needs the `raw_*` folders produced by `tools/coleta_*.py`. Several government servers only answer from GitHub
+Actions, so collection runs there.
 
-## Known limitations
+## Quality
 
-2024–2026 GDP is a model estimate, not official data; 2010 HDI, GDP per capita ≠ income, ETOPO1 at 10' smooths narrow
-ranges, MODIS confuses pasture with savanna (a documented biome heuristic is applied), some sources come from GitHub
-mirrors, power plants reflect ~2019 ANEEL data. Advisors, citizens, districts, military, wonders and trade routes are
-off until Brazilian data is added.
+Municipal sums are checked against the totals each agency published. Pandera contracts cover every file, pytest and dbt tests run on
+each pull request, and one test fails if a number in this README drifts from the data. A monthly workflow opens a pull request with new
+data, which is reviewed before it goes live.
 
-## Roadmap
+## Choices and limitations
 
-1. ✅ Portfolio: README, docs, GitHub Pages, media.
-2. 🚧 Data engineering: official sources (IBGE SIDRA API, 2022 Census), cached downloads with provenance, DuckDB, data-quality tests, CI.
-3. 🚧 New data: jobs (RAIS), mines (ANM), oil & gas (ANP), crops (PAM), universities and parks as wonders.
-4. ✅ Analysis: municipal GDP time series with a time slider, municipality clusters, spatial autocorrelation (LISA), income convergence.
-5. ✅ AI & data science: "Ask the map" (in-browser SQL + optional LLM mode), 2024–2026 GDP nowcast with time-based validation.
-6. ✅ Data catalog page and monthly automated refresh (GitHub Actions + pull request).
-7. 🚧 In progress: more municipal sources and UI improvements.
+- **Descriptive statistics only**: sums, ratios, medians, rankings and classic indices. No forecasts, no models, no causal claims.
+- **GDP per capita is not income**: it measures where production happens.
+- **Formal jobs are not all jobs**: RAIS does not see informal work.
+- **Dates differ**: HDI is still from the 2010 Census and GDP by sector is from 2021. Labels always carry the year.
+- **A hex is a summary**: municipal values are split by area. Open the municipality for the exact figure.
+- **Missing is missing**: shown as blank, never as zero.
 
-## Skills shown
+## Credits
 
-Data engineering (heterogeneous ingestion, provenance, reproducible pipeline, data contracts), data analysis
-(aggregation, location quotients, weighted indicators), geospatial (equal-area projection, hex grid, raster sampling,
-spatial indexing), data visualization frontend, machine learning (time-based validation, honest baselines,
-reconciliation with national accounts), analytical SQL in the browser (DuckDB-WASM) with an optional LLM text-to-SQL mode,
-and DataOps (scheduled collection in GitHub Actions, incremental builds, automated PRs).
+The idea, the code-drawn art and the base of the site come from Andrej Karpathy's [usaciv](https://karpathy.ai/usaciv/) (MIT), which does
+this for the United States. What changed here: the data, the whole pipeline, the map projection, the topic panels, the API, the data
+engineering layer and the language.
 
-## Author
+By [Gleidison](https://github.com/Gleidisonjr), data analyst and Economics student at UFMT (Federal University of Mato Grosso). The code
+was developed with an AI assistant (Claude) under the author's direction, choices and review.
 
-Gleidison — [GitHub](https://github.com/Gleidisonjr) · [LinkedIn](https://www.linkedin.com/in/<your-profile>)
-
-MIT licence (see [LICENSE](LICENSE)), keeping credit to Andrej Karpathy for usaciv. Data follows each source's licence.
+Code under the [MIT licence](LICENSE). Data follows each source's licence.
