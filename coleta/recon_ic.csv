@@ -1,0 +1,1478 @@
+exercicio,cod_ibge,coluna,cod_conta,conta,valor
+2025,5103403,Receitas Brutas Realizadas,ReceitasExcetoIntraOrcamentarias,RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I),4820989520.78
+2025,5103403,Deduções - FUNDEB,ReceitasExcetoIntraOrcamentarias,RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I),202659471.26
+2025,5103403,Outras Deduções da Receita,ReceitasExcetoIntraOrcamentarias,RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I),48846605.81
+2025,5103403,Receitas Brutas Realizadas,RO1.0.0.0.00.0.0,1.0.0.0.00.0.0 - Receitas Correntes,4801906617.19
+2025,5103403,Deduções - FUNDEB,RO1.0.0.0.00.0.0,1.0.0.0.00.0.0 - Receitas Correntes,202659471.26
+2025,5103403,Outras Deduções da Receita,RO1.0.0.0.00.0.0,1.0.0.0.00.0.0 - Receitas Correntes,48846605.81
+2025,5103403,Receitas Brutas Realizadas,RO1.1.0.0.00.0.0,"1.1.0.0.00.0.0 - Impostos, Taxas e Contribuições de Melhoria",1520593118.85
+2025,5103403,Outras Deduções da Receita,RO1.1.0.0.00.0.0,"1.1.0.0.00.0.0 - Impostos, Taxas e Contribuições de Melhoria",48726515.61
+2025,5103403,Receitas Brutas Realizadas,RO1.1.1.0.00.0.0,1.1.1.0.00.0.0 - Impostos,1397818040.53
+2025,5103403,Outras Deduções da Receita,RO1.1.1.0.00.0.0,1.1.1.0.00.0.0 - Impostos,42435105.8
+2025,5103403,Receitas Brutas Realizadas,RO1.1.1.2.00.0.0,1.1.1.2.00.0.0 - Impostos sobre o Patrimônio,466446009.57
+2025,5103403,Outras Deduções da Receita,RO1.1.1.2.00.0.0,1.1.1.2.00.0.0 - Impostos sobre o Patrimônio,20411129.01
+2025,5103403,Receitas Brutas Realizadas,RO1.1.1.2.50.0.0,1.1.1.2.50.0.0 - Imposto sobre a Propriedade Predial e Territorial Urbana,364107386.95
+2025,5103403,Outras Deduções da Receita,RO1.1.1.2.50.0.0,1.1.1.2.50.0.0 - Imposto sobre a Propriedade Predial e Territorial Urbana,6290849.39
+2025,5103403,Receitas Brutas Realizadas,RO1.1.1.2.53.0.0,"1.1.1.2.53.0.0 - Impostos sobre Transmissão ""Inter Vivos"" de Bens Imóveis e de Direitos Reais sobre Imóveis",102338622.62
+2025,5103403,Outras Deduções da Receita,RO1.1.1.2.53.0.0,"1.1.1.2.53.0.0 - Impostos sobre Transmissão ""Inter Vivos"" de Bens Imóveis e de Direitos Reais sobre Imóveis",14120279.62
+2025,5103403,Receitas Brutas Realizadas,RO1.1.1.3.00.0.0,1.1.1.3.00.0.0 - Impostos sobre a Renda e Proventos de Qualquer Natureza,181882595.45
+2025,5103403,Outras Deduções da Receita,RO1.1.1.3.00.0.0,1.1.1.3.00.0.0 - Impostos sobre a Renda e Proventos de Qualquer Natureza,1815.16
+2025,5103403,Receitas Brutas Realizadas,RO1.1.1.3.03.0.0,1.1.1.3.03.0.0 - Imposto sobre a Renda - Retido na Fonte,181882595.45
+2025,5103403,Outras Deduções da Receita,RO1.1.1.3.03.0.0,1.1.1.3.03.0.0 - Imposto sobre a Renda - Retido na Fonte,1815.16
+2025,5103403,Receitas Brutas Realizadas,RO1.1.1.3.03.1.0,1.1.1.3.03.1.0 - Imposto sobre a Renda - Retido na Fonte - Trabalho,174563997.8
+2025,5103403,Outras Deduções da Receita,RO1.1.1.3.03.1.0,1.1.1.3.03.1.0 - Imposto sobre a Renda - Retido na Fonte - Trabalho,1815.16
+2025,5103403,Receitas Brutas Realizadas,RO1.1.1.3.03.4.0,1.1.1.3.03.4.0 - Imposto sobre a Renda - Retido na Fonte - Outros Rendimentos,7318597.65
+2025,5103403,Receitas Brutas Realizadas,RO1.1.1.4.00.0.0,1.1.1.4.00.0.0 - Impostos sobre a Produção e Circulação de Mercadorias e Serviços,749489435.51
+2025,5103403,Outras Deduções da Receita,RO1.1.1.4.00.0.0,1.1.1.4.00.0.0 - Impostos sobre a Produção e Circulação de Mercadorias e Serviços,22022161.63
+2025,5103403,Receitas Brutas Realizadas,RO1.1.1.4.51.0.0,1.1.1.4.51.0.0 - Impostos sobre Serviços,749489435.51
+2025,5103403,Outras Deduções da Receita,RO1.1.1.4.51.0.0,1.1.1.4.51.0.0 - Impostos sobre Serviços,22022161.63
+2025,5103403,Receitas Brutas Realizadas,RO1.1.1.4.51.1.0,1.1.1.4.51.1.0 - Imposto sobre Serviços de Qualquer Natureza - ISSQN,749489435.51
+2025,5103403,Outras Deduções da Receita,RO1.1.1.4.51.1.0,1.1.1.4.51.1.0 - Imposto sobre Serviços de Qualquer Natureza - ISSQN,22022161.63
+2025,5103403,Receitas Brutas Realizadas,RO1.1.2.0.00.0.0,1.1.2.0.00.0.0 - Taxas,122775078.32
+2025,5103403,Outras Deduções da Receita,RO1.1.2.0.00.0.0,1.1.2.0.00.0.0 - Taxas,6291409.81
+2025,5103403,Receitas Brutas Realizadas,RO1.1.2.1.00.0.0,1.1.2.1.00.0.0 - Taxas pelo Exercício do Poder de Polícia,80543184.28
+2025,5103403,Outras Deduções da Receita,RO1.1.2.1.00.0.0,1.1.2.1.00.0.0 - Taxas pelo Exercício do Poder de Polícia,249598.41
+2025,5103403,Receitas Brutas Realizadas,RO1.1.2.1.01.0.0,"1.1.2.1.01.0.0 - Taxas de Inspeção, Controle e Fiscalização",61692525.88
+2025,5103403,Outras Deduções da Receita,RO1.1.2.1.01.0.0,"1.1.2.1.01.0.0 - Taxas de Inspeção, Controle e Fiscalização",178987.14
+2025,5103403,Receitas Brutas Realizadas,RO1.1.2.1.04.0.0,1.1.2.1.04.0.0 - Taxa de Controle e Fiscalização Ambiental,3269446.89
+2025,5103403,Outras Deduções da Receita,RO1.1.2.1.04.0.0,1.1.2.1.04.0.0 - Taxa de Controle e Fiscalização Ambiental,66298.54
+2025,5103403,Receitas Brutas Realizadas,RO1.1.2.1.50.0.0,1.1.2.1.50.0.0 - Taxa de Fiscalização de Vigilância Sanitária,15581211.51
+2025,5103403,Outras Deduções da Receita,RO1.1.2.1.50.0.0,1.1.2.1.50.0.0 - Taxa de Fiscalização de Vigilância Sanitária,4312.73
+2025,5103403,Receitas Brutas Realizadas,RO1.1.2.2.00.0.0,1.1.2.2.00.0.0 - Taxas pela Prestação de Serviços,42231894.04
+2025,5103403,Outras Deduções da Receita,RO1.1.2.2.00.0.0,1.1.2.2.00.0.0 - Taxas pela Prestação de Serviços,6041811.4
+2025,5103403,Receitas Brutas Realizadas,RO1.1.2.2.01.0.0,1.1.2.2.01.0.0 - Taxas pela Prestação de Serviços em Geral,42231894.04
+2025,5103403,Outras Deduções da Receita,RO1.1.2.2.01.0.0,1.1.2.2.01.0.0 - Taxas pela Prestação de Serviços em Geral,6041811.4
+2025,5103403,Receitas Brutas Realizadas,RO1.2.0.0.00.0.0,1.2.0.0.00.0.0 - Contribuições,256238276.08
+2025,5103403,Receitas Brutas Realizadas,RO1.2.1.0.00.0.0,1.2.1.0.00.0.0 - Contribuições Sociais,160634644.71
+2025,5103403,Receitas Brutas Realizadas,RO1.2.1.5.00.0.0,1.2.1.5.00.0.0 - Contribuições para Regimes Próprios de Previdência e Sistema de Proteção Social,160634644.71
+2025,5103403,Receitas Brutas Realizadas,RO1.2.1.5.01.0.0,1.2.1.5.01.0.0 - Contribuição do Servidor Civil,160634644.71
+2025,5103403,Receitas Brutas Realizadas,RO1.2.1.5.01.1.0,1.2.1.5.01.1.0 - Contribuição do Servidor Civil Ativo,140532455.9
+2025,5103403,Receitas Brutas Realizadas,RO1.2.1.5.01.2.0,1.2.1.5.01.2.0 - Contribuição do Servidor Civil Inativo,19485923.69
+2025,5103403,Receitas Brutas Realizadas,RO1.2.1.5.01.3.0,1.2.1.5.01.3.0 -Contribuição do Servidor Civil - Pensionistas,616265.12
+2025,5103403,Receitas Brutas Realizadas,RO1.2.4.0.00.0.0,1.2.4.0.00.0.0 - Contribuição para o Custeio do Serviço de Iluminação Pública,95603631.37
+2025,5103403,Receitas Brutas Realizadas,RO1.3.0.0.00.0.0,1.3.0.0.00.0.0 - Receita Patrimonial,374796675.32
+2025,5103403,Receitas Brutas Realizadas,RO1.3.1.0.00.0.0,1.3.1.0.00.0.0 - Exploração do Patrimônio Imobiliário do Estado,4157906.62
+2025,5103403,Receitas Brutas Realizadas,RO1.3.1.1.00.0.0,1.3.1.1.00.0.0 - Exploração do Patrimônio Imobiliário do Estado,4157906.62
+2025,5103403,Receitas Brutas Realizadas,RO1.3.1.1.01.0.0,"1.3.1.1.01.0.0 - Aluguéis, Arrendamentos, Foros, Laudêmios, Tarifas de Ocupação",347057.17
+2025,5103403,Receitas Brutas Realizadas,RO1.3.1.1.01.1.0,1.3.1.1.01.1.0 - Aluguéis e Arrendamentos,347057.17
+2025,5103403,Receitas Brutas Realizadas,RO1.3.1.1.02.0.0,"1.3.1.1.02.0.0 - Concessão, Permissão, Autorização ou Cessão do Direito de Uso de Bens Imóveis Públicos",3810849.45
+2025,5103403,Receitas Brutas Realizadas,RO1.3.2.0.00.0.0,1.3.2.0.00.0.0 - Valores Mobiliários,283002885.67
+2025,5103403,Receitas Brutas Realizadas,RO1.3.2.1.00.0.0,1.3.2.1.00.0.0 - Juros e Correções Monetárias,283002885.67
+2025,5103403,Receitas Brutas Realizadas,RO1.3.2.1.01.0.0,1.3.2.1.01.0.0 - Remuneração de Depósitos Bancários,30711774.43
+2025,5103403,Receitas Brutas Realizadas,RO1.3.2.1.04.0.0,1.3.2.1.04.0.0 - Remuneração dos Recursos do Regime Próprio de Previdência Social - RPPS,252291111.24
+2025,5103403,Receitas Brutas Realizadas,RO1.3.3.0.00.0.0,"1.3.3.0.00.0.0 - Delegação de Serviços Públicos Mediante Concessão, Permissão, Autorização ou Licença",26643847.55
+2025,5103403,Receitas Brutas Realizadas,RO1.3.3.9.00.0.0,1.3.3.9.00.0.0 - Demais Delegações de Serviços Públicos,26643847.55
+2025,5103403,Receitas Brutas Realizadas,RO1.3.3.9.99.0.0,1.3.3.9.99.0.0 - Outras Delegações de Serviços Públicos,26643847.55
+2025,5103403,Receitas Brutas Realizadas,RO1.3.4.0.00.0.0,1.3.4.0.00.0.0 - Exploração de Recursos Naturais,79458.04
+2025,5103403,Receitas Brutas Realizadas,RO1.3.4.9.00.0.0,1.3.4.9.00.0.0 - Exploração de Outros Recursos Naturais,79458.04
+2025,5103403,Receitas Brutas Realizadas,RO1.3.4.9.01.0.0,1.3.4.9.01.0.0 - Compensações Ambientais,79458.04
+2025,5103403,Receitas Brutas Realizadas,RO1.3.6.0.00.0.0,1.3.6.0.00.0.0 - Cessão de Direitos,60912577.44
+2025,5103403,Receitas Brutas Realizadas,RO1.3.6.1.00.0.0,1.3.6.1.00.0.0 - Cessão de Direitos,60912577.44
+2025,5103403,Receitas Brutas Realizadas,RO1.3.6.1.01.0.0,1.3.6.1.01.0.0 - Cessão do Direito de Operacionalização de Pagamentos,60912577.44
+2025,5103403,Receitas Brutas Realizadas,RO1.3.6.1.01.1.0,1.3.6.1.01.1.0 - Cessão do Direito de Operacionalização de Pagamentos - Poderes Executivo e Legislativo,60912577.44
+2025,5103403,Receitas Brutas Realizadas,RO1.6.0.0.00.0.0,1.6.0.0.00.0.0 - Receita de Serviços,1870415.35
+2025,5103403,Receitas Brutas Realizadas,RO1.6.1.0.00.0.0,1.6.1.0.00.0.0 - Serviços Administrativos e Comerciais Gerais,70431.22
+2025,5103403,Receitas Brutas Realizadas,RO1.6.1.1.00.0.0,1.6.1.1.00.0.0 - Serviços Administrativos e Comerciais Gerais,70431.22
+2025,5103403,Receitas Brutas Realizadas,RO1.6.1.1.01.0.0,1.6.1.1.01.0.0 - Serviços Administrativos e Comerciais Gerais Prestados por Entidades e Órgãos Públicos em Geral,70431.22
+2025,5103403,Receitas Brutas Realizadas,RO1.6.4.0.00.0.0,1.6.4.0.00.0.0 - Serviços e Atividades Financeiras,14749.1
+2025,5103403,Receitas Brutas Realizadas,RO1.6.4.1.00.0.0,1.6.4.1.00.0.0 - Serviços e Atividades Financeiras,14749.1
+2025,5103403,Receitas Brutas Realizadas,RO1.6.4.1.01.0.0,"1.6.4.1.01.0.0 - Retorno de Operações, Juros e Encargos Financeiros",14749.1
+2025,5103403,Receitas Brutas Realizadas,RO1.6.9.0.00.0.0,1.6.9.0.00.0.0 - Outros Serviços,1785235.03
+2025,5103403,Receitas Brutas Realizadas,RO1.7.0.0.00.0.0,1.7.0.0.00.0.0 - Transferências Correntes,2514689539.81
+2025,5103403,Deduções - FUNDEB,RO1.7.0.0.00.0.0,1.7.0.0.00.0.0 - Transferências Correntes,202659471.26
+2025,5103403,Outras Deduções da Receita,RO1.7.0.0.00.0.0,1.7.0.0.00.0.0 - Transferências Correntes,45949.01
+2025,5103403,Receitas Brutas Realizadas,RO1.7.1.0.00.0.0,1.7.1.0.00.0.0 - Transferências da União e de suas Entidades,1022708417.01
+2025,5103403,Deduções - FUNDEB,RO1.7.1.0.00.0.0,1.7.1.0.00.0.0 - Transferências da União e de suas Entidades,52050567.12
+2025,5103403,Outras Deduções da Receita,RO1.7.1.0.00.0.0,1.7.1.0.00.0.0 - Transferências da União e de suas Entidades,43268.14
+2025,5103403,Receitas Brutas Realizadas,RO1.7.1.1.00.0.0,1.7.1.1.00.0.0 - Transferências Decorrentes de Participação na Receita da União,292665099.73
+2025,5103403,Deduções - FUNDEB,RO1.7.1.1.00.0.0,1.7.1.1.00.0.0 - Transferências Decorrentes de Participação na Receita da União,52050567.12
+2025,5103403,Receitas Brutas Realizadas,RO1.7.1.1.51.0.0,1.7.1.1.51.0.0 -Cota-Parte do Fundo de Participação dos Municípios - FPM,291291370.15
+2025,5103403,Deduções - FUNDEB,RO1.7.1.1.51.0.0,1.7.1.1.51.0.0 -Cota-Parte do Fundo de Participação dos Municípios - FPM,51864337.26
+2025,5103403,Receitas Brutas Realizadas,RO1.7.1.1.51.1.0,1.7.1.1.51.1.0 - Cota-Parte do Fundo de Participação dos Municípios - Cota Mensal,259321687.53
+2025,5103403,Deduções - FUNDEB,RO1.7.1.1.51.1.0,1.7.1.1.51.1.0 - Cota-Parte do Fundo de Participação dos Municípios - Cota Mensal,51864337.26
+2025,5103403,Receitas Brutas Realizadas,RO1.7.1.1.51.2.0,1.7.1.1.51.2.0 - Cota-Parte do Fundo de Participação dos Municípios - Cotas Extraordinárias,31969682.62
+2025,5103403,Receitas Brutas Realizadas,RO1.7.1.1.52.0.0,1.7.1.1.52.0.0 - Cota-Parte do Imposto Sobre a Propriedade Territorial Rural,931150.1
+2025,5103403,Deduções - FUNDEB,RO1.7.1.1.52.0.0,1.7.1.1.52.0.0 - Cota-Parte do Imposto Sobre a Propriedade Territorial Rural,186229.86
+2025,5103403,Receitas Brutas Realizadas,RO1.7.1.1.55.0.0,"1.7.1.1.55.0.0 - Cota-Parte do Imposto Sobre Operações de Crédito, Câmbio e Seguro, ou Relativas a Títulos ou Valores Mobiliários ¿ Comercialização do Ouro",442579.48
+2025,5103403,Receitas Brutas Realizadas,RO1.7.1.2.00.0.0,1.7.1.2.00.0.0 -Transferências das Compensações Financeiras pela Exploração de Recursos Naturais,8305484.93
+2025,5103403,Receitas Brutas Realizadas,RO1.7.1.2.51.0.0,1.7.1.2.51.0.0 -Cota-parte da Compensação Financeira pela Exploração de Recursos Minerais - CFEM,3198517.34
+2025,5103403,Receitas Brutas Realizadas,RO1.7.1.2.52.0.0,1.7.1.2.52.0.0 - Cota-parte da Compensação Financeira pela Produção de Petróleo,5106967.59
+2025,5103403,Receitas Brutas Realizadas,RO1.7.1.2.52.4.0,1.7.1.2.52.4.0 - Cota-Parte do Fundo Especial do Petróleo ¿ FEP,5106967.59
+2025,5103403,Receitas Brutas Realizadas,RO1.7.1.3.00.0.0,1.7.1.3.00.0.0 -Transferências de Recursos do Sistema Único de Saúde ¿ SUS ,655677482.43
+2025,5103403,Receitas Brutas Realizadas,RO1.7.1.3.50.0.0,1.7.1.3.50.0.0 - Transferências de Recursos do Sistema Único de Saúde ¿ SUS ¿ Repasses Fundo a Fundo - Bloco de Manutenção das Ações e Serviços Públicos de Saúde,655677482.43
+2025,5103403,Receitas Brutas Realizadas,RO1.7.1.3.50.1.0,1.7.1.3.50.1.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Atenção Primária,87165887.1
+2025,5103403,Receitas Brutas Realizadas,RO1.7.1.3.50.2.0,1.7.1.3.50.2.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Atenção Especializada,513838439.42
+2025,5103403,Receitas Brutas Realizadas,RO1.7.1.3.50.3.0,1.7.1.3.50.3.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Vigilância em Saúde,17504466.2
+2025,5103403,Receitas Brutas Realizadas,RO1.7.1.3.50.4.0,1.7.1.3.50.4.0 -Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Assistência Farmacêutica,4952090.0
+2025,5103403,Receitas Brutas Realizadas,RO1.7.1.3.50.5.0,1.7.1.3.50.5.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Gestão do SUS,32216599.71
+2025,5103403,Receitas Brutas Realizadas,RO1.7.1.4.00.0.0,1.7.1.4.00.0.0 -Transferências de Recursos do Fundo Nacional do Desenvolvimento da Educação ¿ FNDE¿ ,42668110.9
+2025,5103403,Receitas Brutas Realizadas,RO1.7.1.4.50.0.0,1.7.1.4.50.0.0 - Transferências do Salário-Educação,33974480.06
+2025,5103403,Receitas Brutas Realizadas,RO1.7.1.4.52.0.0,1.7.1.4.52.0.0 - Transferências referentes ao Programa Nacional de Alimentação Escolar ¿ PNAE,8281176.75
+2025,5103403,Receitas Brutas Realizadas,RO1.7.1.4.53.0.0,1.7.1.4.53.0.0 - Transferências referentes ao Programa Nacional de Apoio ao Transporte do Escolar ¿ PNATE,412454.09
+2025,5103403,Receitas Brutas Realizadas,RO1.7.1.5.00.0.0,1.7.1.5.00.0.0 - Transferências de Recursos de Complementação da União ao Fundo de Manutenção e Desenvolvimento da Educação Básica e de Valorização dos Profissionais da Educação ¿ FUNDEB ,2600428.8
+2025,5103403,Outras Deduções da Receita,RO1.7.1.5.00.0.0,1.7.1.5.00.0.0 - Transferências de Recursos de Complementação da União ao Fundo de Manutenção e Desenvolvimento da Educação Básica e de Valorização dos Profissionais da Educação ¿ FUNDEB ,43268.14
+2025,5103403,Receitas Brutas Realizadas,RO1.7.1.6.00.0.0,1.7.1.6.00.0.0 - Transferências de Recursos do Fundo Nacional de Assistência Social ¿ FNAS,8192073.14
+2025,5103403,Receitas Brutas Realizadas,RO1.7.1.9.00.0.0,1.7.1.9.00.0.0 - Outras Transferências de Recursos da União e de suas Entidades,12599737.08
+2025,5103403,Receitas Brutas Realizadas,RO1.7.1.9.58.0.0,1.7.1.9.58.0.0 - Transferência Obrigatória Decorrente da Lei Complementar nº 176/2020,12599737.08
+2025,5103403,Receitas Brutas Realizadas,RO1.7.2.0.00.0.0,1.7.2.0.00.0.0 - Transferências dos Estados e do Distrito Federal e de suas Entidades,902762517.52
+2025,5103403,Deduções - FUNDEB,RO1.7.2.0.00.0.0,1.7.2.0.00.0.0 - Transferências dos Estados e do Distrito Federal e de suas Entidades,150608904.14
+2025,5103403,Receitas Brutas Realizadas,RO1.7.2.1.00.0.0,1.7.2.1.00.0.0 - Participação na Receita dos Estados e Distrito Federal,755322408.28
+2025,5103403,Deduções - FUNDEB,RO1.7.2.1.00.0.0,1.7.2.1.00.0.0 - Participação na Receita dos Estados e Distrito Federal,150608904.14
+2025,5103403,Receitas Brutas Realizadas,RO1.7.2.1.50.0.0,1.7.2.1.50.0.0 - Cota-Parte do ICMS,532086439.6
+2025,5103403,Deduções - FUNDEB,RO1.7.2.1.50.0.0,1.7.2.1.50.0.0 - Cota-Parte do ICMS,106417287.68
+2025,5103403,Receitas Brutas Realizadas,RO1.7.2.1.51.0.0,1.7.2.1.51.0.0 - Cota-Parte do IPVA,211963293.49
+2025,5103403,Deduções - FUNDEB,RO1.7.2.1.51.0.0,1.7.2.1.51.0.0 - Cota-Parte do IPVA,42392657.7
+2025,5103403,Receitas Brutas Realizadas,RO1.7.2.1.52.0.0,1.7.2.1.52.0.0 - Cota-Parte do IPI - Municípios,8994795.23
+2025,5103403,Deduções - FUNDEB,RO1.7.2.1.52.0.0,1.7.2.1.52.0.0 - Cota-Parte do IPI - Municípios,1798958.76
+2025,5103403,Receitas Brutas Realizadas,RO1.7.2.1.53.0.0,1.7.2.1.53.0.0 - Cota-Parte da Contribuição de Intervenção no Domínio Econômico,1365774.55
+2025,5103403,Receitas Brutas Realizadas,RO1.7.2.1.98.0.0,1.7.2.1.98.0.0 -Transferências Decorrentes de Participação em Outras Receitas de Impostos dos Estados e do Distrito Federal,912105.41
+2025,5103403,Receitas Brutas Realizadas,RO1.7.2.2.00.0.0,1.7.2.2.00.0.0 - Transferências das Compensações Financeiras pela Exploração de Recursos Naturais,346409.48
+2025,5103403,Receitas Brutas Realizadas,RO1.7.2.2.52.0.0,1.7.2.2.52.0.0 - Cota-parte Royalties ¿ Compensação Financeira pela Produção do Petróleo,346409.48
+2025,5103403,Receitas Brutas Realizadas,RO1.7.2.3.00.0.0,1.7.2.3.00.0.0 - Transferências de Recursos do Sistema Único de Saúde ¿ SUS,139331548.4
+2025,5103403,Receitas Brutas Realizadas,RO1.7.2.9.00.0.0,1.7.2.9.00.0.0 - Outras Transferências dos Estados e Distrito Federal,7762151.36
+2025,5103403,Receitas Brutas Realizadas,RO1.7.2.9.51.0.0,1.7.2.9.51.0.0 - Transferências de Estados destinadas à Assistência Social,6625338.76
+2025,5103403,Receitas Brutas Realizadas,RO1.7.2.9.52.0.0,1.7.2.9.52.0.0 - Transferências de Recursos Destinados a Programas de Educação,1136812.6
+2025,5103403,Receitas Brutas Realizadas,RO1.7.4.0.00.0.0,1.7.4.0.00.0.0 - Transferências de Instituições Privadas,51457.17
+2025,5103403,Receitas Brutas Realizadas,RO1.7.4.1.00.0.0,1.7.4.1.00.0.0 - Transferências de Instituições Privadas,51457.17
+2025,5103403,Receitas Brutas Realizadas,RO1.7.4.1.99.0.0,1.7.4.1.99.0.0 - Outras Transferências de Instituições Privadas,51457.17
+2025,5103403,Receitas Brutas Realizadas,RO1.7.5.0.00.0.0,1.7.5.0.00.0.0 - Transferências de Outras Instituições Públicas,585381117.04
+2025,5103403,Receitas Brutas Realizadas,RO1.7.5.1.00.0.0,1.7.5.1.00.0.0 - Transferências de Recursos do Fundo de Manutenção e Desenvolvimento da Educação Básica e de Valorização dos Profissionais da Educação - FUNDEB,585381117.04
+2025,5103403,Receitas Brutas Realizadas,RO1.7.9.0.00.0.0,1.7.9.0.00.0.0 - Demais Transferências Correntes,3786031.07
+2025,5103403,Outras Deduções da Receita,RO1.7.9.0.00.0.0,1.7.9.0.00.0.0 - Demais Transferências Correntes,2680.87
+2025,5103403,Receitas Brutas Realizadas,RO1.7.9.1.00.0.0,1.7.9.1.00.0.0 - Transferências de Pessoas Físicas,2668936.5
+2025,5103403,Outras Deduções da Receita,RO1.7.9.1.00.0.0,1.7.9.1.00.0.0 - Transferências de Pessoas Físicas,2680.87
+2025,5103403,Receitas Brutas Realizadas,RO1.7.9.1.99.0.0,1.7.9.1.99.0.0 - Outras Transferências de Pessoas Físicas,2668936.5
+2025,5103403,Outras Deduções da Receita,RO1.7.9.1.99.0.0,1.7.9.1.99.0.0 - Outras Transferências de Pessoas Físicas,2680.87
+2025,5103403,Receitas Brutas Realizadas,RO1.7.9.2.00.0.0,1.7.9.2.00.0.0 - Transferências Provenientes de Depósitos Não Identificados,104189.23
+2025,5103403,Receitas Brutas Realizadas,RO1.7.9.9.00.0.0,1.7.9.9.00.0.0 - Outras Transferências Correntes,1012905.34
+2025,5103403,Receitas Brutas Realizadas,RO1.9.0.0.00.0.0,1.9.0.0.00.0.0 - Outras Receitas Correntes,133718591.78
+2025,5103403,Outras Deduções da Receita,RO1.9.0.0.00.0.0,1.9.0.0.00.0.0 - Outras Receitas Correntes,74141.19
+2025,5103403,Receitas Brutas Realizadas,RO1.9.1.0.00.0.0,"1.9.1.0.00.0.0 - Multas Administrativas, Contratuais e Judiciais",77248496.66
+2025,5103403,Outras Deduções da Receita,RO1.9.1.0.00.0.0,"1.9.1.0.00.0.0 - Multas Administrativas, Contratuais e Judiciais",30825.14
+2025,5103403,Receitas Brutas Realizadas,RO1.9.1.1.00.0.0,"1.9.1.1.00.0.0 - Multas Administrativas, Contratuais e Judiciais",77248496.66
+2025,5103403,Outras Deduções da Receita,RO1.9.1.1.00.0.0,"1.9.1.1.00.0.0 - Multas Administrativas, Contratuais e Judiciais",30825.14
+2025,5103403,Receitas Brutas Realizadas,RO1.9.1.1.01.0.0,1.9.1.1.01.0.0 - Multas Previstas em Legislação Específica,76354237.26
+2025,5103403,Outras Deduções da Receita,RO1.9.1.1.01.0.0,1.9.1.1.01.0.0 - Multas Previstas em Legislação Específica,30825.14
+2025,5103403,Receitas Brutas Realizadas,RO1.9.1.1.04.0.0,1.9.1.1.04.0.0 - Multas Previstas na Legislação sobre Defesa dos Direitos Difusos,643070.2
+2025,5103403,Receitas Brutas Realizadas,RO1.9.1.1.06.0.0,1.9.1.1.06.0.0 - Multas por Danos Ambientais,251189.2
+2025,5103403,Receitas Brutas Realizadas,RO1.9.1.1.06.1.0,1.9.1.1.06.1.0 - Multas Administrativas por Danos Ambientais,251189.2
+2025,5103403,Receitas Brutas Realizadas,RO1.9.2.0.00.0.0,"1.9.2.0.00.0.0 - Indenizações, Restituições e Ressarcimentos",11652034.58
+2025,5103403,Receitas Brutas Realizadas,RO1.9.2.1.00.0.0,1.9.2.1.00.0.0 - Indenizações,71988.14
+2025,5103403,Receitas Brutas Realizadas,RO1.9.2.1.01.0.0,1.9.2.1.01.0.0 - Indenizações por Danos Causados ao Patrimônio Público,53433.84
+2025,5103403,Receitas Brutas Realizadas,RO1.9.2.1.99.0.0,1.9.2.1.99.0.0 - Outras Indenizações,18554.3
+2025,5103403,Receitas Brutas Realizadas,RO1.9.2.2.00.0.0,1.9.2.2.00.0.0 - Restituições,11579270.82
+2025,5103403,Receitas Brutas Realizadas,RO1.9.2.2.03.0.0,1.9.2.2.03.0.0 - Restituição de Benefícios Previdenciários,10278.52
+2025,5103403,Receitas Brutas Realizadas,RO1.9.2.2.06.0.0,1.9.2.2.06.0.0 - Restituição de Despesas de Exercícios Anteriores,57029.95
+2025,5103403,Receitas Brutas Realizadas,RO1.9.2.2.06.3.0,1.9.2.2.06.3.0 - Restituição de Despesas Primárias de Exercícios Anteriores,57029.95
+2025,5103403,Receitas Brutas Realizadas,RO1.9.2.2.99.0.0,1.9.2.2.99.0.0 - Outras Restituições,11511962.35
+2025,5103403,Receitas Brutas Realizadas,RO1.9.2.3.00.0.0,1.9.2.3.00.0.0 - Ressarcimentos,775.62
+2025,5103403,Receitas Brutas Realizadas,RO1.9.2.3.02.0.0,1.9.2.3.02.0.0 - Ressarcimento de Custos,775.62
+2025,5103403,Receitas Brutas Realizadas,RO1.9.3.0.00.0.0,"1.9.3.0.00.0.0 - Bens, Direitos e Valores Incorporados ao Patrimônio Público",788.39
+2025,5103403,Receitas Brutas Realizadas,RO1.9.3.1.00.0.0,"1.9.3.1.00.0.0 - Bens, Direitos e Valores Incorporados ao Patrimônio Público",788.39
+2025,5103403,Receitas Brutas Realizadas,RO1.9.3.1.05.0.0,1.9.3.1.05.0.0 - Receitas Reconhecidas por Força de Decisões Judiciais e de Tribunais Administrativos,788.39
+2025,5103403,Receitas Brutas Realizadas,RO1.9.9.0.00.0.0,1.9.9.0.00.0.0 - Demais Receitas Correntes,44817272.15
+2025,5103403,Outras Deduções da Receita,RO1.9.9.0.00.0.0,1.9.9.0.00.0.0 - Demais Receitas Correntes,43316.05
+2025,5103403,Receitas Brutas Realizadas,RO1.9.9.9.00.0.0,1.9.9.9.00.0.0 - Outras Receitas Correntes,44817272.15
+2025,5103403,Outras Deduções da Receita,RO1.9.9.9.00.0.0,1.9.9.9.00.0.0 - Outras Receitas Correntes,43316.05
+2025,5103403,Receitas Brutas Realizadas,RO1.9.9.9.03.0.0,1.9.9.9.03.0.0 - Compensações Financeiras entre os Regimes de Previdência,21504320.58
+2025,5103403,Receitas Brutas Realizadas,RO1.9.9.9.12.0.0,1.9.9.9.12.0.0 - Encargos Legais pela Inscrição em Dívida Ativa e Receitas de Ônus de Sucumbência,11186140.5
+2025,5103403,Outras Deduções da Receita,RO1.9.9.9.12.0.0,1.9.9.9.12.0.0 - Encargos Legais pela Inscrição em Dívida Ativa e Receitas de Ônus de Sucumbência,14177.08
+2025,5103403,Receitas Brutas Realizadas,RO1.9.9.9.12.2.0,1.9.9.9.12.2.0 - Ônus de Sucumbência,11186140.5
+2025,5103403,Outras Deduções da Receita,RO1.9.9.9.12.2.0,1.9.9.9.12.2.0 - Ônus de Sucumbência,14177.08
+2025,5103403,Receitas Brutas Realizadas,RO1.9.9.9.16.0.0,1.9.9.9.16.0.0 - Títulos Executivos Extrajudiciais,597735.45
+2025,5103403,Receitas Brutas Realizadas,RO1.9.9.9.99.0.0,1.9.9.9.99.0.0 - Outras Receitas,11529075.62
+2025,5103403,Outras Deduções da Receita,RO1.9.9.9.99.0.0,1.9.9.9.99.0.0 - Outras Receitas,29138.97
+2025,5103403,Receitas Brutas Realizadas,RO1.9.9.9.99.2.0,1.9.9.9.99.2.0 - Outras Receitas Não Arrecadadas e Não Projetadas pela RFB - Primárias,5589636.06
+2025,5103403,Outras Deduções da Receita,RO1.9.9.9.99.2.0,1.9.9.9.99.2.0 - Outras Receitas Não Arrecadadas e Não Projetadas pela RFB - Primárias,29138.97
+2025,5103403,Receitas Brutas Realizadas,RO1.9.9.9.99.3.0,1.9.9.9.99.3.0 - Outras Receitas Não Arrecadadas e Não Projetadas pela RFB - Financeiras,5939439.56
+2025,5103403,Receitas Brutas Realizadas,RO2.0.0.0.00.0.0,2.0.0.0.00.0.0 - Receitas de Capital,19082903.59
+2025,5103403,Receitas Brutas Realizadas,RO2.1.0.0.00.0.0,2.1.0.0.00.0.0 - Operações de Crédito,12161160.34
+2025,5103403,Receitas Brutas Realizadas,RO2.1.1.0.00.0.0,2.1.1.0.00.0.0 - Operações de Crédito - Mercado Interno,12161160.34
+2025,5103403,Receitas Brutas Realizadas,RO2.1.1.2.00.0.0,2.1.1.2.00.0.0 - Operações de Crédito Contratuais - Mercado Interno,12161160.34
+2025,5103403,Receitas Brutas Realizadas,RO2.1.1.2.01.0.0,2.1.1.2.01.0.0 - Operações de Crédito Contratuais - Mercado Interno,12161160.34
+2025,5103403,Receitas Brutas Realizadas,RO2.4.0.0.00.0.0,2.4.0.0.00.0.0 - Transferências de Capital,6921743.25
+2025,5103403,Receitas Brutas Realizadas,RO2.4.1.0.00.0.0,2.4.1.0.00.0.0 - Transferências da União e de suas Entidades,6621743.25
+2025,5103403,Receitas Brutas Realizadas,RO2.4.1.2.00.0.0,2.4.1.2.00.0.0 - Transferências de Recursos do Fundo Nacional do Desenvolvimento da Educação ¿ FNDE ,272204.13
+2025,5103403,Receitas Brutas Realizadas,RO2.4.1.2.50.0.0,2.4.1.2.50.0.0 - Transferências de Recursos Destinados a Programas de Educação,272204.13
+2025,5103403,Receitas Brutas Realizadas,RO2.4.1.2.50.2.0,2.4.1.2.50.2.0 - Transferências para o Programa Nacional de Reestruturação e Aquisição de Equipamentos para a Rede Escolar Pública de Educação Infantil - Proinfância,272204.13
+2025,5103403,Receitas Brutas Realizadas,RO2.4.1.4.00.0.0,2.4.1.4.00.0.0 - Transferências de Convênios da União e de suas Entidades ,6349539.12
+2025,5103403,Receitas Brutas Realizadas,RO2.4.1.4.99.0.0,2.4.1.4.99.0.0 - Outras Transferências de Convênios da União e de Suas Entidades,6349539.12
+2025,5103403,Receitas Brutas Realizadas,RO2.4.2.0.00.0.0,2.4.2.0.00.0.0 - Transferências dos Estados e do Distrito Federal e de suas Entidades,300000.0
+2025,5103403,Receitas Brutas Realizadas,RO2.4.2.1.00.0.0,2.4.2.1.00.0.0 - Transferências de Recursos do Sistema Único de Saúde ¿ SUS dos Estados e DF,300000.0
+2025,5103403,Receitas Brutas Realizadas,RO2.4.2.1.50.0.0,2.4.2.1.50.0.0 - Transferências de Recursos do Sistema Único de Saúde ¿ SUS,300000.0
+2025,5103403,Receitas Brutas Realizadas,ReceitasIntraOrcamentarias,RECEITAS (INTRA-ORÇAMENTÁRIAS) (II),520162181.99
+2025,5103403,Receitas Brutas Realizadas,RI7.0.0.0.00.0.0,7.0.0.0.00.0.0 - Receitas Correntes,520162181.99
+2025,5103403,Receitas Brutas Realizadas,RI7.2.0.0.00.0.0,7.2.0.0.00.0.0 - Contribuições,191755946.3
+2025,5103403,Receitas Brutas Realizadas,RI7.2.1.0.00.0.0,7.2.1.0.00.0.0 - Contribuições Sociais,191755946.3
+2025,5103403,Receitas Brutas Realizadas,RI7.2.1.5.00.0.0,7.2.1.5.00.0.0 - Contribuições para Regimes Próprios de Previdência e Sistema de Proteção Social,181471692.21
+2025,5103403,Receitas Brutas Realizadas,RI7.2.1.5.02.0.0,7.2.1.5.02.0.0 - Contribuição Patronal - Servidor Civil,174602272.66
+2025,5103403,Receitas Brutas Realizadas,RI7.2.1.5.02.1.0,7.2.1.5.02.1.0 - Contribuição Patronal - Servidor Civil Ativo,174602272.66
+2025,5103403,Receitas Brutas Realizadas,RI7.2.1.5.51.0.0,7.2.1.5.51.0.0 - Contribuição Patronal - Parcelamentos,6869419.55
+2025,5103403,Receitas Brutas Realizadas,RI7.2.1.5.51.1.0,7.2.1.5.51.1.0 - Contribuição Patronal - Servidor Civil Ativo - Parcelamentos,6869419.55
+2025,5103403,Receitas Brutas Realizadas,RI7.2.1.9.00.0.0,7.2.1.9.00.0.0 - Outras Contribuições Sociais,10284254.09
+2025,5103403,Receitas Brutas Realizadas,RI7.6.0.0.00.0.0,7.6.0.0.00.0.0 - Receita de Serviços,319062758.56
+2025,5103403,Receitas Brutas Realizadas,RI7.6.3.0.00.0.0,7.6.3.0.00.0.0 - Serviços e Atividades Referentes à Saúde,319062758.56
+2025,5103403,Receitas Brutas Realizadas,RI7.6.3.1.00.0.0,7.6.3.1.00.0.0 - Serviços de Atendimento à Saúde,319062758.56
+2025,5103403,Receitas Brutas Realizadas,RI7.6.3.1.99.0.0,7.6.3.1.99.0.0 - Outros Serviços de Atendimento à Saúde,319062758.56
+2025,5103403,Receitas Brutas Realizadas,RI7.9.0.0.00.0.0,7.9.0.0.00.0.0 - Outras Receitas Correntes,9343477.13
+2025,5103403,Receitas Brutas Realizadas,RI7.9.9.0.00.0.0,7.9.9.0.00.0.0 - Demais Receitas Correntes,9343477.13
+2025,5103403,Receitas Brutas Realizadas,RI7.9.9.9.00.0.0,7.9.9.9.00.0.0 - Outras Receitas Correntes,9343477.13
+2025,5103403,Receitas Brutas Realizadas,RI7.9.9.9.99.0.0,7.9.9.9.99.0.0 - Outras Receitas,9343477.13
+2025,5103403,Receitas Brutas Realizadas,RI7.9.9.9.99.2.0,7.9.9.9.99.2.0 - Outras Receitas Não Arrecadadas e Não Projetadas pela RFB - Primárias,9343477.13
+2025,5103403,Receitas Brutas Realizadas,TotalReceitas,TOTAL DAS RECEITAS (III) = (I + II),5341151702.77
+2025,5103403,Deduções - FUNDEB,TotalReceitas,TOTAL DAS RECEITAS (III) = (I + II),202659471.26
+2025,5103403,Outras Deduções da Receita,TotalReceitas,TOTAL DAS RECEITAS (III) = (I + II),48846605.81
+2025,3550308,Receitas Brutas Realizadas,ReceitasExcetoIntraOrcamentarias,RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I),116192464926.51
+2025,3550308,Deduções - FUNDEB,ReceitasExcetoIntraOrcamentarias,RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I),3087353262.86
+2025,3550308,Outras Deduções da Receita,ReceitasExcetoIntraOrcamentarias,RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I),769577754.52
+2025,3550308,Receitas Brutas Realizadas,RO1.0.0.0.00.0.0,1.0.0.0.00.0.0 - Receitas Correntes,108153374942.34
+2025,3550308,Deduções - FUNDEB,RO1.0.0.0.00.0.0,1.0.0.0.00.0.0 - Receitas Correntes,3087353262.86
+2025,3550308,Outras Deduções da Receita,RO1.0.0.0.00.0.0,1.0.0.0.00.0.0 - Receitas Correntes,351168911.9
+2025,3550308,Receitas Brutas Realizadas,RO1.1.0.0.00.0.0,"1.1.0.0.00.0.0 - Impostos, Taxas e Contribuições de Melhoria",68282433803.83
+2025,3550308,Outras Deduções da Receita,RO1.1.0.0.00.0.0,"1.1.0.0.00.0.0 - Impostos, Taxas e Contribuições de Melhoria",261120384.88
+2025,3550308,Receitas Brutas Realizadas,RO1.1.1.0.00.0.0,1.1.1.0.00.0.0 - Impostos,67536750995.13
+2025,3550308,Outras Deduções da Receita,RO1.1.1.0.00.0.0,1.1.1.0.00.0.0 - Impostos,257765534.21
+2025,3550308,Receitas Brutas Realizadas,RO1.1.1.2.00.0.0,1.1.1.2.00.0.0 - Impostos sobre o Patrimônio,22918517693.63
+2025,3550308,Outras Deduções da Receita,RO1.1.1.2.00.0.0,1.1.1.2.00.0.0 - Impostos sobre o Patrimônio,189498177.99
+2025,3550308,Receitas Brutas Realizadas,RO1.1.1.2.50.0.0,1.1.1.2.50.0.0 - Imposto sobre a Propriedade Predial e Territorial Urbana,18259714853.99
+2025,3550308,Outras Deduções da Receita,RO1.1.1.2.50.0.0,1.1.1.2.50.0.0 - Imposto sobre a Propriedade Predial e Territorial Urbana,181252766.37
+2025,3550308,Receitas Brutas Realizadas,RO1.1.1.2.53.0.0,"1.1.1.2.53.0.0 - Impostos sobre Transmissão ""Inter Vivos"" de Bens Imóveis e de Direitos Reais sobre Imóveis",4658802839.64
+2025,3550308,Outras Deduções da Receita,RO1.1.1.2.53.0.0,"1.1.1.2.53.0.0 - Impostos sobre Transmissão ""Inter Vivos"" de Bens Imóveis e de Direitos Reais sobre Imóveis",8245411.62
+2025,3550308,Receitas Brutas Realizadas,RO1.1.1.3.00.0.0,1.1.1.3.00.0.0 - Impostos sobre a Renda e Proventos de Qualquer Natureza,5081588439.47
+2025,3550308,Outras Deduções da Receita,RO1.1.1.3.00.0.0,1.1.1.3.00.0.0 - Impostos sobre a Renda e Proventos de Qualquer Natureza,3199567.5
+2025,3550308,Receitas Brutas Realizadas,RO1.1.1.3.03.0.0,1.1.1.3.03.0.0 - Imposto sobre a Renda - Retido na Fonte,5081588439.47
+2025,3550308,Outras Deduções da Receita,RO1.1.1.3.03.0.0,1.1.1.3.03.0.0 - Imposto sobre a Renda - Retido na Fonte,3199567.5
+2025,3550308,Receitas Brutas Realizadas,RO1.1.1.3.03.1.0,1.1.1.3.03.1.0 - Imposto sobre a Renda - Retido na Fonte - Trabalho,4298251249.72
+2025,3550308,Outras Deduções da Receita,RO1.1.1.3.03.1.0,1.1.1.3.03.1.0 - Imposto sobre a Renda - Retido na Fonte - Trabalho,1112804.03
+2025,3550308,Receitas Brutas Realizadas,RO1.1.1.3.03.2.0,1.1.1.3.03.2.0 - Imposto sobre a Renda - Retido na Fonte - Capital,36512314.85
+2025,3550308,Receitas Brutas Realizadas,RO1.1.1.3.03.3.0,1.1.1.3.03.3.0 - Imposto sobre a Renda - Retido na Fonte - Remessa ao Exterior,30422041.65
+2025,3550308,Receitas Brutas Realizadas,RO1.1.1.3.03.4.0,1.1.1.3.03.4.0 - Imposto sobre a Renda - Retido na Fonte - Outros Rendimentos,716402833.25
+2025,3550308,Outras Deduções da Receita,RO1.1.1.3.03.4.0,1.1.1.3.03.4.0 - Imposto sobre a Renda - Retido na Fonte - Outros Rendimentos,2086763.47
+2025,3550308,Receitas Brutas Realizadas,RO1.1.1.4.00.0.0,1.1.1.4.00.0.0 - Impostos sobre a Produção e Circulação de Mercadorias e Serviços,39527991440.94
+2025,3550308,Outras Deduções da Receita,RO1.1.1.4.00.0.0,1.1.1.4.00.0.0 - Impostos sobre a Produção e Circulação de Mercadorias e Serviços,64590962.41
+2025,3550308,Receitas Brutas Realizadas,RO1.1.1.4.51.0.0,1.1.1.4.51.0.0 - Impostos sobre Serviços,39527981778.01
+2025,3550308,Outras Deduções da Receita,RO1.1.1.4.51.0.0,1.1.1.4.51.0.0 - Impostos sobre Serviços,64590962.41
+2025,3550308,Receitas Brutas Realizadas,RO1.1.1.4.51.1.0,1.1.1.4.51.1.0 - Imposto sobre Serviços de Qualquer Natureza - ISSQN,39527981778.01
+2025,3550308,Outras Deduções da Receita,RO1.1.1.4.51.1.0,1.1.1.4.51.1.0 - Imposto sobre Serviços de Qualquer Natureza - ISSQN,64590962.41
+2025,3550308,Receitas Brutas Realizadas,RO1.1.1.4.52.0.0,1.1.1.4.52.0.0 - Imposto sobre Vendas a Varejo de Combustíveis Líquidos e Gasosos (IVVC),9662.93
+2025,3550308,Receitas Brutas Realizadas,RO1.1.1.9.00.0.0,1.1.1.9.00.0.0 - Outros Impostos,8653421.09
+2025,3550308,Outras Deduções da Receita,RO1.1.1.9.00.0.0,1.1.1.9.00.0.0 - Outros Impostos,476826.31
+2025,3550308,Receitas Brutas Realizadas,RO1.1.2.0.00.0.0,1.1.2.0.00.0.0 - Taxas,745410353.48
+2025,3550308,Outras Deduções da Receita,RO1.1.2.0.00.0.0,1.1.2.0.00.0.0 - Taxas,3354850.67
+2025,3550308,Receitas Brutas Realizadas,RO1.1.2.1.00.0.0,1.1.2.1.00.0.0 - Taxas pelo Exercício do Poder de Polícia,576236253.65
+2025,3550308,Outras Deduções da Receita,RO1.1.2.1.00.0.0,1.1.2.1.00.0.0 - Taxas pelo Exercício do Poder de Polícia,774212.56
+2025,3550308,Receitas Brutas Realizadas,RO1.1.2.1.01.0.0,"1.1.2.1.01.0.0 - Taxas de Inspeção, Controle e Fiscalização",576236253.65
+2025,3550308,Outras Deduções da Receita,RO1.1.2.1.01.0.0,"1.1.2.1.01.0.0 - Taxas de Inspeção, Controle e Fiscalização",774212.56
+2025,3550308,Receitas Brutas Realizadas,RO1.1.2.2.00.0.0,1.1.2.2.00.0.0 - Taxas pela Prestação de Serviços,169174099.83
+2025,3550308,Outras Deduções da Receita,RO1.1.2.2.00.0.0,1.1.2.2.00.0.0 - Taxas pela Prestação de Serviços,2580638.11
+2025,3550308,Receitas Brutas Realizadas,RO1.1.2.2.01.0.0,1.1.2.2.01.0.0 - Taxas pela Prestação de Serviços em Geral,1294004.35
+2025,3550308,Outras Deduções da Receita,RO1.1.2.2.01.0.0,1.1.2.2.01.0.0 - Taxas pela Prestação de Serviços em Geral,408.15
+2025,3550308,Receitas Brutas Realizadas,RO1.1.2.2.53.0.0,1.1.2.2.53.0.0 - Taxa pela Prestação de Serviços de Limpeza Pública e Manejo de Resíduos Sólidos,167880095.48
+2025,3550308,Outras Deduções da Receita,RO1.1.2.2.53.0.0,1.1.2.2.53.0.0 - Taxa pela Prestação de Serviços de Limpeza Pública e Manejo de Resíduos Sólidos,2580229.96
+2025,3550308,Receitas Brutas Realizadas,RO1.1.3.0.00.0.0,1.1.3.0.00.0.0 - Contribuição de Melhoria,272455.22
+2025,3550308,Receitas Brutas Realizadas,RO1.1.3.1.00.0.0,1.1.3.1.00.0.0 - Contribuição de Melhoria,272455.22
+2025,3550308,Receitas Brutas Realizadas,RO1.1.3.1.53.0.0,1.1.3.1.53.0.0 - Contribuição de Melhoria para Pavimentação e Obras Complementares,272455.22
+2025,3550308,Receitas Brutas Realizadas,RO1.2.0.0.00.0.0,1.2.0.0.00.0.0 - Contribuições,4232870909.25
+2025,3550308,Outras Deduções da Receita,RO1.2.0.0.00.0.0,1.2.0.0.00.0.0 - Contribuições,2677.83
+2025,3550308,Receitas Brutas Realizadas,RO1.2.1.0.00.0.0,1.2.1.0.00.0.0 - Contribuições Sociais,3522395438.2
+2025,3550308,Outras Deduções da Receita,RO1.2.1.0.00.0.0,1.2.1.0.00.0.0 - Contribuições Sociais,2677.83
+2025,3550308,Receitas Brutas Realizadas,RO1.2.1.5.00.0.0,1.2.1.5.00.0.0 - Contribuições para Regimes Próprios de Previdência e Sistema de Proteção Social,3522395438.2
+2025,3550308,Outras Deduções da Receita,RO1.2.1.5.00.0.0,1.2.1.5.00.0.0 - Contribuições para Regimes Próprios de Previdência e Sistema de Proteção Social,2677.83
+2025,3550308,Receitas Brutas Realizadas,RO1.2.1.5.01.0.0,1.2.1.5.01.0.0 - Contribuição do Servidor Civil,3521144222.98
+2025,3550308,Outras Deduções da Receita,RO1.2.1.5.01.0.0,1.2.1.5.01.0.0 - Contribuição do Servidor Civil,2677.83
+2025,3550308,Receitas Brutas Realizadas,RO1.2.1.5.01.1.0,1.2.1.5.01.1.0 - Contribuição do Servidor Civil Ativo,1773199279.48
+2025,3550308,Receitas Brutas Realizadas,RO1.2.1.5.01.2.0,1.2.1.5.01.2.0 - Contribuição do Servidor Civil Inativo,1533947332.15
+2025,3550308,Receitas Brutas Realizadas,RO1.2.1.5.01.3.0,1.2.1.5.01.3.0 -Contribuição do Servidor Civil - Pensionistas,108598470.83
+2025,3550308,Receitas Brutas Realizadas,RO1.2.1.5.01.4.0,1.2.1.5.01.4.0 - Contribuição Oriunda de Sentenças Judiciais - Servidor Civil Ativo,105399140.52
+2025,3550308,Outras Deduções da Receita,RO1.2.1.5.01.4.0,1.2.1.5.01.4.0 - Contribuição Oriunda de Sentenças Judiciais - Servidor Civil Ativo,2677.83
+2025,3550308,Receitas Brutas Realizadas,RO1.2.1.5.02.0.0,1.2.1.5.02.0.0 - Contribuição Patronal - Servidor Civil,1153259.88
+2025,3550308,Receitas Brutas Realizadas,RO1.2.1.5.02.1.0,1.2.1.5.02.1.0 - Contribuição Patronal - Servidor Civil Ativo,1153259.88
+2025,3550308,Receitas Brutas Realizadas,RO1.2.1.5.03.0.0,1.2.1.5.03.0.0 - Contribuição do Servidor Civil - Parcelamentos,97955.34
+2025,3550308,Receitas Brutas Realizadas,RO1.2.4.0.00.0.0,1.2.4.0.00.0.0 - Contribuição para o Custeio do Serviço de Iluminação Pública,710475471.05
+2025,3550308,Receitas Brutas Realizadas,RO1.3.0.0.00.0.0,1.3.0.0.00.0.0 - Receita Patrimonial,4640566403.15
+2025,3550308,Outras Deduções da Receita,RO1.3.0.0.00.0.0,1.3.0.0.00.0.0 - Receita Patrimonial,2721398.67
+2025,3550308,Receitas Brutas Realizadas,RO1.3.1.0.00.0.0,1.3.1.0.00.0.0 - Exploração do Patrimônio Imobiliário do Estado,66914234.4
+2025,3550308,Outras Deduções da Receita,RO1.3.1.0.00.0.0,1.3.1.0.00.0.0 - Exploração do Patrimônio Imobiliário do Estado,32144.42
+2025,3550308,Receitas Brutas Realizadas,RO1.3.1.1.00.0.0,1.3.1.1.00.0.0 - Exploração do Patrimônio Imobiliário do Estado,66914234.4
+2025,3550308,Outras Deduções da Receita,RO1.3.1.1.00.0.0,1.3.1.1.00.0.0 - Exploração do Patrimônio Imobiliário do Estado,32144.42
+2025,3550308,Receitas Brutas Realizadas,RO1.3.1.1.01.0.0,"1.3.1.1.01.0.0 - Aluguéis, Arrendamentos, Foros, Laudêmios, Tarifas de Ocupação",1072549.76
+2025,3550308,Receitas Brutas Realizadas,RO1.3.1.1.01.1.0,1.3.1.1.01.1.0 - Aluguéis e Arrendamentos,1072549.76
+2025,3550308,Receitas Brutas Realizadas,RO1.3.1.1.02.0.0,"1.3.1.1.02.0.0 - Concessão, Permissão, Autorização ou Cessão do Direito de Uso de Bens Imóveis Públicos",63556002.06
+2025,3550308,Outras Deduções da Receita,RO1.3.1.1.02.0.0,"1.3.1.1.02.0.0 - Concessão, Permissão, Autorização ou Cessão do Direito de Uso de Bens Imóveis Públicos",32144.42
+2025,3550308,Receitas Brutas Realizadas,RO1.3.1.1.99.0.0,1.3.1.1.99.0.0 - Outras Receitas Imobiliárias,2285682.58
+2025,3550308,Receitas Brutas Realizadas,RO1.3.2.0.00.0.0,1.3.2.0.00.0.0 - Valores Mobiliários,3826863725.56
+2025,3550308,Outras Deduções da Receita,RO1.3.2.0.00.0.0,1.3.2.0.00.0.0 - Valores Mobiliários,2685661.85
+2025,3550308,Receitas Brutas Realizadas,RO1.3.2.1.00.0.0,1.3.2.1.00.0.0 - Juros e Correções Monetárias,3812980005.13
+2025,3550308,Outras Deduções da Receita,RO1.3.2.1.00.0.0,1.3.2.1.00.0.0 - Juros e Correções Monetárias,2685661.85
+2025,3550308,Receitas Brutas Realizadas,RO1.3.2.1.01.0.0,1.3.2.1.01.0.0 - Remuneração de Depósitos Bancários,58058323.94
+2025,3550308,Outras Deduções da Receita,RO1.3.2.1.01.0.0,1.3.2.1.01.0.0 - Remuneração de Depósitos Bancários,52345.11
+2025,3550308,Receitas Brutas Realizadas,RO1.3.2.1.02.0.0,1.3.2.1.02.0.0 - Remuneração de Depósitos Especiais,167050023.53
+2025,3550308,Receitas Brutas Realizadas,RO1.3.2.1.04.0.0,1.3.2.1.04.0.0 - Remuneração dos Recursos do Regime Próprio de Previdência Social - RPPS,373960589.01
+2025,3550308,Receitas Brutas Realizadas,RO1.3.2.1.05.0.0,1.3.2.1.05.0.0 - Juros de Títulos de Renda,3200179331.51
+2025,3550308,Outras Deduções da Receita,RO1.3.2.1.05.0.0,1.3.2.1.05.0.0 - Juros de Títulos de Renda,2633316.74
+2025,3550308,Receitas Brutas Realizadas,RO1.3.2.1.06.0.0,1.3.2.1.06.0.0 - Juros sobre o Capital Próprio,13731737.14
+2025,3550308,Receitas Brutas Realizadas,RO1.3.2.2.00.0.0,1.3.2.2.00.0.0 - Dividendos,13883720.43
+2025,3550308,Receitas Brutas Realizadas,RO1.3.3.0.00.0.0,"1.3.3.0.00.0.0 - Delegação de Serviços Públicos Mediante Concessão, Permissão, Autorização ou Licença",122250173.71
+2025,3550308,Outras Deduções da Receita,RO1.3.3.0.00.0.0,"1.3.3.0.00.0.0 - Delegação de Serviços Públicos Mediante Concessão, Permissão, Autorização ou Licença",3592.4
+2025,3550308,Receitas Brutas Realizadas,RO1.3.3.1.00.0.0,1.3.3.1.00.0.0 - Delegação para a Prestação dos Serviços de Transporte,3592.4
+2025,3550308,Outras Deduções da Receita,RO1.3.3.1.00.0.0,1.3.3.1.00.0.0 - Delegação para a Prestação dos Serviços de Transporte,3592.4
+2025,3550308,Receitas Brutas Realizadas,RO1.3.3.1.01.0.0,1.3.3.1.01.0.0 - Delegação para a Prestação dos Serviços de Transporte Rodoviário,3592.4
+2025,3550308,Outras Deduções da Receita,RO1.3.3.1.01.0.0,1.3.3.1.01.0.0 - Delegação para a Prestação dos Serviços de Transporte Rodoviário,3592.4
+2025,3550308,Receitas Brutas Realizadas,RO1.3.3.9.00.0.0,1.3.3.9.00.0.0 - Demais Delegações de Serviços Públicos,122246581.31
+2025,3550308,Receitas Brutas Realizadas,RO1.3.3.9.99.0.0,1.3.3.9.99.0.0 - Outras Delegações de Serviços Públicos,122246581.31
+2025,3550308,Receitas Brutas Realizadas,RO1.3.4.0.00.0.0,1.3.4.0.00.0.0 - Exploração de Recursos Naturais,26120536.84
+2025,3550308,Receitas Brutas Realizadas,RO1.3.4.9.00.0.0,1.3.4.9.00.0.0 - Exploração de Outros Recursos Naturais,26120536.84
+2025,3550308,Receitas Brutas Realizadas,RO1.3.4.9.01.0.0,1.3.4.9.01.0.0 - Compensações Ambientais,26120536.84
+2025,3550308,Receitas Brutas Realizadas,RO1.3.5.0.00.0.0,1.3.5.0.00.0.0 - Exploração do Patrimônio Intangível,27851455.41
+2025,3550308,Receitas Brutas Realizadas,RO1.3.5.1.00.0.0,1.3.5.1.00.0.0 - Exploração do Patrimônio Intangível,27851455.41
+2025,3550308,Receitas Brutas Realizadas,RO1.3.5.1.02.0.0,1.3.5.1.02.0.0 - Direito de Uso da Imagem e de Reprodução dos Bens do Acervo Patrimonial,27851455.41
+2025,3550308,Receitas Brutas Realizadas,RO1.3.6.0.00.0.0,1.3.6.0.00.0.0 - Cessão de Direitos,570540960.0
+2025,3550308,Receitas Brutas Realizadas,RO1.3.6.1.00.0.0,1.3.6.1.00.0.0 - Cessão de Direitos,570540960.0
+2025,3550308,Receitas Brutas Realizadas,RO1.3.6.1.01.0.0,1.3.6.1.01.0.0 - Cessão do Direito de Operacionalização de Pagamentos,570540960.0
+2025,3550308,Receitas Brutas Realizadas,RO1.3.6.1.01.1.0,1.3.6.1.01.1.0 - Cessão do Direito de Operacionalização de Pagamentos - Poderes Executivo e Legislativo,570540960.0
+2025,3550308,Receitas Brutas Realizadas,RO1.3.9.0.00.0.0,1.3.9.0.00.0.0 - Demais Receitas Patrimoniais,25317.23
+2025,3550308,Receitas Brutas Realizadas,RO1.6.0.0.00.0.0,1.6.0.0.00.0.0 - Receita de Serviços,177281048.46
+2025,3550308,Outras Deduções da Receita,RO1.6.0.0.00.0.0,1.6.0.0.00.0.0 - Receita de Serviços,165123.0
+2025,3550308,Receitas Brutas Realizadas,RO1.6.1.0.00.0.0,1.6.1.0.00.0.0 - Serviços Administrativos e Comerciais Gerais,142976283.53
+2025,3550308,Outras Deduções da Receita,RO1.6.1.0.00.0.0,1.6.1.0.00.0.0 - Serviços Administrativos e Comerciais Gerais,144765.75
+2025,3550308,Receitas Brutas Realizadas,RO1.6.1.1.00.0.0,1.6.1.1.00.0.0 - Serviços Administrativos e Comerciais Gerais,142976283.53
+2025,3550308,Outras Deduções da Receita,RO1.6.1.1.00.0.0,1.6.1.1.00.0.0 - Serviços Administrativos e Comerciais Gerais,144765.75
+2025,3550308,Receitas Brutas Realizadas,RO1.6.1.1.01.0.0,1.6.1.1.01.0.0 - Serviços Administrativos e Comerciais Gerais Prestados por Entidades e Órgãos Públicos em Geral,131289111.79
+2025,3550308,Outras Deduções da Receita,RO1.6.1.1.01.0.0,1.6.1.1.01.0.0 - Serviços Administrativos e Comerciais Gerais Prestados por Entidades e Órgãos Públicos em Geral,121563.09
+2025,3550308,Receitas Brutas Realizadas,RO1.6.1.1.02.0.0,1.6.1.1.02.0.0 - Inscrição em Concursos e Processos Seletivos,21229.86
+2025,3550308,Receitas Brutas Realizadas,RO1.6.1.1.03.0.0,"1.6.1.1.03.0.0 - Serviços de Registro, Certificação e Fiscalização",11665941.88
+2025,3550308,Outras Deduções da Receita,RO1.6.1.1.03.0.0,"1.6.1.1.03.0.0 - Serviços de Registro, Certificação e Fiscalização",23202.66
+2025,3550308,Receitas Brutas Realizadas,RO1.6.4.0.00.0.0,1.6.4.0.00.0.0 - Serviços e Atividades Financeiras,27.49
+2025,3550308,Receitas Brutas Realizadas,RO1.6.4.1.00.0.0,1.6.4.1.00.0.0 - Serviços e Atividades Financeiras,27.49
+2025,3550308,Receitas Brutas Realizadas,RO1.6.4.1.01.0.0,"1.6.4.1.01.0.0 - Retorno de Operações, Juros e Encargos Financeiros",27.49
+2025,3550308,Receitas Brutas Realizadas,RO1.6.9.0.00.0.0,1.6.9.0.00.0.0 - Outros Serviços,34304737.44
+2025,3550308,Outras Deduções da Receita,RO1.6.9.0.00.0.0,1.6.9.0.00.0.0 - Outros Serviços,20357.25
+2025,3550308,Receitas Brutas Realizadas,RO1.7.0.0.00.0.0,1.7.0.0.00.0.0 - Transferências Correntes,28611989372.76
+2025,3550308,Deduções - FUNDEB,RO1.7.0.0.00.0.0,1.7.0.0.00.0.0 - Transferências Correntes,3087353262.86
+2025,3550308,Outras Deduções da Receita,RO1.7.0.0.00.0.0,1.7.0.0.00.0.0 - Transferências Correntes,24887709.98
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.0.00.0.0,1.7.1.0.00.0.0 - Transferências da União e de suas Entidades,5017460903.11
+2025,3550308,Deduções - FUNDEB,RO1.7.1.0.00.0.0,1.7.1.0.00.0.0 - Transferências da União e de suas Entidades,130018821.44
+2025,3550308,Outras Deduções da Receita,RO1.7.1.0.00.0.0,1.7.1.0.00.0.0 - Transferências da União e de suas Entidades,913078.99
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.1.00.0.0,1.7.1.1.00.0.0 - Transferências Decorrentes de Participação na Receita da União,730317484.48
+2025,3550308,Deduções - FUNDEB,RO1.7.1.1.00.0.0,1.7.1.1.00.0.0 - Transferências Decorrentes de Participação na Receita da União,130018821.44
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.1.51.0.0,1.7.1.1.51.0.0 -Cota-Parte do Fundo de Participação dos Municípios - FPM,728228425.4
+2025,3550308,Deduções - FUNDEB,RO1.7.1.1.51.0.0,1.7.1.1.51.0.0 -Cota-Parte do Fundo de Participação dos Municípios - FPM,129660843.45
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.1.51.1.0,1.7.1.1.51.1.0 - Cota-Parte do Fundo de Participação dos Municípios - Cota Mensal,676877384.8
+2025,3550308,Deduções - FUNDEB,RO1.7.1.1.51.1.0,1.7.1.1.51.1.0 - Cota-Parte do Fundo de Participação dos Municípios - Cota Mensal,129660843.45
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.1.51.2.0,1.7.1.1.51.2.0 - Cota-Parte do Fundo de Participação dos Municípios - Cotas Extraordinárias,51351040.6
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.1.52.0.0,1.7.1.1.52.0.0 - Cota-Parte do Imposto Sobre a Propriedade Territorial Rural,1789890.25
+2025,3550308,Deduções - FUNDEB,RO1.7.1.1.52.0.0,1.7.1.1.52.0.0 - Cota-Parte do Imposto Sobre a Propriedade Territorial Rural,357977.99
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.1.55.0.0,"1.7.1.1.55.0.0 - Cota-Parte do Imposto Sobre Operações de Crédito, Câmbio e Seguro, ou Relativas a Títulos ou Valores Mobiliários ¿ Comercialização do Ouro",299168.83
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.2.00.0.0,1.7.1.2.00.0.0 -Transferências das Compensações Financeiras pela Exploração de Recursos Naturais,18169855.67
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.2.50.0.0,1.7.1.2.50.0.0 - Cota-parte da Compensação Financeira pela Exploração de Recursos Hídricos,613929.08
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.2.51.0.0,1.7.1.2.51.0.0 -Cota-parte da Compensação Financeira pela Exploração de Recursos Minerais - CFEM,3020888.12
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.2.52.0.0,1.7.1.2.52.0.0 - Cota-parte da Compensação Financeira pela Produção de Petróleo,14535038.47
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.2.52.1.0,1.7.1.2.52.1.0 - Cota-parte da Compensação Financeira pela Produção de Petróleo ¿ Lei nº 7.990/89,1767619.48
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.2.52.4.0,1.7.1.2.52.4.0 - Cota-Parte do Fundo Especial do Petróleo ¿ FEP,12767418.99
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.3.00.0.0,1.7.1.3.00.0.0 -Transferências de Recursos do Sistema Único de Saúde ¿ SUS ,3507855209.38
+2025,3550308,Outras Deduções da Receita,RO1.7.1.3.00.0.0,1.7.1.3.00.0.0 -Transferências de Recursos do Sistema Único de Saúde ¿ SUS ,265020.01
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.3.50.0.0,1.7.1.3.50.0.0 - Transferências de Recursos do Sistema Único de Saúde ¿ SUS ¿ Repasses Fundo a Fundo - Bloco de Manutenção das Ações e Serviços Públicos de Saúde,3507855209.38
+2025,3550308,Outras Deduções da Receita,RO1.7.1.3.50.0.0,1.7.1.3.50.0.0 - Transferências de Recursos do Sistema Único de Saúde ¿ SUS ¿ Repasses Fundo a Fundo - Bloco de Manutenção das Ações e Serviços Públicos de Saúde,265020.01
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.3.50.1.0,1.7.1.3.50.1.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Atenção Primária,1132084410.61
+2025,3550308,Outras Deduções da Receita,RO1.7.1.3.50.1.0,1.7.1.3.50.1.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Atenção Primária,27033.88
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.3.50.2.0,1.7.1.3.50.2.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Atenção Especializada,2134717413.93
+2025,3550308,Outras Deduções da Receita,RO1.7.1.3.50.2.0,1.7.1.3.50.2.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Atenção Especializada,237986.13
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.3.50.3.0,1.7.1.3.50.3.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Vigilância em Saúde,145719144.2
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.3.50.4.0,1.7.1.3.50.4.0 -Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Assistência Farmacêutica,93906392.4
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.3.50.5.0,1.7.1.3.50.5.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Gestão do SUS,513249.39
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.3.50.9.0,1.7.1.3.50.9.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Outros Programas,914598.85
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.4.00.0.0,1.7.1.4.00.0.0 -Transferências de Recursos do Fundo Nacional do Desenvolvimento da Educação ¿ FNDE¿ ,535181561.18
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.4.50.0.0,1.7.1.4.50.0.0 - Transferências do Salário-Educação,409723376.91
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.4.52.0.0,1.7.1.4.52.0.0 - Transferências referentes ao Programa Nacional de Alimentação Escolar ¿ PNAE,125136364.95
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.4.53.0.0,1.7.1.4.53.0.0 - Transferências referentes ao Programa Nacional de Apoio ao Transporte do Escolar ¿ PNATE,302419.32
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.4.55.0.0,1.7.1.4.55.0.0 - Transferências referentes ao Programa Brasil Alfabetizado - PBA,19400.0
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.5.00.0.0,1.7.1.5.00.0.0 - Transferências de Recursos de Complementação da União ao Fundo de Manutenção e Desenvolvimento da Educação Básica e de Valorização dos Profissionais da Educação ¿ FUNDEB ,117028677.98
+2025,3550308,Outras Deduções da Receita,RO1.7.1.5.00.0.0,1.7.1.5.00.0.0 - Transferências de Recursos de Complementação da União ao Fundo de Manutenção e Desenvolvimento da Educação Básica e de Valorização dos Profissionais da Educação ¿ FUNDEB ,648058.98
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.6.00.0.0,1.7.1.6.00.0.0 - Transferências de Recursos do Fundo Nacional de Assistência Social ¿ FNAS,76194160.17
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.7.00.0.0,1.7.1.7.00.0.0 - Transferências de Convênios da União e de Suas Entidades,640000.0
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.7.99.0.0,1.7.1.7.99.0.0 - Outras Transferências de Convênios da União e de Suas Entidades,640000.0
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.9.00.0.0,1.7.1.9.00.0.0 - Outras Transferências de Recursos da União e de suas Entidades,32073954.25
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.9.57.0.0,1.7.1.9.57.0.0 - Transferência Especial da União,5248000.0
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.9.58.0.0,1.7.1.9.58.0.0 - Transferência Obrigatória Decorrente da Lei Complementar nº 176/2020,26774176.92
+2025,3550308,Receitas Brutas Realizadas,RO1.7.1.9.99.0.0,1.7.1.9.99.0.0 - Outras Transferências de Recursos da União e de suas Entidades,51777.33
+2025,3550308,Receitas Brutas Realizadas,RO1.7.2.0.00.0.0,1.7.2.0.00.0.0 - Transferências dos Estados e do Distrito Federal e de suas Entidades,15458978525.01
+2025,3550308,Deduções - FUNDEB,RO1.7.2.0.00.0.0,1.7.2.0.00.0.0 - Transferências dos Estados e do Distrito Federal e de suas Entidades,2957334441.42
+2025,3550308,Outras Deduções da Receita,RO1.7.2.0.00.0.0,1.7.2.0.00.0.0 - Transferências dos Estados e do Distrito Federal e de suas Entidades,23921843.47
+2025,3550308,Receitas Brutas Realizadas,RO1.7.2.1.00.0.0,1.7.2.1.00.0.0 - Participação na Receita dos Estados e Distrito Federal,14866662616.33
+2025,3550308,Deduções - FUNDEB,RO1.7.2.1.00.0.0,1.7.2.1.00.0.0 - Participação na Receita dos Estados e Distrito Federal,2957334441.42
+2025,3550308,Outras Deduções da Receita,RO1.7.2.1.00.0.0,1.7.2.1.00.0.0 - Participação na Receita dos Estados e Distrito Federal,23921843.47
+2025,3550308,Receitas Brutas Realizadas,RO1.7.2.1.50.0.0,1.7.2.1.50.0.0 - Cota-Parte do ICMS,10127026601.53
+2025,3550308,Deduções - FUNDEB,RO1.7.2.1.50.0.0,1.7.2.1.50.0.0 - Cota-Parte do ICMS,2025405320.09
+2025,3550308,Receitas Brutas Realizadas,RO1.7.2.1.51.0.0,1.7.2.1.51.0.0 - Cota-Parte do IPVA,4659645606.56
+2025,3550308,Deduções - FUNDEB,RO1.7.2.1.51.0.0,1.7.2.1.51.0.0 - Cota-Parte do IPVA,931929121.33
+2025,3550308,Outras Deduções da Receita,RO1.7.2.1.51.0.0,1.7.2.1.51.0.0 - Cota-Parte do IPVA,9311616.3
+2025,3550308,Receitas Brutas Realizadas,RO1.7.2.1.52.0.0,1.7.2.1.52.0.0 - Cota-Parte do IPI - Municípios,73051135.75
+2025,3550308,Outras Deduções da Receita,RO1.7.2.1.52.0.0,1.7.2.1.52.0.0 - Cota-Parte do IPI - Municípios,14610227.17
+2025,3550308,Receitas Brutas Realizadas,RO1.7.2.1.53.0.0,1.7.2.1.53.0.0 - Cota-Parte da Contribuição de Intervenção no Domínio Econômico,6939272.49
+2025,3550308,Receitas Brutas Realizadas,RO1.7.2.2.00.0.0,1.7.2.2.00.0.0 - Transferências das Compensações Financeiras pela Exploração de Recursos Naturais,17218797.81
+2025,3550308,Receitas Brutas Realizadas,RO1.7.2.2.52.0.0,1.7.2.2.52.0.0 - Cota-parte Royalties ¿ Compensação Financeira pela Produção do Petróleo,17218797.81
+2025,3550308,Receitas Brutas Realizadas,RO1.7.2.3.00.0.0,1.7.2.3.00.0.0 - Transferências de Recursos do Sistema Único de Saúde ¿ SUS,418142246.65
+2025,3550308,Receitas Brutas Realizadas,RO1.7.2.4.00.0.0,1.7.2.4.00.0.0 - Transferências de Convênios dos Estados e DF e de Suas Entidades,86911021.48
+2025,3550308,Receitas Brutas Realizadas,RO1.7.2.4.50.0.0,1.7.2.4.50.0.0 - Transferências de Convênios dos Estados e DF para o Sistema Único de Saúde ¿ SUS,555000.0
+2025,3550308,Receitas Brutas Realizadas,RO1.7.2.4.51.0.0,1.7.2.4.51.0.0 -Transferências de Convênios dos Estados Destinadas a Programas de Educação,85852955.89
+2025,3550308,Receitas Brutas Realizadas,RO1.7.2.4.99.0.0,1.7.2.4.99.0.0 - Outras Transferências de Convênios dos Estados e DF e de Suas Entidades,503065.59
+2025,3550308,Receitas Brutas Realizadas,RO1.7.2.9.00.0.0,1.7.2.9.00.0.0 - Outras Transferências dos Estados e Distrito Federal,70043842.74
+2025,3550308,Receitas Brutas Realizadas,RO1.7.2.9.51.0.0,1.7.2.9.51.0.0 - Transferências de Estados destinadas à Assistência Social,67143842.68
+2025,3550308,Receitas Brutas Realizadas,RO1.7.2.9.99.0.0,1.7.2.9.99.0.0 - Outras Transferências dos Estados e DF,2900000.06
+2025,3550308,Receitas Brutas Realizadas,RO1.7.4.0.00.0.0,1.7.4.0.00.0.0 - Transferências de Instituições Privadas,23298519.38
+2025,3550308,Receitas Brutas Realizadas,RO1.7.4.1.00.0.0,1.7.4.1.00.0.0 - Transferências de Instituições Privadas,23298519.38
+2025,3550308,Receitas Brutas Realizadas,RO1.7.4.1.99.0.0,1.7.4.1.99.0.0 - Outras Transferências de Instituições Privadas,23298519.38
+2025,3550308,Receitas Brutas Realizadas,RO1.7.5.0.00.0.0,1.7.5.0.00.0.0 - Transferências de Outras Instituições Públicas,8065707484.06
+2025,3550308,Outras Deduções da Receita,RO1.7.5.0.00.0.0,1.7.5.0.00.0.0 - Transferências de Outras Instituições Públicas,46694.81
+2025,3550308,Receitas Brutas Realizadas,RO1.7.5.1.00.0.0,1.7.5.1.00.0.0 - Transferências de Recursos do Fundo de Manutenção e Desenvolvimento da Educação Básica e de Valorização dos Profissionais da Educação - FUNDEB,8065438177.73
+2025,3550308,Outras Deduções da Receita,RO1.7.5.1.00.0.0,1.7.5.1.00.0.0 - Transferências de Recursos do Fundo de Manutenção e Desenvolvimento da Educação Básica e de Valorização dos Profissionais da Educação - FUNDEB,46694.81
+2025,3550308,Receitas Brutas Realizadas,RO1.7.5.9.00.0.0,1.7.5.9.00.0.0 - Demais Transferências de Outras Instituições Públicas,269306.33
+2025,3550308,Receitas Brutas Realizadas,RO1.7.9.0.00.0.0,1.7.9.0.00.0.0 - Demais Transferências Correntes,46543941.2
+2025,3550308,Outras Deduções da Receita,RO1.7.9.0.00.0.0,1.7.9.0.00.0.0 - Demais Transferências Correntes,6092.71
+2025,3550308,Receitas Brutas Realizadas,RO1.7.9.1.00.0.0,1.7.9.1.00.0.0 - Transferências de Pessoas Físicas,46197342.29
+2025,3550308,Outras Deduções da Receita,RO1.7.9.1.00.0.0,1.7.9.1.00.0.0 - Transferências de Pessoas Físicas,6092.71
+2025,3550308,Receitas Brutas Realizadas,RO1.7.9.1.99.0.0,1.7.9.1.99.0.0 - Outras Transferências de Pessoas Físicas,46197342.29
+2025,3550308,Outras Deduções da Receita,RO1.7.9.1.99.0.0,1.7.9.1.99.0.0 - Outras Transferências de Pessoas Físicas,6092.71
+2025,3550308,Receitas Brutas Realizadas,RO1.7.9.2.00.0.0,1.7.9.2.00.0.0 - Transferências Provenientes de Depósitos Não Identificados,346598.91
+2025,3550308,Receitas Brutas Realizadas,RO1.9.0.0.00.0.0,1.9.0.0.00.0.0 - Outras Receitas Correntes,2208233404.89
+2025,3550308,Outras Deduções da Receita,RO1.9.0.0.00.0.0,1.9.0.0.00.0.0 - Outras Receitas Correntes,62271617.54
+2025,3550308,Receitas Brutas Realizadas,RO1.9.1.0.00.0.0,"1.9.1.0.00.0.0 - Multas Administrativas, Contratuais e Judiciais",1345272727.21
+2025,3550308,Outras Deduções da Receita,RO1.9.1.0.00.0.0,"1.9.1.0.00.0.0 - Multas Administrativas, Contratuais e Judiciais",58743735.74
+2025,3550308,Receitas Brutas Realizadas,RO1.9.1.1.00.0.0,"1.9.1.1.00.0.0 - Multas Administrativas, Contratuais e Judiciais",1345272727.21
+2025,3550308,Outras Deduções da Receita,RO1.9.1.1.00.0.0,"1.9.1.1.00.0.0 - Multas Administrativas, Contratuais e Judiciais",58743735.74
+2025,3550308,Receitas Brutas Realizadas,RO1.9.1.1.01.0.0,1.9.1.1.01.0.0 - Multas Previstas em Legislação Específica,135788500.4
+2025,3550308,Outras Deduções da Receita,RO1.9.1.1.01.0.0,1.9.1.1.01.0.0 - Multas Previstas em Legislação Específica,440559.09
+2025,3550308,Receitas Brutas Realizadas,RO1.9.1.1.06.0.0,1.9.1.1.06.0.0 - Multas por Danos Ambientais,5704806.51
+2025,3550308,Receitas Brutas Realizadas,RO1.9.1.1.06.1.0,1.9.1.1.06.1.0 - Multas Administrativas por Danos Ambientais,5704806.51
+2025,3550308,Receitas Brutas Realizadas,RO1.9.1.1.07.0.0,1.9.1.1.07.0.0 - Multas Aplicadas pelos Tribunais de Contas,34199.09
+2025,3550308,Receitas Brutas Realizadas,RO1.9.1.1.08.0.0,1.9.1.1.08.0.0 - Multas Decorrentes de Sentenças Judiciais,5678583.41
+2025,3550308,Receitas Brutas Realizadas,RO1.9.1.1.09.0.0,1.9.1.1.09.0.0 - Multas e Juros Previstos em Contratos,42733037.65
+2025,3550308,Outras Deduções da Receita,RO1.9.1.1.09.0.0,1.9.1.1.09.0.0 - Multas e Juros Previstos em Contratos,340702.49
+2025,3550308,Receitas Brutas Realizadas,RO1.9.1.1.13.0.0,1.9.1.1.13.0.0 - Multas Previstas na Legislação Anticorrupção.,1140618.14
+2025,3550308,Receitas Brutas Realizadas,RO1.9.1.1.13.1.0,1.9.1.1.13.1.0 - Multas da Legislação Anticorrupção Oriundas de Processos Administrativos de Responsabilização.,1140618.14
+2025,3550308,Receitas Brutas Realizadas,RO1.9.1.1.14.0.0,1.9.1.1.14.0.0 - Multas Previstas no Código de Trânsito Brasileiro - CTB,1154192982.01
+2025,3550308,Outras Deduções da Receita,RO1.9.1.1.14.0.0,1.9.1.1.14.0.0 - Multas Previstas no Código de Trânsito Brasileiro - CTB,57962474.16
+2025,3550308,Receitas Brutas Realizadas,RO1.9.2.0.00.0.0,"1.9.2.0.00.0.0 - Indenizações, Restituições e Ressarcimentos",187461030.9
+2025,3550308,Outras Deduções da Receita,RO1.9.2.0.00.0.0,"1.9.2.0.00.0.0 - Indenizações, Restituições e Ressarcimentos",344824.05
+2025,3550308,Receitas Brutas Realizadas,RO1.9.2.1.00.0.0,1.9.2.1.00.0.0 - Indenizações,66574589.33
+2025,3550308,Outras Deduções da Receita,RO1.9.2.1.00.0.0,1.9.2.1.00.0.0 - Indenizações,5857.17
+2025,3550308,Receitas Brutas Realizadas,RO1.9.2.1.01.0.0,1.9.2.1.01.0.0 - Indenizações por Danos Causados ao Patrimônio Público,58924601.37
+2025,3550308,Outras Deduções da Receita,RO1.9.2.1.01.0.0,1.9.2.1.01.0.0 - Indenizações por Danos Causados ao Patrimônio Público,5857.17
+2025,3550308,Receitas Brutas Realizadas,RO1.9.2.1.02.0.0,1.9.2.1.02.0.0 - Indenização por Posse ou Ocupação Ilícita de Bens Públicos,7256028.29
+2025,3550308,Receitas Brutas Realizadas,RO1.9.2.1.03.0.0,1.9.2.1.03.0.0 - Indenização por Sinistro,2446.0
+2025,3550308,Receitas Brutas Realizadas,RO1.9.2.1.99.0.0,1.9.2.1.99.0.0 - Outras Indenizações,391513.67
+2025,3550308,Receitas Brutas Realizadas,RO1.9.2.2.00.0.0,1.9.2.2.00.0.0 - Restituições,101385918.29
+2025,3550308,Outras Deduções da Receita,RO1.9.2.2.00.0.0,1.9.2.2.00.0.0 - Restituições,328056.07
+2025,3550308,Receitas Brutas Realizadas,RO1.9.2.2.01.0.0,1.9.2.2.01.0.0 - Restituição de Convênios,30386582.92
+2025,3550308,Outras Deduções da Receita,RO1.9.2.2.01.0.0,1.9.2.2.01.0.0 - Restituição de Convênios,163268.03
+2025,3550308,Receitas Brutas Realizadas,RO1.9.2.2.01.1.0,1.9.2.2.01.1.0 - Restituição de Convênios - Primárias,30386582.92
+2025,3550308,Outras Deduções da Receita,RO1.9.2.2.01.1.0,1.9.2.2.01.1.0 - Restituição de Convênios - Primárias,163268.03
+2025,3550308,Receitas Brutas Realizadas,RO1.9.2.2.03.0.0,1.9.2.2.03.0.0 - Restituição de Benefícios Previdenciários,9016680.45
+2025,3550308,Receitas Brutas Realizadas,RO1.9.2.2.06.0.0,1.9.2.2.06.0.0 - Restituição de Despesas de Exercícios Anteriores,30696919.88
+2025,3550308,Outras Deduções da Receita,RO1.9.2.2.06.0.0,1.9.2.2.06.0.0 - Restituição de Despesas de Exercícios Anteriores,696.93
+2025,3550308,Receitas Brutas Realizadas,RO1.9.2.2.06.1.0,1.9.2.2.06.1.0 - Restituição de Despesas de Exercícios Anteriores,30696919.88
+2025,3550308,Outras Deduções da Receita,RO1.9.2.2.06.1.0,1.9.2.2.06.1.0 - Restituição de Despesas de Exercícios Anteriores,696.93
+2025,3550308,Receitas Brutas Realizadas,RO1.9.2.2.99.0.0,1.9.2.2.99.0.0 - Outras Restituições,31285735.04
+2025,3550308,Outras Deduções da Receita,RO1.9.2.2.99.0.0,1.9.2.2.99.0.0 - Outras Restituições,164091.11
+2025,3550308,Receitas Brutas Realizadas,RO1.9.2.3.00.0.0,1.9.2.3.00.0.0 - Ressarcimentos,19500523.28
+2025,3550308,Outras Deduções da Receita,RO1.9.2.3.00.0.0,1.9.2.3.00.0.0 - Ressarcimentos,10910.81
+2025,3550308,Receitas Brutas Realizadas,RO1.9.2.3.02.0.0,1.9.2.3.02.0.0 - Ressarcimento de Custos,14473966.65
+2025,3550308,Receitas Brutas Realizadas,RO1.9.2.3.99.0.0,1.9.2.3.99.0.0 - Outros Ressarcimentos,5026556.63
+2025,3550308,Outras Deduções da Receita,RO1.9.2.3.99.0.0,1.9.2.3.99.0.0 - Outros Ressarcimentos,10910.81
+2025,3550308,Receitas Brutas Realizadas,RO1.9.4.0.00.0.0,1.9.4.0.00.0.0 - Multas e Juros de Mora das Receitas de Capital,38160.07
+2025,3550308,Receitas Brutas Realizadas,RO1.9.4.9.00.0.0,1.9.4.9.00.0.0 - Multas e Juros de Mora de Outras Receitas de Capital,38160.07
+2025,3550308,Receitas Brutas Realizadas,RO1.9.4.9.99.0.0,1.9.4.9.99.0.0 - Multas e Juros de Outras Receitas de Capital,38160.07
+2025,3550308,Receitas Brutas Realizadas,RO1.9.9.0.00.0.0,1.9.9.0.00.0.0 - Demais Receitas Correntes,675461486.71
+2025,3550308,Outras Deduções da Receita,RO1.9.9.0.00.0.0,1.9.9.0.00.0.0 - Demais Receitas Correntes,3183057.75
+2025,3550308,Receitas Brutas Realizadas,RO1.9.9.9.00.0.0,1.9.9.9.00.0.0 - Outras Receitas Correntes,675461486.71
+2025,3550308,Outras Deduções da Receita,RO1.9.9.9.00.0.0,1.9.9.9.00.0.0 - Outras Receitas Correntes,3183057.75
+2025,3550308,Receitas Brutas Realizadas,RO1.9.9.9.03.0.0,1.9.9.9.03.0.0 - Compensações Financeiras entre os Regimes de Previdência,154412472.73
+2025,3550308,Receitas Brutas Realizadas,RO1.9.9.9.12.0.0,1.9.9.9.12.0.0 - Encargos Legais pela Inscrição em Dívida Ativa e Receitas de Ônus de Sucumbência,459276464.35
+2025,3550308,Outras Deduções da Receita,RO1.9.9.9.12.0.0,1.9.9.9.12.0.0 - Encargos Legais pela Inscrição em Dívida Ativa e Receitas de Ônus de Sucumbência,3126591.62
+2025,3550308,Receitas Brutas Realizadas,RO1.9.9.9.12.1.0,1.9.9.9.12.1.0 - Encargos Legais pela Inscrição em Dívida Ativa,457189925.0
+2025,3550308,Outras Deduções da Receita,RO1.9.9.9.12.1.0,1.9.9.9.12.1.0 - Encargos Legais pela Inscrição em Dívida Ativa,3125086.94
+2025,3550308,Receitas Brutas Realizadas,RO1.9.9.9.12.2.0,1.9.9.9.12.2.0 - Ônus de Sucumbência,2086539.35
+2025,3550308,Outras Deduções da Receita,RO1.9.9.9.12.2.0,1.9.9.9.12.2.0 - Ônus de Sucumbência,1504.68
+2025,3550308,Receitas Brutas Realizadas,RO1.9.9.9.99.0.0,1.9.9.9.99.0.0 - Outras Receitas,61772549.63
+2025,3550308,Outras Deduções da Receita,RO1.9.9.9.99.0.0,1.9.9.9.99.0.0 - Outras Receitas,56466.13
+2025,3550308,Receitas Brutas Realizadas,RO1.9.9.9.99.2.0,1.9.9.9.99.2.0 - Outras Receitas Não Arrecadadas e Não Projetadas pela RFB - Primárias,44201945.49
+2025,3550308,Outras Deduções da Receita,RO1.9.9.9.99.2.0,1.9.9.9.99.2.0 - Outras Receitas Não Arrecadadas e Não Projetadas pela RFB - Primárias,56466.13
+2025,3550308,Receitas Brutas Realizadas,RO1.9.9.9.99.3.0,1.9.9.9.99.3.0 - Outras Receitas Não Arrecadadas e Não Projetadas pela RFB - Financeiras,17570604.14
+2025,3550308,Receitas Brutas Realizadas,RO2.0.0.0.00.0.0,2.0.0.0.00.0.0 - Receitas de Capital,8039089984.17
+2025,3550308,Outras Deduções da Receita,RO2.0.0.0.00.0.0,2.0.0.0.00.0.0 - Receitas de Capital,418408842.62
+2025,3550308,Receitas Brutas Realizadas,RO2.1.0.0.00.0.0,2.1.0.0.00.0.0 - Operações de Crédito,2835694236.28
+2025,3550308,Outras Deduções da Receita,RO2.1.0.0.00.0.0,2.1.0.0.00.0.0 - Operações de Crédito,844419.2
+2025,3550308,Receitas Brutas Realizadas,RO2.1.1.0.00.0.0,2.1.1.0.00.0.0 - Operações de Crédito - Mercado Interno,2828179988.66
+2025,3550308,Outras Deduções da Receita,RO2.1.1.0.00.0.0,2.1.1.0.00.0.0 - Operações de Crédito - Mercado Interno,844419.2
+2025,3550308,Receitas Brutas Realizadas,RO2.1.1.2.00.0.0,2.1.1.2.00.0.0 - Operações de Crédito Contratuais - Mercado Interno,2828179988.66
+2025,3550308,Outras Deduções da Receita,RO2.1.1.2.00.0.0,2.1.1.2.00.0.0 - Operações de Crédito Contratuais - Mercado Interno,844419.2
+2025,3550308,Receitas Brutas Realizadas,RO2.1.1.2.01.0.0,2.1.1.2.01.0.0 - Operações de Crédito Contratuais - Mercado Interno,2818351522.86
+2025,3550308,Outras Deduções da Receita,RO2.1.1.2.01.0.0,2.1.1.2.01.0.0 - Operações de Crédito Contratuais - Mercado Interno,844419.2
+2025,3550308,Receitas Brutas Realizadas,RO2.1.1.2.52.0.0,2.1.1.2.52.0.0 - Operações de Crédito Internas para Programas de Saneamento,9828465.8
+2025,3550308,Receitas Brutas Realizadas,RO2.1.2.0.00.0.0,2.1.2.0.00.0.0 - Operações de Crédito - Mercado Externo,7514247.62
+2025,3550308,Receitas Brutas Realizadas,RO2.1.2.2.00.0.0,2.1.2.2.00.0.0 - Operações de Crédito Contratuais - Mercado Externo,7514247.62
+2025,3550308,Receitas Brutas Realizadas,RO2.1.2.2.50.0.0,2.1.2.2.50.0.0 - Operações de Crédito Externas para Programas de Educação,7514247.62
+2025,3550308,Receitas Brutas Realizadas,RO2.2.0.0.00.0.0,2.2.0.0.00.0.0 - Alienação de Bens,467503452.76
+2025,3550308,Receitas Brutas Realizadas,RO2.2.1.0.00.0.0,2.2.1.0.00.0.0 - Alienação de Bens Móveis,3026873.0
+2025,3550308,Receitas Brutas Realizadas,RO2.2.1.3.00.0.0,2.2.1.3.00.0.0 - Alienação de Bens Móveis e Semoventes,3026873.0
+2025,3550308,Receitas Brutas Realizadas,RO2.2.2.0.00.0.0,2.2.2.0.00.0.0 - Alienação de Bens Imóveis,464476579.76
+2025,3550308,Receitas Brutas Realizadas,RO2.3.0.0.00.0.0,2.3.0.0.00.0.0 - Amortização de Empréstimos,27210207.8
+2025,3550308,Receitas Brutas Realizadas,RO2.3.1.0.00.0.0,2.3.1.0.00.0.0 - Amortização de Empréstimos,27210207.8
+2025,3550308,Receitas Brutas Realizadas,RO2.3.1.1.00.0.0,2.3.1.1.00.0.0 - Amortização de Empréstimos,27210207.8
+2025,3550308,Receitas Brutas Realizadas,RO2.3.1.1.06.0.0,2.3.1.1.06.0.0 - Amortização de Empréstimos Contratuais,27210207.8
+2025,3550308,Receitas Brutas Realizadas,RO2.4.0.0.00.0.0,2.4.0.0.00.0.0 - Transferências de Capital,481693925.2
+2025,3550308,Outras Deduções da Receita,RO2.4.0.0.00.0.0,2.4.0.0.00.0.0 - Transferências de Capital,77236.68
+2025,3550308,Receitas Brutas Realizadas,RO2.4.1.0.00.0.0,2.4.1.0.00.0.0 - Transferências da União e de suas Entidades,36197032.35
+2025,3550308,Outras Deduções da Receita,RO2.4.1.0.00.0.0,2.4.1.0.00.0.0 - Transferências da União e de suas Entidades,77236.68
+2025,3550308,Receitas Brutas Realizadas,RO2.4.1.1.00.0.0,2.4.1.1.00.0.0 - Transferências de Recursos do Sistema Único de Saúde - SUS,11577455.0
+2025,3550308,Outras Deduções da Receita,RO2.4.1.1.00.0.0,2.4.1.1.00.0.0 - Transferências de Recursos do Sistema Único de Saúde - SUS,77236.68
+2025,3550308,Receitas Brutas Realizadas,RO2.4.1.1.51.0.0,2.4.1.1.51.0.0 - Transferências de Recursos do Sistema Único de Saúde ¿ SUS - Fundo a Fundo - Bloco de Estruturação da Rede de Serviços Públicos de Saúde,11577455.0
+2025,3550308,Outras Deduções da Receita,RO2.4.1.1.51.0.0,2.4.1.1.51.0.0 - Transferências de Recursos do Sistema Único de Saúde ¿ SUS - Fundo a Fundo - Bloco de Estruturação da Rede de Serviços Públicos de Saúde,77236.68
+2025,3550308,Receitas Brutas Realizadas,RO2.4.1.1.51.1.0,2.4.1.1.51.1.0 - Transferências de Recursos do Bloco de Estruturação da Rede de Serviços Públicos de Saúde - Atenção Primária,2117982.0
+2025,3550308,Receitas Brutas Realizadas,RO2.4.1.1.51.2.0,2.4.1.1.51.2.0 - Transferências de Recursos do Bloco de Estruturação da Rede de Serviços Públicos de Saúde - Atenção Especializada,9459473.0
+2025,3550308,Outras Deduções da Receita,RO2.4.1.1.51.2.0,2.4.1.1.51.2.0 - Transferências de Recursos do Bloco de Estruturação da Rede de Serviços Públicos de Saúde - Atenção Especializada,77236.68
+2025,3550308,Receitas Brutas Realizadas,RO2.4.1.3.00.0.0,2.4.1.3.00.0.0 - Transferências de Recursos do Fundo Nacional de Assistência Social ¿ FNAS ,1250000.0
+2025,3550308,Receitas Brutas Realizadas,RO2.4.1.3.50.0.0,2.4.1.3.50.0.0 - Transferências de Recursos do Fundo Nacional de Assistência Social ¿ FNAS,1250000.0
+2025,3550308,Receitas Brutas Realizadas,RO2.4.1.4.00.0.0,2.4.1.4.00.0.0 - Transferências de Convênios da União e de suas Entidades ,116016.78
+2025,3550308,Receitas Brutas Realizadas,RO2.4.1.4.99.0.0,2.4.1.4.99.0.0 - Outras Transferências de Convênios da União e de Suas Entidades,116016.78
+2025,3550308,Receitas Brutas Realizadas,RO2.4.1.9.00.0.0,2.4.1.9.00.0.0 - Outras Transferências de Recursos da União e de suas Entidades,23253560.57
+2025,3550308,Receitas Brutas Realizadas,RO2.4.1.9.51.0.0,2.4.1.9.51.0.0 - Transferência Especial da União,23253560.57
+2025,3550308,Receitas Brutas Realizadas,RO2.4.2.0.00.0.0,2.4.2.0.00.0.0 - Transferências dos Estados e do Distrito Federal e de suas Entidades,39993140.82
+2025,3550308,Receitas Brutas Realizadas,RO2.4.2.1.00.0.0,2.4.2.1.00.0.0 - Transferências de Recursos do Sistema Único de Saúde ¿ SUS dos Estados e DF,8879557.0
+2025,3550308,Receitas Brutas Realizadas,RO2.4.2.1.50.0.0,2.4.2.1.50.0.0 - Transferências de Recursos do Sistema Único de Saúde ¿ SUS,8879557.0
+2025,3550308,Receitas Brutas Realizadas,RO2.4.2.2.00.0.0,2.4.2.2.00.0.0 - Transferências de Convênios dos Estados e DF e de Suas Entidades ,26915929.82
+2025,3550308,Receitas Brutas Realizadas,RO2.4.2.2.50.0.0,2.4.2.2.50.0.0 - Transferências de Convênios dos Estados para o Sistema Único de Saúde ¿ SUS,394651.99
+2025,3550308,Receitas Brutas Realizadas,RO2.4.2.2.51.0.0,2.4.2.2.51.0.0 - Transferências de Convênios dos Estados destinadas a Programas de Educação,147700.0
+2025,3550308,Receitas Brutas Realizadas,RO2.4.2.2.99.0.0,2.4.2.2.99.0.0 - Outras Transferências de Convênios dos Estados e DF e de Suas Entidades,26373577.83
+2025,3550308,Receitas Brutas Realizadas,RO2.4.2.9.00.0.0,2.4.2.9.00.0.0 - Outras Transferências de Recursos dos Estados,4197654.0
+2025,3550308,Receitas Brutas Realizadas,RO2.4.2.9.99.0.0,2.4.2.9.99.0.0 - Outras Transferências de Recursos dos Estados,4197654.0
+2025,3550308,Receitas Brutas Realizadas,RO2.4.4.0.00.0.0,2.4.4.0.00.0.0 - Transferências de Instituições Privadas,405503752.03
+2025,3550308,Receitas Brutas Realizadas,RO2.4.4.1.00.0.0,2.4.4.1.00.0.0 - Transferências de Instituições Privadas,405503752.03
+2025,3550308,Receitas Brutas Realizadas,RO2.4.4.1.99.0.0,2.4.4.1.99.0.0 - Outras Transferências de Instituições Privadas,405503752.03
+2025,3550308,Receitas Brutas Realizadas,RO2.9.0.0.00.0.0,2.9.0.0.00.0.0 - Outras Receitas de Capital,4226988162.13
+2025,3550308,Outras Deduções da Receita,RO2.9.0.0.00.0.0,2.9.0.0.00.0.0 - Outras Receitas de Capital,417487186.74
+2025,3550308,Receitas Brutas Realizadas,RO2.9.9.0.00.0.0,2.9.9.0.00.0.0 - Demais Receitas de Capital,4226988162.13
+2025,3550308,Outras Deduções da Receita,RO2.9.9.0.00.0.0,2.9.9.0.00.0.0 - Demais Receitas de Capital,417487186.74
+2025,3550308,Receitas Brutas Realizadas,RO2.9.9.9.00.0.0,2.9.9.9.00.0.0 - Outras Receitas de Capital,4226988162.13
+2025,3550308,Outras Deduções da Receita,RO2.9.9.9.00.0.0,2.9.9.9.00.0.0 - Outras Receitas de Capital,417487186.74
+2025,3550308,Receitas Brutas Realizadas,RO2.9.9.9.50.0.0,2.9.9.9.50.0.0 - Receitas de Alienação de Certificados de Potencial Adicional de Construção - CEPAC,1677005910.27
+2025,3550308,Receitas Brutas Realizadas,RO2.9.9.9.99.0.0,2.9.9.9.99.0.0 - Outras Receitas de Capital,2549982251.86
+2025,3550308,Outras Deduções da Receita,RO2.9.9.9.99.0.0,2.9.9.9.99.0.0 - Outras Receitas de Capital,417487186.74
+2025,3550308,Receitas Brutas Realizadas,ReceitasIntraOrcamentarias,RECEITAS (INTRA-ORÇAMENTÁRIAS) (II),11116265863.15
+2025,3550308,Outras Deduções da Receita,ReceitasIntraOrcamentarias,RECEITAS (INTRA-ORÇAMENTÁRIAS) (II),280.92
+2025,3550308,Receitas Brutas Realizadas,RI7.0.0.0.00.0.0,7.0.0.0.00.0.0 - Receitas Correntes,11116265863.15
+2025,3550308,Outras Deduções da Receita,RI7.0.0.0.00.0.0,7.0.0.0.00.0.0 - Receitas Correntes,280.92
+2025,3550308,Receitas Brutas Realizadas,RI7.1.0.0.00.0.0,"7.1.0.0.00.0.0 - Impostos, Taxas e Contribuições de Melhoria",1085491.61
+2025,3550308,Receitas Brutas Realizadas,RI7.2.0.0.00.0.0,7.2.0.0.00.0.0 - Contribuições,5379317858.45
+2025,3550308,Receitas Brutas Realizadas,RI7.2.1.0.00.0.0,7.2.1.0.00.0.0 - Contribuições Sociais,5379317858.45
+2025,3550308,Receitas Brutas Realizadas,RI7.2.1.5.00.0.0,7.2.1.5.00.0.0 - Contribuições para Regimes Próprios de Previdência e Sistema de Proteção Social,5379317858.45
+2025,3550308,Receitas Brutas Realizadas,RI7.2.1.5.02.0.0,7.2.1.5.02.0.0 - Contribuição Patronal - Servidor Civil,5379317858.45
+2025,3550308,Receitas Brutas Realizadas,RI7.2.1.5.02.1.0,7.2.1.5.02.1.0 - Contribuição Patronal - Servidor Civil Ativo,5378847289.84
+2025,3550308,Receitas Brutas Realizadas,RI7.2.1.5.02.2.0,7.2.1.5.02.2.0 -Contribuição Patronal Oriunda de Sentenças Judiciais - Servidor Civil Ativo,470568.61
+2025,3550308,Receitas Brutas Realizadas,RI7.3.0.0.00.0.0,7.3.0.0.00.0.0 - Receita Patrimonial,20195930.88
+2025,3550308,Receitas Brutas Realizadas,RI7.3.1.0.00.0.0,7.3.1.0.00.0.0 - Exploração do Patrimônio Imobiliário do Estado,20189505.88
+2025,3550308,Receitas Brutas Realizadas,RI7.3.1.1.00.0.0,7.3.1.1.00.0.0 - Exploração do Patrimônio Imobiliário do Estado,20189505.88
+2025,3550308,Receitas Brutas Realizadas,RI7.3.1.1.01.0.0,"7.3.1.1.01.0.0 - Aluguéis, Arrendamentos, Foros, Laudêmios, Tarifas de Ocupação",20005211.29
+2025,3550308,Receitas Brutas Realizadas,RI7.3.1.1.02.0.0,"7.3.1.1.02.0.0 - Concessão, Permissão, Autorização ou Cessão do Direito de Uso de Bens Imóveis Públicos",184294.59
+2025,3550308,Receitas Brutas Realizadas,RI7.3.4.0.00.0.0,7.3.4.0.00.0.0 - Exploração de Recursos Naturais,6425.0
+2025,3550308,Receitas Brutas Realizadas,RI7.3.4.9.00.0.0,7.3.4.9.00.0.0 - Exploração de Outros Recursos Naturais,6425.0
+2025,3550308,Receitas Brutas Realizadas,RI7.3.4.9.01.0.0,7.3.4.9.01.0.0 - Compensações Ambientais,6425.0
+2025,3550308,Receitas Brutas Realizadas,RI7.6.0.0.00.0.0,7.6.0.0.00.0.0 - Receita de Serviços,223721784.43
+2025,3550308,Receitas Brutas Realizadas,RI7.6.1.0.00.0.0,7.6.1.0.00.0.0 - Serviços Administrativos e Comerciais Gerais,14328939.36
+2025,3550308,Receitas Brutas Realizadas,RI7.6.1.1.00.0.0,7.6.1.1.00.0.0 - Serviços Administrativos e Comerciais Gerais,14328939.36
+2025,3550308,Receitas Brutas Realizadas,RI7.6.1.1.01.0.0,7.6.1.1.01.0.0 -  Serviços Administrativos e Comerciais Gerais Prestados por Entidades e Órgãos Públicos em Geral,14328939.36
+2025,3550308,Receitas Brutas Realizadas,RI7.6.9.0.00.0.0,7.6.9.0.00.0.0 - Outros Serviços,209392845.07
+2025,3550308,Receitas Brutas Realizadas,RI7.7.0.0.00.0.0,7.7.0.0.00.0.0 - Transferências Correntes,33344005.27
+2025,3550308,Receitas Brutas Realizadas,RI7.7.3.0.00.0.0,7.7.3.0.00.0.0 - Transferências dos Municípios e de suas Entidades,33344005.27
+2025,3550308,Receitas Brutas Realizadas,RI7.9.0.0.00.0.0,7.9.0.0.00.0.0 - Outras Receitas Correntes,5458600792.51
+2025,3550308,Outras Deduções da Receita,RI7.9.0.0.00.0.0,7.9.0.0.00.0.0 - Outras Receitas Correntes,280.92
+2025,3550308,Receitas Brutas Realizadas,RI7.9.1.0.00.0.0,"7.9.1.0.00.0.0 - Multas Administrativas, Contratuais e Judiciais",191189.12
+2025,3550308,Receitas Brutas Realizadas,RI7.9.2.0.00.0.0,"7.9.2.0.00.0.0 - Indenizações, Restituições e Ressarcimentos",109764808.38
+2025,3550308,Outras Deduções da Receita,RI7.9.2.0.00.0.0,"7.9.2.0.00.0.0 - Indenizações, Restituições e Ressarcimentos",280.92
+2025,3550308,Receitas Brutas Realizadas,RI7.9.9.0.00.0.0,7.9.9.0.00.0.0 - Demais Receitas Correntes,5348644795.01
+2025,3550308,Receitas Brutas Realizadas,RI7.9.9.9.00.0.0,7.9.9.9.00.0.0 - Outras Receitas Correntes,5348644795.01
+2025,3550308,Receitas Brutas Realizadas,RI7.9.9.9.01.0.0,7.9.9.9.01.0.0 - Aportes Periódicos para Amortização de Déficit Atuarial do Regimes Próprios de Previdência e Sistema de Proteção Social,5348640461.19
+2025,3550308,Receitas Brutas Realizadas,RI7.9.9.9.12.0.0,7.9.9.9.12.0.0 - Encargos Legais pela Inscrição em Dívida Ativa e Receitas de Ônus de Sucumbência,4333.82
+2025,3550308,Receitas Brutas Realizadas,TotalReceitas,TOTAL DAS RECEITAS (III) = (I + II),127308730789.66
+2025,3550308,Deduções - FUNDEB,TotalReceitas,TOTAL DAS RECEITAS (III) = (I + II),3087353262.86
+2025,3550308,Outras Deduções da Receita,TotalReceitas,TOTAL DAS RECEITAS (III) = (I + II),769578035.44
+2025,5107602,Receitas Brutas Realizadas,ReceitasExcetoIntraOrcamentarias,RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I),2023603703.93
+2025,5107602,Deduções - FUNDEB,ReceitasExcetoIntraOrcamentarias,RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I),114919123.25
+2025,5107602,Outras Deduções da Receita,ReceitasExcetoIntraOrcamentarias,RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I),32129218.0
+2025,5107602,Receitas Brutas Realizadas,RO1.0.0.0.00.0.0,1.0.0.0.00.0.0 - Receitas Correntes,2005704724.26
+2025,5107602,Deduções - FUNDEB,RO1.0.0.0.00.0.0,1.0.0.0.00.0.0 - Receitas Correntes,114919123.25
+2025,5107602,Outras Deduções da Receita,RO1.0.0.0.00.0.0,1.0.0.0.00.0.0 - Receitas Correntes,32129218.0
+2025,5107602,Receitas Brutas Realizadas,RO1.1.0.0.00.0.0,"1.1.0.0.00.0.0 - Impostos, Taxas e Contribuições de Melhoria",528804117.76
+2025,5107602,Outras Deduções da Receita,RO1.1.0.0.00.0.0,"1.1.0.0.00.0.0 - Impostos, Taxas e Contribuições de Melhoria",27719161.89
+2025,5107602,Receitas Brutas Realizadas,RO1.1.1.0.00.0.0,1.1.1.0.00.0.0 - Impostos,508506498.47
+2025,5107602,Outras Deduções da Receita,RO1.1.1.0.00.0.0,1.1.1.0.00.0.0 - Impostos,25419121.74
+2025,5107602,Receitas Brutas Realizadas,RO1.1.1.2.00.0.0,1.1.1.2.00.0.0 - Impostos sobre o Patrimônio,203864210.9
+2025,5107602,Outras Deduções da Receita,RO1.1.1.2.00.0.0,1.1.1.2.00.0.0 - Impostos sobre o Patrimônio,23993938.88
+2025,5107602,Receitas Brutas Realizadas,RO1.1.1.2.50.0.0,1.1.1.2.50.0.0 - Imposto sobre a Propriedade Predial e Territorial Urbana,145943419.54
+2025,5107602,Outras Deduções da Receita,RO1.1.1.2.50.0.0,1.1.1.2.50.0.0 - Imposto sobre a Propriedade Predial e Territorial Urbana,23700552.49
+2025,5107602,Receitas Brutas Realizadas,RO1.1.1.2.53.0.0,"1.1.1.2.53.0.0 - Impostos sobre Transmissão ""Inter Vivos"" de Bens Imóveis e de Direitos Reais sobre Imóveis",57920791.36
+2025,5107602,Outras Deduções da Receita,RO1.1.1.2.53.0.0,"1.1.1.2.53.0.0 - Impostos sobre Transmissão ""Inter Vivos"" de Bens Imóveis e de Direitos Reais sobre Imóveis",293386.39
+2025,5107602,Receitas Brutas Realizadas,RO1.1.1.3.00.0.0,1.1.1.3.00.0.0 - Impostos sobre a Renda e Proventos de Qualquer Natureza,75595055.11
+2025,5107602,Receitas Brutas Realizadas,RO1.1.1.3.03.0.0,1.1.1.3.03.0.0 - Imposto sobre a Renda - Retido na Fonte,75595055.11
+2025,5107602,Receitas Brutas Realizadas,RO1.1.1.3.03.1.0,1.1.1.3.03.1.0 - Imposto sobre a Renda - Retido na Fonte - Trabalho,60656538.11
+2025,5107602,Receitas Brutas Realizadas,RO1.1.1.3.03.4.0,1.1.1.3.03.4.0 - Imposto sobre a Renda - Retido na Fonte - Outros Rendimentos,14938517.0
+2025,5107602,Receitas Brutas Realizadas,RO1.1.1.4.00.0.0,1.1.1.4.00.0.0 - Impostos sobre a Produção e Circulação de Mercadorias e Serviços,229047232.46
+2025,5107602,Outras Deduções da Receita,RO1.1.1.4.00.0.0,1.1.1.4.00.0.0 - Impostos sobre a Produção e Circulação de Mercadorias e Serviços,1425182.86
+2025,5107602,Receitas Brutas Realizadas,RO1.1.1.4.51.0.0,1.1.1.4.51.0.0 - Impostos sobre Serviços,229047232.46
+2025,5107602,Outras Deduções da Receita,RO1.1.1.4.51.0.0,1.1.1.4.51.0.0 - Impostos sobre Serviços,1425182.86
+2025,5107602,Receitas Brutas Realizadas,RO1.1.1.4.51.1.0,1.1.1.4.51.1.0 - Imposto sobre Serviços de Qualquer Natureza - ISSQN,229047232.46
+2025,5107602,Outras Deduções da Receita,RO1.1.1.4.51.1.0,1.1.1.4.51.1.0 - Imposto sobre Serviços de Qualquer Natureza - ISSQN,1425182.86
+2025,5107602,Receitas Brutas Realizadas,RO1.1.2.0.00.0.0,1.1.2.0.00.0.0 - Taxas,20191875.52
+2025,5107602,Outras Deduções da Receita,RO1.1.2.0.00.0.0,1.1.2.0.00.0.0 - Taxas,2230617.46
+2025,5107602,Receitas Brutas Realizadas,RO1.1.2.1.00.0.0,1.1.2.1.00.0.0 - Taxas pelo Exercício do Poder de Polícia,19691726.84
+2025,5107602,Outras Deduções da Receita,RO1.1.2.1.00.0.0,1.1.2.1.00.0.0 - Taxas pelo Exercício do Poder de Polícia,2228117.7
+2025,5107602,Receitas Brutas Realizadas,RO1.1.2.1.01.0.0,"1.1.2.1.01.0.0 - Taxas de Inspeção, Controle e Fiscalização",16766463.65
+2025,5107602,Outras Deduções da Receita,RO1.1.2.1.01.0.0,"1.1.2.1.01.0.0 - Taxas de Inspeção, Controle e Fiscalização",2182590.02
+2025,5107602,Receitas Brutas Realizadas,RO1.1.2.1.04.0.0,1.1.2.1.04.0.0 - Taxa de Controle e Fiscalização Ambiental,1245035.92
+2025,5107602,Outras Deduções da Receita,RO1.1.2.1.04.0.0,1.1.2.1.04.0.0 - Taxa de Controle e Fiscalização Ambiental,153.78
+2025,5107602,Receitas Brutas Realizadas,RO1.1.2.1.50.0.0,1.1.2.1.50.0.0 - Taxa de Fiscalização de Vigilância Sanitária,1680227.27
+2025,5107602,Outras Deduções da Receita,RO1.1.2.1.50.0.0,1.1.2.1.50.0.0 - Taxa de Fiscalização de Vigilância Sanitária,45373.9
+2025,5107602,Receitas Brutas Realizadas,RO1.1.2.2.00.0.0,1.1.2.2.00.0.0 - Taxas pela Prestação de Serviços,500148.68
+2025,5107602,Outras Deduções da Receita,RO1.1.2.2.00.0.0,1.1.2.2.00.0.0 - Taxas pela Prestação de Serviços,2499.76
+2025,5107602,Receitas Brutas Realizadas,RO1.1.2.2.01.0.0,1.1.2.2.01.0.0 - Taxas pela Prestação de Serviços em Geral,500148.68
+2025,5107602,Outras Deduções da Receita,RO1.1.2.2.01.0.0,1.1.2.2.01.0.0 - Taxas pela Prestação de Serviços em Geral,2499.76
+2025,5107602,Receitas Brutas Realizadas,RO1.1.3.0.00.0.0,1.1.3.0.00.0.0 - Contribuição de Melhoria,105743.77
+2025,5107602,Outras Deduções da Receita,RO1.1.3.0.00.0.0,1.1.3.0.00.0.0 - Contribuição de Melhoria,69422.69
+2025,5107602,Receitas Brutas Realizadas,RO1.1.3.1.00.0.0,1.1.3.1.00.0.0 - Contribuição de Melhoria,105743.77
+2025,5107602,Outras Deduções da Receita,RO1.1.3.1.00.0.0,1.1.3.1.00.0.0 - Contribuição de Melhoria,69422.69
+2025,5107602,Receitas Brutas Realizadas,RO1.1.3.1.53.0.0,1.1.3.1.53.0.0 - Contribuição de Melhoria para Pavimentação e Obras Complementares,105743.77
+2025,5107602,Outras Deduções da Receita,RO1.1.3.1.53.0.0,1.1.3.1.53.0.0 - Contribuição de Melhoria para Pavimentação e Obras Complementares,69422.69
+2025,5107602,Receitas Brutas Realizadas,RO1.2.0.0.00.0.0,1.2.0.0.00.0.0 - Contribuições,68843786.74
+2025,5107602,Receitas Brutas Realizadas,RO1.2.1.0.00.0.0,1.2.1.0.00.0.0 - Contribuições Sociais,34154095.46
+2025,5107602,Receitas Brutas Realizadas,RO1.2.1.5.00.0.0,1.2.1.5.00.0.0 - Contribuições para Regimes Próprios de Previdência e Sistema de Proteção Social,33795619.94
+2025,5107602,Receitas Brutas Realizadas,RO1.2.1.5.01.0.0,1.2.1.5.01.0.0 - Contribuição do Servidor Civil,33791357.34
+2025,5107602,Receitas Brutas Realizadas,RO1.2.1.5.01.1.0,1.2.1.5.01.1.0 - Contribuição do Servidor Civil Ativo,30694988.04
+2025,5107602,Receitas Brutas Realizadas,RO1.2.1.5.01.2.0,1.2.1.5.01.2.0 - Contribuição do Servidor Civil Inativo,3096369.3
+2025,5107602,Receitas Brutas Realizadas,RO1.2.1.5.02.0.0,1.2.1.5.02.0.0 - Contribuição Patronal - Servidor Civil,4262.6
+2025,5107602,Receitas Brutas Realizadas,RO1.2.1.5.02.1.0,1.2.1.5.02.1.0 - Contribuição Patronal - Servidor Civil Ativo,4262.6
+2025,5107602,Receitas Brutas Realizadas,RO1.2.1.6.00.0.0,1.2.1.6.00.0.0 - Contribuição para Fundos de Assistência Médico-Hospitalar e Social  ,358475.52
+2025,5107602,Receitas Brutas Realizadas,RO1.2.1.6.03.0.0,1.2.1.6.03.0.0 - Contribuição para Fundos de Assistência Médica - Servidores Civis,209043.12
+2025,5107602,Receitas Brutas Realizadas,RO1.2.1.6.03.1.0,1.2.1.6.03.1.0 - Contribuição para Fundos de Assistência Médica - Servidores Civis,209043.12
+2025,5107602,Receitas Brutas Realizadas,RO1.2.1.6.99.0.0,1.2.1.6.99.0.0 - Contribuição para Fundos de Assistência Médica - Outros Beneficiários,149432.4
+2025,5107602,Receitas Brutas Realizadas,RO1.2.1.6.99.1.0,1.2.1.6.99.1.0 - Contribuição para Fundos de Assistência Médica - Outros Beneficiários,149432.4
+2025,5107602,Receitas Brutas Realizadas,RO1.2.4.0.00.0.0,1.2.4.0.00.0.0 - Contribuição para o Custeio do Serviço de Iluminação Pública,34689691.28
+2025,5107602,Receitas Brutas Realizadas,RO1.3.0.0.00.0.0,1.3.0.0.00.0.0 - Receita Patrimonial,31366302.19
+2025,5107602,Receitas Brutas Realizadas,RO1.3.1.0.00.0.0,1.3.1.0.00.0.0 - Exploração do Patrimônio Imobiliário do Estado,32340.93
+2025,5107602,Receitas Brutas Realizadas,RO1.3.1.1.00.0.0,1.3.1.1.00.0.0 - Exploração do Patrimônio Imobiliário do Estado,32340.93
+2025,5107602,Receitas Brutas Realizadas,RO1.3.1.1.01.0.0,"1.3.1.1.01.0.0 - Aluguéis, Arrendamentos, Foros, Laudêmios, Tarifas de Ocupação",32340.93
+2025,5107602,Receitas Brutas Realizadas,RO1.3.1.1.01.1.0,1.3.1.1.01.1.0 - Aluguéis e Arrendamentos,32340.93
+2025,5107602,Receitas Brutas Realizadas,RO1.3.2.0.00.0.0,1.3.2.0.00.0.0 - Valores Mobiliários,31333961.26
+2025,5107602,Receitas Brutas Realizadas,RO1.3.2.1.00.0.0,1.3.2.1.00.0.0 - Juros e Correções Monetárias,31333961.26
+2025,5107602,Receitas Brutas Realizadas,RO1.3.2.1.01.0.0,1.3.2.1.01.0.0 - Remuneração de Depósitos Bancários,26764991.78
+2025,5107602,Receitas Brutas Realizadas,RO1.3.2.1.04.0.0,1.3.2.1.04.0.0 - Remuneração dos Recursos do Regime Próprio de Previdência Social - RPPS,2794816.95
+2025,5107602,Receitas Brutas Realizadas,RO1.3.2.1.05.0.0,1.3.2.1.05.0.0 - Juros de Títulos de Renda,1774152.53
+2025,5107602,Receitas Brutas Realizadas,RO1.6.0.0.00.0.0,1.6.0.0.00.0.0 - Receita de Serviços,187329457.45
+2025,5107602,Receitas Brutas Realizadas,RO1.6.1.0.00.0.0,1.6.1.0.00.0.0 - Serviços Administrativos e Comerciais Gerais,166708145.87
+2025,5107602,Receitas Brutas Realizadas,RO1.6.1.1.00.0.0,1.6.1.1.00.0.0 - Serviços Administrativos e Comerciais Gerais,166708145.87
+2025,5107602,Receitas Brutas Realizadas,RO1.6.1.1.01.0.0,1.6.1.1.01.0.0 - Serviços Administrativos e Comerciais Gerais Prestados por Entidades e Órgãos Públicos em Geral,166708145.87
+2025,5107602,Receitas Brutas Realizadas,RO1.6.2.0.00.0.0,1.6.2.0.00.0.0 - Serviços e Atividades Referentes à Navegação e ao Transporte,7017309.01
+2025,5107602,Receitas Brutas Realizadas,RO1.6.2.1.00.0.0,1.6.2.1.00.0.0 - Serviços e Atividades Referentes à Navegação e ao Transporte,7017309.01
+2025,5107602,Receitas Brutas Realizadas,RO1.6.2.1.02.0.0,1.6.2.1.02.0.0 - Serviços de Transporte de Passageiros ou Mercadorias,7017309.01
+2025,5107602,Receitas Brutas Realizadas,RO1.6.3.0.00.0.0,1.6.3.0.00.0.0 - Serviços e Atividades Referentes à Saúde,9743411.82
+2025,5107602,Receitas Brutas Realizadas,RO1.6.3.1.00.0.0,1.6.3.1.00.0.0 - Serviços de Atendimento à Saúde,9743411.82
+2025,5107602,Receitas Brutas Realizadas,RO1.6.3.1.99.0.0,1.6.3.1.99.0.0 - Outros Serviços de Atendimento à Saúde,9743411.82
+2025,5107602,Receitas Brutas Realizadas,RO1.6.9.0.00.0.0,1.6.9.0.00.0.0 - Outros Serviços,3860590.75
+2025,5107602,Receitas Brutas Realizadas,RO1.7.0.0.00.0.0,1.7.0.0.00.0.0 - Transferências Correntes,1161545627.26
+2025,5107602,Deduções - FUNDEB,RO1.7.0.0.00.0.0,1.7.0.0.00.0.0 - Transferências Correntes,114919123.25
+2025,5107602,Outras Deduções da Receita,RO1.7.0.0.00.0.0,1.7.0.0.00.0.0 - Transferências Correntes,2650458.44
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.0.00.0.0,1.7.1.0.00.0.0 - Transferências da União e de suas Entidades,345835737.31
+2025,5107602,Deduções - FUNDEB,RO1.7.1.0.00.0.0,1.7.1.0.00.0.0 - Transferências da União e de suas Entidades,25175902.48
+2025,5107602,Outras Deduções da Receita,RO1.7.1.0.00.0.0,1.7.1.0.00.0.0 - Transferências da União e de suas Entidades,1565848.61
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.1.00.0.0,1.7.1.1.00.0.0 - Transferências Decorrentes de Participação na Receita da União,142500455.05
+2025,5107602,Deduções - FUNDEB,RO1.7.1.1.00.0.0,1.7.1.1.00.0.0 - Transferências Decorrentes de Participação na Receita da União,25175902.48
+2025,5107602,Outras Deduções da Receita,RO1.7.1.1.00.0.0,1.7.1.1.00.0.0 - Transferências Decorrentes de Participação na Receita da União,1565848.61
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.1.51.0.0,1.7.1.1.51.0.0 -Cota-Parte do Fundo de Participação dos Municípios - FPM,139056160.62
+2025,5107602,Deduções - FUNDEB,RO1.7.1.1.51.0.0,1.7.1.1.51.0.0 -Cota-Parte do Fundo de Participação dos Municípios - FPM,24487043.74
+2025,5107602,Outras Deduções da Receita,RO1.7.1.1.51.0.0,1.7.1.1.51.0.0 -Cota-Parte do Fundo de Participação dos Municípios - FPM,1565848.61
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.1.51.1.0,1.7.1.1.51.1.0 - Cota-Parte do Fundo de Participação dos Municípios - Cota Mensal,129077228.98
+2025,5107602,Deduções - FUNDEB,RO1.7.1.1.51.1.0,1.7.1.1.51.1.0 - Cota-Parte do Fundo de Participação dos Municípios - Cota Mensal,24487043.74
+2025,5107602,Outras Deduções da Receita,RO1.7.1.1.51.1.0,1.7.1.1.51.1.0 - Cota-Parte do Fundo de Participação dos Municípios - Cota Mensal,1453511.85
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.1.51.2.0,1.7.1.1.51.2.0 - Cota-Parte do Fundo de Participação dos Municípios - Cotas Extraordinárias,9978931.64
+2025,5107602,Outras Deduções da Receita,RO1.7.1.1.51.2.0,1.7.1.1.51.2.0 - Cota-Parte do Fundo de Participação dos Municípios - Cotas Extraordinárias,112336.76
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.1.52.0.0,1.7.1.1.52.0.0 - Cota-Parte do Imposto Sobre a Propriedade Territorial Rural,3444294.43
+2025,5107602,Deduções - FUNDEB,RO1.7.1.1.52.0.0,1.7.1.1.52.0.0 - Cota-Parte do Imposto Sobre a Propriedade Territorial Rural,688858.74
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.2.00.0.0,1.7.1.2.00.0.0 -Transferências das Compensações Financeiras pela Exploração de Recursos Naturais,2587758.15
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.2.52.0.0,1.7.1.2.52.0.0 - Cota-parte da Compensação Financeira pela Produção de Petróleo,2383848.2
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.2.52.4.0,1.7.1.2.52.4.0 - Cota-Parte do Fundo Especial do Petróleo ¿ FEP,2383848.2
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.2.99.0.0,1.7.1.2.99.0.0 - Outras Transferências decorrentes de Compensação Financeira pela Exploração de Recursos Naturais ,203909.95
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.3.00.0.0,1.7.1.3.00.0.0 -Transferências de Recursos do Sistema Único de Saúde ¿ SUS ,164813608.62
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.3.50.0.0,1.7.1.3.50.0.0 - Transferências de Recursos do Sistema Único de Saúde ¿ SUS ¿ Repasses Fundo a Fundo - Bloco de Manutenção das Ações e Serviços Públicos de Saúde,162932220.62
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.3.50.1.0,1.7.1.3.50.1.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Atenção Primária,34456117.82
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.3.50.2.0,1.7.1.3.50.2.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Atenção Especializada,85338155.25
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.3.50.3.0,1.7.1.3.50.3.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Vigilância em Saúde,7463718.42
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.3.50.4.0,1.7.1.3.50.4.0 -Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Assistência Farmacêutica,10448023.05
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.3.50.5.0,1.7.1.3.50.5.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Gestão do SUS,1826720.01
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.3.50.9.0,1.7.1.3.50.9.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Outros Programas,23399486.07
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.3.51.0.0,1.7.1.3.51.0.0 - Transferências de Recursos do Sistema Único de Saúde ¿ SUS - Repasses Fundo a Fundo - Bloco de Estruturação da Rede de Serviços Públicos de Saúde,1881388.0
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.3.51.1.0,1.7.1.3.51.1.0 - Transferências de Recursos do Bloco de Estruturação da Rede de Serviços Públicos de Saúde - Atenção Primária,1881388.0
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.4.00.0.0,1.7.1.4.00.0.0 -Transferências de Recursos do Fundo Nacional do Desenvolvimento da Educação ¿ FNDE¿ ,22829409.23
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.4.50.0.0,1.7.1.4.50.0.0 - Transferências do Salário-Educação,17447401.57
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.4.51.0.0,1.7.1.4.51.0.0 - Transferências Diretas do FNDE referentes ao Programa Dinheiro Direto na Escola ¿ PDDE,2100.0
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.4.52.0.0,1.7.1.4.52.0.0 - Transferências referentes ao Programa Nacional de Alimentação Escolar ¿ PNAE,4649260.66
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.4.53.0.0,1.7.1.4.53.0.0 - Transferências referentes ao Programa Nacional de Apoio ao Transporte do Escolar ¿ PNATE,130647.0
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.4.99.0.0,1.7.1.4.99.0.0 - Outras Transferências Diretas do Fundo Nacional do Desenvolvimento da Educação - FNDE,600000.0
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.5.00.0.0,1.7.1.5.00.0.0 - Transferências de Recursos de Complementação da União ao Fundo de Manutenção e Desenvolvimento da Educação Básica e de Valorização dos Profissionais da Educação ¿ FUNDEB ,1454514.7
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.6.00.0.0,1.7.1.6.00.0.0 - Transferências de Recursos do Fundo Nacional de Assistência Social ¿ FNAS,2314914.85
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.7.00.0.0,1.7.1.7.00.0.0 - Transferências de Convênios da União e de Suas Entidades,628763.51
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.7.99.0.0,1.7.1.7.99.0.0 - Outras Transferências de Convênios da União e de Suas Entidades,628763.51
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.9.00.0.0,1.7.1.9.00.0.0 - Outras Transferências de Recursos da União e de suas Entidades,8706313.2
+2025,5107602,Receitas Brutas Realizadas,RO1.7.1.9.58.0.0,1.7.1.9.58.0.0 - Transferência Obrigatória Decorrente da Lei Complementar nº 176/2020,8706313.2
+2025,5107602,Receitas Brutas Realizadas,RO1.7.2.0.00.0.0,1.7.2.0.00.0.0 - Transferências dos Estados e do Distrito Federal e de suas Entidades,511626554.38
+2025,5107602,Deduções - FUNDEB,RO1.7.2.0.00.0.0,1.7.2.0.00.0.0 - Transferências dos Estados e do Distrito Federal e de suas Entidades,89743220.77
+2025,5107602,Receitas Brutas Realizadas,RO1.7.2.1.00.0.0,1.7.2.1.00.0.0 - Participação na Receita dos Estados e Distrito Federal,447803380.14
+2025,5107602,Deduções - FUNDEB,RO1.7.2.1.00.0.0,1.7.2.1.00.0.0 - Participação na Receita dos Estados e Distrito Federal,89064555.15
+2025,5107602,Receitas Brutas Realizadas,RO1.7.2.1.50.0.0,1.7.2.1.50.0.0 - Cota-Parte do ICMS,367409845.24
+2025,5107602,Deduções - FUNDEB,RO1.7.2.1.50.0.0,1.7.2.1.50.0.0 - Cota-Parte do ICMS,73481968.81
+2025,5107602,Receitas Brutas Realizadas,RO1.7.2.1.51.0.0,1.7.2.1.51.0.0 - Cota-Parte do IPVA,77913330.63
+2025,5107602,Deduções - FUNDEB,RO1.7.2.1.51.0.0,1.7.2.1.51.0.0 - Cota-Parte do IPVA,15582586.34
+2025,5107602,Receitas Brutas Realizadas,RO1.7.2.1.52.0.0,1.7.2.1.52.0.0 - Cota-Parte do IPI - Municípios,1977869.21
+2025,5107602,Receitas Brutas Realizadas,RO1.7.2.1.53.0.0,1.7.2.1.53.0.0 - Cota-Parte da Contribuição de Intervenção no Domínio Econômico,502335.06
+2025,5107602,Receitas Brutas Realizadas,RO1.7.2.3.00.0.0,1.7.2.3.00.0.0 - Transferências de Recursos do Sistema Único de Saúde ¿ SUS,54611842.48
+2025,5107602,Receitas Brutas Realizadas,RO1.7.2.9.00.0.0,1.7.2.9.00.0.0 - Outras Transferências dos Estados e Distrito Federal,9211331.76
+2025,5107602,Deduções - FUNDEB,RO1.7.2.9.00.0.0,1.7.2.9.00.0.0 - Outras Transferências dos Estados e Distrito Federal,678665.62
+2025,5107602,Receitas Brutas Realizadas,RO1.7.2.9.51.0.0,1.7.2.9.51.0.0 - Transferências de Estados destinadas à Assistência Social,2456436.84
+2025,5107602,Receitas Brutas Realizadas,RO1.7.2.9.53.0.0,1.7.2.9.53.0.0 - Cota-Parte da Transferência da Compensação Financeira das Perdas com Arrecadação de ICMS - LC nº 194/2022,3711696.38
+2025,5107602,Deduções - FUNDEB,RO1.7.2.9.53.0.0,1.7.2.9.53.0.0 - Cota-Parte da Transferência da Compensação Financeira das Perdas com Arrecadação de ICMS - LC nº 194/2022,678665.62
+2025,5107602,Receitas Brutas Realizadas,RO1.7.2.9.99.0.0,1.7.2.9.99.0.0 - Outras Transferências dos Estados e DF,3043198.54
+2025,5107602,Receitas Brutas Realizadas,RO1.7.3.0.00.0.0,1.7.3.0.00.0.0 - Transferências dos Municípios e de suas Entidades,139321.65
+2025,5107602,Receitas Brutas Realizadas,RO1.7.3.1.00.0.0,1.7.3.1.00.0.0 - Transferências de Recursos do Sistema Único de Saúde ¿ SUS,139321.65
+2025,5107602,Receitas Brutas Realizadas,RO1.7.3.1.50.0.0,1.7.3.1.50.0.0 - Transferências de Recursos do Sistema Único de Saúde ¿ SUS,139321.65
+2025,5107602,Receitas Brutas Realizadas,RO1.7.4.0.00.0.0,1.7.4.0.00.0.0 - Transferências de Instituições Privadas,1925420.98
+2025,5107602,Receitas Brutas Realizadas,RO1.7.4.1.00.0.0,1.7.4.1.00.0.0 - Transferências de Instituições Privadas,1925420.98
+2025,5107602,Receitas Brutas Realizadas,RO1.7.4.1.99.0.0,1.7.4.1.99.0.0 - Outras Transferências de Instituições Privadas,1925420.98
+2025,5107602,Receitas Brutas Realizadas,RO1.7.5.0.00.0.0,1.7.5.0.00.0.0 - Transferências de Outras Instituições Públicas,302017392.94
+2025,5107602,Outras Deduções da Receita,RO1.7.5.0.00.0.0,1.7.5.0.00.0.0 - Transferências de Outras Instituições Públicas,1084609.83
+2025,5107602,Receitas Brutas Realizadas,RO1.7.5.1.00.0.0,1.7.5.1.00.0.0 - Transferências de Recursos do Fundo de Manutenção e Desenvolvimento da Educação Básica e de Valorização dos Profissionais da Educação - FUNDEB,302017392.94
+2025,5107602,Outras Deduções da Receita,RO1.7.5.1.00.0.0,1.7.5.1.00.0.0 - Transferências de Recursos do Fundo de Manutenção e Desenvolvimento da Educação Básica e de Valorização dos Profissionais da Educação - FUNDEB,1084609.83
+2025,5107602,Receitas Brutas Realizadas,RO1.7.9.0.00.0.0,1.7.9.0.00.0.0 - Demais Transferências Correntes,1200.0
+2025,5107602,Receitas Brutas Realizadas,RO1.7.9.1.00.0.0,1.7.9.1.00.0.0 - Transferências de Pessoas Físicas,1200.0
+2025,5107602,Receitas Brutas Realizadas,RO1.7.9.1.99.0.0,1.7.9.1.99.0.0 - Outras Transferências de Pessoas Físicas,1200.0
+2025,5107602,Receitas Brutas Realizadas,RO1.9.0.0.00.0.0,1.9.0.0.00.0.0 - Outras Receitas Correntes,27815432.86
+2025,5107602,Outras Deduções da Receita,RO1.9.0.0.00.0.0,1.9.0.0.00.0.0 - Outras Receitas Correntes,1759597.67
+2025,5107602,Receitas Brutas Realizadas,RO1.9.1.0.00.0.0,"1.9.1.0.00.0.0 - Multas Administrativas, Contratuais e Judiciais",9650457.18
+2025,5107602,Outras Deduções da Receita,RO1.9.1.0.00.0.0,"1.9.1.0.00.0.0 - Multas Administrativas, Contratuais e Judiciais",1750940.03
+2025,5107602,Receitas Brutas Realizadas,RO1.9.1.1.00.0.0,"1.9.1.1.00.0.0 - Multas Administrativas, Contratuais e Judiciais",9650457.18
+2025,5107602,Outras Deduções da Receita,RO1.9.1.1.00.0.0,"1.9.1.1.00.0.0 - Multas Administrativas, Contratuais e Judiciais",1750940.03
+2025,5107602,Receitas Brutas Realizadas,RO1.9.1.1.01.0.0,1.9.1.1.01.0.0 - Multas Previstas em Legislação Específica,8771492.21
+2025,5107602,Outras Deduções da Receita,RO1.9.1.1.01.0.0,1.9.1.1.01.0.0 - Multas Previstas em Legislação Específica,1707015.52
+2025,5107602,Receitas Brutas Realizadas,RO1.9.1.1.06.0.0,1.9.1.1.06.0.0 - Multas por Danos Ambientais,878964.97
+2025,5107602,Outras Deduções da Receita,RO1.9.1.1.06.0.0,1.9.1.1.06.0.0 - Multas por Danos Ambientais,43924.51
+2025,5107602,Receitas Brutas Realizadas,RO1.9.1.1.06.1.0,1.9.1.1.06.1.0 - Multas Administrativas por Danos Ambientais,878964.97
+2025,5107602,Outras Deduções da Receita,RO1.9.1.1.06.1.0,1.9.1.1.06.1.0 - Multas Administrativas por Danos Ambientais,43924.51
+2025,5107602,Receitas Brutas Realizadas,RO1.9.2.0.00.0.0,"1.9.2.0.00.0.0 - Indenizações, Restituições e Ressarcimentos",14792834.74
+2025,5107602,Receitas Brutas Realizadas,RO1.9.2.1.00.0.0,1.9.2.1.00.0.0 - Indenizações,826080.14
+2025,5107602,Receitas Brutas Realizadas,RO1.9.2.1.99.0.0,1.9.2.1.99.0.0 - Outras Indenizações,826080.14
+2025,5107602,Receitas Brutas Realizadas,RO1.9.2.2.00.0.0,1.9.2.2.00.0.0 - Restituições,13966754.6
+2025,5107602,Receitas Brutas Realizadas,RO1.9.2.2.99.0.0,1.9.2.2.99.0.0 - Outras Restituições,13966754.6
+2025,5107602,Receitas Brutas Realizadas,RO1.9.9.0.00.0.0,1.9.9.0.00.0.0 - Demais Receitas Correntes,3372140.94
+2025,5107602,Outras Deduções da Receita,RO1.9.9.0.00.0.0,1.9.9.0.00.0.0 - Demais Receitas Correntes,8657.64
+2025,5107602,Receitas Brutas Realizadas,RO1.9.9.9.00.0.0,1.9.9.9.00.0.0 - Outras Receitas Correntes,3372140.94
+2025,5107602,Outras Deduções da Receita,RO1.9.9.9.00.0.0,1.9.9.9.00.0.0 - Outras Receitas Correntes,8657.64
+2025,5107602,Receitas Brutas Realizadas,RO1.9.9.9.03.0.0,1.9.9.9.03.0.0 - Compensações Financeiras entre os Regimes de Previdência,3329464.63
+2025,5107602,Receitas Brutas Realizadas,RO1.9.9.9.99.0.0,1.9.9.9.99.0.0 - Outras Receitas,42676.31
+2025,5107602,Outras Deduções da Receita,RO1.9.9.9.99.0.0,1.9.9.9.99.0.0 - Outras Receitas,8657.64
+2025,5107602,Receitas Brutas Realizadas,RO1.9.9.9.99.2.0,1.9.9.9.99.2.0 - Outras Receitas Não Arrecadadas e Não Projetadas pela RFB - Primárias,42676.31
+2025,5107602,Outras Deduções da Receita,RO1.9.9.9.99.2.0,1.9.9.9.99.2.0 - Outras Receitas Não Arrecadadas e Não Projetadas pela RFB - Primárias,8657.64
+2025,5107602,Receitas Brutas Realizadas,RO2.0.0.0.00.0.0,2.0.0.0.00.0.0 - Receitas de Capital,17898979.67
+2025,5107602,Receitas Brutas Realizadas,RO2.2.0.0.00.0.0,2.2.0.0.00.0.0 - Alienação de Bens,1078385.7
+2025,5107602,Receitas Brutas Realizadas,RO2.2.1.0.00.0.0,2.2.1.0.00.0.0 - Alienação de Bens Móveis,54400.0
+2025,5107602,Receitas Brutas Realizadas,RO2.2.1.3.00.0.0,2.2.1.3.00.0.0 - Alienação de Bens Móveis e Semoventes,54400.0
+2025,5107602,Receitas Brutas Realizadas,RO2.2.2.0.00.0.0,2.2.2.0.00.0.0 - Alienação de Bens Imóveis,1023985.7
+2025,5107602,Receitas Brutas Realizadas,RO2.4.0.0.00.0.0,2.4.0.0.00.0.0 - Transferências de Capital,16811450.22
+2025,5107602,Receitas Brutas Realizadas,RO2.4.1.0.00.0.0,2.4.1.0.00.0.0 - Transferências da União e de suas Entidades,613768.55
+2025,5107602,Receitas Brutas Realizadas,RO2.4.1.9.00.0.0,2.4.1.9.00.0.0 - Outras Transferências de Recursos da União e de suas Entidades,613768.55
+2025,5107602,Receitas Brutas Realizadas,RO2.4.1.9.99.0.0,2.4.1.9.99.0.0 - Outras Transferências De Recursos da União e de suas Entidades,613768.55
+2025,5107602,Receitas Brutas Realizadas,RO2.4.2.0.00.0.0,2.4.2.0.00.0.0 - Transferências dos Estados e do Distrito Federal e de suas Entidades,16197681.67
+2025,5107602,Receitas Brutas Realizadas,RO2.4.2.2.00.0.0,2.4.2.2.00.0.0 - Transferências de Convênios dos Estados e DF e de Suas Entidades ,16197681.67
+2025,5107602,Receitas Brutas Realizadas,RO2.4.2.2.99.0.0,2.4.2.2.99.0.0 - Outras Transferências de Convênios dos Estados e DF e de Suas Entidades,16197681.67
+2025,5107602,Receitas Brutas Realizadas,RO2.9.0.0.00.0.0,2.9.0.0.00.0.0 - Outras Receitas de Capital,9143.75
+2025,5107602,Receitas Brutas Realizadas,RO2.9.9.0.00.0.0,2.9.9.0.00.0.0 - Demais Receitas de Capital,9143.75
+2025,5107602,Receitas Brutas Realizadas,RO2.9.9.9.00.0.0,2.9.9.9.00.0.0 - Outras Receitas de Capital,9143.75
+2025,5107602,Receitas Brutas Realizadas,RO2.9.9.9.99.0.0,2.9.9.9.99.0.0 - Outras Receitas de Capital,9143.75
+2025,5107602,Receitas Brutas Realizadas,ReceitasIntraOrcamentarias,RECEITAS (INTRA-ORÇAMENTÁRIAS) (II),124384028.71
+2025,5107602,Receitas Brutas Realizadas,RI7.0.0.0.00.0.0,7.0.0.0.00.0.0 - Receitas Correntes,124384028.71
+2025,5107602,Receitas Brutas Realizadas,RI7.2.0.0.00.0.0,7.2.0.0.00.0.0 - Contribuições,124384028.71
+2025,5107602,Receitas Brutas Realizadas,RI7.2.1.0.00.0.0,7.2.1.0.00.0.0 - Contribuições Sociais,124384028.71
+2025,5107602,Receitas Brutas Realizadas,RI7.2.1.5.00.0.0,7.2.1.5.00.0.0 - Contribuições para Regimes Próprios de Previdência e Sistema de Proteção Social,116378525.51
+2025,5107602,Receitas Brutas Realizadas,RI7.2.1.5.02.0.0,7.2.1.5.02.0.0 - Contribuição Patronal - Servidor Civil,116378525.51
+2025,5107602,Receitas Brutas Realizadas,RI7.2.1.5.02.1.0,7.2.1.5.02.1.0 - Contribuição Patronal - Servidor Civil Ativo,116378525.51
+2025,5107602,Receitas Brutas Realizadas,RI7.2.1.9.00.0.0,7.2.1.9.00.0.0 - Outras Contribuições Sociais,8005503.2
+2025,5107602,Receitas Brutas Realizadas,TotalReceitas,TOTAL DAS RECEITAS (III) = (I + II),2147987732.64
+2025,5107602,Deduções - FUNDEB,TotalReceitas,TOTAL DAS RECEITAS (III) = (I + II),114919123.25
+2025,5107602,Outras Deduções da Receita,TotalReceitas,TOTAL DAS RECEITAS (III) = (I + II),32129218.0
+2025,2111300,Receitas Brutas Realizadas,ReceitasExcetoIntraOrcamentarias,RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I),6836848762.79
+2025,2111300,Deduções - FUNDEB,ReceitasExcetoIntraOrcamentarias,RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I),623939694.41
+2025,2111300,Outras Deduções da Receita,ReceitasExcetoIntraOrcamentarias,RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I),784642.55
+2025,2111300,Receitas Brutas Realizadas,RO1.0.0.0.00.0.0,1.0.0.0.00.0.0 - Receitas Correntes,6815534560.2
+2025,2111300,Deduções - FUNDEB,RO1.0.0.0.00.0.0,1.0.0.0.00.0.0 - Receitas Correntes,623939694.41
+2025,2111300,Outras Deduções da Receita,RO1.0.0.0.00.0.0,1.0.0.0.00.0.0 - Receitas Correntes,784642.55
+2025,2111300,Receitas Brutas Realizadas,RO1.1.0.0.00.0.0,"1.1.0.0.00.0.0 - Impostos, Taxas e Contribuições de Melhoria",1683937969.88
+2025,2111300,Outras Deduções da Receita,RO1.1.0.0.00.0.0,"1.1.0.0.00.0.0 - Impostos, Taxas e Contribuições de Melhoria",784642.55
+2025,2111300,Receitas Brutas Realizadas,RO1.1.1.0.00.0.0,1.1.1.0.00.0.0 - Impostos,1637788328.64
+2025,2111300,Outras Deduções da Receita,RO1.1.1.0.00.0.0,1.1.1.0.00.0.0 - Impostos,778418.81
+2025,2111300,Receitas Brutas Realizadas,RO1.1.1.2.00.0.0,1.1.1.2.00.0.0 - Impostos sobre o Patrimônio,251852535.23
+2025,2111300,Outras Deduções da Receita,RO1.1.1.2.00.0.0,1.1.1.2.00.0.0 - Impostos sobre o Patrimônio,214475.85
+2025,2111300,Receitas Brutas Realizadas,RO1.1.1.2.50.0.0,1.1.1.2.50.0.0 - Imposto sobre a Propriedade Predial e Territorial Urbana,186160286.07
+2025,2111300,Outras Deduções da Receita,RO1.1.1.2.50.0.0,1.1.1.2.50.0.0 - Imposto sobre a Propriedade Predial e Territorial Urbana,97245.76
+2025,2111300,Receitas Brutas Realizadas,RO1.1.1.2.53.0.0,"1.1.1.2.53.0.0 - Impostos sobre Transmissão ""Inter Vivos"" de Bens Imóveis e de Direitos Reais sobre Imóveis",65692249.16
+2025,2111300,Outras Deduções da Receita,RO1.1.1.2.53.0.0,"1.1.1.2.53.0.0 - Impostos sobre Transmissão ""Inter Vivos"" de Bens Imóveis e de Direitos Reais sobre Imóveis",117230.09
+2025,2111300,Receitas Brutas Realizadas,RO1.1.1.3.00.0.0,1.1.1.3.00.0.0 - Impostos sobre a Renda e Proventos de Qualquer Natureza,204562279.91
+2025,2111300,Outras Deduções da Receita,RO1.1.1.3.00.0.0,1.1.1.3.00.0.0 - Impostos sobre a Renda e Proventos de Qualquer Natureza,487738.21
+2025,2111300,Receitas Brutas Realizadas,RO1.1.1.3.03.0.0,1.1.1.3.03.0.0 - Imposto sobre a Renda - Retido na Fonte,204562279.91
+2025,2111300,Outras Deduções da Receita,RO1.1.1.3.03.0.0,1.1.1.3.03.0.0 - Imposto sobre a Renda - Retido na Fonte,487738.21
+2025,2111300,Receitas Brutas Realizadas,RO1.1.1.3.03.1.0,1.1.1.3.03.1.0 - Imposto sobre a Renda - Retido na Fonte - Trabalho,160373335.68
+2025,2111300,Outras Deduções da Receita,RO1.1.1.3.03.1.0,1.1.1.3.03.1.0 - Imposto sobre a Renda - Retido na Fonte - Trabalho,487738.21
+2025,2111300,Receitas Brutas Realizadas,RO1.1.1.3.03.2.0,1.1.1.3.03.2.0 - Imposto sobre a Renda - Retido na Fonte - Capital,402615.23
+2025,2111300,Receitas Brutas Realizadas,RO1.1.1.3.03.4.0,1.1.1.3.03.4.0 - Imposto sobre a Renda - Retido na Fonte - Outros Rendimentos,43786329.0
+2025,2111300,Receitas Brutas Realizadas,RO1.1.1.4.00.0.0,1.1.1.4.00.0.0 - Impostos sobre a Produção e Circulação de Mercadorias e Serviços,1181373513.5
+2025,2111300,Outras Deduções da Receita,RO1.1.1.4.00.0.0,1.1.1.4.00.0.0 - Impostos sobre a Produção e Circulação de Mercadorias e Serviços,76204.75
+2025,2111300,Receitas Brutas Realizadas,RO1.1.1.4.51.0.0,1.1.1.4.51.0.0 - Impostos sobre Serviços,1181373513.5
+2025,2111300,Outras Deduções da Receita,RO1.1.1.4.51.0.0,1.1.1.4.51.0.0 - Impostos sobre Serviços,76204.75
+2025,2111300,Receitas Brutas Realizadas,RO1.1.1.4.51.1.0,1.1.1.4.51.1.0 - Imposto sobre Serviços de Qualquer Natureza - ISSQN,1181373513.5
+2025,2111300,Outras Deduções da Receita,RO1.1.1.4.51.1.0,1.1.1.4.51.1.0 - Imposto sobre Serviços de Qualquer Natureza - ISSQN,76204.75
+2025,2111300,Receitas Brutas Realizadas,RO1.1.2.0.00.0.0,1.1.2.0.00.0.0 - Taxas,46149641.24
+2025,2111300,Outras Deduções da Receita,RO1.1.2.0.00.0.0,1.1.2.0.00.0.0 - Taxas,6223.74
+2025,2111300,Receitas Brutas Realizadas,RO1.1.2.1.00.0.0,1.1.2.1.00.0.0 - Taxas pelo Exercício do Poder de Polícia,14527072.76
+2025,2111300,Outras Deduções da Receita,RO1.1.2.1.00.0.0,1.1.2.1.00.0.0 - Taxas pelo Exercício do Poder de Polícia,6223.74
+2025,2111300,Receitas Brutas Realizadas,RO1.1.2.1.04.0.0,1.1.2.1.04.0.0 - Taxa de Controle e Fiscalização Ambiental,915140.76
+2025,2111300,Outras Deduções da Receita,RO1.1.2.1.04.0.0,1.1.2.1.04.0.0 - Taxa de Controle e Fiscalização Ambiental,6223.74
+2025,2111300,Receitas Brutas Realizadas,RO1.1.2.1.50.0.0,1.1.2.1.50.0.0 - Taxa de Fiscalização de Vigilância Sanitária,13611932.0
+2025,2111300,Receitas Brutas Realizadas,RO1.1.2.2.00.0.0,1.1.2.2.00.0.0 - Taxas pela Prestação de Serviços,31622568.48
+2025,2111300,Receitas Brutas Realizadas,RO1.1.2.2.01.0.0,1.1.2.2.01.0.0 - Taxas pela Prestação de Serviços em Geral,31614925.46
+2025,2111300,Receitas Brutas Realizadas,RO1.1.2.2.51.0.0,1.1.2.2.51.0.0 - Taxas Extrajudiciais,7643.02
+2025,2111300,Receitas Brutas Realizadas,RO1.2.0.0.00.0.0,1.2.0.0.00.0.0 - Contribuições,218489284.27
+2025,2111300,Receitas Brutas Realizadas,RO1.2.1.0.00.0.0,1.2.1.0.00.0.0 - Contribuições Sociais,137564291.71
+2025,2111300,Receitas Brutas Realizadas,RO1.2.1.5.00.0.0,1.2.1.5.00.0.0 - Contribuições para Regimes Próprios de Previdência e Sistema de Proteção Social,137564291.71
+2025,2111300,Receitas Brutas Realizadas,RO1.2.1.5.01.0.0,1.2.1.5.01.0.0 - Contribuição do Servidor Civil,131605792.51
+2025,2111300,Receitas Brutas Realizadas,RO1.2.1.5.01.1.0,1.2.1.5.01.1.0 - Contribuição do Servidor Civil Ativo,125838915.53
+2025,2111300,Receitas Brutas Realizadas,RO1.2.1.5.01.2.0,1.2.1.5.01.2.0 - Contribuição do Servidor Civil Inativo,4082677.74
+2025,2111300,Receitas Brutas Realizadas,RO1.2.1.5.01.3.0,1.2.1.5.01.3.0 -Contribuição do Servidor Civil - Pensionistas,1684199.24
+2025,2111300,Receitas Brutas Realizadas,RO1.2.1.5.51.0.0,1.2.1.5.51.0.0 - Contribuição Patronal - Parcelamentos,5958499.2
+2025,2111300,Receitas Brutas Realizadas,RO1.2.1.5.51.1.0,1.2.1.5.51.1.0 - Contribuição Patronal - Servidor Civil Ativo - Parcelamentos,5958499.2
+2025,2111300,Receitas Brutas Realizadas,RO1.2.4.0.00.0.0,1.2.4.0.00.0.0 - Contribuição para o Custeio do Serviço de Iluminação Pública,80924992.56
+2025,2111300,Receitas Brutas Realizadas,RO1.3.0.0.00.0.0,1.3.0.0.00.0.0 - Receita Patrimonial,578301780.76
+2025,2111300,Receitas Brutas Realizadas,RO1.3.1.0.00.0.0,1.3.1.0.00.0.0 - Exploração do Patrimônio Imobiliário do Estado,1422448.86
+2025,2111300,Receitas Brutas Realizadas,RO1.3.1.1.00.0.0,1.3.1.1.00.0.0 - Exploração do Patrimônio Imobiliário do Estado,1422448.86
+2025,2111300,Receitas Brutas Realizadas,RO1.3.1.1.01.0.0,"1.3.1.1.01.0.0 - Aluguéis, Arrendamentos, Foros, Laudêmios, Tarifas de Ocupação",1422448.86
+2025,2111300,Receitas Brutas Realizadas,RO1.3.1.1.01.2.0,"1.3.1.1.01.2.0 - Foros, Laudêmios e Tarifas de Ocupação",1422448.86
+2025,2111300,Receitas Brutas Realizadas,RO1.3.2.0.00.0.0,1.3.2.0.00.0.0 - Valores Mobiliários,470195658.42
+2025,2111300,Receitas Brutas Realizadas,RO1.3.2.1.00.0.0,1.3.2.1.00.0.0 - Juros e Correções Monetárias,470195658.42
+2025,2111300,Receitas Brutas Realizadas,RO1.3.2.1.01.0.0,1.3.2.1.01.0.0 - Remuneração de Depósitos Bancários,314507387.17
+2025,2111300,Receitas Brutas Realizadas,RO1.3.2.1.04.0.0,1.3.2.1.04.0.0 - Remuneração dos Recursos do Regime Próprio de Previdência Social - RPPS,155688271.25
+2025,2111300,Receitas Brutas Realizadas,RO1.3.4.0.00.0.0,1.3.4.0.00.0.0 - Exploração de Recursos Naturais,279721.0
+2025,2111300,Receitas Brutas Realizadas,RO1.3.4.9.00.0.0,1.3.4.9.00.0.0 - Exploração de Outros Recursos Naturais,279721.0
+2025,2111300,Receitas Brutas Realizadas,RO1.3.4.9.01.0.0,1.3.4.9.01.0.0 - Compensações Ambientais,279721.0
+2025,2111300,Receitas Brutas Realizadas,RO1.3.6.0.00.0.0,1.3.6.0.00.0.0 - Cessão de Direitos,106403600.48
+2025,2111300,Receitas Brutas Realizadas,RO1.3.6.1.00.0.0,1.3.6.1.00.0.0 - Cessão de Direitos,106403600.48
+2025,2111300,Receitas Brutas Realizadas,RO1.3.6.1.01.0.0,1.3.6.1.01.0.0 - Cessão do Direito de Operacionalização de Pagamentos,106403600.48
+2025,2111300,Receitas Brutas Realizadas,RO1.3.6.1.01.1.0,1.3.6.1.01.1.0 - Cessão do Direito de Operacionalização de Pagamentos - Poderes Executivo e Legislativo,106403600.48
+2025,2111300,Receitas Brutas Realizadas,RO1.3.9.0.00.0.0,1.3.9.0.00.0.0 - Demais Receitas Patrimoniais,352.0
+2025,2111300,Receitas Brutas Realizadas,RO1.6.0.0.00.0.0,1.6.0.0.00.0.0 - Receita de Serviços,2483319.0
+2025,2111300,Receitas Brutas Realizadas,RO1.6.1.0.00.0.0,1.6.1.0.00.0.0 - Serviços Administrativos e Comerciais Gerais,2483319.0
+2025,2111300,Receitas Brutas Realizadas,RO1.6.1.1.00.0.0,1.6.1.1.00.0.0 - Serviços Administrativos e Comerciais Gerais,2483319.0
+2025,2111300,Receitas Brutas Realizadas,RO1.6.1.1.02.0.0,1.6.1.1.02.0.0 - Inscrição em Concursos e Processos Seletivos,2483319.0
+2025,2111300,Receitas Brutas Realizadas,RO1.7.0.0.00.0.0,1.7.0.0.00.0.0 - Transferências Correntes,4193683051.92
+2025,2111300,Deduções - FUNDEB,RO1.7.0.0.00.0.0,1.7.0.0.00.0.0 - Transferências Correntes,623939694.41
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.0.00.0.0,1.7.1.0.00.0.0 - Transferências da União e de suas Entidades,2667630694.78
+2025,2111300,Deduções - FUNDEB,RO1.7.1.0.00.0.0,1.7.1.0.00.0.0 - Transferências da União e de suas Entidades,409432472.69
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.1.00.0.0,1.7.1.1.00.0.0 - Transferências Decorrentes de Participação na Receita da União,1303834241.3
+2025,2111300,Deduções - FUNDEB,RO1.7.1.1.00.0.0,1.7.1.1.00.0.0 - Transferências Decorrentes de Participação na Receita da União,231541903.76
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.1.51.0.0,1.7.1.1.51.0.0 -Cota-Parte do Fundo de Participação dos Municípios - FPM,1300407902.53
+2025,2111300,Deduções - FUNDEB,RO1.7.1.1.51.0.0,1.7.1.1.51.0.0 -Cota-Parte do Fundo de Participação dos Municípios - FPM,231537220.72
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.1.51.1.0,1.7.1.1.51.1.0 - Cota-Parte do Fundo de Participação dos Municípios - Cota Mensal,1157686105.1
+2025,2111300,Deduções - FUNDEB,RO1.7.1.1.51.1.0,1.7.1.1.51.1.0 - Cota-Parte do Fundo de Participação dos Municípios - Cota Mensal,231537220.72
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.1.51.2.0,1.7.1.1.51.2.0 - Cota-Parte do Fundo de Participação dos Municípios - Cotas Extraordinárias,142721797.43
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.1.52.0.0,1.7.1.1.52.0.0 - Cota-Parte do Imposto Sobre a Propriedade Territorial Rural,23415.87
+2025,2111300,Deduções - FUNDEB,RO1.7.1.1.52.0.0,1.7.1.1.52.0.0 - Cota-Parte do Imposto Sobre a Propriedade Territorial Rural,4683.04
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.1.54.0.0,1.7.1.1.54.0.0 - Cota-Parte da Contribuição de Intervenção no Domínio Econômico,958825.72
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.1.56.0.0,"1.7.1.1.56.0.0 - Repasse da União para Foros, Laudêmios e Tarifas de Ocupação",2444097.18
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.2.00.0.0,1.7.1.2.00.0.0 -Transferências das Compensações Financeiras pela Exploração de Recursos Naturais,55839310.95
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.2.51.0.0,1.7.1.2.51.0.0 -Cota-parte da Compensação Financeira pela Exploração de Recursos Minerais - CFEM,33040348.45
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.2.52.0.0,1.7.1.2.52.0.0 - Cota-parte da Compensação Financeira pela Produção de Petróleo,22798962.5
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.2.52.4.0,1.7.1.2.52.4.0 - Cota-Parte do Fundo Especial do Petróleo ¿ FEP,22798962.5
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.3.00.0.0,1.7.1.3.00.0.0 -Transferências de Recursos do Sistema Único de Saúde ¿ SUS ,766564485.58
+2025,2111300,Deduções - FUNDEB,RO1.7.1.3.00.0.0,1.7.1.3.00.0.0 -Transferências de Recursos do Sistema Único de Saúde ¿ SUS ,177890568.93
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.3.50.0.0,1.7.1.3.50.0.0 - Transferências de Recursos do Sistema Único de Saúde ¿ SUS ¿ Repasses Fundo a Fundo - Bloco de Manutenção das Ações e Serviços Públicos de Saúde,766564485.58
+2025,2111300,Deduções - FUNDEB,RO1.7.1.3.50.0.0,1.7.1.3.50.0.0 - Transferências de Recursos do Sistema Único de Saúde ¿ SUS ¿ Repasses Fundo a Fundo - Bloco de Manutenção das Ações e Serviços Públicos de Saúde,177890568.93
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.3.50.1.0,1.7.1.3.50.1.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Atenção Primária,103822797.45
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.3.50.2.0,1.7.1.3.50.2.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Atenção Especializada,554022410.18
+2025,2111300,Deduções - FUNDEB,RO1.7.1.3.50.2.0,1.7.1.3.50.2.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Atenção Especializada,177890568.93
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.3.50.3.0,1.7.1.3.50.3.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Vigilância em Saúde,32697879.09
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.3.50.4.0,1.7.1.3.50.4.0 -Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Assistência Farmacêutica,9132420.3
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.3.50.5.0,1.7.1.3.50.5.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Gestão do SUS,66888978.56
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.4.00.0.0,1.7.1.4.00.0.0 -Transferências de Recursos do Fundo Nacional do Desenvolvimento da Educação ¿ FNDE¿ ,59615833.94
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.4.50.0.0,1.7.1.4.50.0.0 - Transferências do Salário-Educação,48876160.8
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.4.52.0.0,1.7.1.4.52.0.0 - Transferências referentes ao Programa Nacional de Alimentação Escolar ¿ PNAE,9400888.83
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.4.53.0.0,1.7.1.4.53.0.0 - Transferências referentes ao Programa Nacional de Apoio ao Transporte do Escolar ¿ PNATE,117719.93
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.4.99.0.0,1.7.1.4.99.0.0 - Outras Transferências Diretas do Fundo Nacional do Desenvolvimento da Educação - FNDE,1221064.38
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.5.00.0.0,1.7.1.5.00.0.0 - Transferências de Recursos de Complementação da União ao Fundo de Manutenção e Desenvolvimento da Educação Básica e de Valorização dos Profissionais da Educação ¿ FUNDEB ,309058008.06
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.6.00.0.0,1.7.1.6.00.0.0 - Transferências de Recursos do Fundo Nacional de Assistência Social ¿ FNAS,15347623.25
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.9.00.0.0,1.7.1.9.00.0.0 - Outras Transferências de Recursos da União e de suas Entidades,157371191.7
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.9.56.0.0,1.7.1.9.56.0.0 - Transferências Decorrentes de Decisão Judicial (precatórios) Relativas ao Fundo de Manutenção e Desenvolvimento do Ensino Fundamental e de Valorização do Magistério ¿ FUNDEF,152416136.24
+2025,2111300,Receitas Brutas Realizadas,RO1.7.1.9.99.0.0,1.7.1.9.99.0.0 - Outras Transferências de Recursos da União e de suas Entidades,4955055.46
+2025,2111300,Receitas Brutas Realizadas,RO1.7.2.0.00.0.0,1.7.2.0.00.0.0 - Transferências dos Estados e do Distrito Federal e de suas Entidades,1078989375.07
+2025,2111300,Deduções - FUNDEB,RO1.7.2.0.00.0.0,1.7.2.0.00.0.0 - Transferências dos Estados e do Distrito Federal e de suas Entidades,214507221.72
+2025,2111300,Receitas Brutas Realizadas,RO1.7.2.1.00.0.0,1.7.2.1.00.0.0 - Participação na Receita dos Estados e Distrito Federal,1072536110.82
+2025,2111300,Deduções - FUNDEB,RO1.7.2.1.00.0.0,1.7.2.1.00.0.0 - Participação na Receita dos Estados e Distrito Federal,214507221.72
+2025,2111300,Receitas Brutas Realizadas,RO1.7.2.1.50.0.0,1.7.2.1.50.0.0 - Cota-Parte do ICMS,877560459.23
+2025,2111300,Deduções - FUNDEB,RO1.7.2.1.50.0.0,1.7.2.1.50.0.0 - Cota-Parte do ICMS,175512091.61
+2025,2111300,Receitas Brutas Realizadas,RO1.7.2.1.51.0.0,1.7.2.1.51.0.0 - Cota-Parte do IPVA,189032150.49
+2025,2111300,Deduções - FUNDEB,RO1.7.2.1.51.0.0,1.7.2.1.51.0.0 - Cota-Parte do IPVA,37806429.91
+2025,2111300,Receitas Brutas Realizadas,RO1.7.2.1.52.0.0,1.7.2.1.52.0.0 - Cota-Parte do IPI - Municípios,5943501.1
+2025,2111300,Deduções - FUNDEB,RO1.7.2.1.52.0.0,1.7.2.1.52.0.0 - Cota-Parte do IPI - Municípios,1188700.2
+2025,2111300,Receitas Brutas Realizadas,RO1.7.2.3.00.0.0,1.7.2.3.00.0.0 - Transferências de Recursos do Sistema Único de Saúde ¿ SUS,6453264.25
+2025,2111300,Receitas Brutas Realizadas,RO1.7.5.0.00.0.0,1.7.5.0.00.0.0 - Transferências de Outras Instituições Públicas,446965435.03
+2025,2111300,Receitas Brutas Realizadas,RO1.7.5.1.00.0.0,1.7.5.1.00.0.0 - Transferências de Recursos do Fundo de Manutenção e Desenvolvimento da Educação Básica e de Valorização dos Profissionais da Educação - FUNDEB,446965435.03
+2025,2111300,Receitas Brutas Realizadas,RO1.7.9.0.00.0.0,1.7.9.0.00.0.0 - Demais Transferências Correntes,97547.04
+2025,2111300,Receitas Brutas Realizadas,RO1.7.9.9.00.0.0,1.7.9.9.00.0.0 - Outras Transferências Correntes,97547.04
+2025,2111300,Receitas Brutas Realizadas,RO1.9.0.0.00.0.0,1.9.0.0.00.0.0 - Outras Receitas Correntes,138639154.37
+2025,2111300,Receitas Brutas Realizadas,RO1.9.1.0.00.0.0,"1.9.1.0.00.0.0 - Multas Administrativas, Contratuais e Judiciais",38150336.95
+2025,2111300,Receitas Brutas Realizadas,RO1.9.1.1.00.0.0,"1.9.1.1.00.0.0 - Multas Administrativas, Contratuais e Judiciais",38150336.95
+2025,2111300,Receitas Brutas Realizadas,RO1.9.1.1.01.0.0,1.9.1.1.01.0.0 - Multas Previstas em Legislação Específica,30074083.04
+2025,2111300,Receitas Brutas Realizadas,RO1.9.1.1.06.0.0,1.9.1.1.06.0.0 - Multas por Danos Ambientais,363803.35
+2025,2111300,Receitas Brutas Realizadas,RO1.9.1.1.06.1.0,1.9.1.1.06.1.0 - Multas Administrativas por Danos Ambientais,363803.35
+2025,2111300,Receitas Brutas Realizadas,RO1.9.1.1.15.0.0,1.9.1.1.15.0.0 - Multas Auferidas pela União junto a Operadoras Ferroviárias,7712450.56
+2025,2111300,Receitas Brutas Realizadas,RO1.9.2.0.00.0.0,"1.9.2.0.00.0.0 - Indenizações, Restituições e Ressarcimentos",746609.84
+2025,2111300,Receitas Brutas Realizadas,RO1.9.2.2.00.0.0,1.9.2.2.00.0.0 - Restituições,305026.32
+2025,2111300,Receitas Brutas Realizadas,RO1.9.2.2.50.0.0,1.9.2.2.50.0.0 - Restituição de Recursos Recebidos do SUS,46331.23
+2025,2111300,Receitas Brutas Realizadas,RO1.9.2.2.99.0.0,1.9.2.2.99.0.0 - Outras Restituições,258695.09
+2025,2111300,Receitas Brutas Realizadas,RO1.9.2.3.00.0.0,1.9.2.3.00.0.0 - Ressarcimentos,441583.52
+2025,2111300,Receitas Brutas Realizadas,RO1.9.2.3.99.0.0,1.9.2.3.99.0.0 - Outros Ressarcimentos,441583.52
+2025,2111300,Receitas Brutas Realizadas,RO1.9.9.0.00.0.0,1.9.9.0.00.0.0 - Demais Receitas Correntes,99742207.58
+2025,2111300,Receitas Brutas Realizadas,RO1.9.9.9.00.0.0,1.9.9.9.00.0.0 - Outras Receitas Correntes,99742207.58
+2025,2111300,Receitas Brutas Realizadas,RO1.9.9.9.03.0.0,1.9.9.9.03.0.0 - Compensações Financeiras entre os Regimes de Previdência,19262140.64
+2025,2111300,Receitas Brutas Realizadas,RO1.9.9.9.12.0.0,1.9.9.9.12.0.0 - Encargos Legais pela Inscrição em Dívida Ativa e Receitas de Ônus de Sucumbência,1731886.83
+2025,2111300,Receitas Brutas Realizadas,RO1.9.9.9.12.2.0,1.9.9.9.12.2.0 - Ônus de Sucumbência,1731886.83
+2025,2111300,Receitas Brutas Realizadas,RO1.9.9.9.19.0.0,1.9.9.9.19.0.0 - Receitas de Subvenções,17685316.64
+2025,2111300,Receitas Brutas Realizadas,RO1.9.9.9.99.0.0,1.9.9.9.99.0.0 - Outras Receitas,61062863.47
+2025,2111300,Receitas Brutas Realizadas,RO1.9.9.9.99.2.0,1.9.9.9.99.2.0 - Outras Receitas Não Arrecadadas e Não Projetadas pela RFB - Primárias,61062863.47
+2025,2111300,Receitas Brutas Realizadas,RO2.0.0.0.00.0.0,2.0.0.0.00.0.0 - Receitas de Capital,21314202.59
+2025,2111300,Receitas Brutas Realizadas,RO2.2.0.0.00.0.0,2.2.0.0.00.0.0 - Alienação de Bens,124.82
+2025,2111300,Receitas Brutas Realizadas,RO2.2.2.0.00.0.0,2.2.2.0.00.0.0 - Alienação de Bens Imóveis,124.82
+2025,2111300,Receitas Brutas Realizadas,RO2.4.0.0.00.0.0,2.4.0.0.00.0.0 - Transferências de Capital,21314077.77
+2025,2111300,Receitas Brutas Realizadas,RO2.4.1.0.00.0.0,2.4.1.0.00.0.0 - Transferências da União e de suas Entidades,21314077.77
+2025,2111300,Receitas Brutas Realizadas,RO2.4.1.1.00.0.0,2.4.1.1.00.0.0 - Transferências de Recursos do Sistema Único de Saúde - SUS,314200.0
+2025,2111300,Receitas Brutas Realizadas,RO2.4.1.1.51.0.0,2.4.1.1.51.0.0 - Transferências de Recursos do Sistema Único de Saúde ¿ SUS - Fundo a Fundo - Bloco de Estruturação da Rede de Serviços Públicos de Saúde,314200.0
+2025,2111300,Receitas Brutas Realizadas,RO2.4.1.1.51.2.0,2.4.1.1.51.2.0 - Transferências de Recursos do Bloco de Estruturação da Rede de Serviços Públicos de Saúde - Atenção Especializada,314200.0
+2025,2111300,Receitas Brutas Realizadas,RO2.4.1.4.00.0.0,2.4.1.4.00.0.0 - Transferências de Convênios da União e de suas Entidades ,18908881.41
+2025,2111300,Receitas Brutas Realizadas,RO2.4.1.4.99.0.0,2.4.1.4.99.0.0 - Outras Transferências de Convênios da União e de Suas Entidades,18908881.41
+2025,2111300,Receitas Brutas Realizadas,RO2.4.1.9.00.0.0,2.4.1.9.00.0.0 - Outras Transferências de Recursos da União e de suas Entidades,2090996.36
+2025,2111300,Receitas Brutas Realizadas,RO2.4.1.9.99.0.0,2.4.1.9.99.0.0 - Outras Transferências De Recursos da União e de suas Entidades,2090996.36
+2025,2111300,Receitas Brutas Realizadas,ReceitasIntraOrcamentarias,RECEITAS (INTRA-ORÇAMENTÁRIAS) (II),131846357.06
+2025,2111300,Receitas Brutas Realizadas,RI7.0.0.0.00.0.0,7.0.0.0.00.0.0 - Receitas Correntes,131846357.06
+2025,2111300,Receitas Brutas Realizadas,RI7.2.0.0.00.0.0,7.2.0.0.00.0.0 - Contribuições,131846357.06
+2025,2111300,Receitas Brutas Realizadas,RI7.2.1.0.00.0.0,7.2.1.0.00.0.0 - Contribuições Sociais,131846357.06
+2025,2111300,Receitas Brutas Realizadas,RI7.2.1.5.00.0.0,7.2.1.5.00.0.0 - Contribuições para Regimes Próprios de Previdência e Sistema de Proteção Social,131846357.06
+2025,2111300,Receitas Brutas Realizadas,RI7.2.1.5.02.0.0,7.2.1.5.02.0.0 - Contribuição Patronal - Servidor Civil,131846357.06
+2025,2111300,Receitas Brutas Realizadas,RI7.2.1.5.02.1.0,7.2.1.5.02.1.0 - Contribuição Patronal - Servidor Civil Ativo,131846357.06
+2025,2111300,Receitas Brutas Realizadas,TotalReceitas,TOTAL DAS RECEITAS (III) = (I + II),6968695119.85
+2025,2111300,Deduções - FUNDEB,TotalReceitas,TOTAL DAS RECEITAS (III) = (I + II),623939694.41
+2025,2111300,Outras Deduções da Receita,TotalReceitas,TOTAL DAS RECEITAS (III) = (I + II),784642.55
+2025,1100015,Receitas Brutas Realizadas,ReceitasExcetoIntraOrcamentarias,RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I),150950823.31
+2025,1100015,Deduções - FUNDEB,ReceitasExcetoIntraOrcamentarias,RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I),14188780.12
+2025,1100015,Outras Deduções da Receita,ReceitasExcetoIntraOrcamentarias,RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I),250793.07
+2025,1100015,Receitas Brutas Realizadas,RO1.0.0.0.00.0.0,1.0.0.0.00.0.0 - Receitas Correntes,149264218.05
+2025,1100015,Deduções - FUNDEB,RO1.0.0.0.00.0.0,1.0.0.0.00.0.0 - Receitas Correntes,14188780.12
+2025,1100015,Outras Deduções da Receita,RO1.0.0.0.00.0.0,1.0.0.0.00.0.0 - Receitas Correntes,250793.07
+2025,1100015,Receitas Brutas Realizadas,RO1.1.0.0.00.0.0,"1.1.0.0.00.0.0 - Impostos, Taxas e Contribuições de Melhoria",11747681.58
+2025,1100015,Outras Deduções da Receita,RO1.1.0.0.00.0.0,"1.1.0.0.00.0.0 - Impostos, Taxas e Contribuições de Melhoria",248510.43
+2025,1100015,Receitas Brutas Realizadas,RO1.1.1.0.00.0.0,1.1.1.0.00.0.0 - Impostos,11713374.78
+2025,1100015,Outras Deduções da Receita,RO1.1.1.0.00.0.0,1.1.1.0.00.0.0 - Impostos,248510.43
+2025,1100015,Receitas Brutas Realizadas,RO1.1.1.2.00.0.0,1.1.1.2.00.0.0 - Impostos sobre o Patrimônio,4022487.89
+2025,1100015,Outras Deduções da Receita,RO1.1.1.2.00.0.0,1.1.1.2.00.0.0 - Impostos sobre o Patrimônio,247874.22
+2025,1100015,Receitas Brutas Realizadas,RO1.1.1.2.50.0.0,1.1.1.2.50.0.0 - Imposto sobre a Propriedade Predial e Territorial Urbana,2208321.52
+2025,1100015,Outras Deduções da Receita,RO1.1.1.2.50.0.0,1.1.1.2.50.0.0 - Imposto sobre a Propriedade Predial e Territorial Urbana,247438.92
+2025,1100015,Receitas Brutas Realizadas,RO1.1.1.2.53.0.0,"1.1.1.2.53.0.0 - Impostos sobre Transmissão ""Inter Vivos"" de Bens Imóveis e de Direitos Reais sobre Imóveis",1814166.37
+2025,1100015,Outras Deduções da Receita,RO1.1.1.2.53.0.0,"1.1.1.2.53.0.0 - Impostos sobre Transmissão ""Inter Vivos"" de Bens Imóveis e de Direitos Reais sobre Imóveis",435.3
+2025,1100015,Receitas Brutas Realizadas,RO1.1.1.3.00.0.0,1.1.1.3.00.0.0 - Impostos sobre a Renda e Proventos de Qualquer Natureza,4980453.24
+2025,1100015,Outras Deduções da Receita,RO1.1.1.3.00.0.0,1.1.1.3.00.0.0 - Impostos sobre a Renda e Proventos de Qualquer Natureza,188.96
+2025,1100015,Receitas Brutas Realizadas,RO1.1.1.3.03.0.0,1.1.1.3.03.0.0 - Imposto sobre a Renda - Retido na Fonte,4980453.24
+2025,1100015,Outras Deduções da Receita,RO1.1.1.3.03.0.0,1.1.1.3.03.0.0 - Imposto sobre a Renda - Retido na Fonte,188.96
+2025,1100015,Receitas Brutas Realizadas,RO1.1.1.3.03.1.0,1.1.1.3.03.1.0 - Imposto sobre a Renda - Retido na Fonte - Trabalho,4973471.93
+2025,1100015,Outras Deduções da Receita,RO1.1.1.3.03.1.0,1.1.1.3.03.1.0 - Imposto sobre a Renda - Retido na Fonte - Trabalho,188.96
+2025,1100015,Receitas Brutas Realizadas,RO1.1.1.3.03.4.0,1.1.1.3.03.4.0 - Imposto sobre a Renda - Retido na Fonte - Outros Rendimentos,6981.31
+2025,1100015,Receitas Brutas Realizadas,RO1.1.1.4.00.0.0,1.1.1.4.00.0.0 - Impostos sobre a Produção e Circulação de Mercadorias e Serviços,2710433.65
+2025,1100015,Outras Deduções da Receita,RO1.1.1.4.00.0.0,1.1.1.4.00.0.0 - Impostos sobre a Produção e Circulação de Mercadorias e Serviços,447.25
+2025,1100015,Receitas Brutas Realizadas,RO1.1.1.4.51.0.0,1.1.1.4.51.0.0 - Impostos sobre Serviços,2710433.65
+2025,1100015,Outras Deduções da Receita,RO1.1.1.4.51.0.0,1.1.1.4.51.0.0 - Impostos sobre Serviços,447.25
+2025,1100015,Receitas Brutas Realizadas,RO1.1.1.4.51.1.0,1.1.1.4.51.1.0 - Imposto sobre Serviços de Qualquer Natureza - ISSQN,2710433.65
+2025,1100015,Outras Deduções da Receita,RO1.1.1.4.51.1.0,1.1.1.4.51.1.0 - Imposto sobre Serviços de Qualquer Natureza - ISSQN,447.25
+2025,1100015,Receitas Brutas Realizadas,RO1.1.2.0.00.0.0,1.1.2.0.00.0.0 - Taxas,34306.8
+2025,1100015,Receitas Brutas Realizadas,RO1.1.2.1.00.0.0,1.1.2.1.00.0.0 - Taxas pelo Exercício do Poder de Polícia,34306.8
+2025,1100015,Receitas Brutas Realizadas,RO1.1.2.1.50.0.0,1.1.2.1.50.0.0 - Taxa de Fiscalização de Vigilância Sanitária,34306.8
+2025,1100015,Receitas Brutas Realizadas,RO1.2.0.0.00.0.0,1.2.0.0.00.0.0 - Contribuições,299183.73
+2025,1100015,Receitas Brutas Realizadas,RO1.2.4.0.00.0.0,1.2.4.0.00.0.0 - Contribuição para o Custeio do Serviço de Iluminação Pública,299183.73
+2025,1100015,Receitas Brutas Realizadas,RO1.3.0.0.00.0.0,1.3.0.0.00.0.0 - Receita Patrimonial,5503935.96
+2025,1100015,Receitas Brutas Realizadas,RO1.3.2.0.00.0.0,1.3.2.0.00.0.0 - Valores Mobiliários,5503935.96
+2025,1100015,Receitas Brutas Realizadas,RO1.3.2.1.00.0.0,1.3.2.1.00.0.0 - Juros e Correções Monetárias,5503935.96
+2025,1100015,Receitas Brutas Realizadas,RO1.3.2.1.01.0.0,1.3.2.1.01.0.0 - Remuneração de Depósitos Bancários,5503935.96
+2025,1100015,Receitas Brutas Realizadas,RO1.6.0.0.00.0.0,1.6.0.0.00.0.0 - Receita de Serviços,33921.38
+2025,1100015,Receitas Brutas Realizadas,RO1.6.1.0.00.0.0,1.6.1.0.00.0.0 - Serviços Administrativos e Comerciais Gerais,33921.38
+2025,1100015,Receitas Brutas Realizadas,RO1.6.1.1.00.0.0,1.6.1.1.00.0.0 - Serviços Administrativos e Comerciais Gerais,33921.38
+2025,1100015,Receitas Brutas Realizadas,RO1.6.1.1.01.0.0,1.6.1.1.01.0.0 - Serviços Administrativos e Comerciais Gerais Prestados por Entidades e Órgãos Públicos em Geral,1.38
+2025,1100015,Receitas Brutas Realizadas,RO1.6.1.1.02.0.0,1.6.1.1.02.0.0 - Inscrição em Concursos e Processos Seletivos,33920.0
+2025,1100015,Receitas Brutas Realizadas,RO1.7.0.0.00.0.0,1.7.0.0.00.0.0 - Transferências Correntes,130572120.93
+2025,1100015,Deduções - FUNDEB,RO1.7.0.0.00.0.0,1.7.0.0.00.0.0 - Transferências Correntes,14188780.12
+2025,1100015,Receitas Brutas Realizadas,RO1.7.1.0.00.0.0,1.7.1.0.00.0.0 - Transferências da União e de suas Entidades,53667301.07
+2025,1100015,Deduções - FUNDEB,RO1.7.1.0.00.0.0,1.7.1.0.00.0.0 - Transferências da União e de suas Entidades,5997897.96
+2025,1100015,Receitas Brutas Realizadas,RO1.7.1.1.00.0.0,1.7.1.1.00.0.0 - Transferências Decorrentes de Participação na Receita da União,32380688.67
+2025,1100015,Deduções - FUNDEB,RO1.7.1.1.00.0.0,1.7.1.1.00.0.0 - Transferências Decorrentes de Participação na Receita da União,5997897.96
+2025,1100015,Receitas Brutas Realizadas,RO1.7.1.1.51.0.0,1.7.1.1.51.0.0 -Cota-Parte do Fundo de Participação dos Municípios - FPM,32063713.9
+2025,1100015,Deduções - FUNDEB,RO1.7.1.1.51.0.0,1.7.1.1.51.0.0 -Cota-Parte do Fundo de Participação dos Municípios - FPM,5934503.16
+2025,1100015,Receitas Brutas Realizadas,RO1.7.1.1.51.1.0,1.7.1.1.51.1.0 - Cota-Parte do Fundo de Participação dos Municípios - Cota Mensal,29672517.25
+2025,1100015,Deduções - FUNDEB,RO1.7.1.1.51.1.0,1.7.1.1.51.1.0 - Cota-Parte do Fundo de Participação dos Municípios - Cota Mensal,5934503.16
+2025,1100015,Receitas Brutas Realizadas,RO1.7.1.1.51.2.0,1.7.1.1.51.2.0 - Cota-Parte do Fundo de Participação dos Municípios - Cotas Extraordinárias,2391196.65
+2025,1100015,Receitas Brutas Realizadas,RO1.7.1.1.52.0.0,1.7.1.1.52.0.0 - Cota-Parte do Imposto Sobre a Propriedade Territorial Rural,316974.77
+2025,1100015,Deduções - FUNDEB,RO1.7.1.1.52.0.0,1.7.1.1.52.0.0 - Cota-Parte do Imposto Sobre a Propriedade Territorial Rural,63394.8
+2025,1100015,Receitas Brutas Realizadas,RO1.7.1.2.00.0.0,1.7.1.2.00.0.0 -Transferências das Compensações Financeiras pela Exploração de Recursos Naturais,1003304.2
+2025,1100015,Receitas Brutas Realizadas,RO1.7.1.2.51.0.0,1.7.1.2.51.0.0 -Cota-parte da Compensação Financeira pela Exploração de Recursos Minerais - CFEM,412149.06
+2025,1100015,Receitas Brutas Realizadas,RO1.7.1.2.52.0.0,1.7.1.2.52.0.0 - Cota-parte da Compensação Financeira pela Produção de Petróleo,591155.14
+2025,1100015,Receitas Brutas Realizadas,RO1.7.1.2.52.4.0,1.7.1.2.52.4.0 - Cota-Parte do Fundo Especial do Petróleo ¿ FEP,591155.14
+2025,1100015,Receitas Brutas Realizadas,RO1.7.1.3.00.0.0,1.7.1.3.00.0.0 -Transferências de Recursos do Sistema Único de Saúde ¿ SUS ,11794201.84
+2025,1100015,Receitas Brutas Realizadas,RO1.7.1.3.50.0.0,1.7.1.3.50.0.0 - Transferências de Recursos do Sistema Único de Saúde ¿ SUS ¿ Repasses Fundo a Fundo - Bloco de Manutenção das Ações e Serviços Públicos de Saúde,11794201.84
+2025,1100015,Receitas Brutas Realizadas,RO1.7.1.3.50.1.0,1.7.1.3.50.1.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Atenção Primária,5141578.02
+2025,1100015,Receitas Brutas Realizadas,RO1.7.1.3.50.2.0,1.7.1.3.50.2.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Atenção Especializada,5045013.14
+2025,1100015,Receitas Brutas Realizadas,RO1.7.1.3.50.3.0,1.7.1.3.50.3.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Vigilância em Saúde,380642.92
+2025,1100015,Receitas Brutas Realizadas,RO1.7.1.3.50.4.0,1.7.1.3.50.4.0 -Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Assistência Farmacêutica,214670.4
+2025,1100015,Receitas Brutas Realizadas,RO1.7.1.3.50.5.0,1.7.1.3.50.5.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Gestão do SUS,1012297.36
+2025,1100015,Receitas Brutas Realizadas,RO1.7.1.4.00.0.0,1.7.1.4.00.0.0 -Transferências de Recursos do Fundo Nacional do Desenvolvimento da Educação ¿ FNDE¿ ,2151147.21
+2025,1100015,Receitas Brutas Realizadas,RO1.7.1.4.50.0.0,1.7.1.4.50.0.0 - Transferências do Salário-Educação,1574553.49
+2025,1100015,Receitas Brutas Realizadas,RO1.7.1.4.52.0.0,1.7.1.4.52.0.0 - Transferências referentes ao Programa Nacional de Alimentação Escolar ¿ PNAE,344840.44
+2025,1100015,Receitas Brutas Realizadas,RO1.7.1.4.53.0.0,1.7.1.4.53.0.0 - Transferências referentes ao Programa Nacional de Apoio ao Transporte do Escolar ¿ PNATE,231753.28
+2025,1100015,Receitas Brutas Realizadas,RO1.7.1.6.00.0.0,1.7.1.6.00.0.0 - Transferências de Recursos do Fundo Nacional de Assistência Social ¿ FNAS,585022.81
+2025,1100015,Receitas Brutas Realizadas,RO1.7.1.7.00.0.0,1.7.1.7.00.0.0 - Transferências de Convênios da União e de Suas Entidades,5555657.18
+2025,1100015,Receitas Brutas Realizadas,RO1.7.1.7.50.0.0,1.7.1.7.50.0.0 - Transferências de Convênios da União para o Sistema Único de Saúde ¿ SUS,5281800.0
+2025,1100015,Receitas Brutas Realizadas,RO1.7.1.7.51.0.0,1.7.1.7.51.0.0 - Transferências de Convênios da União Destinadas a Programas de Educação,273857.18
+2025,1100015,Receitas Brutas Realizadas,RO1.7.1.9.00.0.0,1.7.1.9.00.0.0 - Outras Transferências de Recursos da União e de suas Entidades,197279.16
+2025,1100015,Receitas Brutas Realizadas,RO1.7.1.9.58.0.0,1.7.1.9.58.0.0 - Transferência Obrigatória Decorrente da Lei Complementar nº 176/2020,197279.16
+2025,1100015,Receitas Brutas Realizadas,RO1.7.2.0.00.0.0,1.7.2.0.00.0.0 - Transferências dos Estados e do Distrito Federal e de suas Entidades,50331551.36
+2025,1100015,Deduções - FUNDEB,RO1.7.2.0.00.0.0,1.7.2.0.00.0.0 - Transferências dos Estados e do Distrito Federal e de suas Entidades,8190882.16
+2025,1100015,Receitas Brutas Realizadas,RO1.7.2.1.00.0.0,1.7.2.1.00.0.0 - Participação na Receita dos Estados e Distrito Federal,41138850.31
+2025,1100015,Deduções - FUNDEB,RO1.7.2.1.00.0.0,1.7.2.1.00.0.0 - Participação na Receita dos Estados e Distrito Federal,8190882.16
+2025,1100015,Receitas Brutas Realizadas,RO1.7.2.1.50.0.0,1.7.2.1.50.0.0 - Cota-Parte do ICMS,36029691.53
+2025,1100015,Deduções - FUNDEB,RO1.7.2.1.50.0.0,1.7.2.1.50.0.0 - Cota-Parte do ICMS,7205938.12
+2025,1100015,Receitas Brutas Realizadas,RO1.7.2.1.51.0.0,1.7.2.1.51.0.0 - Cota-Parte do IPVA,4910763.75
+2025,1100015,Deduções - FUNDEB,RO1.7.2.1.51.0.0,1.7.2.1.51.0.0 - Cota-Parte do IPVA,984944.04
+2025,1100015,Receitas Brutas Realizadas,RO1.7.2.1.52.0.0,1.7.2.1.52.0.0 - Cota-Parte do IPI - Municípios,142620.89
+2025,1100015,Receitas Brutas Realizadas,RO1.7.2.1.53.0.0,1.7.2.1.53.0.0 - Cota-Parte da Contribuição de Intervenção no Domínio Econômico,55774.14
+2025,1100015,Receitas Brutas Realizadas,RO1.7.2.4.00.0.0,1.7.2.4.00.0.0 - Transferências de Convênios dos Estados e DF e de Suas Entidades,9092701.05
+2025,1100015,Receitas Brutas Realizadas,RO1.7.2.4.01.0.0,1.7.2.4.01.0.0 - Transferências de Convênios dos Estados e DF e de Suas Entidades para Órgãos e Entidades da União,1325638.57
+2025,1100015,Receitas Brutas Realizadas,RO1.7.2.4.50.0.0,1.7.2.4.50.0.0 - Transferências de Convênios dos Estados e DF para o Sistema Único de Saúde ¿ SUS,4961331.42
+2025,1100015,Receitas Brutas Realizadas,RO1.7.2.4.51.0.0,1.7.2.4.51.0.0 -Transferências de Convênios dos Estados Destinadas a Programas de Educação,2805731.06
+2025,1100015,Receitas Brutas Realizadas,RO1.7.2.9.00.0.0,1.7.2.9.00.0.0 - Outras Transferências dos Estados e Distrito Federal,100000.0
+2025,1100015,Receitas Brutas Realizadas,RO1.7.2.9.51.0.0,1.7.2.9.51.0.0 - Transferências de Estados destinadas à Assistência Social,100000.0
+2025,1100015,Receitas Brutas Realizadas,RO1.7.5.0.00.0.0,1.7.5.0.00.0.0 - Transferências de Outras Instituições Públicas,26573268.5
+2025,1100015,Receitas Brutas Realizadas,RO1.7.5.1.00.0.0,1.7.5.1.00.0.0 - Transferências de Recursos do Fundo de Manutenção e Desenvolvimento da Educação Básica e de Valorização dos Profissionais da Educação - FUNDEB,26560814.91
+2025,1100015,Receitas Brutas Realizadas,RO1.7.5.9.00.0.0,1.7.5.9.00.0.0 - Demais Transferências de Outras Instituições Públicas,12453.59
+2025,1100015,Receitas Brutas Realizadas,RO1.9.0.0.00.0.0,1.9.0.0.00.0.0 - Outras Receitas Correntes,1107374.47
+2025,1100015,Outras Deduções da Receita,RO1.9.0.0.00.0.0,1.9.0.0.00.0.0 - Outras Receitas Correntes,2282.64
+2025,1100015,Receitas Brutas Realizadas,RO1.9.1.0.00.0.0,"1.9.1.0.00.0.0 - Multas Administrativas, Contratuais e Judiciais",24253.69
+2025,1100015,Receitas Brutas Realizadas,RO1.9.1.1.00.0.0,"1.9.1.1.00.0.0 - Multas Administrativas, Contratuais e Judiciais",24253.69
+2025,1100015,Receitas Brutas Realizadas,RO1.9.1.1.01.0.0,1.9.1.1.01.0.0 - Multas Previstas em Legislação Específica,24253.69
+2025,1100015,Receitas Brutas Realizadas,RO1.9.2.0.00.0.0,"1.9.2.0.00.0.0 - Indenizações, Restituições e Ressarcimentos",842143.78
+2025,1100015,Receitas Brutas Realizadas,RO1.9.2.2.00.0.0,1.9.2.2.00.0.0 - Restituições,842143.78
+2025,1100015,Receitas Brutas Realizadas,RO1.9.2.2.99.0.0,1.9.2.2.99.0.0 - Outras Restituições,842143.78
+2025,1100015,Receitas Brutas Realizadas,RO1.9.9.0.00.0.0,1.9.9.0.00.0.0 - Demais Receitas Correntes,240977.0
+2025,1100015,Outras Deduções da Receita,RO1.9.9.0.00.0.0,1.9.9.0.00.0.0 - Demais Receitas Correntes,2282.64
+2025,1100015,Receitas Brutas Realizadas,RO1.9.9.9.00.0.0,1.9.9.9.00.0.0 - Outras Receitas Correntes,240977.0
+2025,1100015,Outras Deduções da Receita,RO1.9.9.9.00.0.0,1.9.9.9.00.0.0 - Outras Receitas Correntes,2282.64
+2025,1100015,Receitas Brutas Realizadas,RO1.9.9.9.99.0.0,1.9.9.9.99.0.0 - Outras Receitas,240977.0
+2025,1100015,Outras Deduções da Receita,RO1.9.9.9.99.0.0,1.9.9.9.99.0.0 - Outras Receitas,2282.64
+2025,1100015,Receitas Brutas Realizadas,RO1.9.9.9.99.2.0,1.9.9.9.99.2.0 - Outras Receitas Não Arrecadadas e Não Projetadas pela RFB - Primárias,240977.0
+2025,1100015,Outras Deduções da Receita,RO1.9.9.9.99.2.0,1.9.9.9.99.2.0 - Outras Receitas Não Arrecadadas e Não Projetadas pela RFB - Primárias,2282.64
+2025,1100015,Receitas Brutas Realizadas,RO2.0.0.0.00.0.0,2.0.0.0.00.0.0 - Receitas de Capital,1686605.26
+2025,1100015,Receitas Brutas Realizadas,RO2.2.0.0.00.0.0,2.2.0.0.00.0.0 - Alienação de Bens,455400.01
+2025,1100015,Receitas Brutas Realizadas,RO2.2.1.0.00.0.0,2.2.1.0.00.0.0 - Alienação de Bens Móveis,447900.01
+2025,1100015,Receitas Brutas Realizadas,RO2.2.1.3.00.0.0,2.2.1.3.00.0.0 - Alienação de Bens Móveis e Semoventes,447900.01
+2025,1100015,Receitas Brutas Realizadas,RO2.2.2.0.00.0.0,2.2.2.0.00.0.0 - Alienação de Bens Imóveis,7500.0
+2025,1100015,Receitas Brutas Realizadas,RO2.4.0.0.00.0.0,2.4.0.0.00.0.0 - Transferências de Capital,1231205.25
+2025,1100015,Receitas Brutas Realizadas,RO2.4.2.0.00.0.0,2.4.2.0.00.0.0 - Transferências dos Estados e do Distrito Federal e de suas Entidades,1231205.25
+2025,1100015,Receitas Brutas Realizadas,RO2.4.2.2.00.0.0,2.4.2.2.00.0.0 - Transferências de Convênios dos Estados e DF e de Suas Entidades ,1231205.25
+2025,1100015,Receitas Brutas Realizadas,RO2.4.2.2.54.0.0,2.4.2.2.54.0.0 - Transferências de Convênios dos Estados destinadas a Programas de Infraestrutura em Transporte,1231205.25
+2025,1100015,Receitas Brutas Realizadas,TotalReceitas,TOTAL DAS RECEITAS (III) = (I + II),150950823.31
+2025,1100015,Deduções - FUNDEB,TotalReceitas,TOTAL DAS RECEITAS (III) = (I + II),14188780.12
+2025,1100015,Outras Deduções da Receita,TotalReceitas,TOTAL DAS RECEITAS (III) = (I + II),250793.07
+2025,5100102,Receitas Brutas Realizadas,ReceitasExcetoIntraOrcamentarias,RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I),59383822.8
+2025,5100102,Deduções - FUNDEB,ReceitasExcetoIntraOrcamentarias,RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I),5891972.62
+2025,5100102,Receitas Brutas Realizadas,RO1.0.0.0.00.0.0,1.0.0.0.00.0.0 - Receitas Correntes,54074301.53
+2025,5100102,Deduções - FUNDEB,RO1.0.0.0.00.0.0,1.0.0.0.00.0.0 - Receitas Correntes,5891972.62
+2025,5100102,Receitas Brutas Realizadas,RO1.1.0.0.00.0.0,"1.1.0.0.00.0.0 - Impostos, Taxas e Contribuições de Melhoria",4589254.04
+2025,5100102,Receitas Brutas Realizadas,RO1.1.1.0.00.0.0,1.1.1.0.00.0.0 - Impostos,4520267.92
+2025,5100102,Receitas Brutas Realizadas,RO1.1.1.2.00.0.0,1.1.1.2.00.0.0 - Impostos sobre o Patrimônio,1677745.59
+2025,5100102,Receitas Brutas Realizadas,RO1.1.1.2.50.0.0,1.1.1.2.50.0.0 - Imposto sobre a Propriedade Predial e Territorial Urbana,194378.82
+2025,5100102,Receitas Brutas Realizadas,RO1.1.1.2.53.0.0,"1.1.1.2.53.0.0 - Impostos sobre Transmissão ""Inter Vivos"" de Bens Imóveis e de Direitos Reais sobre Imóveis",1483366.77
+2025,5100102,Receitas Brutas Realizadas,RO1.1.1.3.00.0.0,1.1.1.3.00.0.0 - Impostos sobre a Renda e Proventos de Qualquer Natureza,67651.38
+2025,5100102,Receitas Brutas Realizadas,RO1.1.1.3.03.0.0,1.1.1.3.03.0.0 - Imposto sobre a Renda - Retido na Fonte,67651.38
+2025,5100102,Receitas Brutas Realizadas,RO1.1.1.3.03.1.0,1.1.1.3.03.1.0 - Imposto sobre a Renda - Retido na Fonte - Trabalho,43751.31
+2025,5100102,Receitas Brutas Realizadas,RO1.1.1.3.03.4.0,1.1.1.3.03.4.0 - Imposto sobre a Renda - Retido na Fonte - Outros Rendimentos,23900.07
+2025,5100102,Receitas Brutas Realizadas,RO1.1.1.4.00.0.0,1.1.1.4.00.0.0 - Impostos sobre a Produção e Circulação de Mercadorias e Serviços,2774870.95
+2025,5100102,Receitas Brutas Realizadas,RO1.1.1.4.51.0.0,1.1.1.4.51.0.0 - Impostos sobre Serviços,2774870.95
+2025,5100102,Receitas Brutas Realizadas,RO1.1.1.4.51.1.0,1.1.1.4.51.1.0 - Imposto sobre Serviços de Qualquer Natureza - ISSQN,2774870.95
+2025,5100102,Receitas Brutas Realizadas,RO1.1.2.0.00.0.0,1.1.2.0.00.0.0 - Taxas,68986.12
+2025,5100102,Receitas Brutas Realizadas,RO1.1.2.1.00.0.0,1.1.2.1.00.0.0 - Taxas pelo Exercício do Poder de Polícia,59510.61
+2025,5100102,Receitas Brutas Realizadas,RO1.1.2.1.01.0.0,"1.1.2.1.01.0.0 - Taxas de Inspeção, Controle e Fiscalização",51052.22
+2025,5100102,Receitas Brutas Realizadas,RO1.1.2.1.50.0.0,1.1.2.1.50.0.0 - Taxa de Fiscalização de Vigilância Sanitária,8458.39
+2025,5100102,Receitas Brutas Realizadas,RO1.1.2.2.00.0.0,1.1.2.2.00.0.0 - Taxas pela Prestação de Serviços,9475.51
+2025,5100102,Receitas Brutas Realizadas,RO1.1.2.2.01.0.0,1.1.2.2.01.0.0 - Taxas pela Prestação de Serviços em Geral,9475.51
+2025,5100102,Receitas Brutas Realizadas,RO1.2.0.0.00.0.0,1.2.0.0.00.0.0 - Contribuições,563002.3
+2025,5100102,Receitas Brutas Realizadas,RO1.2.1.0.00.0.0,1.2.1.0.00.0.0 - Contribuições Sociais,563002.3
+2025,5100102,Receitas Brutas Realizadas,RO1.2.1.5.00.0.0,1.2.1.5.00.0.0 - Contribuições para Regimes Próprios de Previdência e Sistema de Proteção Social,563002.3
+2025,5100102,Receitas Brutas Realizadas,RO1.2.1.5.01.0.0,1.2.1.5.01.0.0 - Contribuição do Servidor Civil,563002.3
+2025,5100102,Receitas Brutas Realizadas,RO1.2.1.5.01.1.0,1.2.1.5.01.1.0 - Contribuição do Servidor Civil Ativo,549564.87
+2025,5100102,Receitas Brutas Realizadas,RO1.2.1.5.01.2.0,1.2.1.5.01.2.0 - Contribuição do Servidor Civil Inativo,13437.43
+2025,5100102,Receitas Brutas Realizadas,RO1.3.0.0.00.0.0,1.3.0.0.00.0.0 - Receita Patrimonial,1066465.97
+2025,5100102,Receitas Brutas Realizadas,RO1.3.2.0.00.0.0,1.3.2.0.00.0.0 - Valores Mobiliários,1066465.97
+2025,5100102,Receitas Brutas Realizadas,RO1.3.2.1.00.0.0,1.3.2.1.00.0.0 - Juros e Correções Monetárias,1066465.97
+2025,5100102,Receitas Brutas Realizadas,RO1.3.2.1.01.0.0,1.3.2.1.01.0.0 - Remuneração de Depósitos Bancários,11276.87
+2025,5100102,Receitas Brutas Realizadas,RO1.3.2.1.04.0.0,1.3.2.1.04.0.0 - Remuneração dos Recursos do Regime Próprio de Previdência Social - RPPS,1055189.1
+2025,5100102,Receitas Brutas Realizadas,RO1.6.0.0.00.0.0,1.6.0.0.00.0.0 - Receita de Serviços,1084.97
+2025,5100102,Receitas Brutas Realizadas,RO1.6.9.0.00.0.0,1.6.9.0.00.0.0 - Outros Serviços,1084.97
+2025,5100102,Receitas Brutas Realizadas,RO1.7.0.0.00.0.0,1.7.0.0.00.0.0 - Transferências Correntes,47853421.59
+2025,5100102,Deduções - FUNDEB,RO1.7.0.0.00.0.0,1.7.0.0.00.0.0 - Transferências Correntes,5891972.62
+2025,5100102,Receitas Brutas Realizadas,RO1.7.1.0.00.0.0,1.7.1.0.00.0.0 - Transferências da União e de suas Entidades,21498426.73
+2025,5100102,Deduções - FUNDEB,RO1.7.1.0.00.0.0,1.7.1.0.00.0.0 - Transferências da União e de suas Entidades,2796586.2
+2025,5100102,Receitas Brutas Realizadas,RO1.7.1.1.00.0.0,1.7.1.1.00.0.0 - Transferências Decorrentes de Participação na Receita da União,15697927.13
+2025,5100102,Deduções - FUNDEB,RO1.7.1.1.00.0.0,1.7.1.1.00.0.0 - Transferências Decorrentes de Participação na Receita da União,2796586.2
+2025,5100102,Receitas Brutas Realizadas,RO1.7.1.1.51.0.0,1.7.1.1.51.0.0 -Cota-Parte do Fundo de Participação dos Municípios - FPM,15585627.84
+2025,5100102,Deduções - FUNDEB,RO1.7.1.1.51.0.0,1.7.1.1.51.0.0 -Cota-Parte do Fundo de Participação dos Municípios - FPM,2774126.47
+2025,5100102,Receitas Brutas Realizadas,RO1.7.1.1.51.1.0,1.7.1.1.51.1.0 - Cota-Parte do Fundo de Participação dos Municípios - Cota Mensal,13873631.58
+2025,5100102,Deduções - FUNDEB,RO1.7.1.1.51.1.0,1.7.1.1.51.1.0 - Cota-Parte do Fundo de Participação dos Municípios - Cota Mensal,2774126.47
+2025,5100102,Receitas Brutas Realizadas,RO1.7.1.1.51.2.0,1.7.1.1.51.2.0 - Cota-Parte do Fundo de Participação dos Municípios - Cotas Extraordinárias,1711996.26
+2025,5100102,Receitas Brutas Realizadas,RO1.7.1.1.52.0.0,1.7.1.1.52.0.0 - Cota-Parte do Imposto Sobre a Propriedade Territorial Rural,112299.29
+2025,5100102,Deduções - FUNDEB,RO1.7.1.1.52.0.0,1.7.1.1.52.0.0 - Cota-Parte do Imposto Sobre a Propriedade Territorial Rural,22459.73
+2025,5100102,Receitas Brutas Realizadas,RO1.7.1.2.00.0.0,1.7.1.2.00.0.0 -Transferências das Compensações Financeiras pela Exploração de Recursos Naturais,336933.55
+2025,5100102,Receitas Brutas Realizadas,RO1.7.1.2.51.0.0,1.7.1.2.51.0.0 -Cota-parte da Compensação Financeira pela Exploração de Recursos Minerais - CFEM,70409.03
+2025,5100102,Receitas Brutas Realizadas,RO1.7.1.2.52.0.0,1.7.1.2.52.0.0 - Cota-parte da Compensação Financeira pela Produção de Petróleo,266524.52
+2025,5100102,Receitas Brutas Realizadas,RO1.7.1.2.52.4.0,1.7.1.2.52.4.0 - Cota-Parte do Fundo Especial do Petróleo ¿ FEP,266524.52
+2025,5100102,Receitas Brutas Realizadas,RO1.7.1.3.00.0.0,1.7.1.3.00.0.0 -Transferências de Recursos do Sistema Único de Saúde ¿ SUS ,4214518.59
+2025,5100102,Receitas Brutas Realizadas,RO1.7.1.3.50.0.0,1.7.1.3.50.0.0 - Transferências de Recursos do Sistema Único de Saúde ¿ SUS ¿ Repasses Fundo a Fundo - Bloco de Manutenção das Ações e Serviços Públicos de Saúde,4214518.59
+2025,5100102,Receitas Brutas Realizadas,RO1.7.1.3.50.1.0,1.7.1.3.50.1.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Atenção Primária,3315060.8
+2025,5100102,Receitas Brutas Realizadas,RO1.7.1.3.50.2.0,1.7.1.3.50.2.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Atenção Especializada,121188.31
+2025,5100102,Receitas Brutas Realizadas,RO1.7.1.3.50.3.0,1.7.1.3.50.3.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Vigilância em Saúde,86642.45
+2025,5100102,Receitas Brutas Realizadas,RO1.7.1.3.50.4.0,1.7.1.3.50.4.0 -Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Assistência Farmacêutica,80906.0
+2025,5100102,Receitas Brutas Realizadas,RO1.7.1.3.50.5.0,1.7.1.3.50.5.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Gestão do SUS,610721.03
+2025,5100102,Receitas Brutas Realizadas,RO1.7.1.4.00.0.0,1.7.1.4.00.0.0 -Transferências de Recursos do Fundo Nacional do Desenvolvimento da Educação ¿ FNDE¿ ,354409.57
+2025,5100102,Receitas Brutas Realizadas,RO1.7.1.4.50.0.0,1.7.1.4.50.0.0 - Transferências do Salário-Educação,286953.68
+2025,5100102,Receitas Brutas Realizadas,RO1.7.1.4.52.0.0,1.7.1.4.52.0.0 - Transferências referentes ao Programa Nacional de Alimentação Escolar ¿ PNAE,67455.89
+2025,5100102,Receitas Brutas Realizadas,RO1.7.1.5.00.0.0,1.7.1.5.00.0.0 - Transferências de Recursos de Complementação da União ao Fundo de Manutenção e Desenvolvimento da Educação Básica e de Valorização dos Profissionais da Educação ¿ FUNDEB ,125901.89
+2025,5100102,Receitas Brutas Realizadas,RO1.7.1.6.00.0.0,1.7.1.6.00.0.0 - Transferências de Recursos do Fundo Nacional de Assistência Social ¿ FNAS,239252.71
+2025,5100102,Receitas Brutas Realizadas,RO1.7.1.9.00.0.0,1.7.1.9.00.0.0 - Outras Transferências de Recursos da União e de suas Entidades,529483.29
+2025,5100102,Receitas Brutas Realizadas,RO1.7.1.9.58.0.0,1.7.1.9.58.0.0 - Transferência Obrigatória Decorrente da Lei Complementar nº 176/2020,354430.2
+2025,5100102,Receitas Brutas Realizadas,RO1.7.1.9.99.0.0,1.7.1.9.99.0.0 - Outras Transferências de Recursos da União e de suas Entidades,175053.09
+2025,5100102,Receitas Brutas Realizadas,RO1.7.2.0.00.0.0,1.7.2.0.00.0.0 - Transferências dos Estados e do Distrito Federal e de suas Entidades,21778840.07
+2025,5100102,Deduções - FUNDEB,RO1.7.2.0.00.0.0,1.7.2.0.00.0.0 - Transferências dos Estados e do Distrito Federal e de suas Entidades,3095386.42
+2025,5100102,Receitas Brutas Realizadas,RO1.7.2.1.00.0.0,1.7.2.1.00.0.0 - Participação na Receita dos Estados e Distrito Federal,15709604.92
+2025,5100102,Deduções - FUNDEB,RO1.7.2.1.00.0.0,1.7.2.1.00.0.0 - Participação na Receita dos Estados e Distrito Federal,3095386.42
+2025,5100102,Receitas Brutas Realizadas,RO1.7.2.1.50.0.0,1.7.2.1.50.0.0 - Cota-Parte do ICMS,14914812.22
+2025,5100102,Deduções - FUNDEB,RO1.7.2.1.50.0.0,1.7.2.1.50.0.0 - Cota-Parte do ICMS,2982962.16
+2025,5100102,Receitas Brutas Realizadas,RO1.7.2.1.51.0.0,1.7.2.1.51.0.0 - Cota-Parte do IPVA,559723.95
+2025,5100102,Deduções - FUNDEB,RO1.7.2.1.51.0.0,1.7.2.1.51.0.0 - Cota-Parte do IPVA,112424.26
+2025,5100102,Receitas Brutas Realizadas,RO1.7.2.1.52.0.0,1.7.2.1.52.0.0 - Cota-Parte do IPI - Municípios,211764.09
+2025,5100102,Receitas Brutas Realizadas,RO1.7.2.1.53.0.0,1.7.2.1.53.0.0 - Cota-Parte da Contribuição de Intervenção no Domínio Econômico,23304.66
+2025,5100102,Receitas Brutas Realizadas,RO1.7.2.3.00.0.0,1.7.2.3.00.0.0 - Transferências de Recursos do Sistema Único de Saúde ¿ SUS,4986312.46
+2025,5100102,Receitas Brutas Realizadas,RO1.7.2.4.00.0.0,1.7.2.4.00.0.0 - Transferências de Convênios dos Estados e DF e de Suas Entidades,506222.9
+2025,5100102,Receitas Brutas Realizadas,RO1.7.2.4.51.0.0,1.7.2.4.51.0.0 -Transferências de Convênios dos Estados Destinadas a Programas de Educação,506222.9
+2025,5100102,Receitas Brutas Realizadas,RO1.7.2.9.00.0.0,1.7.2.9.00.0.0 - Outras Transferências dos Estados e Distrito Federal,576699.79
+2025,5100102,Receitas Brutas Realizadas,RO1.7.2.9.50.0.0,1.7.2.9.50.0.0 - Transferências de Estados a Consórcios Públicos,33245.0
+2025,5100102,Receitas Brutas Realizadas,RO1.7.2.9.51.0.0,1.7.2.9.51.0.0 - Transferências de Estados destinadas à Assistência Social,105914.73
+2025,5100102,Receitas Brutas Realizadas,RO1.7.2.9.52.0.0,1.7.2.9.52.0.0 - Transferências de Recursos Destinados a Programas de Educação,17795.24
+2025,5100102,Receitas Brutas Realizadas,RO1.7.2.9.99.0.0,1.7.2.9.99.0.0 - Outras Transferências dos Estados e DF,419744.82
+2025,5100102,Receitas Brutas Realizadas,RO1.7.5.0.00.0.0,1.7.5.0.00.0.0 - Transferências de Outras Instituições Públicas,4576154.79
+2025,5100102,Receitas Brutas Realizadas,RO1.7.5.1.00.0.0,1.7.5.1.00.0.0 - Transferências de Recursos do Fundo de Manutenção e Desenvolvimento da Educação Básica e de Valorização dos Profissionais da Educação - FUNDEB,4576154.79
+2025,5100102,Receitas Brutas Realizadas,RO1.9.0.0.00.0.0,1.9.0.0.00.0.0 - Outras Receitas Correntes,1072.66
+2025,5100102,Receitas Brutas Realizadas,RO1.9.2.0.00.0.0,"1.9.2.0.00.0.0 - Indenizações, Restituições e Ressarcimentos",1072.66
+2025,5100102,Receitas Brutas Realizadas,RO1.9.2.2.00.0.0,1.9.2.2.00.0.0 - Restituições,1072.66
+2025,5100102,Receitas Brutas Realizadas,RO1.9.2.2.99.0.0,1.9.2.2.99.0.0 - Outras Restituições,1072.66
+2025,5100102,Receitas Brutas Realizadas,RO2.0.0.0.00.0.0,2.0.0.0.00.0.0 - Receitas de Capital,5309521.27
+2025,5100102,Receitas Brutas Realizadas,RO2.4.0.0.00.0.0,2.4.0.0.00.0.0 - Transferências de Capital,5309521.27
+2025,5100102,Receitas Brutas Realizadas,RO2.4.1.0.00.0.0,2.4.1.0.00.0.0 - Transferências da União e de suas Entidades,2970000.0
+2025,5100102,Receitas Brutas Realizadas,RO2.4.1.4.00.0.0,2.4.1.4.00.0.0 - Transferências de Convênios da União e de suas Entidades ,2970000.0
+2025,5100102,Receitas Brutas Realizadas,RO2.4.1.4.54.0.0,2.4.1.4.54.0.0 - Transferências de Convênios da União destinadas a Programas de Infraestrutura em Transporte,2970000.0
+2025,5100102,Receitas Brutas Realizadas,RO2.4.2.0.00.0.0,2.4.2.0.00.0.0 - Transferências dos Estados e do Distrito Federal e de suas Entidades,2339521.27
+2025,5100102,Receitas Brutas Realizadas,RO2.4.2.9.00.0.0,2.4.2.9.00.0.0 - Outras Transferências de Recursos dos Estados,2339521.27
+2025,5100102,Receitas Brutas Realizadas,RO2.4.2.9.99.0.0,2.4.2.9.99.0.0 - Outras Transferências de Recursos dos Estados,2339521.27
+2025,5100102,Receitas Brutas Realizadas,ReceitasIntraOrcamentarias,RECEITAS (INTRA-ORÇAMENTÁRIAS) (II),1064929.74
+2025,5100102,Receitas Brutas Realizadas,RI7.0.0.0.00.0.0,7.0.0.0.00.0.0 - Receitas Correntes,1064929.74
+2025,5100102,Receitas Brutas Realizadas,RI7.2.0.0.00.0.0,7.2.0.0.00.0.0 - Contribuições,1064929.74
+2025,5100102,Receitas Brutas Realizadas,RI7.2.1.0.00.0.0,7.2.1.0.00.0.0 - Contribuições Sociais,1064929.74
+2025,5100102,Receitas Brutas Realizadas,RI7.2.1.5.00.0.0,7.2.1.5.00.0.0 - Contribuições para Regimes Próprios de Previdência e Sistema de Proteção Social,1064929.74
+2025,5100102,Receitas Brutas Realizadas,RI7.2.1.5.02.0.0,7.2.1.5.02.0.0 - Contribuição Patronal - Servidor Civil,795031.95
+2025,5100102,Receitas Brutas Realizadas,RI7.2.1.5.02.1.0,7.2.1.5.02.1.0 - Contribuição Patronal - Servidor Civil Ativo,795031.95
+2025,5100102,Receitas Brutas Realizadas,RI7.2.1.5.51.0.0,7.2.1.5.51.0.0 - Contribuição Patronal - Parcelamentos,269897.79
+2025,5100102,Receitas Brutas Realizadas,RI7.2.1.5.51.1.0,7.2.1.5.51.1.0 - Contribuição Patronal - Servidor Civil Ativo - Parcelamentos,269897.79
+2025,5100102,Receitas Brutas Realizadas,TotalReceitas,TOTAL DAS RECEITAS (III) = (I + II),60448752.54
+2025,5100102,Deduções - FUNDEB,TotalReceitas,TOTAL DAS RECEITAS (III) = (I + II),5891972.62
+2025,4314902,Receitas Brutas Realizadas,ReceitasExcetoIntraOrcamentarias,RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I),11109224367.43
+2025,4314902,Deduções - FUNDEB,ReceitasExcetoIntraOrcamentarias,RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I),345742874.7
+2025,4314902,Outras Deduções da Receita,ReceitasExcetoIntraOrcamentarias,RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I),155000381.48
+2025,4314902,Receitas Brutas Realizadas,RO1.0.0.0.00.0.0,1.0.0.0.00.0.0 - Receitas Correntes,10842217280.07
+2025,4314902,Deduções - FUNDEB,RO1.0.0.0.00.0.0,1.0.0.0.00.0.0 - Receitas Correntes,345742874.7
+2025,4314902,Outras Deduções da Receita,RO1.0.0.0.00.0.0,1.0.0.0.00.0.0 - Receitas Correntes,155000381.48
+2025,4314902,Receitas Brutas Realizadas,RO1.1.0.0.00.0.0,"1.1.0.0.00.0.0 - Impostos, Taxas e Contribuições de Melhoria",4057405243.59
+2025,4314902,Outras Deduções da Receita,RO1.1.0.0.00.0.0,"1.1.0.0.00.0.0 - Impostos, Taxas e Contribuições de Melhoria",11123846.58
+2025,4314902,Receitas Brutas Realizadas,RO1.1.1.0.00.0.0,1.1.1.0.00.0.0 - Impostos,3741035588.6
+2025,4314902,Outras Deduções da Receita,RO1.1.1.0.00.0.0,1.1.1.0.00.0.0 - Impostos,10599342.38
+2025,4314902,Receitas Brutas Realizadas,RO1.1.1.2.00.0.0,1.1.1.2.00.0.0 - Impostos sobre o Patrimônio,1472582436.47
+2025,4314902,Outras Deduções da Receita,RO1.1.1.2.00.0.0,1.1.1.2.00.0.0 - Impostos sobre o Patrimônio,8931787.59
+2025,4314902,Receitas Brutas Realizadas,RO1.1.1.2.50.0.0,1.1.1.2.50.0.0 - Imposto sobre a Propriedade Predial e Territorial Urbana,1068818585.19
+2025,4314902,Outras Deduções da Receita,RO1.1.1.2.50.0.0,1.1.1.2.50.0.0 - Imposto sobre a Propriedade Predial e Territorial Urbana,6429559.53
+2025,4314902,Receitas Brutas Realizadas,RO1.1.1.2.53.0.0,"1.1.1.2.53.0.0 - Impostos sobre Transmissão ""Inter Vivos"" de Bens Imóveis e de Direitos Reais sobre Imóveis",403763851.28
+2025,4314902,Outras Deduções da Receita,RO1.1.1.2.53.0.0,"1.1.1.2.53.0.0 - Impostos sobre Transmissão ""Inter Vivos"" de Bens Imóveis e de Direitos Reais sobre Imóveis",2502228.06
+2025,4314902,Receitas Brutas Realizadas,RO1.1.1.3.00.0.0,1.1.1.3.00.0.0 - Impostos sobre a Renda e Proventos de Qualquer Natureza,400797352.49
+2025,4314902,Outras Deduções da Receita,RO1.1.1.3.00.0.0,1.1.1.3.00.0.0 - Impostos sobre a Renda e Proventos de Qualquer Natureza,73177.96
+2025,4314902,Receitas Brutas Realizadas,RO1.1.1.3.03.0.0,1.1.1.3.03.0.0 - Imposto sobre a Renda - Retido na Fonte,400797352.49
+2025,4314902,Outras Deduções da Receita,RO1.1.1.3.03.0.0,1.1.1.3.03.0.0 - Imposto sobre a Renda - Retido na Fonte,73177.96
+2025,4314902,Receitas Brutas Realizadas,RO1.1.1.3.03.1.0,1.1.1.3.03.1.0 - Imposto sobre a Renda - Retido na Fonte - Trabalho,360938924.2
+2025,4314902,Outras Deduções da Receita,RO1.1.1.3.03.1.0,1.1.1.3.03.1.0 - Imposto sobre a Renda - Retido na Fonte - Trabalho,59936.95
+2025,4314902,Receitas Brutas Realizadas,RO1.1.1.3.03.4.0,1.1.1.3.03.4.0 - Imposto sobre a Renda - Retido na Fonte - Outros Rendimentos,39858428.29
+2025,4314902,Outras Deduções da Receita,RO1.1.1.3.03.4.0,1.1.1.3.03.4.0 - Imposto sobre a Renda - Retido na Fonte - Outros Rendimentos,13241.01
+2025,4314902,Receitas Brutas Realizadas,RO1.1.1.4.00.0.0,1.1.1.4.00.0.0 - Impostos sobre a Produção e Circulação de Mercadorias e Serviços,1867655799.64
+2025,4314902,Outras Deduções da Receita,RO1.1.1.4.00.0.0,1.1.1.4.00.0.0 - Impostos sobre a Produção e Circulação de Mercadorias e Serviços,1594376.83
+2025,4314902,Receitas Brutas Realizadas,RO1.1.1.4.51.0.0,1.1.1.4.51.0.0 - Impostos sobre Serviços,1867655799.64
+2025,4314902,Outras Deduções da Receita,RO1.1.1.4.51.0.0,1.1.1.4.51.0.0 - Impostos sobre Serviços,1594376.83
+2025,4314902,Receitas Brutas Realizadas,RO1.1.1.4.51.1.0,1.1.1.4.51.1.0 - Imposto sobre Serviços de Qualquer Natureza - ISSQN,1867655799.64
+2025,4314902,Outras Deduções da Receita,RO1.1.1.4.51.1.0,1.1.1.4.51.1.0 - Imposto sobre Serviços de Qualquer Natureza - ISSQN,1594376.83
+2025,4314902,Receitas Brutas Realizadas,RO1.1.2.0.00.0.0,1.1.2.0.00.0.0 - Taxas,316369654.99
+2025,4314902,Outras Deduções da Receita,RO1.1.2.0.00.0.0,1.1.2.0.00.0.0 - Taxas,524504.2
+2025,4314902,Receitas Brutas Realizadas,RO1.1.2.1.00.0.0,1.1.2.1.00.0.0 - Taxas pelo Exercício do Poder de Polícia,10034951.13
+2025,4314902,Outras Deduções da Receita,RO1.1.2.1.00.0.0,1.1.2.1.00.0.0 - Taxas pelo Exercício do Poder de Polícia,76408.46
+2025,4314902,Receitas Brutas Realizadas,RO1.1.2.1.01.0.0,"1.1.2.1.01.0.0 - Taxas de Inspeção, Controle e Fiscalização",10034951.13
+2025,4314902,Outras Deduções da Receita,RO1.1.2.1.01.0.0,"1.1.2.1.01.0.0 - Taxas de Inspeção, Controle e Fiscalização",76408.46
+2025,4314902,Receitas Brutas Realizadas,RO1.1.2.2.00.0.0,1.1.2.2.00.0.0 - Taxas pela Prestação de Serviços,306334703.86
+2025,4314902,Outras Deduções da Receita,RO1.1.2.2.00.0.0,1.1.2.2.00.0.0 - Taxas pela Prestação de Serviços,448095.74
+2025,4314902,Receitas Brutas Realizadas,RO1.1.2.2.53.0.0,1.1.2.2.53.0.0 - Taxa pela Prestação de Serviços de Limpeza Pública e Manejo de Resíduos Sólidos,306334703.86
+2025,4314902,Outras Deduções da Receita,RO1.1.2.2.53.0.0,1.1.2.2.53.0.0 - Taxa pela Prestação de Serviços de Limpeza Pública e Manejo de Resíduos Sólidos,448095.74
+2025,4314902,Receitas Brutas Realizadas,RO1.2.0.0.00.0.0,1.2.0.0.00.0.0 - Contribuições,441554072.12
+2025,4314902,Outras Deduções da Receita,RO1.2.0.0.00.0.0,1.2.0.0.00.0.0 - Contribuições,5174.88
+2025,4314902,Receitas Brutas Realizadas,RO1.2.1.0.00.0.0,1.2.1.0.00.0.0 - Contribuições Sociais,350254591.19
+2025,4314902,Outras Deduções da Receita,RO1.2.1.0.00.0.0,1.2.1.0.00.0.0 - Contribuições Sociais,5174.88
+2025,4314902,Receitas Brutas Realizadas,RO1.2.1.5.00.0.0,1.2.1.5.00.0.0 - Contribuições para Regimes Próprios de Previdência e Sistema de Proteção Social,350254591.19
+2025,4314902,Outras Deduções da Receita,RO1.2.1.5.00.0.0,1.2.1.5.00.0.0 - Contribuições para Regimes Próprios de Previdência e Sistema de Proteção Social,5174.88
+2025,4314902,Receitas Brutas Realizadas,RO1.2.1.5.01.0.0,1.2.1.5.01.0.0 - Contribuição do Servidor Civil,350036737.96
+2025,4314902,Outras Deduções da Receita,RO1.2.1.5.01.0.0,1.2.1.5.01.0.0 - Contribuição do Servidor Civil,4569.04
+2025,4314902,Receitas Brutas Realizadas,RO1.2.1.5.01.1.0,1.2.1.5.01.1.0 - Contribuição do Servidor Civil Ativo,189523328.95
+2025,4314902,Outras Deduções da Receita,RO1.2.1.5.01.1.0,1.2.1.5.01.1.0 - Contribuição do Servidor Civil Ativo,447.15
+2025,4314902,Receitas Brutas Realizadas,RO1.2.1.5.01.2.0,1.2.1.5.01.2.0 - Contribuição do Servidor Civil Inativo,142481509.89
+2025,4314902,Outras Deduções da Receita,RO1.2.1.5.01.2.0,1.2.1.5.01.2.0 - Contribuição do Servidor Civil Inativo,4121.89
+2025,4314902,Receitas Brutas Realizadas,RO1.2.1.5.01.3.0,1.2.1.5.01.3.0 -Contribuição do Servidor Civil - Pensionistas,18031899.12
+2025,4314902,Receitas Brutas Realizadas,RO1.2.1.5.02.0.0,1.2.1.5.02.0.0 - Contribuição Patronal - Servidor Civil,217853.23
+2025,4314902,Outras Deduções da Receita,RO1.2.1.5.02.0.0,1.2.1.5.02.0.0 - Contribuição Patronal - Servidor Civil,605.84
+2025,4314902,Receitas Brutas Realizadas,RO1.2.1.5.02.1.0,1.2.1.5.02.1.0 - Contribuição Patronal - Servidor Civil Ativo,217853.23
+2025,4314902,Outras Deduções da Receita,RO1.2.1.5.02.1.0,1.2.1.5.02.1.0 - Contribuição Patronal - Servidor Civil Ativo,605.84
+2025,4314902,Receitas Brutas Realizadas,RO1.2.4.0.00.0.0,1.2.4.0.00.0.0 - Contribuição para o Custeio do Serviço de Iluminação Pública,91299480.93
+2025,4314902,Receitas Brutas Realizadas,RO1.3.0.0.00.0.0,1.3.0.0.00.0.0 - Receita Patrimonial,778246015.34
+2025,4314902,Outras Deduções da Receita,RO1.3.0.0.00.0.0,1.3.0.0.00.0.0 - Receita Patrimonial,142263073.26
+2025,4314902,Receitas Brutas Realizadas,RO1.3.1.0.00.0.0,1.3.1.0.00.0.0 - Exploração do Patrimônio Imobiliário do Estado,23850328.05
+2025,4314902,Receitas Brutas Realizadas,RO1.3.1.1.00.0.0,1.3.1.1.00.0.0 - Exploração do Patrimônio Imobiliário do Estado,23850328.05
+2025,4314902,Receitas Brutas Realizadas,RO1.3.1.1.01.0.0,"1.3.1.1.01.0.0 - Aluguéis, Arrendamentos, Foros, Laudêmios, Tarifas de Ocupação",7540749.38
+2025,4314902,Receitas Brutas Realizadas,RO1.3.1.1.01.1.0,1.3.1.1.01.1.0 - Aluguéis e Arrendamentos,7540749.38
+2025,4314902,Receitas Brutas Realizadas,RO1.3.1.1.02.0.0,"1.3.1.1.02.0.0 - Concessão, Permissão, Autorização ou Cessão do Direito de Uso de Bens Imóveis Públicos",16309578.67
+2025,4314902,Receitas Brutas Realizadas,RO1.3.2.0.00.0.0,1.3.2.0.00.0.0 - Valores Mobiliários,634401639.64
+2025,4314902,Outras Deduções da Receita,RO1.3.2.0.00.0.0,1.3.2.0.00.0.0 - Valores Mobiliários,142263073.26
+2025,4314902,Receitas Brutas Realizadas,RO1.3.2.1.00.0.0,1.3.2.1.00.0.0 - Juros e Correções Monetárias,634385756.4
+2025,4314902,Outras Deduções da Receita,RO1.3.2.1.00.0.0,1.3.2.1.00.0.0 - Juros e Correções Monetárias,142263073.26
+2025,4314902,Receitas Brutas Realizadas,RO1.3.2.1.01.0.0,1.3.2.1.01.0.0 - Remuneração de Depósitos Bancários,329357271.81
+2025,4314902,Receitas Brutas Realizadas,RO1.3.2.1.04.0.0,1.3.2.1.04.0.0 - Remuneração dos Recursos do Regime Próprio de Previdência Social - RPPS,304832178.61
+2025,4314902,Outras Deduções da Receita,RO1.3.2.1.04.0.0,1.3.2.1.04.0.0 - Remuneração dos Recursos do Regime Próprio de Previdência Social - RPPS,142263073.26
+2025,4314902,Receitas Brutas Realizadas,RO1.3.2.1.06.0.0,1.3.2.1.06.0.0 - Juros sobre o Capital Próprio,196305.98
+2025,4314902,Receitas Brutas Realizadas,RO1.3.2.2.00.0.0,1.3.2.2.00.0.0 - Dividendos,15883.24
+2025,4314902,Receitas Brutas Realizadas,RO1.3.6.0.00.0.0,1.3.6.0.00.0.0 - Cessão de Direitos,119994047.65
+2025,4314902,Receitas Brutas Realizadas,RO1.3.6.1.00.0.0,1.3.6.1.00.0.0 - Cessão de Direitos,119994047.65
+2025,4314902,Receitas Brutas Realizadas,RO1.3.6.1.01.0.0,1.3.6.1.01.0.0 - Cessão do Direito de Operacionalização de Pagamentos,119994047.65
+2025,4314902,Receitas Brutas Realizadas,RO1.3.6.1.01.1.0,1.3.6.1.01.1.0 - Cessão do Direito de Operacionalização de Pagamentos - Poderes Executivo e Legislativo,119994047.65
+2025,4314902,Receitas Brutas Realizadas,RO1.6.0.0.00.0.0,1.6.0.0.00.0.0 - Receita de Serviços,899404512.03
+2025,4314902,Outras Deduções da Receita,RO1.6.0.0.00.0.0,1.6.0.0.00.0.0 - Receita de Serviços,1342932.64
+2025,4314902,Receitas Brutas Realizadas,RO1.6.1.0.00.0.0,1.6.1.0.00.0.0 - Serviços Administrativos e Comerciais Gerais,10842752.92
+2025,4314902,Outras Deduções da Receita,RO1.6.1.0.00.0.0,1.6.1.0.00.0.0 - Serviços Administrativos e Comerciais Gerais,63636.82
+2025,4314902,Receitas Brutas Realizadas,RO1.6.1.1.00.0.0,1.6.1.1.00.0.0 - Serviços Administrativos e Comerciais Gerais,10842752.92
+2025,4314902,Outras Deduções da Receita,RO1.6.1.1.00.0.0,1.6.1.1.00.0.0 - Serviços Administrativos e Comerciais Gerais,63636.82
+2025,4314902,Receitas Brutas Realizadas,RO1.6.1.1.01.0.0,1.6.1.1.01.0.0 - Serviços Administrativos e Comerciais Gerais Prestados por Entidades e Órgãos Públicos em Geral,9541127.47
+2025,4314902,Outras Deduções da Receita,RO1.6.1.1.01.0.0,1.6.1.1.01.0.0 - Serviços Administrativos e Comerciais Gerais Prestados por Entidades e Órgãos Públicos em Geral,51894.32
+2025,4314902,Receitas Brutas Realizadas,RO1.6.1.1.02.0.0,1.6.1.1.02.0.0 - Inscrição em Concursos e Processos Seletivos,1301625.45
+2025,4314902,Outras Deduções da Receita,RO1.6.1.1.02.0.0,1.6.1.1.02.0.0 - Inscrição em Concursos e Processos Seletivos,11742.5
+2025,4314902,Receitas Brutas Realizadas,RO1.6.9.0.00.0.0,1.6.9.0.00.0.0 - Outros Serviços,888561759.11
+2025,4314902,Outras Deduções da Receita,RO1.6.9.0.00.0.0,1.6.9.0.00.0.0 - Outros Serviços,1279295.82
+2025,4314902,Receitas Brutas Realizadas,RO1.7.0.0.00.0.0,1.7.0.0.00.0.0 - Transferências Correntes,4450115682.41
+2025,4314902,Deduções - FUNDEB,RO1.7.0.0.00.0.0,1.7.0.0.00.0.0 - Transferências Correntes,345742874.7
+2025,4314902,Outras Deduções da Receita,RO1.7.0.0.00.0.0,1.7.0.0.00.0.0 - Transferências Correntes,3900.0
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.0.00.0.0,1.7.1.0.00.0.0 - Transferências da União e de suas Entidades,2279728619.22
+2025,4314902,Deduções - FUNDEB,RO1.7.1.0.00.0.0,1.7.1.0.00.0.0 - Transferências da União e de suas Entidades,100061755.85
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.1.00.0.0,1.7.1.1.00.0.0 - Transferências Decorrentes de Participação na Receita da União,561964598.09
+2025,4314902,Deduções - FUNDEB,RO1.7.1.1.00.0.0,1.7.1.1.00.0.0 - Transferências Decorrentes de Participação na Receita da União,100061755.85
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.1.51.0.0,1.7.1.1.51.0.0 -Cota-Parte do Fundo de Participação dos Municípios - FPM,561776213.87
+2025,4314902,Deduções - FUNDEB,RO1.7.1.1.51.0.0,1.7.1.1.51.0.0 -Cota-Parte do Fundo de Participação dos Municípios - FPM,100024079.14
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.1.51.1.0,1.7.1.1.51.1.0 - Cota-Parte do Fundo de Participação dos Municípios - Cota Mensal,500120397.37
+2025,4314902,Deduções - FUNDEB,RO1.7.1.1.51.1.0,1.7.1.1.51.1.0 - Cota-Parte do Fundo de Participação dos Municípios - Cota Mensal,100024079.14
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.1.51.2.0,1.7.1.1.51.2.0 - Cota-Parte do Fundo de Participação dos Municípios - Cotas Extraordinárias,61655816.5
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.1.52.0.0,1.7.1.1.52.0.0 - Cota-Parte do Imposto Sobre a Propriedade Territorial Rural,188384.22
+2025,4314902,Deduções - FUNDEB,RO1.7.1.1.52.0.0,1.7.1.1.52.0.0 - Cota-Parte do Imposto Sobre a Propriedade Territorial Rural,37676.71
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.2.00.0.0,1.7.1.2.00.0.0 -Transferências das Compensações Financeiras pela Exploração de Recursos Naturais,14050056.28
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.2.51.0.0,1.7.1.2.51.0.0 -Cota-parte da Compensação Financeira pela Exploração de Recursos Minerais - CFEM,4174770.76
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.2.52.0.0,1.7.1.2.52.0.0 - Cota-parte da Compensação Financeira pela Produção de Petróleo,9875285.52
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.2.52.2.0,"1.7.1.2.52.2.0 - Cota-parte pelo Excedente da Produção do Petróleo ¿ Lei nº 9.478/97, artigo 49, I e II",26133.7
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.2.52.4.0,1.7.1.2.52.4.0 - Cota-Parte do Fundo Especial do Petróleo ¿ FEP,9849151.82
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.3.00.0.0,1.7.1.3.00.0.0 -Transferências de Recursos do Sistema Único de Saúde ¿ SUS ,1623618089.65
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.3.50.0.0,1.7.1.3.50.0.0 - Transferências de Recursos do Sistema Único de Saúde ¿ SUS ¿ Repasses Fundo a Fundo - Bloco de Manutenção das Ações e Serviços Públicos de Saúde,1623618089.65
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.3.50.1.0,1.7.1.3.50.1.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Atenção Primária,175048336.91
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.3.50.2.0,1.7.1.3.50.2.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Atenção Especializada,1404842379.45
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.3.50.3.0,1.7.1.3.50.3.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Vigilância em Saúde,13152867.21
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.3.50.4.0,1.7.1.3.50.4.0 -Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Assistência Farmacêutica,11038431.09
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.3.50.5.0,1.7.1.3.50.5.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Gestão do SUS,19484857.5
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.3.50.9.0,1.7.1.3.50.9.0 - Transferências de Recursos do Bloco de Manutenção das Ações e Serviços Públicos de Saúde ¿ Outros Programas,51217.49
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.4.00.0.0,1.7.1.4.00.0.0 -Transferências de Recursos do Fundo Nacional do Desenvolvimento da Educação ¿ FNDE¿ ,43097655.97
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.4.50.0.0,1.7.1.4.50.0.0 - Transferências do Salário-Educação,26408336.7
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.4.52.0.0,1.7.1.4.52.0.0 - Transferências referentes ao Programa Nacional de Alimentação Escolar ¿ PNAE,12776152.0
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.4.99.0.0,1.7.1.4.99.0.0 - Outras Transferências Diretas do Fundo Nacional do Desenvolvimento da Educação - FNDE,3913167.27
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.5.00.0.0,1.7.1.5.00.0.0 - Transferências de Recursos de Complementação da União ao Fundo de Manutenção e Desenvolvimento da Educação Básica e de Valorização dos Profissionais da Educação ¿ FUNDEB ,141620.91
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.6.00.0.0,1.7.1.6.00.0.0 - Transferências de Recursos do Fundo Nacional de Assistência Social ¿ FNAS,21726071.08
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.9.00.0.0,1.7.1.9.00.0.0 - Outras Transferências de Recursos da União e de suas Entidades,15130527.24
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.9.57.0.0,1.7.1.9.57.0.0 - Transferência Especial da União,1105830.0
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.9.58.0.0,1.7.1.9.58.0.0 - Transferência Obrigatória Decorrente da Lei Complementar nº 176/2020,4249979.76
+2025,4314902,Receitas Brutas Realizadas,RO1.7.1.9.99.0.0,1.7.1.9.99.0.0 - Outras Transferências de Recursos da União e de suas Entidades,9774717.48
+2025,4314902,Receitas Brutas Realizadas,RO1.7.2.0.00.0.0,1.7.2.0.00.0.0 - Transferências dos Estados e do Distrito Federal e de suas Entidades,1516967947.85
+2025,4314902,Deduções - FUNDEB,RO1.7.2.0.00.0.0,1.7.2.0.00.0.0 - Transferências dos Estados e do Distrito Federal e de suas Entidades,245681118.85
+2025,4314902,Receitas Brutas Realizadas,RO1.7.2.1.00.0.0,1.7.2.1.00.0.0 - Participação na Receita dos Estados e Distrito Federal,1229806323.89
+2025,4314902,Deduções - FUNDEB,RO1.7.2.1.00.0.0,1.7.2.1.00.0.0 - Participação na Receita dos Estados e Distrito Federal,245681118.85
+2025,4314902,Receitas Brutas Realizadas,RO1.7.2.1.50.0.0,1.7.2.1.50.0.0 - Cota-Parte do ICMS,783066138.7
+2025,4314902,Deduções - FUNDEB,RO1.7.2.1.50.0.0,1.7.2.1.50.0.0 - Cota-Parte do ICMS,156613227.76
+2025,4314902,Receitas Brutas Realizadas,RO1.7.2.1.51.0.0,1.7.2.1.51.0.0 - Cota-Parte do IPVA,436183867.3
+2025,4314902,Deduções - FUNDEB,RO1.7.2.1.51.0.0,1.7.2.1.51.0.0 - Cota-Parte do IPVA,87236773.84
+2025,4314902,Receitas Brutas Realizadas,RO1.7.2.1.52.0.0,1.7.2.1.52.0.0 - Cota-Parte do IPI - Municípios,9155586.14
+2025,4314902,Deduções - FUNDEB,RO1.7.2.1.52.0.0,1.7.2.1.52.0.0 - Cota-Parte do IPI - Municípios,1831117.25
+2025,4314902,Receitas Brutas Realizadas,RO1.7.2.1.53.0.0,1.7.2.1.53.0.0 - Cota-Parte da Contribuição de Intervenção no Domínio Econômico,1400731.75
+2025,4314902,Receitas Brutas Realizadas,RO1.7.2.3.00.0.0,1.7.2.3.00.0.0 - Transferências de Recursos do Sistema Único de Saúde ¿ SUS,282661319.98
+2025,4314902,Receitas Brutas Realizadas,RO1.7.2.4.00.0.0,1.7.2.4.00.0.0 - Transferências de Convênios dos Estados e DF e de Suas Entidades,4072893.4
+2025,4314902,Receitas Brutas Realizadas,RO1.7.2.4.99.0.0,1.7.2.4.99.0.0 - Outras Transferências de Convênios dos Estados e DF e de Suas Entidades,4072893.4
+2025,4314902,Receitas Brutas Realizadas,RO1.7.2.9.00.0.0,1.7.2.9.00.0.0 - Outras Transferências dos Estados e Distrito Federal,427410.58
+2025,4314902,Receitas Brutas Realizadas,RO1.7.2.9.51.0.0,1.7.2.9.51.0.0 - Transferências de Estados destinadas à Assistência Social,427410.58
+2025,4314902,Receitas Brutas Realizadas,RO1.7.4.0.00.0.0,1.7.4.0.00.0.0 - Transferências de Instituições Privadas,20418685.97
+2025,4314902,Receitas Brutas Realizadas,RO1.7.4.1.00.0.0,1.7.4.1.00.0.0 - Transferências de Instituições Privadas,20418685.97
+2025,4314902,Receitas Brutas Realizadas,RO1.7.4.1.99.0.0,1.7.4.1.99.0.0 - Outras Transferências de Instituições Privadas,20418685.97
+2025,4314902,Receitas Brutas Realizadas,RO1.7.5.0.00.0.0,1.7.5.0.00.0.0 - Transferências de Outras Instituições Públicas,612705195.99
+2025,4314902,Receitas Brutas Realizadas,RO1.7.5.1.00.0.0,1.7.5.1.00.0.0 - Transferências de Recursos do Fundo de Manutenção e Desenvolvimento da Educação Básica e de Valorização dos Profissionais da Educação - FUNDEB,612550423.59
+2025,4314902,Receitas Brutas Realizadas,RO1.7.5.9.00.0.0,1.7.5.9.00.0.0 - Demais Transferências de Outras Instituições Públicas,154772.4
+2025,4314902,Receitas Brutas Realizadas,RO1.7.6.0.00.0.0,1.7.6.0.00.0.0 - Transferências do Exterior,20097.35
+2025,4314902,Receitas Brutas Realizadas,RO1.7.6.1.00.0.0,1.7.6.1.00.0.0 - Transferências do Exterior,20097.35
+2025,4314902,Receitas Brutas Realizadas,RO1.7.6.1.99.0.0,1.7.6.1.99.0.0 - Outras Transferências do Exterior,20097.35
+2025,4314902,Receitas Brutas Realizadas,RO1.7.9.0.00.0.0,1.7.9.0.00.0.0 - Demais Transferências Correntes,20275136.03
+2025,4314902,Outras Deduções da Receita,RO1.7.9.0.00.0.0,1.7.9.0.00.0.0 - Demais Transferências Correntes,3900.0
+2025,4314902,Receitas Brutas Realizadas,RO1.7.9.1.00.0.0,1.7.9.1.00.0.0 - Transferências de Pessoas Físicas,20275136.03
+2025,4314902,Outras Deduções da Receita,RO1.7.9.1.00.0.0,1.7.9.1.00.0.0 - Transferências de Pessoas Físicas,3900.0
+2025,4314902,Receitas Brutas Realizadas,RO1.7.9.1.99.0.0,1.7.9.1.99.0.0 - Outras Transferências de Pessoas Físicas,20275136.03
+2025,4314902,Outras Deduções da Receita,RO1.7.9.1.99.0.0,1.7.9.1.99.0.0 - Outras Transferências de Pessoas Físicas,3900.0
+2025,4314902,Receitas Brutas Realizadas,RO1.9.0.0.00.0.0,1.9.0.0.00.0.0 - Outras Receitas Correntes,215491754.58
+2025,4314902,Outras Deduções da Receita,RO1.9.0.0.00.0.0,1.9.0.0.00.0.0 - Outras Receitas Correntes,261454.12
+2025,4314902,Receitas Brutas Realizadas,RO1.9.1.0.00.0.0,"1.9.1.0.00.0.0 - Multas Administrativas, Contratuais e Judiciais",76138794.82
+2025,4314902,Outras Deduções da Receita,RO1.9.1.0.00.0.0,"1.9.1.0.00.0.0 - Multas Administrativas, Contratuais e Judiciais",77341.62
+2025,4314902,Receitas Brutas Realizadas,RO1.9.1.1.00.0.0,"1.9.1.1.00.0.0 - Multas Administrativas, Contratuais e Judiciais",76138794.82
+2025,4314902,Outras Deduções da Receita,RO1.9.1.1.00.0.0,"1.9.1.1.00.0.0 - Multas Administrativas, Contratuais e Judiciais",77341.62
+2025,4314902,Receitas Brutas Realizadas,RO1.9.1.1.01.0.0,1.9.1.1.01.0.0 - Multas Previstas em Legislação Específica,60883960.64
+2025,4314902,Outras Deduções da Receita,RO1.9.1.1.01.0.0,1.9.1.1.01.0.0 - Multas Previstas em Legislação Específica,77341.62
+2025,4314902,Receitas Brutas Realizadas,RO1.9.1.1.06.0.0,1.9.1.1.06.0.0 - Multas por Danos Ambientais,181755.01
+2025,4314902,Receitas Brutas Realizadas,RO1.9.1.1.06.1.0,1.9.1.1.06.1.0 - Multas Administrativas por Danos Ambientais,181755.01
+2025,4314902,Receitas Brutas Realizadas,RO1.9.1.1.08.0.0,1.9.1.1.08.0.0 - Multas Decorrentes de Sentenças Judiciais,41712.38
+2025,4314902,Receitas Brutas Realizadas,RO1.9.1.1.09.0.0,1.9.1.1.09.0.0 - Multas e Juros Previstos em Contratos,2112196.31
+2025,4314902,Receitas Brutas Realizadas,RO1.9.1.1.14.0.0,1.9.1.1.14.0.0 - Multas Previstas no Código de Trânsito Brasileiro - CTB,12919170.48
+2025,4314902,Receitas Brutas Realizadas,RO1.9.2.0.00.0.0,"1.9.2.0.00.0.0 - Indenizações, Restituições e Ressarcimentos",56948281.76
+2025,4314902,Receitas Brutas Realizadas,RO1.9.2.1.00.0.0,1.9.2.1.00.0.0 - Indenizações,1742684.41
+2025,4314902,Receitas Brutas Realizadas,RO1.9.2.1.01.0.0,1.9.2.1.01.0.0 - Indenizações por Danos Causados ao Patrimônio Público,138272.04
+2025,4314902,Receitas Brutas Realizadas,RO1.9.2.1.03.0.0,1.9.2.1.03.0.0 - Indenização por Sinistro,1040959.1
+2025,4314902,Receitas Brutas Realizadas,RO1.9.2.1.99.0.0,1.9.2.1.99.0.0 - Outras Indenizações,563453.27
+2025,4314902,Receitas Brutas Realizadas,RO1.9.2.2.00.0.0,1.9.2.2.00.0.0 - Restituições,50676926.01
+2025,4314902,Receitas Brutas Realizadas,RO1.9.2.2.01.0.0,1.9.2.2.01.0.0 - Restituição de Convênios,2479.19
+2025,4314902,Receitas Brutas Realizadas,RO1.9.2.2.01.1.0,1.9.2.2.01.1.0 - Restituição de Convênios - Primárias,2479.19
+2025,4314902,Receitas Brutas Realizadas,RO1.9.2.2.06.0.0,1.9.2.2.06.0.0 - Restituição de Despesas de Exercícios Anteriores,33364100.03
+2025,4314902,Receitas Brutas Realizadas,RO1.9.2.2.06.3.0,1.9.2.2.06.3.0 - Restituição de Despesas Primárias de Exercícios Anteriores,33364100.03
+2025,4314902,Receitas Brutas Realizadas,RO1.9.2.2.99.0.0,1.9.2.2.99.0.0 - Outras Restituições,17310346.79
+2025,4314902,Receitas Brutas Realizadas,RO1.9.2.3.00.0.0,1.9.2.3.00.0.0 - Ressarcimentos,4528671.34
+2025,4314902,Receitas Brutas Realizadas,RO1.9.2.3.99.0.0,1.9.2.3.99.0.0 - Outros Ressarcimentos,4528671.34
+2025,4314902,Receitas Brutas Realizadas,RO1.9.3.0.00.0.0,"1.9.3.0.00.0.0 - Bens, Direitos e Valores Incorporados ao Patrimônio Público",9653.35
+2025,4314902,Receitas Brutas Realizadas,RO1.9.3.1.00.0.0,"1.9.3.1.00.0.0 - Bens, Direitos e Valores Incorporados ao Patrimônio Público",9653.35
+2025,4314902,Receitas Brutas Realizadas,RO1.9.3.1.05.0.0,1.9.3.1.05.0.0 - Receitas Reconhecidas por Força de Decisões Judiciais e de Tribunais Administrativos,9653.35
+2025,4314902,Receitas Brutas Realizadas,RO1.9.4.0.00.0.0,1.9.4.0.00.0.0 - Multas e Juros de Mora das Receitas de Capital,17699.36
+2025,4314902,Receitas Brutas Realizadas,RO1.9.4.2.00.0.0,1.9.4.2.00.0.0 - Multas e Juros de Mora das Alienações de Bens Imóveis,17699.36
+2025,4314902,Receitas Brutas Realizadas,RO1.9.4.2.99.0.0,1.9.4.2.99.0.0 - Outras Multas e Juros de Mora de Alienações de Bens Imóveis,17699.36
+2025,4314902,Receitas Brutas Realizadas,RO1.9.9.0.00.0.0,1.9.9.0.00.0.0 - Demais Receitas Correntes,82377325.29
+2025,4314902,Outras Deduções da Receita,RO1.9.9.0.00.0.0,1.9.9.0.00.0.0 - Demais Receitas Correntes,184112.5
+2025,4314902,Receitas Brutas Realizadas,RO1.9.9.9.00.0.0,1.9.9.9.00.0.0 - Outras Receitas Correntes,82377325.29
+2025,4314902,Outras Deduções da Receita,RO1.9.9.9.00.0.0,1.9.9.9.00.0.0 - Outras Receitas Correntes,184112.5
+2025,4314902,Receitas Brutas Realizadas,RO1.9.9.9.03.0.0,1.9.9.9.03.0.0 - Compensações Financeiras entre os Regimes de Previdência,44805818.79
+2025,4314902,Receitas Brutas Realizadas,RO1.9.9.9.12.0.0,1.9.9.9.12.0.0 - Encargos Legais pela Inscrição em Dívida Ativa e Receitas de Ônus de Sucumbência,142535.93
+2025,4314902,Outras Deduções da Receita,RO1.9.9.9.12.0.0,1.9.9.9.12.0.0 - Encargos Legais pela Inscrição em Dívida Ativa e Receitas de Ônus de Sucumbência,336.32
+2025,4314902,Receitas Brutas Realizadas,RO1.9.9.9.12.2.0,1.9.9.9.12.2.0 - Ônus de Sucumbência,142535.93
+2025,4314902,Outras Deduções da Receita,RO1.9.9.9.12.2.0,1.9.9.9.12.2.0 - Ônus de Sucumbência,336.32
+2025,4314902,Receitas Brutas Realizadas,RO1.9.9.9.99.0.0,1.9.9.9.99.0.0 - Outras Receitas,37428970.57
+2025,4314902,Outras Deduções da Receita,RO1.9.9.9.99.0.0,1.9.9.9.99.0.0 - Outras Receitas,183776.18
+2025,4314902,Receitas Brutas Realizadas,RO1.9.9.9.99.2.0,1.9.9.9.99.2.0 - Outras Receitas Não Arrecadadas e Não Projetadas pela RFB - Primárias,37428970.57
+2025,4314902,Outras Deduções da Receita,RO1.9.9.9.99.2.0,1.9.9.9.99.2.0 - Outras Receitas Não Arrecadadas e Não Projetadas pela RFB - Primárias,183776.18
+2025,4314902,Receitas Brutas Realizadas,RO2.0.0.0.00.0.0,2.0.0.0.00.0.0 - Receitas de Capital,267007087.36
+2025,4314902,Receitas Brutas Realizadas,RO2.1.0.0.00.0.0,2.1.0.0.00.0.0 - Operações de Crédito,138365831.64
+2025,4314902,Receitas Brutas Realizadas,RO2.1.1.0.00.0.0,2.1.1.0.00.0.0 - Operações de Crédito - Mercado Interno,126806964.96
+2025,4314902,Receitas Brutas Realizadas,RO2.1.1.2.00.0.0,2.1.1.2.00.0.0 - Operações de Crédito Contratuais - Mercado Interno,52483279.96
+2025,4314902,Receitas Brutas Realizadas,RO2.1.1.2.52.0.0,2.1.1.2.52.0.0 - Operações de Crédito Internas para Programas de Saneamento,40888507.46
+2025,4314902,Receitas Brutas Realizadas,RO2.1.1.2.54.0.0,2.1.1.2.54.0.0 - Operações de Crédito Internas para Programas de Modernização da Administração Pública,8069600.97
+2025,4314902,Receitas Brutas Realizadas,RO2.1.1.2.56.0.0,2.1.1.2.56.0.0 - Operações de Crédito Internas para Programas de Moradia Popular,3525171.53
+2025,4314902,Receitas Brutas Realizadas,RO2.1.1.9.00.0.0,2.1.1.9.00.0.0 - Outras Operações de Crédito - Mercado Interno,74323685.0
+2025,4314902,Receitas Brutas Realizadas,RO2.1.2.0.00.0.0,2.1.2.0.00.0.0 - Operações de Crédito - Mercado Externo,11558866.68
+2025,4314902,Receitas Brutas Realizadas,RO2.1.2.9.00.0.0,2.1.2.9.00.0.0 - Outras Operações de Crédito - Mercado Externo,11558866.68
+2025,4314902,Receitas Brutas Realizadas,RO2.2.0.0.00.0.0,2.2.0.0.00.0.0 - Alienação de Bens,15188951.75
+2025,4314902,Receitas Brutas Realizadas,RO2.2.1.0.00.0.0,2.2.1.0.00.0.0 - Alienação de Bens Móveis,2024336.96
+2025,4314902,Receitas Brutas Realizadas,RO2.2.1.3.00.0.0,2.2.1.3.00.0.0 - Alienação de Bens Móveis e Semoventes,2024336.96
+2025,4314902,Receitas Brutas Realizadas,RO2.2.2.0.00.0.0,2.2.2.0.00.0.0 - Alienação de Bens Imóveis,13164614.79
+2025,4314902,Receitas Brutas Realizadas,RO2.3.0.0.00.0.0,2.3.0.0.00.0.0 - Amortização de Empréstimos,92904.01
+2025,4314902,Receitas Brutas Realizadas,RO2.3.1.0.00.0.0,2.3.1.0.00.0.0 - Amortização de Empréstimos,92904.01
+2025,4314902,Receitas Brutas Realizadas,RO2.3.1.1.00.0.0,2.3.1.1.00.0.0 - Amortização de Empréstimos,92904.01
+2025,4314902,Receitas Brutas Realizadas,RO2.3.1.1.06.0.0,2.3.1.1.06.0.0 - Amortização de Empréstimos Contratuais,92904.01
+2025,4314902,Receitas Brutas Realizadas,RO2.4.0.0.00.0.0,2.4.0.0.00.0.0 - Transferências de Capital,93061048.4
+2025,4314902,Receitas Brutas Realizadas,RO2.4.1.0.00.0.0,2.4.1.0.00.0.0 - Transferências da União e de suas Entidades,30951751.06
+2025,4314902,Receitas Brutas Realizadas,RO2.4.1.1.00.0.0,2.4.1.1.00.0.0 - Transferências de Recursos do Sistema Único de Saúde - SUS,10624841.0
+2025,4314902,Receitas Brutas Realizadas,RO2.4.1.1.51.0.0,2.4.1.1.51.0.0 - Transferências de Recursos do Sistema Único de Saúde ¿ SUS - Fundo a Fundo - Bloco de Estruturação da Rede de Serviços Públicos de Saúde,10624841.0
+2025,4314902,Receitas Brutas Realizadas,RO2.4.1.1.51.1.0,2.4.1.1.51.1.0 - Transferências de Recursos do Bloco de Estruturação da Rede de Serviços Públicos de Saúde - Atenção Primária,5234074.0
+2025,4314902,Receitas Brutas Realizadas,RO2.4.1.1.51.2.0,2.4.1.1.51.2.0 - Transferências de Recursos do Bloco de Estruturação da Rede de Serviços Públicos de Saúde - Atenção Especializada,5145944.0
+2025,4314902,Receitas Brutas Realizadas,RO2.4.1.1.51.4.0,2.4.1.1.51.4.0 - Transferências de Recursos do Bloco de Estruturação da Rede de Serviços Públicos de Saúde - Vigilância em Saúde,244823.0
+2025,4314902,Receitas Brutas Realizadas,RO2.4.1.4.00.0.0,2.4.1.4.00.0.0 - Transferências de Convênios da União e de suas Entidades ,1205965.34
+2025,4314902,Receitas Brutas Realizadas,RO2.4.1.4.99.0.0,2.4.1.4.99.0.0 - Outras Transferências de Convênios da União e de Suas Entidades,1205965.34
+2025,4314902,Receitas Brutas Realizadas,RO2.4.1.9.00.0.0,2.4.1.9.00.0.0 - Outras Transferências de Recursos da União e de suas Entidades,19120944.72
+2025,4314902,Receitas Brutas Realizadas,RO2.4.1.9.51.0.0,2.4.1.9.51.0.0 - Transferência Especial da União,7375500.0
+2025,4314902,Receitas Brutas Realizadas,RO2.4.1.9.99.0.0,2.4.1.9.99.0.0 - Outras Transferências De Recursos da União e de suas Entidades,11745444.72
+2025,4314902,Receitas Brutas Realizadas,RO2.4.2.0.00.0.0,2.4.2.0.00.0.0 - Transferências dos Estados e do Distrito Federal e de suas Entidades,62109297.34
+2025,4314902,Receitas Brutas Realizadas,RO2.4.2.2.00.0.0,2.4.2.2.00.0.0 - Transferências de Convênios dos Estados e DF e de Suas Entidades ,62109297.34
+2025,4314902,Receitas Brutas Realizadas,RO2.4.2.2.99.0.0,2.4.2.2.99.0.0 - Outras Transferências de Convênios dos Estados e DF e de Suas Entidades,62109297.34
+2025,4314902,Receitas Brutas Realizadas,RO2.9.0.0.00.0.0,2.9.0.0.00.0.0 - Outras Receitas de Capital,20298351.56
+2025,4314902,Receitas Brutas Realizadas,RO2.9.9.0.00.0.0,2.9.9.0.00.0.0 - Demais Receitas de Capital,20298351.56
+2025,4314902,Receitas Brutas Realizadas,RO2.9.9.9.00.0.0,2.9.9.9.00.0.0 - Outras Receitas de Capital,20298351.56
+2025,4314902,Receitas Brutas Realizadas,RO2.9.9.9.99.0.0,2.9.9.9.99.0.0 - Outras Receitas de Capital,20298351.56
+2025,4314902,Receitas Brutas Realizadas,ReceitasIntraOrcamentarias,RECEITAS (INTRA-ORÇAMENTÁRIAS) (II),1717618685.07
+2025,4314902,Receitas Brutas Realizadas,RI7.0.0.0.00.0.0,7.0.0.0.00.0.0 - Receitas Correntes,1717618685.07
+2025,4314902,Receitas Brutas Realizadas,RI7.2.0.0.00.0.0,7.2.0.0.00.0.0 - Contribuições,275613745.66
+2025,4314902,Receitas Brutas Realizadas,RI7.2.1.0.00.0.0,7.2.1.0.00.0.0 - Contribuições Sociais,275613745.66
+2025,4314902,Receitas Brutas Realizadas,RI7.2.1.5.00.0.0,7.2.1.5.00.0.0 - Contribuições para Regimes Próprios de Previdência e Sistema de Proteção Social,275613745.66
+2025,4314902,Receitas Brutas Realizadas,RI7.2.1.5.02.0.0,7.2.1.5.02.0.0 - Contribuição Patronal - Servidor Civil,268988925.64
+2025,4314902,Receitas Brutas Realizadas,RI7.2.1.5.02.1.0,7.2.1.5.02.1.0 - Contribuição Patronal - Servidor Civil Ativo,268988925.64
+2025,4314902,Receitas Brutas Realizadas,RI7.2.1.5.50.0.0,7.2.1.5.50.0.0 - Contribuição Patronal - Servidor Civil Inativo e Pensionistas,66474.58
+2025,4314902,Receitas Brutas Realizadas,RI7.2.1.5.50.1.0,7.2.1.5.50.1.0 - Contribuição Patronal - Servidor Civil - Inativo,66474.58
+2025,4314902,Receitas Brutas Realizadas,RI7.2.1.5.51.0.0,7.2.1.5.51.0.0 - Contribuição Patronal - Parcelamentos,6558345.44
+2025,4314902,Receitas Brutas Realizadas,RI7.2.1.5.51.1.0,7.2.1.5.51.1.0 - Contribuição Patronal - Servidor Civil Ativo - Parcelamentos,6558345.44
+2025,4314902,Receitas Brutas Realizadas,RI7.3.0.0.00.0.0,7.3.0.0.00.0.0 - Receita Patrimonial,251940.0
+2025,4314902,Receitas Brutas Realizadas,RI7.3.1.0.00.0.0,7.3.1.0.00.0.0 - Exploração do Patrimônio Imobiliário do Estado,251940.0
+2025,4314902,Receitas Brutas Realizadas,RI7.3.1.1.00.0.0,7.3.1.1.00.0.0 - Exploração do Patrimônio Imobiliário do Estado,251940.0
+2025,4314902,Receitas Brutas Realizadas,RI7.3.1.1.01.0.0,"7.3.1.1.01.0.0 - Aluguéis, Arrendamentos, Foros, Laudêmios, Tarifas de Ocupação",251940.0
+2025,4314902,Receitas Brutas Realizadas,RI7.6.0.0.00.0.0,7.6.0.0.00.0.0 - Receita de Serviços,757698.51
+2025,4314902,Receitas Brutas Realizadas,RI7.6.1.0.00.0.0,7.6.1.0.00.0.0 - Serviços Administrativos e Comerciais Gerais,569618.68
+2025,4314902,Receitas Brutas Realizadas,RI7.6.1.1.00.0.0,7.6.1.1.00.0.0 - Serviços Administrativos e Comerciais Gerais,569618.68
+2025,4314902,Receitas Brutas Realizadas,RI7.6.1.1.01.0.0,7.6.1.1.01.0.0 -  Serviços Administrativos e Comerciais Gerais Prestados por Entidades e Órgãos Públicos em Geral,569618.68
+2025,4314902,Receitas Brutas Realizadas,RI7.6.9.0.00.0.0,7.6.9.0.00.0.0 - Outros Serviços,188079.83
+2025,4314902,Receitas Brutas Realizadas,RI7.9.0.0.00.0.0,7.9.0.0.00.0.0 - Outras Receitas Correntes,1440995300.9
+2025,4314902,Receitas Brutas Realizadas,RI7.9.2.0.00.0.0,"7.9.2.0.00.0.0 - Indenizações, Restituições e Ressarcimentos",4868273.82
+2025,4314902,Receitas Brutas Realizadas,RI7.9.9.0.00.0.0,7.9.9.0.00.0.0 - Demais Receitas Correntes,1436127027.08
+2025,4314902,Receitas Brutas Realizadas,RI7.9.9.9.00.0.0,7.9.9.9.00.0.0 - Outras Receitas Correntes,1436127027.08
+2025,4314902,Receitas Brutas Realizadas,RI7.9.9.9.99.0.0,7.9.9.9.99.0.0 - Outras Receitas,1436127027.08
+2025,4314902,Receitas Brutas Realizadas,RI7.9.9.9.99.2.0,7.9.9.9.99.2.0 - Outras Receitas Não Arrecadadas e Não Projetadas pela RFB - Primárias,1436127027.08
+2025,4314902,Receitas Brutas Realizadas,TotalReceitas,TOTAL DAS RECEITAS (III) = (I + II),12826843052.5
+2025,4314902,Deduções - FUNDEB,TotalReceitas,TOTAL DAS RECEITAS (III) = (I + II),345742874.7
+2025,4314902,Outras Deduções da Receita,TotalReceitas,TOTAL DAS RECEITAS (III) = (I + II),155000381.48
