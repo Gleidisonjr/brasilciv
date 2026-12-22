@@ -1,0 +1,29 @@
+{
+ "rais2025_CENTRO_OESTE_NORTE": {
+  "status": "erro",
+  "url": "ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/2025/",
+  "arquivos": {
+   "RAIS_VINC_PUB_CENTRO_OESTE.7z": {
+    "bytes": 354015896,
+    "data": "05-13-26 12:02PM"
+   },
+   "RAIS_VINC_PUB_NORTE.7z": {
+    "bytes": 211992734,
+    "data": "05-13-26 11:49AM"
+   }
+  },
+  "por_arquivo": {},
+  "colunas_usadas": {
+   "RAIS_VINC_PUB_CENTRO_OESTE.7z": [
+    null,
+    null,
+    null
+   ]
+  },
+  "erro": "RuntimeError('colunas não encontradas em RAIS_VINC_PUB_CENTRO_OESTE.7z: [\\'\"Bairros SP - Código\"\\', \\'\"Bairros Fortaleza - Código\"\\', \\'\"Bairros RJ - Código\"\\', \\'\"Causa Afastamento 1 - Código\"\\', \\'\"Causa Afastamento 2 - Código\"\\', \\'\"Causa Afastamento 3 - Código\"\\', \\'\"Motivo Desligamento - Código\"\\', \\'\"CBO 2002 Ocupação - Código\"\\', \\'\"CNAE 2.0 Classe - Código\"\\', \\'\"CNAE 95 Classe - Código\"\\', \\'\"Distritos SP - Código\"\\', \\'\"Ind Vínculo Ativo 31/12 - Código\"\\', \\'\"Faixa Etária - Código\"\\', \\'\"Faixa Rem Média (SM) - Código\"\\', \\'\"Faixa Hora Contrat - Código\"\\', \\'\"Faixa Rem Dez (SM) - Código\"\\', \\'\"Faixa Tempo Emprego - Código\"\\', \\'\"Escolaridade Após 2005 - Código\"\\', \\'\"Qtd Hora Contr\"\\', \\'\"Idade\"\\', \\'\"Ind CEI Vinculado - Código\"\\', \\'\"Ind Estabelecimento Participante SIMPLES - Código\"\\', \\'\"Mês Admissão - Código\"\\', \\'\"Mês Desligamento - Código\"\\', \\'\"Município Trab - Código\"\\', \\'\"Município - Código\"\\', \\'\"Nacionalidade - Código\"\\', \\'\"Natureza Jurídica - Código\"\\', \\'\"Ind Portador Defic - Código\"\\', \\'\"Qtd Dias Afastamento\"\\', \\'\"Raça Cor - Código\"\\', \\'\"Região Adm DF - Código\"\\', \\'\"Vl Rem Dezembro Nom\"\\', \\'\"Vl Rem Dezembro (SM)\"\\', \\'\"Vl Rem Média Nom\"\\', \\'\"Vl Rem Média (SM)\"\\', \\'\"CNAE 2.0 Subclasse - Codigo\"\\', \\'\"Sexo - Código\"\\', \\'\"Tamanho Estabelecimento - Código\"\\', \\'\"Tempo Emprego\"\\', \\'\"Tipo Admissão Trabalhador - Código\"\\', \\'\"Tipo Estabelecimento - Código\"\\', \\'\"Tipo Estabelecimento - Nome\"\\', \\'\"Tipo Deficiência - Código\"\\', \\'\"Tipo Vínculo - Código\"\\', \\'\"IBGE Subsetor - Código\"\\', \\'\"Vl Rem Janeiro SC\"\\', \\'\"Vl Rem Fevereiro SC\"\\', \\'\"Vl Rem Março SC\"\\', \\'\"Vl Rem Abril SC\"\\', \\'\"Vl Rem Maio SC\"\\', \\'\"Vl Rem Junho SC\"\\', \\'\"Vl Rem Julho SC\"\\', \\'\"Vl Rem Agosto SC\"\\', \\'\"Vl Rem Setembro SC\"\\', \\'\"Vl Rem Outubro SC\"\\', \\'\"Vl Rem Novembro SC\"\\', \\'\"Ano Chegada Brasil\"\\', \\'\"Ind Trabalho Intermitente - Código\"\\', \\'\"Ind Trabalho Parcial - Código\"\\', \\'\"Ind Vínculo Abandonado - Código\"\\', \\'\"Categoria Trabalhador - Código\"\\']')"
+ },
+ "2025:CENTRO_OESTE,NORTE": {
+  "status": "erro",
+  "erro": "RuntimeError('colunas não encontradas em RAIS_VINC_PUB_CENTRO_OESTE.7z: [\\'\"Bairros SP - Código\"\\', \\'\"Bairros Fortaleza - Código\"\\', \\'\"Bairros RJ - Código\"\\', \\'\"Causa Afastamento 1 - Código\"\\', \\'\"Causa Afastamento 2 - Código\"\\', \\'\"Causa Afastamento 3 - Código\"\\', \\'\"Motivo Desligamento - Código\"\\', \\'\"CBO 2002 Ocupação - Código\"\\', \\'\"CNAE 2.0 Classe - Código\"\\', \\'\"CNAE 95 Classe - Código\"\\', \\'\"Distritos SP - Código\"\\', \\'\"Ind Vínculo Ativo 31/12 - Código\"\\', \\'\"Faixa Etária - Código\"\\', \\'\"Faixa Rem Média (SM) - Código\"\\', \\'\"Faixa Hora Contrat - Código\"\\', \\'\"Faixa Rem Dez (SM) - Código\"\\', \\'\"Faixa Tempo Emprego - Código\"\\', \\'\"Escolaridade Após 2005 - Código\"\\', \\'\"Qtd Hora Contr\"\\', \\'\"Idade\"\\', \\'\"Ind CEI Vinculado - Código\"\\', \\'\"Ind Estabelecimento Participante SIMPLES - Código\"\\', \\'\"Mês Admissão - Código\"\\', \\'\"Mês Desligamento - Código\"\\', \\'\"Município Trab - Código\"\\', \\'\"Município - Código\"\\', \\'\"Nacionalidade - Código\"\\', \\'\"Natureza Jurídica - Código\"\\', \\'\"Ind Portador Defic - Código\"\\', \\'\"Qtd Dias Afastamento\"\\', \\'\"Raça Cor - Código\"\\', \\'\"Região Adm DF - Código\"\\', \\'\"Vl Rem Dezembro Nom\"\\', \\'\"Vl Rem Dezembro (SM)\"\\', \\'\"Vl Rem Média Nom\"\\', \\'\"Vl Rem Média (SM)\"\\', \\'\"CNAE 2.0 Subclasse - Codigo\"\\', \\'\"Sexo - Código\"\\', \\'\"Tamanho Estabelecimento - Código\"\\', \\'\"Tempo Emprego\"\\', \\'\"Tipo Admissão Trabalhador - Código\"\\', \\'\"Tipo Estabelecimento - Código\"\\', \\'\"Tipo Estabelecimento - Nome\"\\', \\'\"Tipo Deficiência - Código\"\\', \\'\"Tipo Vínculo - Código\"\\', \\'\"IBGE Subsetor - Código\"\\', \\'\"Vl Rem Janeiro SC\"\\', \\'\"Vl Rem Fevereiro SC\"\\', \\'\"Vl Rem Março SC\"\\', \\'\"Vl Rem Abril SC\"\\', \\'\"Vl Rem Maio SC\"\\', \\'\"Vl Rem Junho SC\"\\', \\'\"Vl Rem Julho SC\"\\', \\'\"Vl Rem Agosto SC\"\\', \\'\"Vl Rem Setembro SC\"\\', \\'\"Vl Rem Outubro SC\"\\', \\'\"Vl Rem Novembro SC\"\\', \\'\"Ano Chegada Brasil\"\\', \\'\"Ind Trabalho Intermitente - Código\"\\', \\'\"Ind Trabalho Parcial - Código\"\\', \\'\"Ind Vínculo Abandonado - Código\"\\', \\'\"Categoria Trabalhador - Código\"\\']')"
+ }
+}
