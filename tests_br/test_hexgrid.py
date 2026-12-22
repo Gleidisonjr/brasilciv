@@ -1,4 +1,4 @@
-"""Hex grid invariants and the golden cases shared with web/js/hex.js."""
+"""Grade hexagonal: propriedades que têm de valer sempre e casos de referência iguais aos de web/js/hex.js."""
 
 import json
 import math
@@ -11,7 +11,7 @@ FIXTURE = Path(__file__).parent / "fixtures" / "hex_cases.json"
 
 
 class HexGridTest(unittest.TestCase):
-    grid = HexGrid(25.0, 117, 90)  # the production map size
+    grid = HexGrid(25.0, 117, 90)
 
     def test_center_roundtrip(self):
         g = self.grid
