@@ -33,11 +33,11 @@ export function initSearch(opts) {
   }
   for (const l of opts.lentes || []) entries.push({ kind: "lente", id: l.id, name: l.name, n: norm(nomeLente(l)), full: norm(l.name), pop: 0, sub: `Lente: ${primeiraFrase(l.description)}`, label: nomeLente(l) });
   for (const c of opts.cities || []) {
-    entries.push({ kind: "city", city: c, name: c.name, n: norm(c.name), full: norm(c.full), pop: c.population || 0,
-      sub: c.metro === false ? "Cidade no mapa" : c.full || "Região metropolitana", label: c.name });
-    // A cidade principal de uma região empresta a população como critério de ordem ao município de mesmo nome.
     const m = porMuni.get(`${norm(c.name)}|${norm(c.states?.[0])}`);
-    if (m) m.peso = c.population || 0;
+    if (m) m.peso = c.population || 0; // a população da cidade ordena os municípios de mesmo começo de nome
+    if (m && c.metro === false) continue; // cidade de um município só: já está na lista como município
+    entries.push({ kind: "city", city: c, name: c.name, n: norm(c.name), full: norm(c.full), pop: c.population || 0,
+      sub: c.full || "Região metropolitana", label: c.name });
   }
   (opts.states || []).forEach((s, index) => {
     if (!s) return;

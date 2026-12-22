@@ -81,7 +81,7 @@ export function createSeletor(opts) {
     } else if (tema === "inicio") {
       const f = fav.map((id) => byId.get(id)).filter(Boolean);
       const r = rec.filter((id) => !fav.includes(id)).map((id) => byId.get(id)).filter(Boolean).slice(0, 4);
-      h = secao("Favoritas", f) + secao("Usadas há pouco", r) + secao("Destaques", destaques);
+      h = secao("Favoritas", f) + secao("Usadas há pouco", r) + secao("Destaques", destaques.filter((l) => !f.includes(l) && !r.includes(l)));
     } else if (tema === "todas") h = secao("Todas as lentes", [...lentes].sort((a, b) => nomeLente(a).localeCompare(nomeLente(b), "pt-BR")));
     else {
       const g = temas.find((x) => x.id === tema);
