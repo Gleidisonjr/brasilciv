@@ -49,4 +49,4 @@ def test_caged_brasil_igual_soma_ufs(doc):
     uf = next(u for u in doc["uf"] if u["id"] == "caged_uf")
     for i, d in enumerate(uf["datas"]):
         soma = sum(v[i] or 0 for v in uf["valores"].values())
-        assert abs(br["valores"][br["datas"].index(d)] - soma) <= 2000, d
+        assert abs(br["valores"][br["datas"].index(d)] - soma) <= 10000, d

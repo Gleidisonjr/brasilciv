@@ -62,8 +62,9 @@ somando, em **todos** os arquivos já publicados, as linhas cuja `competênciamo
 MTE divulga. Consequência prática: os meses mais recentes ainda vão receber declarações fora do prazo e mudam um pouco
 nas próximas divulgações.
 
-O saldo do Brasil é a soma de todas as linhas (inclusive as poucas sem UF identificada), então pode diferir em algumas
-centenas de vagas da soma das 27 UFs (no máximo 783 vagas num mês, na coleta de dezembro de 2026).
+O saldo do Brasil é a soma de todas as linhas, inclusive as de UF não identificada (código 99), então difere um pouco
+da soma das 27 UFs: no máximo 6.297 vagas num mês (mai/2024) e 46.635 vagas no total de 2020 a out/2026, na coleta
+de dezembro de 2026.
 
 **Atualização.** A coleta mensal (`data.yml`) lê só os arquivos do ano anterior em diante (a carga desde 2020 leva cerca
 de 1h30 e roda à parte, alvo `caged_hist`). O passo do pipeline sobrepõe esses meses aos meses antigos que já estão no
@@ -126,6 +127,8 @@ Coleta de 21/12/2026, conferida contra a divulgação oficial e o noticiário do
 | Novo CAGED out/2026: saldo de 3.271 vagas | MTE, 27/11/2026: 3.271 vagas | igual |
 | Novo CAGED jan–out/2026: 1.263.935 vagas | MTE: "1,26 milhão de empregos formais de janeiro a outubro" | igual (arredondado) |
 | Novo CAGED 2025: 1.266.955 vagas | MTE, jan/2026: 1.279.498 vagas (primeira divulgação) | −1,0%: o painel usa a série com os ajustes posteriores (exclusões e declarações fora do prazo) |
+| Novo CAGED 2024: 1.678.908 vagas | MTE, jan/2025: 1.693.673 vagas (primeira divulgação) | −0,9%, mesmo motivo |
+| Novo CAGED 2020: −189.399 vagas | MTE revisou 2020 para cerca de −191 mil vagas depois das declarações fora do prazo (a primeira divulgação dizia +142,7 mil) | próximo da revisão |
 | Desocupação ago-set-out/2026: 5,1% | SIDRA 6381 | é a própria tabela |
 
 A cada atualização, refaça ao menos a conferência do último IPCA e do último saldo do CAGED.
