@@ -2,7 +2,6 @@
 
 Saídas em raw_new/:
   pib_municipios_2023.csv   PIB dos Municípios 2023 (IBGE) no formato do arquivo de 2021, população = estimativa 2026
-  perfis_vab2021.csv        perfil econômico (VAB 2021): o setor com maior especialização (participação ÷ a do Brasil)
   indicadores_municipios.csv  Censo 2022, CEMPRE 2024 e estimativa 2026 (API de agregados do IBGE, via numeros-publicos)
   rais_2024_setores.csv     vínculos formais ativos em 31/12/2024 (RAIS) por município e seção CNAE (via rafapolo/rais)
 """
@@ -30,12 +29,10 @@ for row in snap["municipios"]:
 print(len(ind), "municípios no snapshot do IBGE;", {i["codigo"]: i["periodo"] for i in snap["indicadores"]}["populacao-estimada"], "= ano da estimativa")
 
 # --- PIB dos Municípios 2023 por setor ----------------------------------------------------------------------------
-pib, vab21 = {}, {}
+pib = {}
 for r in csv.DictReader(open(RN / "pib_municipios_2010_2023.csv", encoding="utf-8-sig")):
     if r["Ano"] == "2023":
         pib[r["Codigo_Municipio"]] = r
-    elif r["Ano"] == "2021":  # o espelho só traz a divisão por setor até 2021
-        vab21[r["Codigo_Municipio"]] = r
 print(len(pib), "municípios com PIB 2023")
 uf_of = {r["Codigo_Municipio"]: r["Sigla_UF"] for r in csv.DictReader(open(RN / "dim_municipio_ibge.csv", encoding="utf-8-sig"))}
 
@@ -52,19 +49,6 @@ with open(RN / "pib_municipios_2023.csv", "w", newline="", encoding="utf-8") as 
     # conferência com o total do PIB municipal da API (mesmo número, outra cópia)
 diff = [abs(float(pib[c]["PIB"]) - ind[c]["pib-municipal"]) / ind[c]["pib-municipal"] for c in pib if ind.get(c, {}).get("pib-municipal")]
 print(f"PIB 2023: diferença máxima entre as duas cópias = {max(diff):.2e}")
-
-# --- perfil: setor mais especializado (quociente locacional do valor adicionado de 2021, o último com setores) ---
-keys = {"agro": "VA_Agropecuaria", "ind": "VA_Industria", "serv": "VA_Servicos_exceto_APU", "adm": "VA_APU"}
-nat = {k: sum(float(r[v]) for r in vab21.values()) for k, v in keys.items()}
-natt = sum(nat.values())
-NAME = {"agro": "Agropecuário", "ind": "Industrial", "serv": "Serviços", "adm": "Setor público"}
-with open(RN / "perfis_vab2021.csv", "w", newline="", encoding="utf-8") as fh:
-    w = csv.writer(fh)
-    w.writerow(["cod", "perfil"])
-    for cod, r in sorted(vab21.items()):
-        vt = sum(float(r[v]) for v in keys.values())
-        lq = {k: (float(r[v]) / vt) / (nat[k] / natt) for k, v in keys.items()} if vt > 0 else {}
-        w.writerow([cod, NAME[max(lq, key=lq.get)] if lq else ""])
 
 # --- RAIS 2024 por município e seção CNAE -------------------------------------------------------------------------
 def read_cube(path):

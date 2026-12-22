@@ -2,89 +2,39 @@
 // (DuckDB-WASM, sem servidor e sem chave paga). Perguntas prontas em português viram SQL; o SQL pode ser editado;
 // o resultado sai em tabela e os municípios (ou estados) da resposta são realçados no mapa.
 // Modo IA opcional: a pessoa cola a própria chave de um LLM, que só fica no navegador (ia.js).
-// Dados: data/counties.json (tabela `municipios`), data/previsao.json não é necessário aqui.
-import { esc } from "../../format.js";
+// Dados: data/counties.json (tabela `municipios`).
+import { criarPainel, injetarCss, esc, int, ate } from "../kit/index.js";
 import { PERGUNTAS } from "./perguntas.js";
 import { openDb, runQuery } from "./duck.js";
 import { PROVEDORES, loadSettings, saveSettings, forget, perguntaParaSql } from "./ia.js";
 
-const CSS_HREF = new URL("../../../css/pergunte.css", import.meta.url).href;
 const MAX_ROWS = 500;
-const HASH_KEY = "pergunta";
 
-function injectCss() {
-  if (document.getElementById("pergunte-css")) return;
-  const l = document.createElement("link");
-  l.id = "pergunte-css";
-  l.rel = "stylesheet";
-  l.href = CSS_HREF;
-  document.head.appendChild(l);
-}
-
-const fmtNum = (v) => {
-  if (typeof v !== "number") return v == null ? "–" : esc(String(v));
-  if (Number.isInteger(v)) return v.toLocaleString("pt-BR");
-  return v.toLocaleString("pt-BR", { maximumFractionDigits: Math.abs(v) < 1 ? 4 : 2 });
-};
+const fmtNum = (v) => (typeof v !== "number" ? (v == null ? "–" : esc(String(v))) : Number.isInteger(v) ? int(v) : ate(v, Math.abs(v) < 1 ? 4 : 2));
 const GEO_COLS = ["geoid", "codigo", "cod", "codigo_ibge"];
 const UF_COLS = ["uf", "state", "estado"];
 
 export function install(app) {
-  injectCss();
-  let open = false, dock = null, presetId = null, db = null, last = null, highlight = null;
+  injetarCss(new URL("../../../css/pergunte.css", import.meta.url).href);
+  const M = app.municipio;
+  let dock = null, presetId = null, db = null, last = null, highlight = null;
   const ia = loadSettings();
-
-  // geoid → hexes do município (world.json `county`), com a sede como reserva para os muito pequenos
-  let cellsByGeoid = null;
-  function cellIndex() {
-    if (cellsByGeoid) return cellsByGeoid;
-    cellsByGeoid = new Map();
-    const { county, counties } = app.w.raw;
-    if (county && counties) {
-      for (let i = 0; i < county.length; i++) {
-        const k = county[i];
-        if (k < 0) continue;
-        const g = counties[k]?.geoid;
-        if (!g) continue;
-        if (!cellsByGeoid.has(g)) cellsByGeoid.set(g, []);
-        cellsByGeoid.get(g).push(i);
-      }
-    }
-    const doc = app.data.counties;
-    if (doc) {
-      const gi = doc.columns.indexOf("geoid"), ci = doc.columns.indexOf("cell");
-      for (const r of doc.rows) if (!cellsByGeoid.has(r[gi]) && r[ci] != null) cellsByGeoid.set(r[gi], [r[ci]]);
-    }
-    return cellsByGeoid;
-  }
   const stateIdxByUf = new Map((app.w.raw.states || []).map((s, i) => [s.abbr, i]));
 
-  app.ui.addTopButton({
-    id: "btn-pergunte", icon: "🔎", label: "Pergunte",
-    title: "Pergunte ao mapa: perguntas sobre os municípios, respondidas com SQL no navegador",
-    onClick: () => (open ? close() : start()),
+  const p = criarPainel(app, {
+    id: "pergunte", botao: "btn-pergunte", icone: "search", rotulo: "Pergunte", grupo: "explorar",
+    dica: "Pergunte ao mapa: perguntas sobre os municípios, respondidas com SQL no navegador", titulo: "Pergunte ao mapa", chave: "pergunta",
+    lerLink: () => presetId || "sql",
+    abrirLink(v) { const q = PERGUNTAS.find((x) => x.id === v); if (q) { if (p.aberto && dock) choose(q, true); else presetId = q.id; } return null; },
+    desenhar(el) {
+      dock = el;
+      render();
+      const q = PERGUNTAS.find((x) => x.id === presetId);
+      if (q) choose(q, true); else run(); // já abre com uma resposta: os 10 municípios mais populosos
+    },
+    aoFechar() { presetId = null; last = null; clearHighlight(); dock = null; },
+    fontes: () => `<p>A tabela reúne as colunas de todas as fontes do <a href="catalogo.html" target="_blank" rel="noopener">catálogo</a>. A consulta roda no seu navegador (DuckDB-WASM), sem servidor.</p>`,
   });
-
-  function start(id = presetId) {
-    open = true;
-    dock = app.ui.dock("left", { width: 440, label: "Pergunte ao mapa" });
-    dock.classList.add("pg-dock");
-    render();
-    const p = PERGUNTAS.find((q) => q.id === id) || null;
-    if (p) choose(p, true);
-    else dock.querySelector(".pg-presets")?.focus();
-    ensureDb();
-  }
-
-  function close() {
-    open = false;
-    presetId = null;
-    clearHighlight();
-    dock?.classList.remove("pg-dock");
-    app.ui.undock("left");
-    dock = null;
-    app.hash.update();
-  }
 
   function clearHighlight() {
     if (highlight && app.state.highlight === highlight) app.setHighlight(null);
@@ -95,7 +45,7 @@ export function install(app) {
   let dbPromise = null;
   function ensureDb() {
     if (dbPromise) return dbPromise;
-    status("Carregando o DuckDB e os 5.564 municípios…", "busy");
+    status("Carregando o DuckDB e a tabela dos municípios…", "busy");
     dbPromise = app.loadCounties()
       .then((doc) => {
         if (!doc) throw new Error("data/counties.json não carregou");
@@ -103,7 +53,7 @@ export function install(app) {
       })
       .then((d) => {
         db = d;
-        status(`Pronto: tabela municipios com ${d.columns.length} colunas (DuckDB ${Math.round(d.ms)} ms).`);
+        status(`Pronto: tabela municipios com ${int(app.data.counties?.rows?.length)} linhas e ${d.columns.length} colunas (DuckDB ${Math.round(d.ms)} ms).`);
         renderSchema();
         return d;
       })
@@ -121,15 +71,11 @@ export function install(app) {
     const opts = groups.map((g) => `<optgroup label="${esc(g)}">${PERGUNTAS.filter((p) => p.grupo === g)
       .map((p) => `<option value="${p.id}">${esc(p.titulo)}</option>`).join("")}</optgroup>`).join("");
     dock.innerHTML = `
-      <div class="pg-head">
-        <h2 class="pg-title"><span aria-hidden="true">🔎</span> Pergunte ao mapa</h2>
-        <button type="button" class="btn btn-icon pg-close" aria-label="Fechar" title="Fechar (Esc)">✕</button>
-      </div>
-      <p class="pg-lead">Escolha uma pergunta pronta ou escreva SQL. A consulta roda no seu navegador (DuckDB-WASM)
+      <p class="k-p">Escolha uma pergunta pronta ou escreva SQL. A consulta roda no seu navegador (DuckDB-WASM)
         sobre a tabela <code>municipios</code>; os municípios da resposta acendem no mapa.</p>
       <label class="pg-label" for="pg-presets">Perguntas prontas</label>
       <select id="pg-presets" class="pg-presets"><option value="">— escolha uma pergunta —</option>${opts}</select>
-      <details class="pg-ia">
+      <details class="pg-ia k-det">
         <summary>Modo IA: pergunte em português (com a sua chave)</summary>
         <div class="pg-ia-body">
           <textarea class="pg-q" rows="2" placeholder="Ex.: quais capitais têm mais leitos de UTI por habitante?"></textarea>
@@ -140,11 +86,11 @@ export function install(app) {
           <input class="pg-url" type="url" spellcheck="false" aria-label="Endereço da API">
           <div class="pg-row">
             <input class="pg-key" type="password" autocomplete="off" spellcheck="false" placeholder="Cole a sua chave de API" aria-label="Chave de API">
-            <button type="button" class="btn pg-ask">Gerar SQL</button>
+            <button type="button" class="k-btn pg-ask">Gerar SQL</button>
           </div>
-          <label class="pg-check"><input type="checkbox" class="pg-remember"> lembrar a chave neste navegador</label>
-          <button type="button" class="pg-link pg-forget">esquecer a chave</button>
-          <p class="pg-fine">A chave vai direto do seu navegador para o provedor escolhido e fica só aqui
+          <label class="k-chave"><input type="checkbox" class="pg-remember"> lembrar a chave neste navegador</label>
+          <button type="button" class="k-link pg-forget">esquecer a chave</button>
+          <p class="k-nota">A chave vai direto do seu navegador para o provedor escolhido e fica só aqui
             (sessão, ou armazenamento local se marcar a caixa). O site não tem servidor. O SQL gerado aparece abaixo antes de rodar.</p>
         </div>
       </details>
@@ -154,16 +100,13 @@ FROM municipios
 ORDER BY population DESC
 LIMIT 10</textarea>
       <div class="pg-row pg-actions">
-        <button type="button" class="btn pg-run">▶ Executar</button>
-        <button type="button" class="btn pg-csv" disabled>Baixar CSV</button>
-        <button type="button" class="btn pg-clear">Limpar realce</button>
+        <button type="button" class="k-btn pg-run">▶ Executar</button>
+        <button type="button" class="k-btn pg-csv" disabled>Baixar CSV</button>
+        <button type="button" class="k-btn pg-clear">Limpar realce</button>
       </div>
       <div class="pg-status" role="status" aria-live="polite"></div>
       <div class="pg-result"></div>
-      <details class="pg-schema"><summary>Colunas da tabela municipios</summary><div class="pg-cols">carregando…</div></details>
-      <p class="pg-fine">Dados: <a href="catalogo.html" target="_blank" rel="noopener">catálogo das fontes</a>.
-        PIB previsto 2026 é estimativa de modelo, não dado oficial.</p>`;
-    dock.querySelector(".pg-close").addEventListener("click", close);
+      <details class="pg-schema k-det"><summary>Colunas da tabela municipios</summary><div class="pg-cols">carregando…</div></details>`;
     const sel = dock.querySelector(".pg-presets");
     sel.addEventListener("change", () => {
       const p = PERGUNTAS.find((q) => q.id === sel.value);
@@ -253,7 +196,7 @@ LIMIT 10</textarea>
     const el = dock?.querySelector(".pg-cols");
     if (!el || !db) return;
     const info = fieldInfo();
-    el.innerHTML = `<table class="pg-coltab"><tbody>${db.columns.map((c) => {
+    el.innerHTML = `<table class="k-tab"><tbody>${db.columns.map((c) => {
       const f = info.get(c.name);
       const d = c.name === "regiao" ? "Região" : f ? `${f.label}${f.unit ? ` <small>(${esc(f.unit)})</small>` : ""}` : "";
       return `<tr><td><code>${esc(c.name)}</code></td><td>${d || ""}</td><td class="pg-type">${esc(c.type)}</td></tr>`;
@@ -271,19 +214,22 @@ LIMIT 10</textarea>
     } catch {
       return;
     }
+    if (!dock) return;
     try {
       last = await runQuery(d.conn, sql);
     } catch (err) {
       last = null;
+      if (!dock) return;
       dock.querySelector(".pg-result").innerHTML = "";
       dock.querySelector(".pg-csv").disabled = true;
       return status(`Erro no SQL: ${String(err.message || err).split("\n")[0]}`, "err");
     }
+    if (!dock) return;
     const n = last.rows.length;
-    status(`${n.toLocaleString("pt-BR")} linha${n === 1 ? "" : "s"} em ${Math.round(last.ms)} ms${n > MAX_ROWS ? ` (mostrando ${MAX_ROWS})` : ""}.`);
+    status(`${int(n)} linha${n === 1 ? "" : "s"} em ${Math.round(last.ms)} ms${n > MAX_ROWS ? ` (mostrando ${MAX_ROWS})` : ""}.`);
     dock.querySelector(".pg-csv").disabled = !n;
     renderTable();
-    highlightResult(true);
+    highlightRows(last.rows, !!presetId);
   }
 
   function keyCols() {
@@ -296,23 +242,23 @@ LIMIT 10</textarea>
     const { g, u } = keyCols();
     const clickable = g >= 0 || u >= 0;
     const rows = last.rows.slice(0, MAX_ROWS);
-    el.innerHTML = `<div class="pg-tablewrap"><table class="pg-table"><thead><tr>${last.columns.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead>
-      <tbody>${rows.map((r, i) => `<tr data-i="${i}"${clickable ? ' tabindex="0"' : ""}>${r.map((v) => `<td${typeof v === "number" ? ' class="num"' : ""}>${fmtNum(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-      ${clickable ? '<p class="pg-fine">Clique numa linha para ir até ela no mapa.</p>' : ""}`;
+    const sqlAtual = dock.querySelector(".pg-sql")?.value.trim();
+    const aviso = PERGUNTAS.find((q) => q.aviso && q.sql.trim() === sqlAtual)?.aviso;
+    el.innerHTML = `<div class="k-tabw alta"><table class="k-tab"><thead><tr>${last.columns.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map((r, i) => `<tr data-i="${i}"${clickable ? ' tabindex="0"' : ""}>${r.map((v) => `<td${typeof v === "number" ? ' class="n"' : ""}>${fmtNum(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+      ${clickable ? '<p class="k-nota">Clique numa linha para ir até ela no mapa.</p>' : ""}${aviso ? `<p class="k-nota">${esc(aviso)}</p>` : ""}`;
     if (!clickable) return;
     const focusRow = (tr) => {
       el.querySelectorAll("tr.on").forEach((t) => t.classList.remove("on"));
       tr.classList.add("on");
-      highlightRows([last.rows[+tr.dataset.i]], true);
+      const r = last.rows[+tr.dataset.i];
+      if (g >= 0) M.set(r[g], { origem: "tabela" });
+      highlightRows([r], true);
     };
     el.querySelectorAll("tbody tr").forEach((tr) => {
       tr.addEventListener("click", () => focusRow(tr));
       tr.addEventListener("keydown", (e) => { if (e.key === "Enter") focusRow(tr); });
     });
-  }
-
-  function highlightResult(fit) {
-    highlightRows(last.rows, fit);
   }
 
   function highlightRows(rows, fit) {
@@ -321,8 +267,7 @@ LIMIT 10</textarea>
     if (g < 0 && u < 0) return;
     const h = { cells: new Set(), states: new Set(), dimOthers: true, color: "#ffe08a" };
     if (g >= 0) {
-      const idx = cellIndex();
-      for (const r of rows) for (const c of idx.get(String(r[g])) || []) h.cells.add(c);
+      for (const r of rows) for (const c of M.hexes(r[g])) h.cells.add(c);
     } else {
       for (const r of rows) {
         const s = stateIdxByUf.get(String(r[u]).toUpperCase());
@@ -355,20 +300,8 @@ LIMIT 10</textarea>
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
 
-  // Esc fecha o painel; o link compartilhável guarda a pergunta pronta (#pergunta=bois)
-  app.on("escape", () => {
-    if (!open) return false;
-    close();
-    return true;
-  });
-  app.hash.register(HASH_KEY, {
-    get: () => (open && presetId ? presetId : null),
-    set: (v) => {
-      if (v && PERGUNTAS.some((p) => p.id === v)) {
-        if (!open) start(v);
-        else choose(PERGUNTAS.find((p) => p.id === v), true);
-      } else if (!v && open && presetId) close();
-    },
-  });
-  app.pergunte = { open: start, close, run: (sql) => { if (!open) start(); dock.querySelector(".pg-sql").value = sql; return run(); }, perguntas: PERGUNTAS };
+  app.pergunte = {
+    open: (id) => { if (id && PERGUNTAS.some((q) => q.id === id)) presetId = id; return p.abrir(); }, close: () => p.fechar(),
+    run: async (sql) => { await p.abrir(); dock.querySelector(".pg-sql").value = sql; return run(); }, perguntas: PERGUNTAS,
+  };
 }

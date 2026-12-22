@@ -47,6 +47,12 @@ def sites(tmp_path_factory):
     for nome in ("com_pacote", "sem_pacote"):
         d = base / nome
         shutil.copytree(ROOT / "web", d, ignore=lambda p, n: {"pack", "dev"} & set(n) | ({"v1"} & set(n) if Path(p).name == "api" else set()))
+        if nome == "com_pacote":  # no deploy a API é gerada antes do pacote; o site só lê o índice
+            indice = ROOT / "web" / "api" / "v1" / "index.json"
+            if not indice.exists():
+                subprocess.run([sys.executable, str(ROOT / "pipeline_br" / "api_br.py")], check=True)
+            (d / "api" / "v1").mkdir(parents=True, exist_ok=True)
+            shutil.copy(indice, d / "api" / "v1" / "index.json")
         extra = [] if nome == "com_pacote" else ["--limpa-html"]
         subprocess.run([sys.executable, str(ROOT / "pipeline_br" / "empacota_br.py"), str(d), *extra], check=True)
         with socket.socket() as s:

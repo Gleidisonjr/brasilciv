@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Se usar este projeto, por favor cite-o assim."
-title: "brasilciv: o Brasil como mapa de jogo de estratégia, feito com dados públicos"
+title: "brasilciv: um dataset interativo do Brasil, em mapa de hexágonos, feito com dados públicos"
 authors:
   - name: "Gleidison"
 license: MIT

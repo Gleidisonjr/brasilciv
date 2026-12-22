@@ -1,10 +1,7 @@
-// Formatação dos números e das datas do painel de conjuntura (pt-BR).
-const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+// Unidades e datas do painel de conjuntura (os números saem do kit).
+import { num } from "../kit/fmt.js";
 
-export function num(v, d = 2) {
-  if (v == null || Number.isNaN(v)) return "–";
-  return v.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
-}
+const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 
 /** Valor com a unidade. curto = rótulo de eixo (sem unidade longa). */
 export function fmtVal(v, unidade, d = 2, curto = false) {

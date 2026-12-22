@@ -4,7 +4,7 @@ import { icon } from "../ui/icon.js";
 
 // The address printed on shared images. Set it to the published site (e.g. "example.com/us-atlas"); when left
 // empty, the page's own host and path are used, except on a local dev server, where SITE_FALLBACK is printed.
-export const SITE_URL = "brasilciv · fork do usaciv de Karpathy";
+export const SITE_URL = "gleidisonjr.github.io/brasilciv";
 const SITE_FALLBACK = "brasilciv";
 
 export function siteLabel() {
@@ -222,9 +222,9 @@ export function initShare(opts) {
   const urlBox = pop.querySelector(".sp-url");
 
   function position() {
-    const r = btn.getBoundingClientRect();
-    const w = pop.offsetWidth || 250;
-    pop.style.top = r.bottom + 8 + "px";
+    const r = (opts.ancora?.() || btn).getBoundingClientRect(); // o botão mora num menu, que já fechou
+    const w = pop.offsetWidth || 250, h = pop.offsetHeight;
+    pop.style.top = (r.bottom + 8 + h > innerHeight ? Math.max(8, r.top - h - 8) : r.bottom + 8) + "px";
     pop.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.right - w)) + "px";
   }
   function open() {
@@ -278,7 +278,7 @@ export function initShare(opts) {
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-        status.textContent = `Saved ${a.download}`;
+        status.textContent = `Imagem salva: ${a.download}`;
       } catch (err) {
         console.warn(err);
         status.textContent = "Não foi possível criar a imagem neste navegador.";

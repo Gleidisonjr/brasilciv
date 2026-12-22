@@ -1,0 +1,39 @@
+/* Páginas de texto do site (sobre.html, catalogo.html): mesmo visual do mapa, sem depender do css dele. */
+:root {
+  --ink: #efe4c6; --dim: #b9ab88; --gold: #c9a45c; --gold-b: #ecd08e; --bg: #0f1822; --card: #16222f; --line: rgba(201, 164, 92, .35);
+  --serif: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; --sans: -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 64px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); }
+a { color: var(--gold-b); text-underline-offset: 3px; }
+a:hover { color: #fff3cf; }
+:focus-visible { outline: 2px solid var(--gold-b); outline-offset: 2px; border-radius: 3px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+.nav { position: sticky; top: 0; z-index: 5; background: rgba(19, 30, 42, .97); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.nav .wrap::-webkit-scrollbar { display: none; }
+.nav a { flex: none; padding: 13px 12px; color: var(--ink); text-decoration: none; font-size: 14.5px; white-space: nowrap; border-bottom: 2px solid transparent; }
+.nav a:hover { color: var(--gold-b); }
+.nav a[aria-current] { color: var(--gold-b); border-color: var(--gold); }
+.nav .marca { font: 600 19px var(--serif); color: var(--gold-b); padding-left: 0; margin-right: auto; letter-spacing: .03em; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; color: var(--gold-b); line-height: 1.25; text-wrap: balance; }
+h1 { font-size: clamp(30px, 6vw, 44px); margin: 36px 0 12px; letter-spacing: .01em; }
+h2 { font-size: 25px; margin: 52px 0 12px; }
+h3 { font-size: 18px; margin: 0 0 6px; }
+.lead { font-size: 18px; max-width: 68ch; margin: 0; }
+.texto { max-width: 68ch; }
+.dim { color: var(--dim); }
+.botoes { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; }
+.botao { display: inline-block; padding: 11px 18px; border: 1px solid var(--gold); border-radius: 6px; text-decoration: none; }
+.botao.cheio { background: var(--gold); color: #1a1408; font-weight: 600; }
+.botao.cheio:hover { background: var(--gold-b); color: #1a1408; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 28px 0 0; padding: 0; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; }
+.stat b { display: block; font: 600 26px/1.2 var(--serif); color: var(--gold-b); min-height: 1.2em; font-variant-numeric: lining-nums; }
+.stat span { color: var(--dim); font-size: 13.5px; line-height: 1.35; display: block; }
+
+footer { margin-top: 56px; border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; padding: 18px 0 32px; }

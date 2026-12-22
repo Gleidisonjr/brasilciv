@@ -1,5 +1,7 @@
-import { esc, int, popShort, compact } from "../format.js";
+import { esc, int, compact } from "../format.js";
 import { formatLensValue } from "./lenses.js";
+import { origemTexto } from "./origem.js";
+import { nomeLente, origemLente } from "./lenteInfo.js";
 import { glyph } from "./icon.js";
 import { FOREIGN } from "../world.js";
 
@@ -11,7 +13,7 @@ export function showCellTooltip(mx, my, w, i, lens, showResources = true) {
   const raw = w.raw;
   const lines = [];
   const city = w.cityByCell.get(i);
-  if (city) lines.push(`<b>${esc(city.name)}</b> <span class="muted">· ${popShort(city.population)} habitantes</span>`);
+  if (city) lines.push(`<b>${esc(city.name)}</b> <span class="muted">${compact(city.population)} habitantes</span>`);
 
   const wt = w.water[i];
   if (wt) {
@@ -27,7 +29,10 @@ export function showCellTooltip(mx, my, w, i, lens, showResources = true) {
   if (o >= 0) {
     const county = raw.county[i] >= 0 ? raw.counties[raw.county[i]].name + ", " : "";
     lines.push(`${esc(county)}${esc(raw.states[o].name)}`);
-    if (lens) lines.push(`${glyph(lens, 13)} ${esc(lens.name)}: <b>${formatLensValue(lens, lens.values[i])}</b>`);
+    if (lens) {
+      lines.push(`${glyph(lens, 13)} ${esc(nomeLente(lens))}: <b>${formatLensValue(lens, lens.values[i])}</b>`);
+      if (lens.source) lines.push(`<span class="tip-fonte">${esc(origemTexto(origemLente(lens, window.__app?.data?.sources || [])))}</span>`);
+    }
   } else if (o === FOREIGN) {
     lines.push(`<span class="muted">Além das fronteiras (fora do mapa)</span>`);
   }
@@ -43,7 +48,7 @@ export function showCellTooltip(mx, my, w, i, lens, showResources = true) {
     if (res.length > 4) lines.push(`<span class="muted">+${res.length - 4} mais</span>`);
   }
   if (city) lines.push(`<span class="muted">Clique para abrir a cidade</span>`);
-  else if (o >= 0) lines.push(`<span class="muted">Clique para abrir ${esc(raw.states[o].name)}</span>`);
+  else if (o >= 0) lines.push(`<span class="muted">Clique para abrir ${esc(window.__app?.municipio && raw.county[i] >= 0 ? raw.counties[raw.county[i]].name : raw.states[o].name)}</span>`);
   show(mx, my, lines.join("<br>"));
 }
 
@@ -67,7 +72,8 @@ function show(mx, my, html) {
   t.hidden = false;
   const r = t.getBoundingClientRect();
   t.style.left = Math.max(4, Math.min(window.innerWidth - r.width - 8, mx + 16)) + "px";
-  t.style.top = Math.max(4, Math.min(window.innerHeight - r.height - 8, my + 16)) + "px";
+  const topo = (document.getElementById("topbar")?.offsetHeight || 0) + 4; // nunca atrás do topo
+  t.style.top = Math.max(topo, Math.min(window.innerHeight - r.height - 8, my + 16)) + "px";
 }
 
 export function hideTooltip() {

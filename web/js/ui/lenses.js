@@ -1,9 +1,14 @@
-// Lens dock: a quick row (Terrain + the 3 most recent lenses), a grouped lens picker, and a rich legend with a
-// histogram of hex values whose ramp can be hovered or dragged to highlight a band of values on the map.
+// Doca de lentes: atalhos (terreno + 3 lentes favoritas ou recentes), o botão que abre o seletor
+// (ui/seletorLentes.js) e a legenda: nome, ano e fonte da lente, histograma dos hexes cuja escala filtra o mapa, e
+// "o que é e como se calcula" sob demanda.
 import { compact, esc } from "../format.js";
 import { lensScale } from "../world.js";
 import { rampColor, parseHex } from "../color.js";
-import { icon, glyph } from "./icon.js";
+import { glyph } from "./icon.js";
+import { ico } from "./icones.js";
+import { origem } from "./origem.js";
+import { createSeletor } from "./seletorLentes.js";
+import { nomeLente, anoLente, fonteLente, origemLente } from "./lenteInfo.js";
 
 export { glyph };
 
@@ -36,8 +41,7 @@ export function formatLensTick(lens, t, k = -1) {
   const short = (lens.format === "int" || lens.format === "float") && lens.unit && lens.unit.length > 4
     && !(lens.format === "int" && lens.unit.startsWith("hab")) ? { ...lens, unit: null } : lens;
   let s = formatLensValue(short, v);
-  if (lens.format === "usd") s = s.replace("R$ ", "").replace(" ", ""); // ticks curtos: a unidade já está na legenda
-  else s = s.replace(/ (mil|mi|bi|tri)$/, "$1");
+  if (lens.format === "usd") s = s.replace("R$ ", ""); // a unidade já está na legenda
   const zero = Number.isFinite(v) && Math.abs(v) < 1e-9;
   if (zero) s = s.replace(/^((?:R\$ )?)0[.,]0+(?!\d)/, (_, d) => d + "0");
   if (k === 0 && !zero) s = "≤ " + s;
@@ -53,23 +57,9 @@ export function lensValueAt(lens, t) {
 }
 
 const TERRAIN = { id: null, icon: "terrain", emoji: "🗺️", name: "Terreno" };
-const RECENT_KEY = "brasilciv.recentLenses";
-const DEFAULT_RECENT = ["density", "income", "idhm"];
 const BINS = 40;
 const HOVER_HALF = 0.08; // half-width of the hover band, in ramp units
 const QUANT = 80; // band edges snap to 1/80 of the ramp so tiny mouse moves don't re-render the map
-
-const loadRecent = () => {
-  try {
-    const v = JSON.parse(localStorage.getItem(RECENT_KEY) || "null");
-    return Array.isArray(v) ? v.filter((x) => typeof x === "string") : null;
-  } catch {
-    return null;
-  }
-};
-const saveRecent = (ids) => {
-  try { localStorage.setItem(RECENT_KEY, JSON.stringify(ids)); } catch { /* private mode: fine */ }
-};
 
 /**
  * opts: {lenses (lenses.json), sources (sources.json list), w (prepared world), onPick(lens|null), onBand(band|null)}
@@ -81,105 +71,37 @@ export function initLensDock(opts) {
   const byId = new Map(lenses.map((l) => [l.id, l]));
   const quick = document.getElementById("lens-quick");
   const moreBtn = document.getElementById("btn-lenses");
-  const picker = document.getElementById("lens-picker");
   const legend = document.getElementById("legend");
   let active = null;
   let band = null;
-  let recent = (loadRecent() || DEFAULT_RECENT).filter((id) => byId.has(id));
-  for (const l of lenses) if (recent.length < 3 && !recent.includes(l.id)) recent.push(l.id);
-  recent = recent.slice(0, 3);
-  let restoreFocus = null;
   const histCache = new Map();
 
-  // ---- quick row + picker -------------------------------------------------------------------------------------
-  // CSS gradient stops: a smooth ramp, or hard-edged blocks for a categorical lens.
-  const rampStops = (l) => (l.format === "category"
-    ? l.ramp.map((c, k, a) => `${esc(c)} ${(k / a.length) * 100}% ${((k + 1) / a.length) * 100}%`).join(",")
-    : l.ramp.map(esc).join(","));
+  // ---- atalhos + seletor --------------------------------------------------------------------------------------
   const isActive = (l) => (l.id ?? null) === (active?.id ?? null);
   const quickBtn = (l) =>
     `<button class="lens-btn ${isActive(l) ? "active" : ""}" data-id="${esc(l.id ?? "")}" aria-pressed="${isActive(l)}"
-      title="${esc(l.name)}${l.id ? " lens" : " (no lens)"}">${glyph(l, 15)}<span>${esc(l.name)}</span></button>`;
+      title="${esc(l.id ? l.name : "Relevo e vegetação, sem lente")}">${l.id ? glyph(l, 16) : ico("mapa", 16)}<span>${esc(nomeLente(l))}</span></button>`;
+  const seletor = createSeletor({
+    lensFile, sources, botao: moreBtn, ativa: () => active,
+    pick: (id) => opts.onPick(id ? byId.get(id) || null : null),
+    aoAbrir: (on) => opts.onPicker?.(on),
+    aoFavoritar: () => renderQuick(),
+  });
 
+  let naFila = []; // os atalhos só mudam de lugar quando entra uma lente nova, para os botões não pularem
   function renderQuick() {
-    const row = [TERRAIN, ...recent.map((id) => byId.get(id)).filter(Boolean)];
-    quick.innerHTML = row.map(quickBtn).join("");
-    const inRow = !active || recent.includes(active.id);
-    moreBtn.classList.toggle("active", !inRow);
-    moreBtn.innerHTML = `${icon("layers", "▤", { size: 15 })}<span>${inRow ? "Lentes" : esc(active.name)}</span><span class="caret" aria-hidden="true">▾</span>`;
-    moreBtn.title = "Todas as lentes (L alterna)";
+    const quer = seletor.atalhos(3);
+    if (naFila.length !== quer.length || (active && !naFila.some((l) => l.id === active.id)) || seletor.favoritas.some((id) => quer.some((l) => l.id === id) && !naFila.some((l) => l.id === id))) naFila = quer;
+    quick.innerHTML = [TERRAIN, ...naFila].map(quickBtn).join("");
+    moreBtn.innerHTML = `${ico("lentes", 16)}<span>Todas as lentes</span><i>${lenses.length}</i>`;
+    moreBtn.title = "Escolher entre todas as lentes (L passa para a próxima)";
     moreBtn.hidden = !lenses.length;
   }
-
-  function renderPicker() {
-    const groups = [...(lensFile?.groups || [])];
-    const known = new Set(groups.map((g) => g.id));
-    if (lenses.some((l) => !known.has(l.group))) groups.push({ id: "__other", name: "Outras" });
-    const tile = (l) => `<button class="lp-tile ${isActive(l) ? "active" : ""}" data-id="${esc(l.id ?? "")}" aria-pressed="${isActive(l)}"
-        title="${esc(l.description || l.name)}">
-        <span class="lp-ic">${glyph(l, 20)}</span><span class="lp-nm">${esc(l.name)}</span>
-        ${l.ramp ? `<i class="lp-ramp" style="background:linear-gradient(90deg, ${rampStops(l)})"></i>` : `<i class="lp-ramp terrain"></i>`}
-      </button>`;
-    const sec = (g, items) => !items.length ? "" : `<section class="lp-group"><h4>${icon(g.icon || `g-${g.id}`, "", { size: 14 })}${esc(g.name)}</h4>
-        <div class="lp-tiles">${items.map(tile).join("")}</div></section>`;
-    picker.innerHTML = `<div class="lp-head"><span>Escolha uma lente</span><button class="icon-btn lp-close" aria-label="Fechar seletor de lentes">${icon("close", "✕", { size: 12 })}</button></div>
-      <div class="lp-body">
-      ${sec({ id: "base", name: "Mapa base", icon: "terrain" }, [TERRAIN])}
-      ${groups.map((g) => sec(g, lenses.filter((l) => (g.id === "__other" ? !known.has(l.group) : l.group === g.id)))).join("")}
-      </div>`;
-  }
-
-  function pick(id, fromPicker) {
-    const lens = id ? byId.get(id) || null : null;
-    if (lens && fromPicker && !recent.includes(lens.id)) {
-      recent = [lens.id, ...recent].slice(0, 3);
-      saveRecent(recent);
-    }
-    opts.onPick(lens);
-  }
-
   quick.onclick = (e) => {
     const b = e.target.closest("button[data-id]");
-    if (b) pick(b.dataset.id, false);
+    if (b) opts.onPick(b.dataset.id ? byId.get(b.dataset.id) || null : null);
   };
-  picker.onclick = (e) => {
-    if (e.target.closest(".lp-close")) return closePicker();
-    const b = e.target.closest("button[data-id]");
-    if (!b) return;
-    pick(b.dataset.id, true);
-    closePicker();
-  };
-  moreBtn.onclick = () => (picker.hidden ? openPicker() : closePicker());
-  document.addEventListener("pointerdown", (e) => {
-    if (!picker.hidden && !picker.contains(e.target) && !moreBtn.contains(e.target)) closePicker(false);
-  });
-  picker.addEventListener("keydown", (e) => {
-    const tiles = [...picker.querySelectorAll(".lp-tile")];
-    const i = tiles.indexOf(document.activeElement);
-    if (i < 0) return;
-    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-    if (step) {
-      e.preventDefault();
-      tiles[(i + step + tiles.length) % tiles.length].focus();
-    }
-  });
-
-  function openPicker() {
-    renderPicker();
-    restoreFocus = document.activeElement;
-    picker.hidden = false;
-    legend.classList.add("behind");
-    moreBtn.setAttribute("aria-expanded", "true");
-    (picker.querySelector(".lp-tile.active") || picker.querySelector(".lp-tile"))?.focus();
-  }
-  function closePicker(restore = true) {
-    if (picker.hidden) return;
-    picker.hidden = true;
-    legend.classList.remove("behind");
-    moreBtn.setAttribute("aria-expanded", "false");
-    if (restore && restoreFocus && document.contains(restoreFocus)) restoreFocus.focus();
-    else if (restore) moreBtn.focus();
-  }
+  moreBtn.onclick = () => (seletor.aberto ? seletor.fecha() : seletor.abre());
 
   // ---- legend ---------------------------------------------------------------------------------------------------
   function histogram(lens) {
@@ -201,11 +123,20 @@ export function initLensDock(opts) {
     return h;
   }
 
-  function sourceLine(lens) {
-    const src = sources.find((s) => s.id === lens.source);
-    const name = src ? src.publisher && src.title.length > 44 ? src.publisher : src.title : lens.source;
-    const vintage = src?.vintage || lensFile?.vintage || "";
-    return [name, vintage].filter(Boolean).map(esc).join(" · ");
+  // Cabeçalho da legenda: a lente que está no mapa, com o ano, a fonte e o botão de origem.
+  const cabecalho = (l) => `
+      <div class="lg-head"><span class="lg-ic">${glyph(l, 18)}</span>
+        <div class="lg-tit"><span class="title">${esc(nomeLente(l))}</span>
+          <span class="lg-src">${esc([anoLente(l, sources), fonteLente(l, sources)].filter(Boolean).join(", "))}${l.source ? origem(origemLente(l, sources)) : ""}</span></div>
+        <button class="icon-btn lg-close" aria-label="Desligar a lente e voltar ao terreno" title="Voltar ao terreno">${ico("fechar", 16)}</button></div>`;
+  const explica = (l) => `
+      <details class="lg-det"${legendExpanded ? " open" : ""}><summary>O que é e como se calcula${ico("seta", 16)}</summary>
+        ${l.description ? `<p>${esc(l.description)}</p>` : ""}${l.formula ? `<p><b>Conta:</b> ${esc(l.formula)}</p>` : ""}
+        ${l.note ? `<p class="lg-note">${esc(l.note)}</p>` : ""}
+        <p class="lg-dica">${isCategorical(l) ? "Toque numa categoria para ver só ela no mapa." : "Arraste na escala para ver no mapa só aquela faixa de valores."}</p></details>`;
+  function ligaCabecalho() {
+    legend.querySelector(".lg-close").onclick = () => opts.onPick(null);
+    legend.querySelector(".lg-det").ontoggle = (e) => { legendExpanded = e.target.open; };
   }
 
   // Categorical lenses (format "category"): values are indices into lens.categories, whose colours are the ramp
@@ -232,28 +163,16 @@ export function initLensDock(opts) {
     histCache.set(key, counts);
     return counts;
   };
-  const noteHtml = (l) => (l.note ? `<div class="lg-note">${esc(l.note)}</div>` : "");
 
   function renderCategoricalLegend(l) {
     const counts = catCounts(l);
     const sw = l.categories.map((c, k) => `<button type="button" class="lg-cat" data-k="${k}" aria-pressed="false"
         title="${esc(c.description || c.name)} (${counts[k]} hexes)"><i style="background:${esc(c.color || l.ramp[k] || "#888")}"></i><span>${esc(c.name)}</span></button>`).join("");
     legend.hidden = false;
-    legend.innerHTML = `
-      <div class="lg-head"><span class="lg-ic">${glyph(l, 18)}</span><span class="title">${esc(l.name)}</span>
-        <button class="icon-btn lg-more" aria-expanded="${legendExpanded}" aria-label="Mostrar a legenda completa" title="Detalhes">${legendExpanded ? "−" : "+"}</button>
-        <button class="icon-btn lg-close" aria-label="Desligar a lente (voltar ao terreno)" title="Voltar ao terreno">${icon("close", "✕", { size: 11 })}</button></div>
-      <div class="desc">${esc(l.description || l.unit || "")}</div>
-      ${noteHtml(l)}
-      <div class="lg-cats" role="group" aria-label="${esc(l.name)} categorias: clique numa para ver só ela">${sw}</div>
-      <div class="lg-meta"><span class="src">${sourceLine(l)}</span></div>
-      <div class="lg-hint" aria-live="polite">Clique numa categoria para ver só ela</div>`;
-    legend.querySelector(".lg-close").onclick = () => opts.onPick(null);
-    legend.classList.toggle("expanded", legendExpanded);
-    legend.querySelector(".lg-more").onclick = () => {
-      legendExpanded = !legendExpanded;
-      renderLegend();
-    };
+    legend.innerHTML = `${cabecalho(l)}
+      <div class="lg-cats" role="group" aria-label="Categorias de ${esc(l.name)}: escolha uma para ver só ela">${sw}</div>
+      <div class="lg-hint" aria-live="polite"></div>${explica(l)}`;
+    ligaCabecalho();
     legend.querySelector(".lg-cats").onclick = (e) => {
       const b = e.target.closest(".lg-cat");
       if (!b) return;
@@ -274,7 +193,7 @@ export function initLensDock(opts) {
     });
     legend.querySelector(".lg-cats")?.classList.toggle("filtered", !!band);
     if (hint) {
-      hint.textContent = picked >= 0 ? `Mostrando só ${l.categories[picked].name}` : "Clique numa categoria para ver só ela";
+      hint.textContent = picked >= 0 ? `Mostrando só ${l.categories[picked].name}` : "";
       hint.classList.toggle("on", picked >= 0);
     }
   }
@@ -291,31 +210,17 @@ export function initLensDock(opts) {
     const ticks = [0, 0.25, 0.5, 0.75, 1]
       .map((t, k) => `<span style="left:${t * 100}%;transform:translateX(-${t * 100}%)">${esc(formatLensTick(l, t, k))}</span>`)
       .join("");
-    const hib = l.higher_is === "good" ? `<span class="hib good">▲ Maior é melhor</span>`
-      : l.higher_is === "bad" ? `<span class="hib bad">▲ Maior é pior</span>` : "";
     legend.hidden = false;
-    legend.innerHTML = `
-      <div class="lg-head"><span class="lg-ic">${glyph(l, 18)}</span><span class="title">${esc(l.name)}</span>
-        <button class="icon-btn lg-more" aria-expanded="${legendExpanded}" aria-label="Mostrar a legenda completa" title="Detalhes">${legendExpanded ? "−" : "+"}</button>
-        <button class="icon-btn lg-close" aria-label="Desligar a lente (voltar ao terreno)" title="Voltar ao terreno">${icon("close", "✕", { size: 11 })}</button></div>
-      <div class="desc">${esc(l.description || l.unit || "")}</div>
-      ${noteHtml(l)}
-      <div class="lg-scale" role="slider" tabindex="0" aria-label="Destacar uma faixa de valores de ${esc(l.name)}. Passe o mouse ou arraste; as setas movem o destaque e Esc limpa."
+    legend.innerHTML = `${cabecalho(l)}
+      <div class="lg-scale" role="slider" tabindex="0" aria-label="Destacar uma faixa de valores de ${esc(l.name)}. Arraste ou use as setas; Esc limpa."
         aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
         <canvas class="lg-hist" aria-hidden="true"></canvas>
         <div class="ramp" style="background:linear-gradient(90deg, ${l.ramp.map(esc).join(",")})"><div class="band-mark" hidden></div></div>
       </div>
       <div class="ticks">${ticks}</div>
       ${l.unit ? `<div class="lg-unit">${esc(l.unit)}</div>` : ""}
-      <div class="lg-meta">${hib}<span class="src">${l.unit ? esc(l.unit) + " · " : ""}${sourceLine(l)}</span></div>
-      <div class="lg-hint" aria-live="polite">Passe o mouse ou arraste na escala para ver só aquela faixa</div>`;
-    legend.querySelector(".lg-close").onclick = () => opts.onPick(null);
-    legend.classList.toggle("expanded", legendExpanded);
-    legend.querySelector(".lg-more").onclick = () => {
-      // Beside a docked dashboard the legend is a compact strip; this expands it (and remembers it for the session).
-      legendExpanded = !legendExpanded;
-      renderLegend();
-    };
+      <div class="lg-hint" aria-live="polite"></div>${explica(l)}`;
+    ligaCabecalho();
     wireScale(legend.querySelector(".lg-scale"));
     drawHist();
   }
@@ -356,7 +261,7 @@ export function initLensDock(opts) {
     if (!mark || !active) return;
     if (!band) {
       mark.hidden = true;
-      hint.textContent = "Passe o mouse ou arraste na escala para ver só aquela faixa";
+      hint.textContent = "";
       hint.classList.remove("on");
     } else {
       const a = Math.max(0, band[0]), b = Math.min(1, band[1]);
@@ -365,7 +270,7 @@ export function initLensDock(opts) {
       mark.style.width = Math.max(0.5, (b - a) * 100) + "%";
       const lo = band[0] <= 0 ? "≤ " + formatLensValue(active, lensValueAt(active, b)) : null;
       const hi = band[1] >= 1 ? "≥ " + formatLensValue(active, lensValueAt(active, a)) : null;
-      const txt = band[0] <= 0 && band[1] >= 1 ? "all values"
+      const txt = band[0] <= 0 && band[1] >= 1 ? "todos os valores"
         : lo || hi || `${formatLensValue(active, lensValueAt(active, a))} – ${formatLensValue(active, lensValueAt(active, b))}`;
       hint.textContent = `Mostrando só ${txt}`;
       hint.classList.add("on");
@@ -450,21 +355,27 @@ export function initLensDock(opts) {
     render(lens, b = null) {
       active = lens;
       band = b;
+      legend.classList.remove("carregando");
       renderQuick();
-      if (!picker.hidden) renderPicker();
+      seletor.atualiza();
       renderLegend();
       showBand();
     },
     remember(id) {
-      if (!byId.has(id) || recent.includes(id)) return;
-      recent = [id, ...recent].slice(0, 3);
-      saveRecent(recent);
+      seletor.lembra(id);
       renderQuick();
     },
-    openPicker,
-    closePicker,
+    /** Os valores da lente escolhida ainda estão chegando: a legenda diz isso. */
+    loading(lens) {
+      legend.hidden = false;
+      legend.classList.add("carregando");
+      legend.innerHTML = `<div class="lg-head"><span class="lg-ic">${glyph(lens, 18)}</span><div class="lg-tit"><span class="title">${esc(nomeLente(lens))}</span><span class="lg-src">Carregando os valores…</span></div></div>`;
+    },
+    openPicker: (tema) => seletor.abre(tema),
+    closePicker: (devolve) => seletor.fecha(devolve),
+    temTema: seletor.temTema,
     clearBand() { setBand(null); },
-    get pickerOpen() { return !picker.hidden; },
+    get pickerOpen() { return seletor.aberto; },
     get band() { return band; },
   };
 }

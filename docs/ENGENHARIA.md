@@ -22,7 +22,7 @@ flowchart LR
   end
   subgraph pipeline["pipeline_br (Python)"]
     raw[("raw/, raw_*/")]
-    steps["passos de steps.py<br/>world → econ → ... → previsao"]
+    steps["passos de steps.py<br/>world → econ → um por tema → api"]
     web[("web/data/*.json<br/>(versionado)")]
     check["check<br/>qualidade + Pandera"]
   end
@@ -98,7 +98,8 @@ Para cada indicador o catálogo deriva:
   justificativa obrigatória (ex.: participação no VAB pode ser negativa porque o IBGE publica VAB setorial negativo
   em alguns municípios; saldo do CAGED pode ser negativo).
 - **natureza**: `dado oficial` (publicado por órgão público, ou derivado direto dele) ou `estimativa do projeto`
-  (fontes `*brasilciv*`, como a previsão do PIB). Assim nenhuma estimativa aparece como dado.
+  (fontes `*brasilciv*`). Hoje o site não publica nenhuma estimativa de modelo; a regra fica para que, se um dia houver, ela
+  nunca apareça como dado.
 
 ## Testes
 
@@ -118,7 +119,7 @@ São cerca de 120 testes (o número cresce sozinho com os indicadores):
 | singulares (`dbt/tests/`) | regras de negócio | população dos municípios = população da UF (±0,5%); PIB 2021 somado = R$ 9,012 tri do IBGE (±1%, com `raw/`) |
 
 Avisos conhecidos (severidade `warn`, não quebram o build): Boa Esperança do Norte (MT, 5101837, instalado em 2025)
-não tem população em `counties.json`, porque a base do passo econ é anterior à instalação.
+tem população, mas vários indicadores ficam vazios, porque as bases são anteriores à instalação. Vazio não é zero.
 
 ### Contratos de dados (Pandera)
 
@@ -200,13 +201,9 @@ group by 1 order by 2 desc;
 4. Tabelas novas (fora de `counties.json`): carga em `dbt_carga.py`, source em `_web__sources.yml`, modelo `stg_web__*`
    e, se for o caso, um mart com testes e uma exposure.
 
-## Achados dos testes e da modelagem
+## O que os testes já pegaram
 
-Ao montar o catálogo apareceram inconsistências nos metadados de `counties.json` (corrigidas no catálogo pelo seed,
-não nos dados):
-
-- o rótulo do campo `gdp` diz "PIB 2021", mas o valor é o PIB 2023 (`econ_br.YEAR = 2023`; São Paulo = R$ 1,07 tri);
-- `income` (PIB per capita) divide o PIB 2023 pela população estimada de 2026;
-- os campos do Censo 2022 (`unemployment`, `bachelors`, `sewer`...) e da RAIS aparecem com `source = ibge_pib` no `fields`.
-
-Esses pontos estão documentados nas observações do seed `indicadores_referencia` e na `dim_indicador`.
+Montar o catálogo e os testes revelou erros de metadado em `counties.json`, corrigidos depois na origem: o rótulo do PIB dizia 2021
+quando o valor já era o de 2023, e colunas do Censo 2022 e da RAIS apareciam com a fonte do PIB. É um bom exemplo do que um
+catálogo testado serve para achar: o número estava certo, a etiqueta não. Particularidades que continuam valendo (como o ano da
+população usada em cada razão) ficam nas observações do seed `indicadores_referencia` e na `dim_indicador`.

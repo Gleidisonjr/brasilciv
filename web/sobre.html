@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobre o brasilciv</title>
+  <meta name="description" content="O que é o brasilciv, um dataset interativo do Brasil: como os dados chegam ao mapa, o que é oficial e o que é cálculo, quais são os limites e quem fez.">
+  <meta name="theme-color" content="#131e2a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sobre o brasilciv, um dataset interativo do Brasil">
+  <meta property="og:description" content="Como os dados chegam ao mapa, o que é oficial e o que é cálculo, e quais são os limites.">
+  <meta property="og:image" content="https://gleidisonjr.github.io/brasilciv/og-image.jpg">
+  <meta property="og:url" content="https://gleidisonjr.github.io/brasilciv/sobre.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://gleidisonjr.github.io/brasilciv/sobre.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23120d06'/%3E%3Ccircle cx='32' cy='32' r='29' fill='%23c9a45c'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%23238a4f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/paginas.css">
+  <style>
+    .fluxo { list-style: none; counter-reset: p; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px; }
+    .fluxo li { counter-increment: p; position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px; font-size: 14.5px; line-height: 1.45; }
+    .fluxo h3::before { content: counter(p) ". "; color: var(--dim); }
+    .fluxo li + li::before { content: ""; position: absolute; left: -18px; top: 50%; width: 9px; height: 9px; border: solid var(--gold); border-width: 2px 2px 0 0; transform: translateY(-50%) rotate(45deg); }
+    .fluxo code, .texto code { color: var(--gold-b); font-size: .92em; }
+    @media (max-width: 900px) {
+      .fluxo { grid-template-columns: 1fr; gap: 24px; }
+      .fluxo li + li::before { left: 50%; top: -18px; transform: translateX(-50%) rotate(135deg); }
+    }
+    .dois { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; margin-top: 18px; }
+    .caixa { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+    .caixa p { margin: 0 0 8px; } .caixa p:last-child { margin: 0; }
+    .conta { font-variant-numeric: tabular-nums; }
+    .limites { padding-left: 20px; } .limites li { margin: 0 0 10px; }
+    dl.tec { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 8px 18px; margin: 16px 0 0; max-width: 820px; }
+    dl.tec dt { color: var(--gold-b); } dl.tec dd { margin: 0; }
+    @media (max-width: 560px) { dl.tec { grid-template-columns: 1fr; gap: 0; } dl.tec dd { margin-bottom: 12px; } }
+    .links { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+    .links a { display: block; height: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; text-decoration: none; }
+    .links a:hover { border-color: var(--gold); }
+    .links span { display: block; color: var(--dim); font-size: 14px; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Páginas do site"><div class="wrap">
+    <a class="marca" href="./">brasilciv</a><a href="./">Mapa</a><a href="sobre.html" aria-current="page">Sobre</a><a href="catalogo.html">Catálogo</a><a href="api/">API</a>
+  </div></nav>
+  <main class="wrap">
+    <h1>Um dataset interativo do Brasil</h1>
+    <p class="lead">O brasilciv junta dados públicos de todos os municípios numa tabela só e mostra num mapa de hexágonos, com cara de jogo de
+      estratégia. Dá para procurar a sua cidade, comparar com outras, ver de onde saiu cada número e baixar tudo.</p>
+    <div class="botoes"><a class="botao cheio" href="./">Abrir o mapa</a><a class="botao" href="catalogo.html">Ver as fontes</a></div>
+    <div class="stats" aria-label="O projeto em números">
+      <div class="stat"><b data-n="municipios"></b><span>municípios</span></div>
+      <div class="stat"><b data-n="indicadores"></b><span>indicadores por município</span></div>
+      <div class="stat"><b data-n="lentes"></b><span>lentes no mapa</span></div>
+      <div class="stat"><b data-n="fontes"></b><span>fontes públicas</span></div>
+      <div class="stat"><b data-n="hexes"></b><span>hexágonos no Brasil</span></div>
+    </div>
+
+    <h2 id="como-funciona">Como um dado chega ao mapa</h2>
+    <ol class="fluxo">
+      <li><h3>Coleta</h3>Os arquivos são baixados das fontes, a maior parte todo mês e de forma automática, e guardados como vieram, com data e impressão digital (sha256).</li>
+      <li><h3>Limpeza</h3>Programas em Python leem o arquivo e ligam cada linha ao município pelo código do IBGE.</li>
+      <li><h3>Conferência</h3>Quando o órgão divulga um total, a soma dos municípios é comparada com ele. Se não bater, a atualização não vai ao ar.</li>
+      <li><h3>Mapa</h3>Cada município é repartido pelos hexágonos que cobre, na proporção da área.</li>
+      <li><h3>Publicação</h3>O site recebe arquivos prontos. Não há servidor nem cadastro.</li>
+    </ol>
+
+    <h2 id="numeros">O que é oficial e o que é cálculo</h2>
+    <p class="texto">Todo número do site é uma destas duas coisas, e a interface diz qual.</p>
+    <div class="dois">
+      <div class="caixa"><h3>Dado oficial</h3>
+        <p>Publicado por um órgão e repetido aqui sem mudança.</p>
+        <p class="conta dim" id="ex-oficial"></p></div>
+      <div class="caixa"><h3>Cálculo</h3>
+        <p>Uma conta simples feita com dados oficiais: soma, divisão, mediana, posição num ranking ou um índice clássico de economia.</p>
+        <p class="conta dim" id="ex-calculo"></p></div>
+    </div>
+    <p class="texto">Não há previsão nem modelo estatístico. As fórmulas, com exemplos que dá para refazer na calculadora, estão na
+      <a href="https://github.com/Gleidisonjr/brasilciv/tree/main/docs/metodologia">metodologia</a>.</p>
+
+    <h2 id="limites">O que ele não mostra</h2>
+    <ul class="texto limites">
+      <li><b>PIB per capita não é renda.</b> Ele mede onde a produção acontece. Uma refinaria faz o número disparar sem que os moradores fiquem ricos.</li>
+      <li><b>Emprego formal não é todo o emprego.</b> Quem trabalha sem carteira não aparece na RAIS.</li>
+      <li><b>Os anos são diferentes.</b> Cada fonte tem o seu ritmo. O IDHM, por exemplo, ainda é o do Censo de 2010. O ano vem no nome do indicador.</li>
+      <li><b>O hexágono mistura vizinhos.</b> Para o valor exato de um município, abra a ficha dele.</li>
+      <li><b>Vazio quer dizer sem dado,</b> não zero.</li>
+      <li><b>Comparar não explica.</b> Dois indicadores que andam juntos não provam que um causa o outro.</li>
+    </ul>
+
+    <h2 id="tecnologias">Com o que foi feito</h2>
+    <dl class="tec">
+      <dt>Dados</dt><dd>Python e pandas no pipeline; DuckDB e dbt no modelo dimensional; Pandera nos contratos de dados.</dd>
+      <dt>Mapa</dt><dd>JavaScript puro e Canvas 2D, sem framework. Projeção de Albers, que preserva a área.</dd>
+      <dt>Automação</dt><dd>GitHub Actions para coleta mensal, testes a cada mudança e publicação no GitHub Pages.</dd>
+      <dt>Perguntas em SQL</dt><dd>DuckDB rodando dentro do navegador.</dd>
+    </dl>
+
+    <h2 id="autor">Quem fez</h2>
+    <p class="texto">Gleidison, analista de dados e estudante de Ciências Econômicas na UFMT. O código foi desenvolvido com um assistente de IA (Claude),
+      sob direção, escolhas e revisão do autor.</p>
+    <p class="texto">A ideia do mapa, a arte e a base do site vêm do <a href="https://karpathy.ai/usaciv/">usaciv</a>, de Andrej Karpathy, que faz o mesmo com os
+      Estados Unidos (código aberto, licença MIT). Aqui são outros os dados, o pipeline, a projeção, os painéis e o idioma.</p>
+
+    <h2 id="mais">Para ir mais fundo</h2>
+    <ul class="links">
+      <li><a href="catalogo.html">Catálogo dos dados<span>Cada fonte, com edição, licença, link oficial e arquivos</span></a></li>
+      <li><a href="https://github.com/Gleidisonjr/brasilciv/tree/main/docs/metodologia">Metodologia<span>Como cada indicador é calculado</span></a></li>
+      <li><a href="api/">API e pacote Python<span>Os mesmos dados em JSON, CSV e Parquet</span></a></li>
+      <li><a href="dbt/">Documentação do dbt<span>Tabelas, testes e o caminho de cada dado</span></a></li>
+      <li><a href="https://github.com/Gleidisonjr/brasilciv">Código no GitHub<span>Aberto, com licença MIT</span></a></li>
+      <li><a href="https://github.com/Gleidisonjr/brasilciv/issues">Achou um erro?<span>Conte numa issue: ajuda muito</span></a></li>
+    </ul>
+  </main>
+  <footer><div class="wrap">Dados públicos, com a licença de cada fonte. Os números desta página são lidos dos arquivos do mapa quando ela abre.</div></footer>
+  <script type="module">
+    import { dado, lentes, indicadores, num } from "./js/paginas.js";
+    const poe = (k, v) => { for (const e of document.querySelectorAll(`[data-n="${k}"]`)) e.textContent = v; };
+    const falhou = (...ks) => () => ks.forEach((k) => poe(k, "–"));
+    dado("sources").then((s) => poe("fontes", num(s.length))).catch(falhou("fontes"));
+    dado("world").then((w) => poe("hexes", num(w.owner.filter((o) => o >= 0).length))).catch(falhou("hexes"));
+    lentes().then((l) => poe("lentes", num(l.lentes.length))).catch(falhou("lentes"));
+    indicadores().then((i) => { poe("municipios", num(i.municipios)); poe("indicadores", num(i.indicadores.length)); }).catch(falhou("municipios", "indicadores"));
+    dado("nation").then(({ nation: n }) => {
+      document.getElementById("ex-oficial").textContent =
+        `Exemplo: o PIB de cada município em ${n.gdp_year} (IBGE). Somados, dão R$\u00a0${num(n.gdp / 1e12, 2)} trilhões.`;
+      document.getElementById("ex-calculo").textContent =
+        `Exemplo: PIB por habitante = R$\u00a0${num(n.gdp / 1e12, 2)} trilhões ÷ ${num(n.population / 1e6, 1)} milhões de pessoas (${n.population_year}) = R$\u00a0${num(n.gdp / n.population)}.`;
+    }).catch(() => {});
+  </script>
+</body>
+</html>

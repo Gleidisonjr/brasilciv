@@ -1,23 +1,5 @@
-/* Cartões para compartilhar (web/js/ext/cartoes). */
-.ct-modal { position: fixed; inset: 0; z-index: 60; background: rgba(5, 9, 14, .72); display: flex; align-items: center; justify-content: center; padding: 16px; }
-.ct-modal[hidden] { display: none; }
-.ct-box { width: min(760px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 14px 16px 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 6px; }
-.ct-top { display: flex; align-items: center; justify-content: space-between; font-family: var(--serif); font-size: 18px; color: var(--gold-bright); letter-spacing: .04em; margin-bottom: 8px; }
-.ct-top b { font-weight: normal; }
-.ct-tabs { margin-bottom: 10px; }
-.ct-pickrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; font-size: 13px; color: var(--ink-dim); }
-.ct-pickrow .ct-pick { flex: 1 1 240px; min-width: 200px; }
-.ct-pickrow .ct-cur b { color: var(--ink); }
-.ct-pickrow select { margin-left: 6px; background: rgba(0,0,0,.3); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 4px 6px; font: inherit; }
-.ct-fmts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
-.ct-fmts button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 7px 10px; border-radius: 4px; cursor: pointer;
-  background: rgba(0,0,0,.25); border: 1px solid rgba(201,164,92,.3); color: var(--ink); font: 13px var(--sans); text-align: left; }
-.ct-fmts button b { font-family: var(--serif); font-weight: normal; font-size: 15px; color: var(--gold-bright); }
-.ct-fmts button small { color: var(--ink-dim); font-size: 11px; }
-.ct-fmts button[aria-checked="true"] { border-color: var(--gold); background: rgba(201,164,92,.14); }
-.ct-prev { display: flex; justify-content: center; align-items: center; min-height: 200px; background: rgba(0,0,0,.3); border-radius: 4px; padding: 8px; }
-.ct-prev img { display: block; max-width: 100%; max-height: 52vh; box-shadow: 0 4px 18px rgba(0,0,0,.5); }
-.ct-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.ct-actions .btn { display: inline-flex; gap: 6px; align-items: center; }
-.ct-foot { font-size: 11.5px; margin: 8px 0 0; }
-@media (max-width: 560px) { .ct-fmts { grid-template-columns: 1fr; } .ct-prev img { max-height: 44vh; } }
+/* Painel "Cartões" (web/js/ext/cartoes): só o que o kit não tem. */
+.ct-fmts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+.ct-fmts button { display: flex; flex-direction: column; gap: 1px; padding: 8px 10px; background: none; border: 1px solid var(--k-fio-2); border-radius: 5px; color: var(--ink); text-align: left; cursor: pointer; }
+.ct-fmts b { font-size: 14px; } .ct-fmts button[aria-pressed="true"] { border-color: var(--gold-bright); background: rgba(201,164,92,.2); } .ct-fmts button[aria-pressed="true"] b { color: var(--gold-bright); }
+.ct-prev { min-height: 180px; padding: 8px; background: var(--k-poco); border-radius: 5px; } .ct-prev img { display: block; max-width: 100%; max-height: 62vh; margin: 0 auto; }

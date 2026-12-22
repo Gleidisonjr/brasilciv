@@ -12,6 +12,11 @@ import { initPedia } from "./ui/pedia.js";
 import { initYieldReports } from "./ui/yieldReport.js";
 import { Minimap } from "./ui/minimap.js";
 import { icon } from "./ui/icon.js";
+import { ico } from "./ui/icones.js";
+import { createNavegacao } from "./ui/navegacao.js";
+import { usaFontes, fechaOrigem } from "./ui/origem.js";
+import { nomeRendimento } from "./ui/yieldReport.js";
+import { initAbertura } from "./app/abertura.js";
 import { initSearch } from "./app/search.js";
 import { createEmitter, createHashState, createModes, createUi, createMapToggles } from "./app/api.js";
 import { drawHighlight, drawOverlays, invalidateHighlight, highlightBounds } from "./render/overlays.js";
@@ -49,18 +54,24 @@ const DATA_NAME = /^[a-z0-9_-]+$/;
 const snapshotModule = import("./render/snapshot.js").catch(() => null);
 
 const PANEL_W = 394; // city panel width + margins (css #city-panel)
-const TOPBAR_H = 40;
 const CACHE_MARGIN = 160; // css px of map rendered beyond each edge of the viewport, so short pans are a blit
 const PAN_LEAD = 0.6; // a pan that runs off the cache re-renders it shifted this share of the margin ahead
 const DOUBLE_MS = 260;
 const SELECT_ANIM_MS = 33; // ~30 fps while a state's border highlight animates
 const isMobile = () => matchMedia("(max-width: 700px)").matches;
+// Alturas reais do topo e da navegação do celular (mudam com a largura e com um painel aberto: css --topbar-h, --nav-h).
+const topbarH = () => document.getElementById("topbar")?.offsetHeight || 0;
+const navH = () => document.getElementById("nav-celular")?.offsetHeight || 0;
+// Largura do painel lateral do módulo de painéis (css --painel-w em :root; 0 quando fechado).
+const painelW = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--painel-w")) || 0;
 
 async function main() {
   const [world, cities, nation, lenses, sources, resources, statesData] = await Promise.all([
     loadJSON("world"), loadJSON("cities"), loadJSON("nation"),
     loadJSON("lenses", true), loadJSON("sources", true), loadJSON("resources", true), loadJSON("states", true),
   ]);
+  for (const y of nation.yields || []) y.label = nomeRendimento(y);
+  usaFontes(sources);
   const lensFile = lenses && Array.isArray(lenses.lenses) ? adoptLenses(lenses) : { vintage: "", groups: [], lenses: [] };
   const w = prepareWorld(world, cities, { resources });
   const state = {
@@ -70,6 +81,8 @@ async function main() {
   };
   const states = Array.isArray(statesData) ? statesData : null;
   const lensById = new Map(lensFile.lenses.map((l) => [l.id, l]));
+  // ids antigos (links já compartilhados) apontam para a lente que ficou
+  for (const [velho, novo] of Object.entries(lensFile.aliases || {})) if (!lensById.has(velho) && lensById.has(novo)) lensById.set(velho, lensById.get(novo));
   const cityById = new Map(cities.map((c) => [c.id, c]));
   const overlays = []; // app.registerOverlay(), sorted by z
   const staticLayers = []; // app.registerStaticLayer(), sorted by z (stable): drawn inside the cached static map
@@ -325,7 +338,7 @@ async function main() {
   };
   const fitScale = () => fitIn(visibleArea(false, false));
   // The furthest zoom-out allowed: a bit beyond the home view, and always far enough that the whole country fits
-  // beside open docks (an advisor dashboard at 1024 px leaves only ~560 px of map).
+  // beside open docks (a 460 px panel at 1024 px leaves only ~560 px of map).
   function updateMinScale(fs = fitScale()) {
     const base = fs * (isPortraitPhone() ? 0.9 : 0.6);
     const d = dockState();
@@ -379,7 +392,7 @@ async function main() {
   const panelShown = () => !!panelEl && !panelEl.hidden;
   const NO_DOCKS = { l: 0, r: 0, open: false };
   const dockState = () => (ui
-    ? { l: ui.dockWidth("left") || 0, r: ui.dockWidth("right") || 0, open: !!(ui.isDockOpen("left") || ui.isDockOpen("right")) }
+    ? { l: ui.dockWidth("left") || 0, r: isMobile() ? 0 : Math.max(ui.dockWidth("right") || 0, painelW()), open: !!(ui.isDockOpen("left") || ui.isDockOpen("right")) }
     : NO_DOCKS);
 
   // Docks opening, closing or changing width change the usable map area. Unless something is already flying the
@@ -426,11 +439,11 @@ async function main() {
     const d = docks === true ? dockState() : docks || NO_DOCKS;
     if (isMobile()) {
       const sheet = panelOpen || d.open;
-      return { x0: 0, y0: TOPBAR_H, x1: cam.w, y1: sheet ? cam.h * 0.45 : cam.h - 56 };
+      return { x0: 0, y0: topbarH(), x1: cam.w, y1: sheet ? cam.h * 0.45 : cam.h - navH() };
     }
     const dl = d.l, dr = d.r;
     const x1 = cam.w - dr - (panelOpen && cam.w > 760 ? PANEL_W : 0);
-    return { x0: Math.min(dl, x1 - 100), y0: TOPBAR_H, x1, y1: cam.h };
+    return { x0: Math.min(dl, x1 - 100), y0: topbarH(), x1, y1: cam.h };
   }
 
   // Fly so that world point (x, y) lands in the middle of the visible area at scale s.
@@ -497,10 +510,12 @@ async function main() {
   }
 
   // --- lens ------------------------------------------------------------------------------------------------------
+  const nav = createNavegacao();
   const dock = initLensDock({
     lenses: lensFile, sources: sources || [], w,
     onPick: (lens) => setLens(lens),
     onBand: (band) => setBand(band),
+    onPicker: (on) => nav.seletor(on),
   });
 
   let minimapQueued = false;
@@ -516,10 +531,11 @@ async function main() {
   function setLens(lens) {
     if (lens && lensPending(lens)) {
       pendingLens = lens;
+      dock.loading(lens);
       ensureLensValues([lens], lensById).then(() => {
         if (pendingLens === lens) { pendingLens = null; applyLensNow(lens); }
       }, (err) => {
-        if (pendingLens === lens) pendingLens = null;
+        if (pendingLens === lens) { pendingLens = null; dock.render(state.lens, state.band); }
         console.error(`lente ${lens.id}: valores não carregaram`, err);
         ui?.toast?.(`Não foi possível carregar a lente ${lens.name}.`);
       });
@@ -558,7 +574,7 @@ async function main() {
     announceEl.textContent = "";
     setTimeout(() => (announceEl.textContent = text), 30);
   };
-  const stateName = (idx) => states?.[idx]?.name || w.raw.states[idx]?.name || "State";
+  const stateName = (idx) => states?.[idx]?.name || w.raw.states[idx]?.name || "Estado";
 
   function describeCanvas() {
     const parts = ["Mapa hexagonal do Brasil", state.lens ? `colorido pela lente ${state.lens.name}` : "mostrando o terreno"];
@@ -581,7 +597,7 @@ async function main() {
     state.selectedState = null;
     app.panels.city(city, panelCtx());
     if (fly && city.cell != null) focusCity(city);
-    announce(`${city.name} selected. ${city.full || ""}`);
+    announce(`${city.name} selecionada. ${city.full || ""}`);
     afterSelect();
   }
 
@@ -683,23 +699,46 @@ async function main() {
   });
 
   // --- top bar, search, share, help ------------------------------------------------------------------------------
-  const setBtn = (id, html) => {
-    const b = document.getElementById(id);
-    if (b) b.innerHTML = html;
-    return b;
-  };
-  setBtn("btn-share", `${icon("share", "🔗", { size: 15 })}<span class="lbl">Compartilhar</span>`);
-  setBtn("btn-help", icon("help", "?", { size: 15 }));
-  setBtn("btn-pedia", `${icon("pedia", "📖", { size: 16 })}<span class="lbl">Almanaque</span>`);
   const searchIc = document.querySelector(".search-ic");
-  if (searchIc) searchIc.innerHTML = icon("search", "🔍", { size: 14 });
+  if (searchIc) searchIc.innerHTML = ico("busca", 18);
   document.querySelector(".search-kbd")?.setAttribute("title", "Aperte / ou Ctrl K para buscar");
 
+  // O município atual é estado global, mantido por ext/municipio (app.municipio). Aqui só se avisa qual foi escolhido;
+  // sem esse módulo, o mapa voa até o município e abre a ficha do painel Dados.
+  // Escolhe o município e abre a página dele, a não ser que já haja um painel municipal aberto (ele acompanha a
+  // escolha) ou uma história em curso (que não deve ser coberta).
+  function mostraMunicipio(geoid, de) {
+    app.municipio.set(geoid, { origem: de });
+    if (!app._paineis?.atual?.municipal?.() && !document.body.classList.contains("hs-on")) app.municipio.abrirPagina?.(geoid);
+  }
+  const cellsMuni = (k) => { const c = []; for (let i = 0; i < w.raw.county.length; i++) if (w.raw.county[i] === k) c.push(i); return c; };
+  function irAoMunicipio(k, origemPedido) {
+    const m = w.raw.counties[k];
+    if (!m) return;
+    const g = w.grid, cs = cellsMuni(k);
+    if (state.selectedCity || state.selectedState != null) clearSelection();
+    if (app.municipio?.set) mostraMunicipio(String(m.geoid), origemPedido);
+    else if (document.getElementById("btn-dados")) {
+      const p = new URLSearchParams(location.hash.slice(1));
+      p.delete("at");
+      p.set("dados", `ficha.${m.geoid}`);
+      location.hash = p.toString();
+    }
+    if (!cs.length) return;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const i of cs) { x0 = Math.min(x0, g.cx(i)); x1 = Math.max(x1, g.cx(i)); y0 = Math.min(y0, g.cy(i)); y1 = Math.max(y1, g.cy(i)); }
+    const pad = g.R * 7;
+    setTimeout(() => app.fitBounds(x0 - pad, y0 - pad, x1 + pad, y1 + pad, { maxScale: 1.6 }), 60); // o painel já abriu: enquadra no que sobrou
+  }
   const search = initSearch({
+    municipios: (w.raw.counties || []).map((c, i) => ({ name: c.name, i, uf: w.raw.states.find((s) => s.fips === String(c.geoid).slice(0, 2)) })),
+    lentes: lensFile.lenses,
     cities,
     states: w.raw.states.map((s, i) => ({ name: states?.[i]?.name || s.name, abbr: s.abbr, population: states?.[i]?.population })),
     onPick(r) {
       if (r.kind === "city") selectCity(r.city, { fly: true });
+      else if (r.kind === "municipio") irAoMunicipio(r.index, "busca");
+      else if (r.kind === "lente") { const l = lensById.get(r.id); if (l) { setLens(l); dock.remember(l.id); } }
       else selectState(r.index, { fly: true });
     },
   });
@@ -713,7 +752,7 @@ async function main() {
     toastTimer = setTimeout(() => (toastEl.hidden = true), 1800);
   };
   ui = createUi(app, {
-    toast,
+    toast, nav,
     // A dock opened, closed or changed width: the usable map area changed.
     onLayout: () => { onDocksChanged(); requestDraw(); events.emit("resize", { w: cam.w, h: cam.h, dpr, docks: true }); },
   });
@@ -810,11 +849,12 @@ async function main() {
   const slug = (s) => String(s).toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const share = initShare({
     button: document.getElementById("btn-share"),
+    ancora: () => nav.ancora("btn-share"),
     getInfo: shareInfo,
     beforeCopy: () => url.flush(),
     fileName: () => {
       const sel = shareInfo().selection;
-      return `united-states-${state.lens?.id || "terrain"}${sel ? "-" + slug(sel.name) : ""}.png`;
+      return `brasilciv-${state.lens?.id || "terreno"}${sel ? "-" + slug(sel.name) : ""}.png`;
     },
     onToast: toast,
   });
@@ -847,7 +887,7 @@ async function main() {
   const resBtn = document.getElementById("btn-res");
   if (resBtn) {
     resBtn.hidden = !w.resources;
-    resBtn.innerHTML = `${icon("resources", "⛏️", { size: 15 })}<span>Recursos</span>`;
+    resBtn.innerHTML = `${icon("resources", "⛏️", { size: 16 })}<span>Recursos</span>`;
     const sync = () => {
       resBtn.classList.toggle("active", state.showResources);
       resBtn.setAttribute("aria-pressed", String(state.showResources));
@@ -861,7 +901,7 @@ async function main() {
   }
   const mmBtn = document.getElementById("btn-minimap");
   if (mmBtn) {
-    mmBtn.innerHTML = icon("terrain", "🗺️", { size: 18 });
+    mmBtn.innerHTML = ico("mapa", 18);
     mmBtn.onclick = () => {
       const on = !document.body.classList.contains("minimap-on");
       document.body.classList.toggle("minimap-on", on);
@@ -880,6 +920,26 @@ async function main() {
   ui.addMapToggle = mapToggles.add;
   ui.mapToggles = mapToggles.list;
   ui.setMapToggle = mapToggles.set;
+
+  document.getElementById("btn-inicio")?.addEventListener("click", () => { nav.close(); app.home(); });
+  nav.ligar({
+    tema: (id) => dock.openPicker(id),
+    temTema: (id) => dock.temTema(id),
+    camadas: () => setTimeout(() => mapToggles.open(), 0),
+    lentes: () => (dock.pickerOpen ? dock.closePicker() : dock.openPicker()),
+    municipio: () => {
+      dock.closePicker(false);
+      const b = document.getElementById("btn-municipio");
+      if (b) b.click(); else search.focus();
+    },
+    // Mapa: fecha o que estiver aberto por cima; com o mapa já livre, volta a mostrar o país inteiro.
+    mapa: () => {
+      let fechou = false;
+      if (dock.pickerOpen) { dock.closePicker(false); fechou = true; }
+      for (let i = 0; i < 6 && (modes.mode || state.selectedCity || state.selectedState != null || ui.isDockOpen("left") || ui.isDockOpen("right")); i++) { escape(); fechou = true; }
+      if (!fechou) app.home();
+    },
+  });
 
   // --- input -----------------------------------------------------------------------------------------------------
   const hitCity = (mx, my) => hits.find((h) => mx >= h.x && mx <= h.x + h.w && my >= h.y && my <= h.y + h.h)?.city;
@@ -1049,7 +1109,7 @@ async function main() {
         layer: lh?.layer.id ?? null, item: lh?.item ?? null,
       };
       // A static layer's click(item, ev) returning true consumes the click (e.g. opening its own card). It goes
-      // before the "mapclick" handlers, except while a mode (City View, advisors) is active: the mode owns clicks.
+      // before the "mapclick" handlers, except while a mode (City View) is active: the mode owns clicks.
       const layerClick = () => {
         if (!lh || typeof lh.layer.click !== "function") return false;
         try {
@@ -1062,7 +1122,12 @@ async function main() {
       if (!modes.mode && layerClick()) return;
       if (events.emit("mapclick", ev)) return;
       if (modes.mode && layerClick()) return;
-      if (city) selectCity(city);
+      // Hex de um município: vira o município atual (o painel dele abre). O estandarte continua abrindo a cidade.
+      const mun = cell >= 0 && w.raw.county ? w.raw.county[cell] : -1;
+      if (!banner && mun >= 0 && app.municipio?.set && !modes.mode) {
+        if (state.selectedCity || state.selectedState != null) clearSelection();
+        mostraMunicipio(String(w.raw.counties[mun].geoid), "mapa");
+      } else if (city) selectCity(city);
       else if (owner >= 0) {
         // On phones the bottom sheet would hide the state, so bring it into the visible part of the map.
         if (owner !== state.selectedState) selectState(owner, { fly: isMobile() });
@@ -1114,6 +1179,8 @@ async function main() {
   // Esc closes the topmost thing: help, search, share, a top-bar report, lens picker, Almanac, then the panel.
   function escape() {
     if (help.isOpen) return help.close();
+    if (fechaOrigem()) return;
+    if (nav.close()) return;
     if (search.isOpen) return search.close();
     if (share.isOpen) return share.close();
     if (reports.isOpen) return reports.close();
@@ -1249,7 +1316,7 @@ async function main() {
     setLens(ref) {
       const lens = ref == null ? null : typeof ref === "string" ? lensById.get(ref) || null : ref;
       if (lens !== state.lens) setLens(lens);
-      // A mode's own lens (an advisor colouring the map) shows on the lens button but does not take a quick slot.
+      // A mode's own lens shows on the lens button but does not take a quick slot.
       if (lens && !modes.mode) dock.remember(lens.id);
     },
     setBand,
@@ -1273,7 +1340,7 @@ async function main() {
     ui,
     panels: { city: openCityPanel, state: openStatePanel, close: closeCityPanel, element: panelEl },
     // the built-in modules, for poking at things from the console
-    search, share, help, lensDock: dock, reports, pedia, minimap, shareInfo, url, perf,
+    search, share, help, lensDock: dock, nav, reports, pedia, minimap, shareInfo, url, perf,
     stats() {
       const avg = (a) => (a.length ? a.reduce((p, q) => p + q, 0) / a.length : 0);
       return { staticAvg: avg(perf.static), staticLast: perf.static.at(-1), frameAvg: avg(perf.frame), frameLast: perf.frame.at(-1) };
@@ -1287,13 +1354,15 @@ async function main() {
 
   // Pack lenses: start downloading a lens group as soon as the pointer (or keyboard focus) reaches its button in the
   // dock or the picker, so the click usually finds the values already there.
+  // Só depois de uma pausa sobre o botão, para passar o mouse por uma lista de resultados não baixar tudo.
+  let prefTimer = 0;
   const prefetchLens = (e) => {
+    clearTimeout(prefTimer);
     const b = e.target.closest?.("button[data-id]");
     const l = b && lensById.get(b.dataset.id);
-    if (l && lensPending(l)) ensureLensValues([l], lensById).catch(() => {});
+    if (l && lensPending(l)) prefTimer = setTimeout(() => ensureLensValues([l], lensById).catch(() => {}), 140);
   };
-  document.getElementById("lens-area")?.addEventListener("pointerover", prefetchLens);
-  document.getElementById("lens-area")?.addEventListener("focusin", prefetchLens);
+  for (const id of ["lens-area", "lens-picker"]) document.getElementById(id)?.addEventListener("pointerover", prefetchLens);
 
   // --- go --------------------------------------------------------------------------------------------------------
   renderTopbar(nation);
@@ -1308,6 +1377,8 @@ async function main() {
   const kickEager = () => { if (!eagerKicked) { eagerKicked = true; EAGER_DATA.forEach((n) => loadData(n)); } };
   requestAnimationFrame(() => setTimeout(kickEager, 0));
   setTimeout(kickEager, 400);
+  // Cartão de boas-vindas (primeira visita, sem link): antes dos módulos, para aparecer junto com o mapa.
+  app.abertura = initAbertura(app, { nation, nMunicipios: w.raw.counties?.length, nLentes: lensFile.lenses.length, buscar: () => search.focus() });
   // Extensions load after the first frame is on its way; a missing extension folder is fine.
   installExtensions(app);
   // Repeat visits: the Service Worker (sw.js) keeps the pack's content-hashed files, so they are not downloaded or

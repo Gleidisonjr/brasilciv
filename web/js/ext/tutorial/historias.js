@@ -18,8 +18,8 @@
 //   valores   (D, V) → {…}   números só deste passo (opcional; V = valores da história)
 //   camera    "brasil" | {uf: "MT"} | {ufs: [...]} | {regiao: "CO"} | {municipio: "<código IBGE>"}
 //             ou (D, V) → um desses (ex.: o maior município de um ranking)
-//   lente     id de uma lente (veja o botão "Lentes"); null = sem lente (só o terreno); omitido = mantém a atual
-//   camadas   {id: true|false} (ids do menu "Mapa": roads, rail, hubs, power, wonders, territorios, comex-rotas, usinas)
+//   lente     id de uma lente (veja "Todas as lentes"); null = sem lente (só o terreno); omitido = mantém a atual
+//   camadas   {id: true|false} (ids do botão "Camadas": roads, rail, hubs, power, wonders, territorios, comex-rotas, usinas)
 //   painel    {id: "agro", arg: "ranking"} abre app.agro.open("ranking"); {id, abrir(app)} para casos especiais
 //   fonte     de onde vêm os dados do passo (texto curto)
 //
@@ -248,7 +248,7 @@ export const HISTORIAS = [
           ti: D.F.km2(D.soma("ti_km2")),
           pct: D.F.pct((D.soma("ti_km2") ?? NaN) / D.soma("land_km2")),
         }),
-        texto: "As terras indígenas somam <b>{ti}</b>, <b>{pct}</b> da área do país. A camada <b>Terras indígenas e UCs</b> (menu Mapa) desenha os limites delas e das unidades de conservação.",
+        texto: "As terras indígenas somam <b>{ti}</b>, <b>{pct}</b> da área do país. A camada <b>Terras indígenas e UCs</b> (botão Camadas) desenha os limites delas e das unidades de conservação.",
         fonte: "FUNAI; MMA: CNUC",
       },
     ],
@@ -603,7 +603,7 @@ export const HISTORIAS = [
           };
           return { mt: D.F.pct(g("MT"), 2), br: D.F.pct(g(null), 2) };
         },
-        texto: "Entre os censos de 2010 e 2022 a população do estado cresceu <b>{mt}</b> ao ano, contra <b>{br}</b> no Brasil. Para um retrato completo, use o botão <b>Relatório</b> e gere o PDF de Mato Grosso.",
+        texto: "Entre os censos de 2010 e 2022 a população do estado cresceu <b>{mt}</b> ao ano, contra <b>{br}</b> no Brasil. Para um retrato completo, abra <b>Relatório em PDF</b>, no menu Ferramentas, e gere o PDF de Mato Grosso.",
         fonte: "IBGE: Censos 2010 e 2022",
       },
     ],

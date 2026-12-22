@@ -1,16 +1,15 @@
 // Relatório econômico em PDF (padrão ABNT) de qualquer município ou UF, gerado no navegador.
-// Botão "Relatório" na barra do topo (escolhe UF e município) e botão "Relatório PDF" na ficha do painel Dados
-// (gancho: evento "dados:ficha" emitido por dados/ficha.js). Dados: data/counties.json, data/sources.json e
+// Painel "Relatório" (município atual ou uma UF inteira) e botão "Relatório PDF" na página do município, que chama
+// app.relatorio.gerar(). Dados: data/counties.json, data/sources.json e
 // data/relatorio/<UF>.json (série do PIB 2002–2023 e VAB por atividade, baixado só quando se gera um relatório).
 // Biblioteca: jsPDF pela CDN jsDelivr, com Subresource Integrity, carregada no primeiro uso.
 import { montarRelatorio, linhas, UF_NOME } from "./dados.js";
 import { gerarPDF } from "./pdf.js";
-import { esc } from "../../format.js";
+import { criarPainel, nota, paragrafo, controles, escolha, detalhes, esc } from "../kit/index.js";
 
 const JSPDF_VERSION = "4.2.1";
 export const JSPDF_URL = `https://cdn.jsdelivr.net/npm/jspdf@${JSPDF_VERSION}/dist/jspdf.umd.min.js`;
 const JSPDF_SRI = "sha384-qovJwSBbRDPP5cEjCp8S0UP66wrvnjaa60XMOGzTNanrThcrGfXfnZkvgY8N1KT3";
-const CSS_HREF = new URL("../../../css/relatorio.css", import.meta.url).href;
 const PREFS = "brasilciv.relatorio";
 
 let jspdfLoad = null;
@@ -31,12 +30,8 @@ function loadJsPDF() {
 const slug = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w]+/g, "_").replace(/^_|_$/g, "");
 
 export function install(app) {
-  if (!document.getElementById("relatorio-css")) {
-    const l = document.createElement("link");
-    l.id = "relatorio-css"; l.rel = "stylesheet"; l.href = CSS_HREF;
-    document.head.appendChild(l);
-  }
-  let rows = null, dlg = null, busy = false;
+  const M = app.municipio;
+  let rows = null, busy = false;
   const ufCache = new Map();
   const prefs = (() => { try { return JSON.parse(localStorage.getItem(PREFS)) || {}; } catch { return {}; } })();
 
@@ -83,80 +78,37 @@ export function install(app) {
     } finally { busy = false; }
   }
 
-  // --- diálogo do botão do topo ------------------------------------------------------------------------------
-  function abrir(pre = {}) {
-    if (!dlg) {
-      dlg = document.createElement("dialog");
-      dlg.className = "panel rl-dlg";
-      dlg.setAttribute("aria-label", "Relatório econômico em PDF");
-      dlg.innerHTML = `<form method="dialog" class="rl-form">
-        <h2>Relatório econômico em PDF</h2>
-        <p class="rl-muted">Documento no padrão ABNT (capa, folha de rosto, resumo, sumário, tabelas no padrão IBGE, gráficos e referências), só com estatística descritiva de dados oficiais. Gerado no seu navegador.</p>
-        <label>Unidade da Federação <select name="uf">${Object.entries(UF_NOME).sort((a, b) => a[1].localeCompare(b[1])).map(([k, v]) => `<option value="${k}">${esc(v)} (${k})</option>`).join("")}</select></label>
-        <label>Município <select name="muni"><option value="">— relatório da UF inteira —</option></select></label>
-        <details><summary>Autor e local (opcional, aparecem na capa)</summary>
-          <label>Autor <input name="autor" type="text" maxlength="120" placeholder="BrasilCiv (geração automática)"></label>
-          <label>Local <input name="local" type="text" maxlength="80" placeholder="[S. l.]"></label>
-        </details>
-        <p class="rl-status" role="status" aria-live="polite"></p>
-        <div class="rl-actions"><button type="button" class="btn rl-go">Gerar PDF</button><button value="cancel" class="btn">Fechar</button></div>
-      </form>`;
-      document.body.appendChild(dlg);
-      const f = dlg.querySelector("form");
-      f.autor.value = prefs.autor || "";
-      f.local.value = prefs.local || "";
-      const fill = async () => {
-        const rs = await ensureRows();
-        const uf = f.uf.value;
-        f.muni.innerHTML = `<option value="">— relatório da UF inteira —</option>` + rs.filter((r) => r.state === uf)
-          .sort((a, b) => a.name.localeCompare(b.name, "pt-BR")).map((r) => `<option value="${esc(r.geoid)}">${esc(r.name)}</option>`).join("");
-      };
-      f.uf.onchange = () => fill();
-      const st = dlg.querySelector(".rl-status");
-      const status = (t, cls = "") => { st.textContent = t; st.className = `rl-status ${cls}`; };
-      dlg.querySelector(".rl-go").onclick = async () => {
-        prefs.autor = f.autor.value.trim(); prefs.local = f.local.value.trim();
+  // --- painel ----------------------------------------------------------------------------------------------------
+  let uf = "";
+  const p = criarPainel(app, {
+    id: "relatorio", botao: "btn-relatorio", icone: "book", rotulo: "Relatório", grupo: "ferramentas", municipal: true,
+    dica: "Relatório econômico em PDF (padrão ABNT) de um município ou de uma UF", titulo: "Relatório econômico em PDF",
+    aoMunicipio: (m) => { if (m) uf = ""; },
+    aoUf: (u) => { uf = u; p.redesenhar(); return true; },
+    desenhar(el) {
+      const m = M.info(), alvo = uf || !m ? { kind: "uf", uf: uf || "MT" } : { kind: "muni", geoid: m.geoid };
+      const nome = alvo.kind === "uf" ? UF_NOME[alvo.uf] : `${m.nome} – ${m.uf}`;
+      el.innerHTML = `${paragrafo("Documento no padrão ABNT (capa, folha de rosto, resumo, sumário, tabelas no padrão IBGE, gráficos e referências), só com estatística descritiva de dados oficiais. Gerado no seu navegador.")}
+        ${controles(escolha("uf", "Relatório de", [...(m ? [["", `${m.nome} – ${m.uf}`]] : []), ...Object.entries(UF_NOME).sort((a, b) => a[1].localeCompare(b[1], "pt-BR")).map(([k, v]) => [k, `${v} (estado inteiro)`])], m && !uf ? "" : alvo.uf))}
+        ${detalhes("Autor e local (opcional, aparecem na capa)", controles(`<label class="k-esc"><span>Autor</span><input type="text" name="autor" maxlength="120" value="${esc(prefs.autor || "")}" placeholder="BrasilCiv (geração automática)"></label>`,
+          `<label class="k-esc"><span>Local</span><input type="text" name="local" maxlength="80" value="${esc(prefs.local || "")}" placeholder="[S. l.]"></label>`))}
+        <div class="k-acoes"><button type="button" class="k-btn forte rl-go">Gerar PDF de ${esc(nome)}</button></div><p class="k-nota rl-status" role="status" aria-live="polite"></p>
+        ${nota("Precisa de conexão na primeira vez: a biblioteca de PDF vem de cdn.jsdelivr.net.")}`;
+      el.querySelector("select").onchange = (e) => { uf = e.target.value; p.redesenhar(); };
+      el.querySelectorAll("input").forEach((i) => (i.oninput = () => {
+        prefs[i.name] = i.value.trim();
         try { localStorage.setItem(PREFS, JSON.stringify(prefs)); } catch { /* sem armazenamento */ }
-        const b = dlg.querySelector(".rl-go");
+      }));
+      const b = el.querySelector(".rl-go"), s = el.querySelector(".rl-status");
+      b.onclick = async () => {
         b.disabled = true;
-        await gerar(f.muni.value ? { kind: "muni", geoid: f.muni.value } : { kind: "uf", uf: f.uf.value }, { onStatus: status });
+        await gerar(alvo, { onStatus: (t, cls) => { s.textContent = t; s.classList.toggle("neg", cls === "err"); } });
         b.disabled = false;
       };
-      dlg._fill = fill;
-    }
-    const f = dlg.querySelector("form");
-    dlg.querySelector(".rl-status").textContent = "";
-    ensureRows().then(async (rs) => {
-      const r = pre.geoid ? rs.find((x) => x.geoid === pre.geoid) : null;
-      f.uf.value = r ? r.state : pre.uf || f.uf.value || "MT";
-      await dlg._fill();
-      if (r) f.muni.value = r.geoid;
-    }).catch((e) => { dlg.querySelector(".rl-status").textContent = `Erro ao carregar os municípios: ${e.message}`; });
-    if (!dlg.open) dlg.showModal();
-  }
-
-  app.ui.addTopButton({
-    id: "btn-relatorio", icon: "book", label: "Relatório",
-    title: "Relatório econômico em PDF (padrão ABNT) de um município ou de uma UF",
-    onClick: () => abrir(),
+    },
+    fontes: () => "<p>As mesmas tabelas do mapa; cada relatório traz a lista de referências com todas as fontes usadas.</p>",
   });
 
-  // --- gancho na ficha do painel Dados ---------------------------------------------------------------------------
-  app.on?.("dados:ficha", ({ el, geoid } = {}) => {
-    if (!el || !geoid || el.querySelector(".rl-ficha")) return;
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "btn rl-ficha";
-    b.title = "Baixar o relatório econômico deste município em PDF (padrão ABNT)";
-    b.innerHTML = `<span aria-hidden="true">📄</span><span>Relatório PDF</span>`;
-    b.onclick = async () => {
-      b.disabled = true;
-      const lbl = b.lastElementChild;
-      await gerar({ kind: "muni", geoid }, { onStatus: (t, cls) => { lbl.textContent = cls === "ok" ? "Relatório PDF" : cls === "err" ? "Erro" : "Gerando…"; if (cls === "err") app.ui.toast?.(t); } });
-      b.disabled = false;
-    };
-    el.appendChild(b);
-  });
-
-  app.relatorio = { gerar, abrir };
+  app.relatorio = { gerar, abrir: (o = {}) => { if (o.geoid) M.set(o.geoid); if (o.uf) uf = o.uf; return p.abrir(); }, close: () => p.fechar() };
+  app.relatorio.open = app.relatorio.abrir;
 }

@@ -1,7 +1,5 @@
-// The city screen: a docked dashboard (a bottom sheet on phones) with the header (and its city-type badge),
-// Citizens (figure rows from citizens.json), Districts (districts.json + military.json), Economy, Workforce,
-// Resources and Compare. Plain HTML strings + inline SVG charts; render(el, model, handlers) fills `el`. The
-// citizens and districts files load on demand (h.loadData) and fill their sections when they arrive.
+// A tela da região da cidade: cabeçalho, municípios membros, economia, empregos, recursos e comparação, numa doca (folha
+// inferior no celular). HTML em texto e gráficos SVG; render(el, model, handlers) enche `el`.
 import { dollars, esc, int, pct } from "../../format.js";
 import { compact, money, popShort, yieldValue } from "./fmt.js";
 import { icon, glyph } from "../../ui/icon.js";
@@ -9,8 +7,6 @@ import { css } from "../../color.js";
 import { isCapital } from "../../world.js";
 import { sparkline, meter, bar } from "./charts.js";
 import { popSeries, rankCount, resourceValue, LAND } from "./model.js";
-import { citizensHtml, mountCitizens } from "./citizens.js";
-import { badgeHtml, cityDistricts, districtsHtml } from "./districts.js";
 
 // Cidadãos, distritos e força de trabalho do usaciv dependem de dados de emprego que ainda não temos para o Brasil.
 const TABS = [
@@ -21,6 +17,8 @@ const TABS = [
   ["compare", "Comparar", "layers"],
 ];
 
+/** PIB por habitante publicado pelo IBGE (PIB ÷ população que o IBGE usou no ano). */
+const porHab = (o) => o.gdp_per_capita ?? null;
 const signed = (g, d = 1) => (g == null ? "–" : `${g >= 0 ? "+" : "−"}${Math.abs(g * 100).toFixed(d).replace(".", ",")}%`);
 const f3 = (x) => (x == null ? "–" : x.toFixed(3).replace(".", ","));
 const rankCache = new WeakMap();
@@ -60,21 +58,20 @@ function header(m) {
   const g = Number.isFinite(c.growth) ? c.growth : null;
   const yrs = Array.isArray(c.growth_years) ? c.growth_years : null;
   const growth = g == null ? "" : `<span class="cv-growth ${g >= 0 ? "good" : "bad"}" title="Variação da população ${yrs ? `${yrs[0]}–${yrs[1]}` : ""}. Brasil: ${signed(n.growth)}">${g >= 0 ? "▲" : "▼"} ${signed(Math.abs(g)).slice(1)}${yrs ? ` <small>desde ${yrs[0]}</small>` : ""}</span>`;
-  const perCap = c.gdp != null && c.population ? c.gdp / c.population : null;
+  const perCap = porHab(c);
   const r = c.ranks || {};
   const N = (k) => countOf(cities, k);
   return `
   <div class="sheet-grip cv-grip" aria-hidden="true"></div>
   <header class="cv-head" style="--sc:${col}">
     <div class="cv-ribbon" aria-hidden="true"></div>
-    <button class="icon-btn cv-close" data-close aria-label="Fechar a tela da cidade (Esc)" title="Voltar ao mapa (Esc)">${icon("close", "✕", { size: 13 })}</button>
-    <div class="cv-kind">Tela da cidade · ${c.metro === false ? "Município" : "Região metropolitana"}</div>
+    <button class="icon-btn cv-close" data-close aria-label="Fechar a região da cidade (Esc)" title="Voltar ao mapa (Esc)">${icon("close", "✕", { size: 13 })}</button>
+    <div class="cv-kind">${c.metro === false ? "Cidade de um município só" : "Região da cidade"}</div>
     <div class="cv-title">
       <div class="cv-crest" aria-hidden="true"><span>${esc(popShort(c.population))}</span></div>
       <div class="cv-tt">
         <h2 class="cv-name" tabindex="-1">${isCapital(c) ? `<span class="cv-cap" title="Capital federal">★</span> ` : c.state_capital ? `<span class="cv-cap" title="Capital estadual">☆</span> ` : ""}${esc(c.name)}</h2>
         <div class="cv-full">${esc(c.full || "")}</div>
-        <div class="cv-typeslot" data-ctype></div>
         ${chips ? `<div class="chips">${chips}</div>` : ""}
       </div>
     </div>
@@ -90,7 +87,7 @@ function header(m) {
       ${rankBadge(r.growth, N("growth"), "Crescimento", r.growth != null ? `Crescimento: ${r.growth}º de ${N("growth")} (1 = o que mais cresce)` : "")}
     </div>
   </header>
-  <nav class="cv-tabs" aria-label="Seções da tela da cidade">
+  <nav class="cv-tabs" aria-label="Seções da região da cidade">
     ${TABS.map(([id, label, ic]) => `<button type="button" data-tab="${id}">${icon(ic, "•", { size: 14 })}<span>${label}</span></button>`).join("")}
   </nav>`;
 }
@@ -104,8 +101,8 @@ function citizens(m) {
         <span class="sv"><b>${v == null ? "–" : fmt(v)}</b>${sub ? `<small>${sub}</small>` : ""}</span></div>
       ${meter(v, tick, max ?? Math.max(v || 0, us || 0) * 1.35, better)}
     </div>`;
-  const perCap = c.gdp != null && c.population ? c.gdp / c.population : null;
-  const nPerCap = n.gdp && n.population ? n.gdp / n.population : null;
+  const perCap = porHab(c);
+  const nPerCap = porHab(n);
   const multi = m.tiles.length > 1;
   const tilesNote = multi
     ? `No mapa, cada hex da região mostra <b>≈ habitantes</b> (densidade dos municípios × área do hex, uma estimativa) e o
@@ -117,12 +114,13 @@ function citizens(m) {
     <div class="cv-stats">
       ${row("l-income", "💵", "PIB por habitante", perCap, nPerCap, money, "high")}
       ${row("l-income", "💼", "Rendimento do trabalho (2022)", c.work_income, n.work_income, money, "high")}
-      ${row("unemployment", "😐", "Desocupação (2022)", c.unemployment, n.unemployment, (x) => pct(x), "low")}
+      ${row("unemployment", "😐", "Desocupação (2022)", c.unemployment_censo2022 ?? c.unemployment, n.unemployment_censo2022 ?? n.unemployment, (x) => pct(x), "low")}
       ${row("l-bachelors", "🎓", "Ensino superior (2022)", c.bachelors, n.bachelors, (x) => pct(x), "high")}
       ${row("l-bachelors", "📈", "IDHM (2010)", c.idhm, n.idhm, f3, "high", 1)}
     </div>
     <div class="cv-legend-tiles">${tileLegend(m)}<p>${tilesNote}</p></div>
     <h4 class="cv-h4">Municípios membros <span class="muted">(${c.municipalities || (c.counties || []).length})</span></h4>
+    <p class="cv-note">Toque num município para abrir a página dele, com todos os números.</p>
     <div class="cv-counties" data-counties><p class="muted cv-note">Carregando municípios…</p></div>
   </section>`;
 }
@@ -146,21 +144,12 @@ export function countiesTable(m, data) {
   return `<div class="cv-ctable" role="table" aria-label="Municípios membros">
     <div class="cv-cr cv-cr-h" role="row"><span role="columnheader">Município</span><span role="columnheader">Hab.</span><span role="columnheader">/km²</span><span role="columnheader">PIB/hab.</span></div>
     ${show.map((r) => `<div class="cv-cr" role="row">
-      <span role="cell" class="cv-cn">${esc(r[col.name])} <small>${esc(r[col.state])}</small>${bar(r[col.population] / maxPop, "var(--sc, #c9a45c)")}</span>
+      <span role="cell" class="cv-cn"><button type="button" class="k-link" data-municipio="${esc(r[col.geoid])}">${esc(r[col.name])}</button> <small>${esc(r[col.state])}</small>${bar(r[col.population] / maxPop, "var(--sc, #c9a45c)")}</span>
       <span role="cell">${compact(r[col.population])}</span><span role="cell">${r[col.density] != null ? int(r[col.density]) : "–"}</span>
       <span role="cell">${compact(r[col.income])}</span></div>`).join("")}
     ${rows.length > show.length ? `<p class="muted cv-note">e mais ${rows.length - show.length}.</p>` : ""}
-    <p class="cv-note">${esc(data.vintage || "")}; população estimada de 2021.</p>
+    <p class="cv-note">${esc(data.vintage || "")}; habitantes pela estimativa de 2026.</p>
   </div>`;
-}
-
-// --- districts -----------------------------------------------------------------------------------------------------
-function districts(m) {
-  return `
-  <section class="cv-sec" id="cv-districts" data-sec="districts" aria-labelledby="cv-h-districts">
-    <h3 id="cv-h-districts">${icon("l-developed", "🏙", { size: 15 })}Districts</h3>
-    <div data-districts>${districtsHtml(m, undefined, null)}</div>
-  </section>`;
 }
 
 // --- economy -------------------------------------------------------------------------------------------------------
@@ -168,8 +157,8 @@ function economy(m) {
   const c = m.city, nat = m.nation, n = nat.nation;
   const r = c.ranks || {};
   const cities = m.cityList;
-  const perCap = c.gdp != null && c.population ? c.gdp / c.population : null;
-  const usPerCap = n.gdp && n.population ? n.gdp / n.population : null;
+  const perCap = porHab(c);
+  const usPerCap = porHab(n);
   const yields = nat.yields.map((y) => {
     const v = c.yields?.[y.key];
     const rk = r[y.key];
@@ -181,7 +170,7 @@ function economy(m) {
   const gi = m.gdpInds;
   const maxShare = gi.length ? Math.max(...gi.map((d) => Math.max(d.share, d.natShare))) : 1;
   const gdpRow = (d) => d.undisclosed
-    ? `<div class="cv-ind und" title="BEA withholds some county figures to protect individual businesses: ${esc(d.missing.map((k) => nat.industries?.[k] || k).join(", ") || "several industries")}. This is the metro's GDP minus every disclosed industry.">
+    ? `<div class="cv-ind und" title="Parte que a fonte não divulga por setor">
       <span class="cv-ind-ic" style="--bg:${esc(d.color)}">${icon(d.icon, "?", { size: 13 })}</span>
       <span class="cv-ind-n">${esc(d.short)}</span>
       <span class="cv-ind-v">${money(d.value)} <small>${pct(d.share, 0)}</small></span>
@@ -202,7 +191,7 @@ function economy(m) {
         usPerCap ? `<small class="${perCap >= usPerCap ? "good" : "bad"}">BR ${money(usPerCap)}</small>` : ""}</div>
       <div><span class="lbl">Parcela do PIB do Brasil</span><b>${c.gdp != null && n.gdp ? pct(c.gdp / n.gdp, 2) : "–"}</b><small>${pct(c.population / n.population, 2)} da população</small></div>
     </div>
-    <h4 class="cv-h4">Rendimentos <span class="muted">posição entre as cidades</span></h4>
+    <h4 class="cv-h4">Rendimentos <span class="muted">posição entre as cidades. PIB em reais; os outros contam empregos formais</span></h4>
     <div class="cv-yields">${yields}</div>
     <h4 class="cv-h4">Valor adicionado por setor${c.gdp_by_industry_year ? ` (${c.gdp_by_industry_year})` : ""} <span class="muted">marca = participação no Brasil</span></h4>
     ${gi.length ? `<div class="cv-inds">${gi.slice(0, 8).map(gdpRow).join("")}</div>
@@ -268,7 +257,7 @@ const COMPARE = {
   size: [
     ["População", (c) => c.population, (v) => popShort(v)],
     ["PIB", (c) => c.gdp, money],
-    ["PIB / hab.", (c) => (c.gdp != null && c.population ? c.gdp / c.population : null), money],
+    ["PIB / hab.", (c) => (porHab(c)), money],
     ["IDHM", (c) => c.idhm, f3],
   ],
   housing: [
@@ -318,11 +307,10 @@ function footer(m) {
 
 /**
  * Fill the dock. handlers: {onClose, onState(idx), onPeer(id), onSite(site), onSiteHover(site|null), onPedia,
- * loadCounties() → Promise<counties.json|null>, loadData(name) → Promise<data|null>, onDistricts(list)} (the
- * metro's districts once districts.json is in, for the map plaques).
+ * onMunicipio(geoid), loadCounties() → Promise<counties.json|null>}.
  */
 /**
- * Scrolls the dock to a section (its tab id, e.g. "districts"). Citizens and districts arrive later and change the
+ * Scrolls the dock to a section (its tab id, e.g. "economy"). The members table arrives later and changes the
  * heights above, so the section is re-aligned as they do, for up to 4 s or until the user scrolls themselves.
  */
 export function goToSection(el, id) {
@@ -399,6 +387,8 @@ export function render(el, m, h) {
   // Member counties arrive with counties.json (loaded once, on demand).
   const host = el.querySelector("[data-counties]");
   Promise.resolve(h.loadCounties()).then((data) => {
-    if (host.isConnected) host.innerHTML = countiesTable(m, data);
+    if (!host.isConnected) return;
+    host.innerHTML = countiesTable(m, data);
+    host.querySelectorAll("[data-municipio]").forEach((b) => (b.onclick = () => h.onMunicipio(b.dataset.municipio)));
   }, () => { if (host.isConnected) host.innerHTML = `<p class="muted cv-note">Tabela de municípios indisponível.</p>`; });
 }

@@ -1,17 +1,13 @@
-// City View: a Civ-style city screen as an app mode ("city").
+// Região da cidade (City View no usaciv): a tela de uma cidade do mapa, com a região metropolitana inteira, como modo do
+// app ("city"). Não confundir com a página do município (ext/municipio), que é de um município só; uma leva à outra.
 //
-//   * Clicking a city on the map opens it directly; the quick city panel (search, reports, state lists) gets an
-//     "Open City View" button. Esc or the ✕ leaves it and flies back to the camera from before.
-//   * URL: #city=<id>&view=city round-trips (the "view" hash key); Back leaves the view.
-//   * Map: the metro footprint is outlined in its state colour with a glow, the rest is dimmed; each hex shows
-//     estimated residents and its main land use; the metro's resource sites are labelled; its real districts
-//     (districts.json, BLS QCEW, plus military.json's Encampment) stand on nearby hexes at schematic positions.
-//   * Screen: a right-hand dock (a bottom sheet on phones), see screen.js.
-//   * Banners: zoomed in, the banners that show their yield row also carry the city-type badge (districts.json),
-//     handed to render/banners.js as app.state.cityBadges; districts.json loads the first time the map is zoomed in
-//     that far (or a City View opens).
-import { buildModel, placeDistricts } from "./model.js";
-import { badgeOf } from "./districts.js";
+//   * Clicar numa cidade do mapa abre a tela; o quadro rápido (busca, estados) ganha o botão "Ver a região".
+//     Esc ou o ✕ sai e volta à câmera de antes.
+//   * URL: #city=<id>&view=city.
+//   * Mapa: a região é contornada na cor do estado e o resto escurece; cada hex mostra os habitantes estimados e o uso
+//     da terra principal; os recursos da região têm rótulo.
+//   * Tela: doca à direita (folha inferior no celular), ver screen.js.
+import { buildModel } from "./model.js";
 import { createMapLayer } from "./mapLayer.js";
 import { createBannerFocus } from "./bannerFocus.js";
 import { render, goToSection } from "./screen.js";
@@ -48,7 +44,7 @@ export async function install(app) {
   const origCityPanel = app.panels.city;
   let lastCtx = null;
 
-  // --- the quick panel: keep it, add an "Open City View" button -------------------------------------------------
+  // --- the quick panel: keep it, com o botão "Ver a região" -------------------------------------------------
   function addOpenButton(city) {
     const panel = app.panels.element;
     const head = panel?.querySelector(".cp-head");
@@ -56,23 +52,19 @@ export async function install(app) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "cv-open";
-    b.innerHTML = `<span class="cv-open-ic" aria-hidden="true">${icon("layers", "▦", { size: 15 })}</span><span>Open City View</span><span class="cv-open-go" aria-hidden="true">›</span>`;
-    b.title = `Open ${city.name} in the City View: its metro on the map, citizens, economy, workforce, resources and peers`;
+    b.innerHTML = `<span class="cv-open-ic" aria-hidden="true">${icon("layers", "▦", { size: 15 })}</span><span>Ver a região</span><span class="cv-open-go" aria-hidden="true">›</span>`;
+    b.title = `${city.name}: a região no mapa, municípios, economia, empregos, recursos e cidades parecidas`;
     b.onclick = () => openCityView(city);
     head.appendChild(b);
-    addDistrictsLink(panel, city);
-  }
-
-  // The quick panel's industry list (ACS C24030: where residents work) is not the City View's Districts (BLS QCEW:
-  // industries concentrated in the metro's own jobs). A line under it says so and opens the Districts tab.
-  function addDistrictsLink(panel, city) {
-    const sec = [...panel.querySelectorAll(".cp-section")].find((s) => /where (people|residents) work/i.test(s.querySelector("h3")?.textContent || ""));
-    if (!sec || sec.querySelector(".cv-plink")) return;
-    const p = document.createElement("p");
-    p.className = "cv-plink";
-    p.innerHTML = `These are residents' industries (ACS). The metro's specialised districts, from jobs counted at employers (BLS QCEW), are in the City View. <button type="button">Districts ›</button>`;
-    p.querySelector("button").onclick = () => openCityView(city, { section: "districts" });
-    sec.appendChild(p);
+    // O quadro rápido também leva à página do município-sede.
+    const g = app.municipio?.noHex(city.cell);
+    if (!g) return;
+    const n = document.createElement("button");
+    n.type = "button";
+    n.className = "cv-open";
+    n.innerHTML = `<span class="cv-open-ic" aria-hidden="true">${icon("l-developed", "▦", { size: 15 })}</span><span>Todos os números de ${esc(app.municipio.nome(g).split(" – ")[0])}</span><span class="cv-open-go" aria-hidden="true">›</span>`;
+    n.onclick = () => { app.clearSelection(); app.municipio.abrirPagina(g); };
+    head.appendChild(n);
   }
   app.panels.city = (city, ctx) => {
     lastCtx = ctx;
@@ -94,7 +86,7 @@ export async function install(app) {
     onCity: (c) => app.selectCity(c, { fly: true }),
   });
 
-  // opts.section (citizens, districts, economy, workforce, resources, compare) scrolls the dock to that section.
+  // opts.section (citizens, economy, workforce, resources, compare) scrolls the dock to that section.
   function openCityView(city, opts = {}) {
     if (!city) return;
     cv.section = opts.section || null;
@@ -127,7 +119,7 @@ export async function install(app) {
     cv.pinned = -1;
     layer.focus(-1);
 
-    cv.dock = app.ui.dock("right", { width: dockWidth(), label: `City View: ${city.name}` });
+    cv.dock = app.ui.dock("right", { width: dockWidth(), label: `Região da cidade: ${city.name}` });
     if (!same) {
       render(cv.dock, m, {
         onClose: () => leave(true),
@@ -137,12 +129,7 @@ export async function install(app) {
         onSiteHover: (s) => layer.focus(s ? s.item.cell ?? -1 : cv.pinned),
         onPedia: () => app.pedia?.open?.("Yields"),
         loadCounties: () => app.loadCounties(),
-        loadData: (name) => app.loadData(name),
-        onDistricts: (list) => {
-          if (cv.model !== m) return;
-          placeDistricts(m, list);
-          app.requestDraw();
-        },
+        onMunicipio: (g) => { leave(false); app.municipio.abrirPagina(g); },
       });
       installSwipe(cv.dock);
     }
@@ -445,7 +432,7 @@ export async function install(app) {
   addEventListener("resize", () => {
     clearTimeout(rz);
     rz = setTimeout(() => {
-      if (app.mode === MODE && cv.dock && !app.isMobile()) app.ui.dock("right", { width: dockWidth(), label: `City View: ${cv.city?.name || ""}` });
+      if (app.mode === MODE && cv.dock && !app.isMobile()) app.ui.dock("right", { width: dockWidth(), label: `Região da cidade: ${cv.city?.name || ""}` });
     }, 150);
   });
 
@@ -453,28 +440,6 @@ export async function install(app) {
   if (app.state.selectedCity && app.panels.element && !app.panels.element.hidden && app.panels.element.dataset.kind === "city") {
     addOpenButton(app.state.selectedCity);
   }
-
-  // --- city-type badges on the map banners ------------------------------------------------------------------------
-  // render/banners.js draws a badge on banners that show their yield row (zoomed in) when app.state.cityBadges
-  // (Map id → {label, color}) has one. districts.json is big, so it loads only once the map is zoomed in that far.
-  const BADGE_RPX = 24; // banners.js shows yield rows above this hex radius
-  function setBadges(dd) {
-    if (!dd?.cities) return;
-    const map = new Map();
-    for (const c of app.data.cities) {
-      const b = badgeOf(dd, c.id);
-      if (b?.district) map.set(c.id, { label: b.label, color: b.color });
-    }
-    app.state.cityBadges = map;
-    app.requestDraw();
-  }
-  const wantBadges = (Rpx) => {
-    // districts.json ainda não existe para o Brasil (o usaciv carregava aqui os distritos da cidade)
-  };
-  app.on("data", (e) => { if (e?.name === "districts") setBadges(e.data); });
-  app.on("camera", (e) => wantBadges(e?.Rpx ?? 0));
-  if (app.data.districts) setBadges(app.data.districts);
-  else wantBadges(app.w.grid.R * app.cam.scale);
 
   app.cityView = { open: openCityView, close: () => leave(true), get city() { return cv.city; }, get model() { return cv.model; } };
 }

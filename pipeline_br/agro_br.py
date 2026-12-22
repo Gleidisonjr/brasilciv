@@ -18,45 +18,27 @@ Saídas: lentes (grupo "agro"), colunas no counties.json, web/data/agro.json (pa
 
 from __future__ import annotations
 
-import difflib
-import hashlib
 import json
-import pickle
 import sys
-import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-from pipeline.core.hexgrid import HexGrid  # noqa: E402
+from comum import Passo  # noqa: E402
 
 RA, RN, WEB = ROOT / "raw_agro", ROOT / "raw_new", ROOT / "web" / "data"
 if not (RA / "pam_total.csv").exists():
     print("agro: raw_agro/pam_total.csv ausente, pulando")
     sys.exit(0)
 
-W = pickle.load(open(ROOT / "pipeline_br" / "_cache" / "world.pkl", "rb"))
-grid = HexGrid(**W["grid"])
-owner = W["owner"]
-mun_ids = W["mun_ids"]
+passo = Passo("agro", "raw_agro")
+cdoc, ci = passo.cdoc, passo.ci
+ratio_lens, add_col, add_lens, fileinfo = passo.ratio_lens, passo.add_col, passo.add_lens, passo.fileinfo
+fields, lenses = passo.fields, passo.lenses
+find = passo.nomes(corte=0.88).find
 
-# --- parcelas município → hex (as mesmas do econ_br) ---------------------------------------------------------------
-tot = defaultdict(int)
-for cell, cnt in W["cell_mun_pts"].items():
-    for m, n in cnt.items():
-        tot[m] += n
-share = defaultdict(list)
-for cell, cnt in W["cell_mun_pts"].items():
-    for m, n in cnt.items():
-        share[mun_ids[m]].append((cell, n / tot[m]))
-cdoc = json.load(open(WEB / "counties.json"))
-ci = {k: j for j, k in enumerate(cdoc["columns"])}
-for r in cdoc["rows"]:
-    if not share.get(r[ci["geoid"]]) and r[ci["cell"]] is not None:
-        share[r[ci["geoid"]]] = [(r[ci["cell"]], 1.0)]
 GEOS = [r[ci["geoid"]] for r in cdoc["rows"]]
 ROW = {r[ci["geoid"]]: r for r in cdoc["rows"]}
 GSET = set(GEOS)
@@ -64,76 +46,8 @@ land = {g: r[ci["land_km2"]] for g, r in ROW.items() if r[ci["land_km2"]]}
 pop = {g: r[ci["population"]] for g, r in ROW.items() if r[ci["population"]]}
 
 
-def spread(values: dict) -> list:
-    out = [0.0] * grid.size
-    for cod, v in values.items():
-        if v is None:
-            continue
-        for cell, f in share.get(cod, ()):
-            out[cell] += v * f
-    return out
-
-
-def ratio_lens(num: dict, den: dict, scale=1.0, digits=3, min_den=0.0):
-    a, b = spread(num), spread({k: den[k] for k in num if k in den})
-    return [round(a[i] / b[i] * scale, digits) if owner[i] >= 0 and b[i] > min_den else None for i in range(grid.size)]
-
-
-def pct_rank(vals, lo=0.02, hi=0.98):
-    v = sorted(x for x in vals if x is not None)
-    return [v[int(lo * (len(v) - 1))], v[int(hi * (len(v) - 1))]] if v else [0, 1]
-
-
-def norm(s: str) -> str:
-    s = unicodedata.normalize("NFD", str(s)).encode("ascii", "ignore").decode().upper()
-    return "".join(ch for ch in s if ch.isalnum())
-
-
 def num(s):
     return pd.to_numeric(s, errors="coerce")
-
-
-def fileinfo(name, url):
-    p = RA / name
-    return {"file": name, "url": url, "retrieved": "2026-12-21", "bytes": p.stat().st_size,
-            "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
-
-
-cols, fields, lenses = {}, [], []
-US = {l["id"]: l["ramp"] for l in json.load(open(ROOT / "pipeline_br" / "ref" / "us_lenses.json"))["lenses"]}
-
-
-def add_col(key, label, fmt, unit, source, desc, values, higher="neutral"):
-    cols[key] = values
-    fields.append({"key": key, "label": label, "format": fmt, "unit": unit, "higher_is": higher, "source": source, "description": desc})
-
-
-def add_lens(id_, name, emoji, icon, unit, fmt, ramp, higher, source, desc, vals, scale="linear", note=None, domain=None):
-    d = domain or pct_rank([x for x in vals if x is not None and (scale != "log" or x > 0)])
-    L = {"id": id_, "group": "agro", "name": name, "icon": icon, "emoji": emoji, "unit": unit, "format": fmt, "scale": scale,
-         "higher_is": higher, "source": source, "ramp": US[ramp], "domain": [round(d[0], 4), round(d[1], 4)],
-         "description": desc, "values": vals}
-    if note:
-        L["note"] = note
-    lenses.append(L)
-
-
-# nome → geoid (fontes sem código IBGE: PSR, Garantia-Safra)
-key_of = {(r[ci["state"]], norm(r[ci["name"]])): g for g, r in ROW.items()}
-by_uf = defaultdict(list)
-for (uf, nm) in key_of:
-    by_uf[uf].append(nm)
-ALIAS = {("RN", "ASSU"): "ACU", ("RN", "CAMPOGRANDE"): "AUGUSTOSEVERO", ("RN", "BOASAUDE"): "JANUARIOCICCO",
-         ("PB", "SANTAREM"): "JOCACLAUDINO", ("PB", "SAODOMINGOSDEPOMBAL"): "SAODOMINGOS", ("TO", "SAOVALERIODANATIVIDADE"): "SAOVALERIO",
-         ("GO", "BOMJESUS"): "BOMJESUSDEGOIAS"}
-
-
-def find(uf, nome):
-    nm = ALIAS.get((uf, norm(nome)), norm(nome))
-    if (uf, nm) in key_of:
-        return key_of[(uf, nm)]
-    c = difflib.get_close_matches(nm, by_uf.get(uf, []), 1, 0.88)
-    return key_of[(uf, c[0])] if c else None
 
 
 CHECK = {}   # conferência com totais oficiais: nome → {calculado, oficial, dif_pct}
@@ -521,25 +435,6 @@ out = {
 json.dump(out, open(WEB / "agro.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print(f"agro.json: {len(rows)} municípios, {len(precos)} séries de preços, {(WEB / 'agro.json').stat().st_size/1e6:.1f} MB")
 
-ld = json.load(open(WEB / "lenses.json"))
-ids = {l["id"] for l in lenses}
-ld["lenses"] = [l for l in ld["lenses"] if l["id"] not in ids] + lenses
-if not any(gr["id"] == "agro" for gr in ld["groups"]):
-    ld["groups"].append({"id": "agro", "name": "Agronegócio e crédito rural"})
-json.dump(ld, open(WEB / "lenses.json", "w"), ensure_ascii=False, separators=(",", ":"))
-
-for f in fields:
-    if f["key"] in cdoc["columns"]:
-        j = cdoc["columns"].index(f["key"])
-        for r in cdoc["rows"]:
-            r[j] = cols[f["key"]].get(r[ci["geoid"]])
-        continue
-    cdoc["columns"].append(f["key"])
-    cdoc["fields"].append(f)
-    for r in cdoc["rows"]:
-        v = cols[f["key"]].get(r[ci["geoid"]])
-        r.append(None if v is None else round(float(v), 2))
-json.dump(cdoc, open(WEB / "counties.json", "w"), ensure_ascii=False, separators=(",", ":"))
 
 SIDRA = "https://apisidra.ibge.gov.br/values"
 WF = "https://github.com/Gleidisonjr/brasilciv/blob/main/tools/coleta_agro.py"
@@ -589,7 +484,7 @@ if (RA / "garantia_safra_mes.csv").exists():
                 "used_for": ["Ficha agro"], "files": [fileinfo("garantia_safra_mes.csv", "https://portaldatransparencia.gov.br/download-de-dados/garantia-safra/<AAAAMM>")]})
 for s_ in NEW:
     s_["description"] += f" Coleta: {WF}."
-src = json.load(open(WEB / "sources.json"))
-src = [x for x in src if x["id"] not in {y["id"] for y in NEW}] + NEW
-json.dump(src, open(WEB / "sources.json", "w"), ensure_ascii=False, separators=(",", ":"))
+for k, vals in passo.cols.items():  # duas casas bastam para reais, hectares e percentuais
+    passo.cols[k] = {g: None if v is None else round(float(v), 2) for g, v in vals.items()}
+passo.gravar(NEW)
 print(f"{len(lenses)} lentes novas, {len(fields)} colunas de municípios, {len(NEW)} fontes")

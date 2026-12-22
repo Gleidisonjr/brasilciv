@@ -1,215 +1,109 @@
-# brasilciv — o Brasil como mapa de jogo de estratégia
+# brasilciv
 
-**O Brasil real desenhado como um mapa 4X (estilo Civilization), feito só com dados públicos.**
-Terreno em hexágonos a partir de relevo e cobertura da terra, cidades com "rendimentos" tirados do PIB municipal,
-lentes que recolorem o país por indicador e usinas como recursos. Todo número tem fonte no Almanaque do app.
+[English](README.en.md) · **[Abrir o mapa](https://gleidisonjr.github.io/brasilciv/)** · [Sobre](https://gleidisonjr.github.io/brasilciv/sobre.html) · [Catálogo dos dados](https://gleidisonjr.github.io/brasilciv/catalogo.html) · [API](https://gleidisonjr.github.io/brasilciv/api/)
 
-[English version](README.en.md) · Demo: **https://gleidisonjr.github.io/brasilciv/** · [Catálogo dos dados](https://gleidisonjr.github.io/brasilciv/catalogo.html) · Código: [github.com/Gleidisonjr/brasilciv](https://github.com/Gleidisonjr/brasilciv)
+**Um dataset interativo do Brasil.** Economia, trabalho, saúde, moradia, clima e território dos
+<!--n:municipios-->5.571<!--/n--> municípios, de <!--n:fontes-->94<!--/n--> fontes públicas, num mapa de hexágonos com cara de jogo de
+estratégia. Cada número diz de onde veio, de que ano é e se é dado oficial ou conta feita aqui. O site é estático: abre no
+celular, sem cadastro e sem servidor.
 
-![Mapa hexagonal do Brasil com estandartes de cidades](docs/media/hero.jpg)
+[![O mapa do Brasil em hexágonos, com as cidades e a barra de indicadores](docs/media/mapa.jpg)](https://gleidisonjr.github.io/brasilciv/)
 
-![Navegando pelo mapa](docs/media/brasilciv.gif)
+## O que dá para fazer
 
-> Fork do [usaciv](https://karpathy.ai/usaciv/) de Andrej Karpathy (código MIT). O frontend, a arte desenhada em
-> código e a ideia são dele; este projeto troca os dados dos EUA pelos do Brasil, reescreve o pipeline de dados e
-> traduz e adapta a interface.
+- **Colorir o mapa** com <!--n:lentes-->143<!--/n--> lentes organizadas por tema. A legenda é um histograma e serve de filtro.
+- **Abrir um município** e ver a ficha completa, comparar com outros, cruzar dois indicadores e baixar tudo em CSV.
+- **Explorar por assunto** em painéis próprios: conjuntura, economia regional, trabalho, agro, comércio exterior, finanças das
+  prefeituras, população e previdência, moradia.
+- **Voltar no tempo** com o PIB de cada município de 2002 a 2023, já descontada a inflação.
+- **Perguntar em SQL** aos dados, no próprio navegador, com perguntas prontas para começar.
+- **Seguir histórias guiadas** de poucos passos, com os números calculados na hora.
+- **Usar os dados fora do site**: [API estática](https://gleidisonjr.github.io/brasilciv/api/) em JSON, CSV e Parquet,
+  [pacote Python](pacote/README.md) e [cinco notebooks](notebooks/) de Python e SQL.
 
-## O que tem
-
-- **Mapa**: 109×127 hexágonos de 25 km de raio (5.203 no Brasil), projeção Albers do IBGE, 27 unidades da federação,
-  relevo do ETOPO1, cobertura da terra do MODIS separada por bioma, rios e represas, rodovias, ferrovias, portos e aeroportos.
-- **Cidades**: 245 estandartes — 74 regiões metropolitanas, RIDEs e aglomerações urbanas do IBGE com 150 mil+ habitantes,
-  mais municípios de 80 mil+ fora delas e todas as capitais.
-- **Rendimentos** (barra superior, estandartes, relatórios com rankings): Comida = valor adicionado da agropecuária,
-  Produção = indústria, Ouro = PIB, Comércio = serviços privados, Governo = administração pública. Em reais de 2021.
-- **44 lentes** em 8 grupos: densidade, PIB per capita, IDHM, setores, clima, terra, dados recentes de 2023–2026 (IDEB,
-  frota, RAIS 2025, Bolsa Família, rebanhos, leitos…), linha do tempo do PIB 2002–2023. A legenda é um histograma que filtra o mapa por faixa.
-- **Pergunte ao mapa** 🔎: perguntas sobre os 5.564 municípios respondidas com SQL no próprio navegador (DuckDB-WASM,
-  sem servidor e sem chave paga). 12 perguntas prontas em português ("10 municípios com mais bois por habitante",
-  "renda do trabalho vs IDEB por estado"…), SQL editável, tabela, CSV e os
-  municípios (ou estados) da resposta realçados no mapa. Modo IA opcional: a pessoa cola a própria chave (Claude ou
-  OpenAI) e a pergunta vira SQL; a chave fica só no navegador.
-- **Linha do tempo**: PIB de cada município de 2002 a 2023, em reais de 2025.
-- **[Catálogo dos dados](web/catalogo.html)**: página estática com cada fonte (órgão, edição, licença, link oficial,
-  arquivos com sha256) e as lentes e colunas que ela alimenta. 36 fontes hoje.
-- **Atualização automática mensal**: um workflow do GitHub Actions coleta as fontes oficiais, refaz os dados e abre um PR.
-- 🚧 Outras frentes em andamento (novas fontes municipais e melhorias de interface), integradas aos poucos.
-- **Tela da cidade**: municípios membros, PIB por setor com especialização (×N vs. Brasil), usinas, cidades parecidas.
-- **Recursos**: 136 usinas (hidrelétricas, nuclear, gás, carvão, óleo, biomassa, eólica, solar).
-- **Almanaque**: metodologia, regras de cada classificação e todas as fontes com URL e checksum.
-
-| Lente PIB per capita | Perfil econômico | Tela da cidade |
+| Uma lente | Uma cidade | No celular |
 |---|---|---|
-| ![](docs/media/lente-pib-per-capita.jpg) | ![](docs/media/lente-perfil-economico.jpg) | ![](docs/media/tela-da-cidade.jpg) |
+| ![Lente de PIB per capita com a legenda em histograma](docs/media/lente.jpg) | ![Painel de uma cidade](docs/media/cidade.jpg) | ![O mapa no celular](docs/media/celular.jpg) |
 
-## Dados via API e Python
+## De onde vêm os dados
 
-Todos os indicadores municipais do mapa também saem como **API pública estática** (arquivos no GitHub Pages, sem
-servidor nem chave), documentada em [gleidisonjr.github.io/brasilciv/api/](https://gleidisonjr.github.io/brasilciv/api/)
-com especificação [OpenAPI 3.1](https://gleidisonjr.github.io/brasilciv/api/v1/openapi.json):
-
-| Arquivo (base `https://gleidisonjr.github.io/brasilciv/api/v1/`) | Conteúdo |
+| Assunto | Principais fontes |
 |---|---|
-| `index.json` | versão dos dados, data de geração, indicadores com unidade, ano, fonte e natureza (oficial, cálculo ou estimativa) |
-| `indicadores/{id}.json` e `.csv` | valor de cada município |
-| `municipios/{geoid}.json` | todos os indicadores de um município |
-| `ufs/{UF}.json` | estatísticas descritivas dos municípios da UF |
-| `brasilciv.parquet` | tabela longa consolidada (geoid, indicador, ano, valor, unidade, fonte) |
+| Economia e trabalho | IBGE (PIB dos Municípios, Censo 2022, PNAD Contínua), MTE (RAIS e Novo CAGED), Banco Central |
+| Agro e comércio exterior | IBGE (PAM, PPM, PEVS), Banco Central (Sicor), CEPEA, Conab, MDIC (Comex Stat) |
+| Finanças públicas e proteção social | Tesouro Nacional (Siconfi), MDS (Bolsa Família, CadÚnico), Previdência (INSS) |
+| Saúde e educação | DATASUS (SIM, Sinasc, Sinan, CNES), INEP (IDEB, Censo Escolar) |
+| Ambiente, clima e energia | INPE (PRODES, DETER, Queimadas), MapBiomas, FUNAI, MMA, CHIRPS, NOAA, ANEEL, EPE |
+| Terreno e infraestrutura | IBGE (malha de 2025, biomas), NOAA (ETOPO1), NASA (MODIS), DNIT, ANAC, ANTAQ, Natural Earth |
 
-```bash
-curl -s https://gleidisonjr.github.io/brasilciv/api/v1/indicadores/income.csv | head
+O [catálogo](https://gleidisonjr.github.io/brasilciv/catalogo.html) lista todas, com edição, licença, link oficial e o sha256 de cada
+arquivo. A conta por trás de cada indicador está em [docs/metodologia/](docs/metodologia/).
+
+## Como funciona
+
+```mermaid
+flowchart LR
+  F[Fontes públicas] -->|coleta mensal<br/>GitHub Actions| R[(arquivos brutos)]
+  R -->|pipeline_br<br/>Python e pandas| J[(web/data<br/>JSON)]
+  J --> Q{qualidade<br/>e contratos}
+  Q --> S[site estático<br/>Canvas 2D]
+  Q --> A[API e<br/>pacote Python]
+  J --> D[DuckDB + dbt<br/>modelo dimensional]
 ```
 
-E um pacote Python ([pacote/](pacote/README.md)) que lê a API com cache local por versão dos dados:
-
-```python
-# pip install "git+https://github.com/Gleidisonjr/brasilciv#subdirectory=pacote"
-import brasilciv as bc
-bc.indicadores()                  # catálogo
-bc.indicador("pib_per_capita")    # DataFrame geoid, municipio, uf, valor (+ metadados em .attrs)
-bc.municipio("5103403")           # Cuiabá
-bc.uf("MT")                       # estatísticas dos municípios de MT
-bc.fontes()                       # fontes oficiais e edições
-```
-
-A API é gerada pelo passo `api` (`pipeline_br/api_br.py`) direto de `web/data/counties.json`, sem lista fixa de
-indicadores, e de novo a cada publicação do site. Regras de derivação (ano, natureza, somas por UF) e limitações em
-[docs/metodologia/api.md](docs/metodologia/api.md).
-## Notebooks didáticos: como usar os dados
-
-A pasta [`notebooks/`](notebooks/) ensina a usar a tabela municipal do brasilciv com Python e SQL, só com análise
-**descritiva** (sem modelos, previsão ou inferência causal). Cada notebook está salvo já executado, com textos em português:
-
-| Notebook | O que ensina |
-|---|---|
-| [`01_comecando.ipynb`](notebooks/01_comecando.ipynb) | carregar `counties.json`, `lenses.json` e `sources.json` (local ou pela URL do site), dicionário de campos, fontes e edições, conferência com totais oficiais |
-| [`02_rankings.ipynb`](notebooks/02_rankings.ipynb) | rankings nacionais e por UF (PIB per capita, IDHM, Bolsa Família, emprego, exportações), top/bottom e armadilhas (municípios minúsculos, total × per capita, PIB × renda, dados faltando) |
-| [`03_comparando_ufs.ipynb`](notebooks/03_comparando_ufs.ipynb) | agregação por UF e região: razão das somas e média ponderada pela população (e por que não usar média simples) |
-| [`04_sql_duckdb.ipynb`](notebooks/04_sql_duckdb.ipynb) | as mesmas perguntas em SQL com DuckDB, consultando o JSON direto; `RANK`, `PERCENT_RANK`, `SUM() OVER`, CTEs |
-| [`05_mapas.ipynb`](notebooks/05_mapas.ipynb) | mapas coropléticos com geopandas (malha municipal, join pelo código IBGE, quantis, armadilha da área) |
-
-Para refazer: `pip install pandas matplotlib duckdb geopandas nbconvert ipykernel` e `python notebooks/make_notebooks.py`
-(gera e executa os cinco). As funções de apoio ficam em [`notebooks/brasilciv_dados.py`](notebooks/brasilciv_dados.py).
-
-## Fontes de dados
-
-São 36 fontes; a lista completa, sempre atualizada, está no [catálogo dos dados](web/catalogo.html) (lido de
-`web/data/sources.json`). As fontes da base do mapa:
-
-| Fonte | Publicador | Licença | Ano | Uso |
-|---|---|---|---|---|
-| PIB dos Municípios | IBGE (via composicao-pib-brasil) | Dados públicos | 2021 | Rendimentos, cidades, estados, lentes |
-| Regiões Metropolitanas, RIDEs e Aglomerações Urbanas | IBGE | Dados públicos | 2021 | Cidades do mapa |
-| Malha municipal | IBGE (via tbrugz/geodata-br) | Dados públicos | malha 2010 | Terra, estados, município de cada hex |
-| Sedes municipais | kelvins/Municipios-Brasileiros | MIT | 2021 | Posição das cidades |
-| IDHM | PNUD, Ipea e FJP | Dados públicos | Censo 2010 | Lente IDHM |
-| Biomas | IBGE (via dasprado12/biomas_brasil) | Dados públicos | 1:5.000.000 | Cobertura da terra |
-| ETOPO1 a 10' | NOAA NCEI (via g2e/etopo10) | Domínio público | 2009 | Relevo, mar |
-| MODIS MCD12C1 (IGBP) 0,05° | NASA LP DAAC | Uso livre | 2019 | Cobertura da terra |
-| Köppen-Geiger 1 km | Beck et al. 2018 | CC BY 4.0 | 1980–2016 | Lente de clima |
-| Natural Earth 1:10m / 1:50m | Natural Earth | Domínio público | v5 | Vizinhos, rios, lagos, rodovias, ferrovias, portos, aeroportos |
-| Global Power Plant Database | WRI | CC BY 4.0 | 2021 | Usinas |
-
-Detalhes de cada arquivo em [docs/DADOS.md](docs/DADOS.md); método em [docs/METODOLOGIA.md](docs/METODOLOGIA.md).
-
-## Arquitetura
-
-```
-fontes públicas (raw/) → pipeline Python (pipeline_br/) → JSON estáticos (web/data/) → site estático (web/, ES modules + Canvas 2D)
-```
-
-Diagrama completo em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). O site não tem framework, build nem servidor:
-qualquer hospedagem estática serve (GitHub Pages, via `.github/workflows/pages.yml`).
+O pipeline leva cada dado municipal para uma grade de <!--n:hexes-->5.254<!--/n--> hexágonos de 25 km de raio que cobre o país. O site lê
+JSON pronto e desenha tudo em Canvas, sem framework nem etapa de build. Em paralelo, os mesmos dados viram um modelo dimensional em
+DuckDB, com testes e documentação do dbt ([linhagem](https://gleidisonjr.github.io/brasilciv/dbt/)). Detalhes em
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) e [docs/ENGENHARIA.md](docs/ENGENHARIA.md).
 
 ## Como rodar
 
+O site, com os dados que já vêm no repositório:
+
 ```bash
-cd web && python3 -m http.server 8765    # abra http://127.0.0.1:8765
+cd web && python3 -m http.server 8765      # http://127.0.0.1:8765
 ```
 
-Os dados prontos já estão em `web/data/`. Para refazer a partir das fontes (arquivos em `raw/`, listados em `docs/DADOS.md`):
+O pipeline (Python 3.12):
 
 ```bash
 pip install -r requirements-br.txt
-python -m pipeline_br fetch --official   # fontes para raw/ (cache por sha256)
-python -m pipeline_br build              # todos os passos de pipeline_br/steps.py → web/data/
-python -m pipeline_br build agro         # um passo só (ex.: agro e crédito rural)
-python -m pipeline_br check              # qualidade (0 FAIL) e: python -m pytest -q tests_br
+python -m pipeline_br fetch                # baixa fontes para raw/
+python -m pipeline_br build                # ou um passo só: build agro
+python -m pipeline_br check                # qualidade e contratos
+python -m pytest -q tests_br
 ```
 
-Fontes oficiais que só respondem de servidores no Brasil ou do GitHub (SIDRA, gov.br, DATASUS) são coletadas no
-GitHub Actions: `tools/coleta.py` e `tools/coleta_*.py`. O workflow mensal
-[`.github/workflows/data.yml`](.github/workflows/data.yml) roda todas essas coletas, refaz os passos que têm entrada
-disponível (`tools/build_disponivel.py`), roda qualidade e testes e abre um pull request com os dados novos. Os insumos
-montados à mão uma vez (`raw_new/`, `raw_more/`) vão para o release `insumos` com `bash tools/insumos.sh`; sem ele, os
-passos que dependem deles são pulados e os dados versionados continuam valendo.
+O `build` completo precisa também das pastas `raw_*`, geradas pelas coletas de `tools/coleta_*.py`. Várias fontes do governo só
+respondem a partir do GitHub Actions; por isso a coleta roda lá.
 
-### Engenharia de dados (dbt, Dagster, contratos, CI)
+## Qualidade e testes
 
-Os JSON de `web/data/` também viram um modelo dimensional testado em DuckDB com **dbt** (staging → intermediate →
-marts: `dim_municipio`, `dim_uf`, `fct_indicador_municipio` em formato longo, `fct_usina`, `bridge_municipio_hex`),
-orquestrado por **Dagster**, com **contratos Pandera** no `check` e **CI** em cada pull request.
-Documentação do dbt com o grafo de linhagem: **[gleidisonjr.github.io/brasilciv/dbt/](https://gleidisonjr.github.io/brasilciv/dbt/)**
-([web/dbt/](web/dbt/index.html)). Arquitetura e como rodar: [docs/ENGENHARIA.md](docs/ENGENHARIA.md).
+- **Totais conferidos com o oficial.** A soma dos municípios é comparada com o número que o órgão divulgou: população do
+  Censo, vínculos da RAIS, PIB, exportações.
+- **Contratos de dados** (Pandera): formato, chaves únicas, fonte registrada e faixas válidas de cada arquivo.
+- **Testes** em pytest e no dbt, a cada pull request. Um deles falha se um número deste README ficar diferente dos dados.
+- **Atualização mensal** por pull request automático, que só vai ao ar depois de revisado.
 
-```bash
-pip install -r requirements-br.txt -r requirements-engenharia.txt
-python -m pipeline_br dbt build                        # carga no DuckDB + dbt build (modelos e testes)
-python -m pipeline_br dbt docs --publicar              # site de docs do dbt → web/dbt/
-dagster definitions validate -m orquestracao.definitions
-```
+## Decisões e limitações
 
-## O que mudou em relação ao usaciv
+- **Só estatística descritiva.** Somas, razões, medianas, rankings e índices clássicos. Não há previsão, modelo nem afirmação de causa.
+- **PIB per capita não é renda.** Mede onde a produção acontece: uma refinaria ou uma mina o faz disparar.
+- **Emprego formal não é todo o emprego.** A RAIS não vê o trabalho informal, que pesa muito no campo e em cidades pequenas.
+- **As datas variam.** O IDHM ainda é o do Censo 2010 e a divisão do PIB por setor é de 2021. O ano está sempre no rótulo.
+- **O hexágono é um resumo.** O valor de um município é repartido pela área; para o número exato, abra a ficha do município.
+- **Sem dado é sem dado.** Aparece como vazio, nunca como zero.
+- Algumas fontes chegam por espelhos públicos no GitHub, com o arquivo original identificado no catálogo.
 
-- Projeção Albers do IBGE (paralelos −2° e −22°) passada ao frontend em `world.json` → `projection.albers`.
-- Pipeline novo em `pipeline_br/` (o original em `pipeline/` é o dos EUA e fica como referência; algumas funções dele são reutilizadas).
-- Rendimentos medem valor em reais (não há ainda emprego por setor e município); Ciência virou Comércio e Cultura virou Governo.
-- Cidades por região metropolitana (IBGE) em vez de CBSA; municípios no lugar de condados.
-- Interface, formatos de número (R$, "mil", "mi", "bi") e Almanaque em português.
-- Desligados por falta de dados do Brasil: conselheiros, cidadãos, distritos, militar, maravilhas e rotas de comércio.
+## Créditos
 
-## Limitações conhecidas
+A ideia, a arte desenhada em código e a base do site são do [usaciv](https://karpathy.ai/usaciv/), de Andrej Karpathy (licença MIT), que
+faz o mesmo com os Estados Unidos. Aqui mudaram os dados, todo o pipeline, a projeção do mapa, os painéis temáticos, a API, a
+camada de engenharia de dados e o idioma. Da versão americana ficaram o desenho do mapa e a
+[geometria dos hexágonos](pipeline/).
 
-- População é a estimativa do IBGE para 2026 (Censo 2022 em colunas próprias); IDHM é de 2010.
-- O "Pergunte ao mapa"
-  baixa o DuckDB-WASM do jsDelivr na primeira consulta e usa a malha municipal de 2010 (5.564 municípios).
-- PIB per capita não é renda: municípios com refinaria, mineração ou usina aparecem muito acima da renda dos moradores.
-- O relevo usa ETOPO1 reamostrado a 10': serras estreitas (Serra do Mar) ficam suavizadas.
-- O MODIS confunde pasto com savana; dentro da Amazônia e da Mata Atlântica campo/savana é tratado como pasto (heurística documentada).
-- Algumas fontes vêm de espelhos no GitHub (não direto do IBGE); a malha municipal é a de 2010.
-- Usinas do WRI refletem dados da ANEEL de cerca de 2019.
+Projeto de [Gleidison](https://github.com/Gleidisonjr), analista de dados e estudante de Ciências Econômicas na UFMT. O código foi
+desenvolvido com um assistente de IA (Claude), sob direção, escolhas e revisão do autor.
 
-## Roadmap
-
-1. ✅ Portfólio: README, documentação, GitHub Pages, mídia.
-2. 🚧 Engenharia de dados: fontes oficiais (API SIDRA, Censo 2022), cache com proveniência, DuckDB, testes de qualidade, CI.
-3. 🚧 Novos dados: emprego (RAIS), minas (ANM), petróleo e gás (ANP), lavouras (PAM), universidades e parques como maravilhas.
-4. ✅ Análises: série temporal do PIB municipal com controle de tempo, clusters de municípios, autocorrelação espacial (LISA), convergência de renda.
-5. ✅ IA e ciência de dados: "Pergunte ao mapa" (SQL no navegador + modo LLM opcional).
-6. ✅ Catálogo dos dados e atualização automática mensal (GitHub Actions + pull request).
-7. 🚧 Em andamento: mais fontes municipais e melhorias de interface.
-
-## Competências demonstradas
-
-- **Engenharia de dados**: ingestão de fontes heterogêneas (CSV, XLS, GeoJSON, GeoTIFF, binário raster), proveniência
-  com checksums, pipeline reprodutível, contratos de dados entre backend e frontend.
-- **Análise de dados / economia**: agregação municipal → região → estado, quocientes locacionais, rankings, indicadores ponderados.
-- **Geoespacial**: projeção equivalente, grade hexagonal, amostragem raster, point-in-polygon com STRtree, interseção de biomas.
-- **Frontend de dados**: visualização em Canvas 2D, lentes com histograma interativo, i18n de um app existente.
-- **SQL analítico e IA aplicada**: DuckDB-WASM no navegador, perguntas em linguagem natural → SQL por LLM com a chave do
-  próprio usuário, sem backend.
-- **DataOps**: coleta em GitHub Actions, build incremental conforme as entradas disponíveis, PR automático com relatório.
-
-## Autor
-
-Gleidison — [GitHub](https://github.com/Gleidisonjr) · [LinkedIn](https://www.linkedin.com/in/<seu-perfil>) *(preencher)*
-
-Código sob licença MIT (ver [LICENSE](LICENSE)), mantendo o crédito a Andrej Karpathy pelo usaciv. Os dados seguem as
-licenças das fontes listadas acima.
-
-## Análises arquivadas
-
-Por decisão do projeto, o site mostra só análise descritiva. As análises estatísticas que já existiram
-(previsão do PIB 2024–2026, tipos de município por k-means, autocorrelação espacial LISA e convergência β)
-estão guardadas na branch `arquivo/analises-avancadas`; k-means, LISA e convergência também rodam no passo
-`analysis` com `BRASILCIV_AVANCADO=1`.
+Código sob licença [MIT](LICENSE). Os dados seguem a licença de cada fonte. Para citar: [CITATION.cff](CITATION.cff). Para
+contribuir: [CONTRIBUTING.md](CONTRIBUTING.md).

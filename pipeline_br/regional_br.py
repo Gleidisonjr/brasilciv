@@ -18,90 +18,34 @@ web/data/regional_mun.json (emprego por seção de cada município em 2015 e 202
 
 from __future__ import annotations
 
-import hashlib
 import json
 import math
-import pickle
 import subprocess
 import sys
-from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-from pipeline.core.hexgrid import HexGrid  # noqa: E402
+import comum  # noqa: E402
+from comum import Passo, pct_rank  # noqa: E402
 
 RR, WEB = ROOT / "raw_regional2", ROOT / "web" / "data"
 SERIE = ROOT / "analysis" / "data" / "pib_municipios_2002_2023.parquet"
-W = pickle.load(open(ROOT / "pipeline_br" / "_cache" / "world.pkl", "rb"))
-grid = HexGrid(**W["grid"])
-owner = W["owner"]
-mun_ids = W["mun_ids"]
-SIZE = grid.size
+passo = Passo("regional", "raw_regional2", coletado="2026-12-22")
+cdoc, ci, geo6 = passo.cdoc, passo.ci, passo.geo6
+ratio_lens, by_major, add_col, add_lens, fileinfo = passo.ratio_lens, passo.by_major, passo.add_col, passo.add_lens, passo.fileinfo
+fields, lenses = passo.fields, passo.lenses
+NEW: list[dict] = []
 WF = "https://github.com/Gleidisonjr/brasilciv/blob/main/tools/coleta_regional2.py"
 DOC = "https://github.com/Gleidisonjr/brasilciv/blob/main/docs/metodologia/regional.md"
-US = {l["id"]: l["ramp"] for l in json.load(open(ROOT / "pipeline_br" / "ref" / "us_lenses.json"))["lenses"]}
 
-# --- parcelas município → hex e município majoritário de cada hex (as mesmas do econ_br/analysis_br) ---------------
-tot = Counter()
-for cell, cnt in W["cell_mun_pts"].items():
-    for m, n in cnt.items():
-        tot[m] += n
-share = defaultdict(list)
-major = {}
-for cell, cnt in W["cell_mun_pts"].items():
-    if not cnt:
-        continue
-    major[cell] = mun_ids[cnt.most_common(1)[0][0]]
-    for m, n in cnt.items():
-        share[mun_ids[m]].append((cell, n / tot[m]))
-cdoc = json.load(open(WEB / "counties.json"))
-ci = {k: j for j, k in enumerate(cdoc["columns"])}
-for r in cdoc["rows"]:  # municípios pequenos demais para a treliça: hex da sede
-    g = r[ci["geoid"]]
-    if not share.get(g) and r[ci["cell"]] is not None:
-        share[g] = [(r[ci["cell"]], 1.0)]
-        major.setdefault(r[ci["cell"]], g)
 GEOS = [r[ci["geoid"]] for r in cdoc["rows"]]
 NAME = {r[ci["geoid"]]: r[ci["name"]] for r in cdoc["rows"]}
 UFOF = {r[ci["geoid"]]: r[ci["state"]] for r in cdoc["rows"]}
-geo6 = {g[:6]: g for g in GEOS}
 REG = {"1": "Norte", "2": "Nordeste", "3": "Sudeste", "4": "Sul", "5": "Centro-Oeste"}
 UF_SIGLA = {g[:2]: UFOF[g] for g in GEOS}
-
-
-def spread(values: dict) -> list:
-    out = [0.0] * SIZE
-    for cod, v in values.items():
-        if v is None:
-            continue
-        for cell, f in share.get(cod, ()):
-            out[cell] += v * f
-    return out
-
-
-def ratio_lens(num: dict, den: dict, scale=1.0, digits=3, min_den=0.0):
-    a, b = spread(num), spread({k: den[k] for k in num if k in den})
-    return [round(a[i] / b[i] * scale, digits) if owner[i] >= 0 and b[i] > min_den else None for i in range(SIZE)]
-
-
-def by_major(values: dict, digits=None):
-    out = []
-    for i in range(SIZE):
-        v = values.get(major.get(i)) if owner[i] >= 0 else None
-        if v is None or (isinstance(v, float) and not math.isfinite(v)):
-            out.append(None)
-        else:
-            out.append(round(v, digits) if digits is not None else v)
-    return out
-
-
-def pct_rank(vals, lo=0.02, hi=0.98):
-    v = sorted(x for x in vals if x is not None)
-    return [v[int(lo * (len(v) - 1))], v[int(hi * (len(v) - 1))]] if v else [0, 1]
 
 
 def fmt(x, d=2):
@@ -112,59 +56,13 @@ def fmt_int(x):
     return f"{int(round(x)):,}".replace(",", ".")
 
 
-def fileinfo(path: Path, url):
-    return {"file": path.name, "url": url, "retrieved": "2026-12-22", "bytes": path.stat().st_size,
-            "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
-
-
-cols, fields, lenses, NEW = {}, [], [], []
 OUT: dict = {"version": 1, "doc": DOC}
-
-
-def add_col(key, label, fmt_, unit, source, desc, values, higher="neutral"):
-    cols[key] = values
-    fields.append({"key": key, "label": label, "format": fmt_, "unit": unit, "higher_is": higher, "source": source, "description": desc})
-
-
-def add_lens(id_, name, emoji, icon, unit, fmt_, ramp, higher, source, desc, vals, scale="linear", note=None, domain=None, categories=None):
-    L = {"id": id_, "group": "regional", "name": name, "icon": icon, "emoji": emoji, "unit": unit, "format": fmt_, "scale": scale,
-         "higher_is": higher, "source": source, "description": desc, "values": vals}
-    if categories:
-        L.update(categories=categories, ramp=[c["color"] for c in categories], domain=[0, len(categories) - 1])
-    else:
-        d = domain or pct_rank([x for x in vals if x is not None and (scale != "log" or x > 0)])
-        L.update(ramp=US[ramp], domain=[round(d[0], 4), round(d[1], 4)])
-    if note:
-        L["note"] = note
-    lenses.append(L)
 
 
 # =================================================================================================================
 # CNAE 2.0: seções (IBGE/CONCLA) e as divisões (2 dígitos) que formam cada uma
 # =================================================================================================================
-SECOES = {
-    "A": ("Agropecuária, produção florestal, pesca e aquicultura", "Agropecuária", range(1, 4), "#7fbf3f"),
-    "B": ("Indústrias extrativas", "Extrativa (mineração, petróleo)", range(5, 10), "#8c6d4f"),
-    "C": ("Indústrias de transformação", "Indústria de transformação", range(10, 34), "#d9823b"),
-    "D": ("Eletricidade e gás", "Eletricidade e gás", range(35, 36), "#f2c14e"),
-    "E": ("Água, esgoto, atividades de gestão de resíduos e descontaminação", "Água, esgoto e resíduos", range(36, 40), "#5fb7b0"),
-    "F": ("Construção", "Construção", range(41, 44), "#c0573e"),
-    "G": ("Comércio; reparação de veículos automotores e motocicletas", "Comércio", range(45, 48), "#4fa3e0"),
-    "H": ("Transporte, armazenagem e correio", "Transporte e logística", range(49, 54), "#3d6fb6"),
-    "I": ("Alojamento e alimentação", "Alojamento e alimentação", range(55, 57), "#e07bb0"),
-    "J": ("Informação e comunicação", "Informação e comunicação", range(58, 64), "#9a7fe0"),
-    "K": ("Atividades financeiras, de seguros e serviços relacionados", "Finanças e seguros", range(64, 67), "#2e9e6a"),
-    "L": ("Atividades imobiliárias", "Imobiliário", range(68, 69), "#a3a3a3"),
-    "M": ("Atividades profissionais, científicas e técnicas", "Serviços profissionais e técnicos", range(69, 76), "#6c8ebf"),
-    "N": ("Atividades administrativas e serviços complementares", "Serviços administrativos", range(77, 83), "#b3a36b"),
-    "O": ("Administração pública, defesa e seguridade social", "Administração pública", range(84, 85), "#b07ce0"),
-    "P": ("Educação", "Educação", range(85, 86), "#e8a33d"),
-    "Q": ("Saúde humana e serviços sociais", "Saúde e assistência social", range(86, 89), "#d84f5f"),
-    "R": ("Artes, cultura, esporte e recreação", "Artes, cultura e lazer", range(90, 94), "#c27ad6"),
-    "S": ("Outras atividades de serviços", "Outros serviços", range(94, 97), "#8fa6bd"),
-    "T": ("Serviços domésticos", "Serviços domésticos", range(97, 98), "#6b6b6b"),
-    "U": ("Organismos internacionais e outras instituições extraterritoriais", "Organismos internacionais", range(99, 100), "#555555"),
-}
+SECOES = {s: v[:4] for s, v in comum.SECOES_CNAE.items()}
 SEC_OF = {f"{d:02d}": s for s, (_, _, rg, _) in SECOES.items() for d in rg}
 SECS = list(SECOES)
 NOME = {s: v[0] for s, v in SECOES.items()}
@@ -318,9 +216,6 @@ if E25 is not None:
                  "2 = o dobro; 0 = nenhum vínculo formal no setor.",
                  by_major({g: float(Q25.at[g, s]) for g in E25.index if emp25[g] > 0}, 2), domain=[0.0, 4.0],
                  note="Cálculo do brasilciv sobre a RAIS 2025.")
-    add_col("emprego_rais_2025_microdados", "Vínculos ativos 31/12/2025 (microdados RAIS)", "int", "vínculos", "mte_rais_microdados",
-            "Vínculos formais ativos em 31/12/2025 por município do estabelecimento, somados dos microdados da RAIS 2025 (dado oficial).",
-            {g: int(v) for g, v in emp25.items()})
     add_col("especializacao_principal_2025", "Especialização principal (QL 2025)", "text", None, "mte_rais_microdados",
             f"Seção CNAE de maior QL com QL > 1 e ≥ {MIN_EMP} vínculos (sem adm. pública), RAIS 2025.",
             {g: f"{CURTO[s]} (QL {fmt(qlmax[g])})" for g, s in esp.items()})
@@ -416,6 +311,25 @@ if E25 is not None and E15 is not None:
     print(f"shift-share 2015→2025: Δ {tt['variacao']:+,.0f} = nacional {tt['nacional']:+,.0f} + estrutural {tt['estrutural']:+,.0f} "
           f"+ diferencial {tt['diferencial']:+,.0f}; r = {r:.4f}")
 
+    # Quanto a administração pública (seção O) pesa no efeito diferencial. Em alguns lugares o número de vínculos do setor
+    # mudou muito entre 2015 e 2025 (Cuiabá: 73,5 mil → 181,8 mil). A RAIS não diz se foi contratação ou mudança na forma
+    # de registrar (por exemplo, qual CNPJ declara os servidores do estado): por isso só se mostra o tamanho do problema.
+    D_SEC = A1 - A0 * (1 + ri)
+    DIF_O = D_SEC["O"]
+    muda = DIF * (DIF - DIF_O) < 0
+    maior = DIF_O.abs() > 0.5 * D_SEC.abs().sum(axis=1)
+    uf_de = lambda i: "MT" if i in AMC.values() else UFOF[i]  # noqa: E731
+    du = pd.DataFrame({"dif": DIF, "adm": DIF_O, "e0": A0["O"], "e1": A1["O"]}).groupby([uf_de(i) for i in DIF.index]).sum()
+    ADM = {"areas": len(DIF), "sinal_muda": int(muda.sum()), "maior_parte": int(maior.sum()),
+           "ufs_sinal_muda": sorted(du.index[du.dif * (du.dif - du.adm) < 0]),
+           "por_uf": {u: {"dif": round(x.dif), "adm": round(x.adm), "e2015": int(x.e0), "e2025": int(x.e1)} for u, x in du.iterrows()},
+           "maiores": [[i, NAME.get(i, AMC_NOME), int(A0.at[i, "O"]), int(A1.at[i, "O"]), round(float(DIF_O[i])), round(float(DIF[i]))]
+                       for i in DIF_O.abs().sort_values(ascending=False).index[:12]]}
+    print(f"   administração pública: tirar o setor troca o sinal do efeito diferencial em {ADM['sinal_muda']} de {len(DIF)} áreas "
+          f"e em {len(ADM['ufs_sinal_muda'])} UFs ({', '.join(ADM['ufs_sinal_muda'])}); é mais da metade do efeito em {ADM['maior_parte']}")
+    NOTA_ADM = (f"Cuidado com a administração pública: sem ela, o efeito local troca de sinal em {fmt_int(ADM['sinal_muda'])} de "
+                f"{fmt_int(len(DIF))} áreas. A RAIS não diz se o setor contratou ou se mudou a forma de registrar os servidores. ")
+
     # AMC → municípios: nas colunas os três municípios da AMC mostram o valor da área; nas lentes o valor é repartido
     # na proporção do emprego de 2015 de cada um (assim a soma no hex continua certa).
     peso = {g: float(E15.loc[g].sum()) if g in E15.index else 0.0 for g in AMC}
@@ -449,7 +363,8 @@ if E25 is not None and E15 is not None:
         lv = ratio_lens(to_mun(s, True), base15, scale=100, digits=1, min_den=100)
         add_lens(f"{key}_2015_2025", f"{nome} (2015–2025)", emoji, "i-professional", "% do emprego formal de 2015", "float", "income",
                  "good", "mte_rais_microdados", desc, lv, domain=list(pct_rank(lv, 0.05, 0.95)),
-                 note="Cálculo contábil do brasilciv sobre a RAIS (dado oficial); decompõe a variação, não explica causas. "
+                 note=(NOTA_ADM if key != "ss_estrutural" else "")
+                      + "Cálculo contábil do brasilciv sobre a RAIS (dado oficial); decompõe a variação, não explica causas. "
                       "Hexes com menos de 100 vínculos em 2015 ficam sem valor.")
     for key, s, lab, dsc in (
         ("emprego_rais_2015", Ej0, "Vínculos ativos 31/12/2015 (microdados RAIS)", "Vínculos formais ativos em 31/12/2015 (dado oficial)"),
@@ -481,7 +396,7 @@ if E25 is not None and E15 is not None:
         "bottom_dif": [[i, nome(i), int(Ej0[i]), int(DEL[i]), int(DIF[i])] for i in DIF.sort_values().index[:12]],
         "top_dif_rel": [[i, nome(i), int(Ej0[i]), round(float(rel[i]), 4)] for i in rel.sort_values().index[-12:][::-1]],
         "bottom_dif_rel": [[i, nome(i), int(Ej0[i]), round(float(rel[i]), 4)] for i in rel.sort_values().index[:12]],
-        "min_rank": 1000,
+        "min_rank": 1000, "adm_publica": ADM,
     }
 
 # =================================================================================================================
@@ -577,28 +492,7 @@ if VALID:
 if "desigualdade" in OUT:
     pass  # a série do PIB já está em sources.json (fontes do passo series/analysis)
 
-ld = json.load(open(WEB / "lenses.json"))
-ids = {l["id"] for l in lenses}
-ld["lenses"] = [l for l in ld["lenses"] if l["id"] not in ids] + lenses
-if lenses and not any(g["id"] == "regional" for g in ld["groups"]):
-    ld["groups"].append({"id": "regional", "name": "Economia regional", "icon": "g-prosperity"})
-json.dump(ld, open(WEB / "lenses.json", "w"), ensure_ascii=False, separators=(",", ":"))
 
-for f in fields:
-    if f["key"] in cdoc["columns"]:
-        j = cdoc["columns"].index(f["key"])
-        cdoc["fields"][j] = f
-        for row in cdoc["rows"]:
-            row[j] = cols[f["key"]].get(row[ci["geoid"]])
-        continue
-    cdoc["columns"].append(f["key"])
-    cdoc["fields"].append(f)
-    for row in cdoc["rows"]:
-        row.append(cols[f["key"]].get(row[ci["geoid"]]))
-json.dump(cdoc, open(WEB / "counties.json", "w"), ensure_ascii=False, separators=(",", ":"))
-
-src = json.load(open(WEB / "sources.json"))
-src = [s for s in src if s["id"] not in {s2["id"] for s2 in NEW}] + NEW
-json.dump(src, open(WEB / "sources.json", "w"), ensure_ascii=False, indent=1)
+passo.gravar(NEW)
 json.dump(OUT, open(WEB / "regional.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print(f"regional: {len(lenses)} lentes, {len(fields)} colunas, regional.json com {', '.join(k for k in OUT if k not in ('version', 'doc'))}")

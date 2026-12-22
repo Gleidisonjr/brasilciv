@@ -13,10 +13,7 @@ as tabelas descritivas em web/data/trabalho.json (lidas pelo painel web/js/ext/t
 
 from __future__ import annotations
 
-import hashlib
 import json
-import pickle
-import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -24,85 +21,21 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "pipeline_br"))
-from pipeline.core.hexgrid import HexGrid  # noqa: E402
+import comum  # noqa: E402
+from comum import Passo  # noqa: E402
 from world_br import UF  # noqa: E402
 
 RT, WEB = ROOT / "raw_trabalho2", ROOT / "web" / "data"
-W = pickle.load(open(ROOT / "pipeline_br" / "_cache" / "world.pkl", "rb"))
-grid = HexGrid(**W["grid"])
-owner = W["owner"]
-mun_ids = W["mun_ids"]
+passo = Passo("trabalho", "raw_trabalho2", coletado="2026-12-22")
+grid, owner, W, cdoc, ci, geo6 = passo.grid, passo.owner, passo.W, passo.cdoc, passo.ci, passo.geo6
+main_mun = passo.principal
+spread, ratio_lens, add_col, add_lens, fileinfo = passo.spread, passo.ratio_lens, passo.add_col, passo.add_lens, passo.fileinfo
+fields, lenses = passo.fields, passo.lenses
+NEW: list[dict] = []
 WF = "https://github.com/Gleidisonjr/brasilciv/blob/main/tools/coleta_trabalho2.py"
 MIN_N = 30  # mínimo de vínculos com remuneração em CADA grupo para publicar uma razão ou mediana de grupo
 
-# --- parcelas município → hex (as mesmas do econ_br) ---------------------------------------------------------------
-tot = defaultdict(int)
-for cell, cnt in W["cell_mun_pts"].items():
-    for m, n in cnt.items():
-        tot[m] += n
-share = defaultdict(list)
-main_mun = {}  # hex → município com mais pontos no hex (para valores que não se somam, como medianas)
-for cell, cnt in W["cell_mun_pts"].items():
-    best = max(cnt.items(), key=lambda kv: kv[1])[0]
-    main_mun[cell] = mun_ids[best]
-    for m, n in cnt.items():
-        share[mun_ids[m]].append((cell, n / tot[m]))
-cdoc = json.load(open(WEB / "counties.json"))
-ci = {k: j for j, k in enumerate(cdoc["columns"])}
-for r in cdoc["rows"]:
-    if not share.get(r[ci["geoid"]]) and r[ci["cell"]] is not None:
-        share[r[ci["geoid"]]] = [(r[ci["cell"]], 1.0)]
-        main_mun.setdefault(r[ci["cell"]], r[ci["geoid"]])
 GEOS = [r[ci["geoid"]] for r in cdoc["rows"]]
-geo6 = {g[:6]: g for g in GEOS}
-
-
-def spread(values: dict) -> list:
-    out = [0.0] * grid.size
-    for cod, v in values.items():
-        if v is None:
-            continue
-        for cell, f in share.get(cod, ()):
-            out[cell] += v * f
-    return out
-
-
-def ratio_lens(num: dict, den: dict, scale=1.0, digits=3, min_den=0.0):
-    a, b = spread(num), spread({k: den[k] for k in num if k in den})
-    return [round(a[i] / b[i] * scale, digits) if owner[i] >= 0 and b[i] > min_den else None for i in range(grid.size)]
-
-
-def pct_rank(vals, lo=0.02, hi=0.98):
-    v = sorted(x for x in vals if x is not None)
-    return [v[int(lo * (len(v) - 1))], v[int(hi * (len(v) - 1))]] if v else [0, 1]
-
-
-def fileinfo(name, url):
-    p = RT / name
-    return {"file": name, "url": url, "retrieved": "2026-12-22", "bytes": p.stat().st_size,
-            "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
-
-
-cols, fields, lenses, NEW = {}, [], [], []
-US = {l["id"]: l["ramp"] for l in json.load(open(ROOT / "pipeline_br" / "ref" / "us_lenses.json"))["lenses"]}
-
-
-def add_col(key, label, fmt, unit, source, desc, values, higher="neutral"):
-    cols[key] = values
-    fields.append({"key": key, "label": label, "format": fmt, "unit": unit, "higher_is": higher, "source": source,
-                   "description": desc})
-
-
-def add_lens(id_, name, emoji, icon, unit, fmt, ramp, higher, source, desc, vals, scale="linear", note=None, domain=None):
-    d = domain or pct_rank([x for x in vals if x is not None and (scale != "log" or x > 0)])
-    L = {"id": id_, "group": "trabalho", "name": name, "icon": icon, "emoji": emoji, "unit": unit, "format": fmt,
-         "scale": scale, "higher_is": higher, "source": source, "ramp": US[ramp],
-         "domain": [round(d[0], 4), round(d[1], 4)], "description": desc, "values": vals}
-    if note:
-        L["note"] = note
-    lenses.append(L)
 
 
 def r2(x, d=2):
@@ -196,7 +129,7 @@ if MUNF:
               mediana_b=MEDBR.get("raca_1"), mediana_n=MEDBR.get("raca_2"))
     conf = []
     for k, v in OFIC.items():
-        ours = ativos_tot if k == "vinculos" else br.get(k)
+        ours = sum(sum(v.values()) for v in comum.rais_oficial_2025().values()) if k == "vinculos" else br.get(k)
         dev = None if ours is None else ours / v - 1
         conf.append({"indicador": k, "oficial": v, "calculado": ours, "desvio": r2(dev, 5)})
         print(f"  conferência {k}: oficial {v:,.2f} | calculado {ours if ours is None else f'{ours:,.2f}'} | "
@@ -319,6 +252,22 @@ if MUNF:
         "setor": tabela("setor", SETOR),
         "escolaridade": tabela("esc", ESC),
     }
+    # Totais de vínculos: o oficial do MTE (sem abandonados), igual à barra do topo e ao painel Regional. Os recortes por
+    # sexo, cor/raça, setor IBGE e escolaridade só existem na base com abandonados (raw_trabalho2/ já veio somado) e não
+    # dá para refazê-los: ficam nessa base, com o rótulo em "base". Médias e medianas não mudam (batem com o oficial).
+    of25 = comum.rais_oficial_2025()
+    ofg = {geo: sum(of25[geo[:6]].values()) for geo in GEOS if geo[:6] in of25}
+    ofuf = defaultdict(int)
+    for geo, n in ofg.items():
+        ofuf[SIGLA[int(geo[:2])]] += n
+    for alvo, n in [(OUTJ["rais"]["brasil"], sum(ofg.values())), *((OUTJ["rais"]["uf"][u], n) for u, n in ofuf.items())]:
+        alvo["vinculos_base"], alvo["vinculos"] = alvo["vinculos"], n
+    OUTJ["rais"]["base"] = {
+        "vinculos_oficial": sum(ofg.values()), "vinculos_base": br["vinculos_base"],
+        "abandonados": br["vinculos_base"] - sum(ofg.values()),
+        "texto": "O total de vínculos é o oficial do MTE, que não conta os vínculos marcados como abandonados. As divisões por "
+                 "sexo, cor ou raça, setor e escolaridade usam os microdados completos, que incluem esses vínculos (1,2% a mais): "
+                 "por isso a soma delas passa do total. Médias e medianas batem com as oficiais."}
     ign = st[st.setor == 0].n.sum()
     print(f"  setor ignorado: {ign:,} vínculos; brasil média {br['media']}, razão M/H {br['razao_mh']}, N/B {br['razao_nb']}, "
           f"part. fem. {br['part_fem']}")
@@ -452,29 +401,10 @@ if CP.exists():
                 "files": [fileinfo(CP.name, "https://apisidra.ibge.gov.br/values/t/10264")]})
 
 # ============================================================ gravar
-ld = json.load(open(WEB / "lenses.json"))
-if not any(g["id"] == "trabalho" for g in ld["groups"]):
-    ld["groups"].append({"id": "trabalho", "name": "Mercado de trabalho", "icon": "g-prosperity"})
-ids = {l["id"] for l in lenses}
-ld["lenses"] = [l for l in ld["lenses"] if l["id"] not in ids] + lenses
-json.dump(ld, open(WEB / "lenses.json", "w"), ensure_ascii=False, separators=(",", ":"))
 
-for f in fields:
-    if f["key"] in cdoc["columns"]:
-        j = cdoc["columns"].index(f["key"])
-        for r in cdoc["rows"]:
-            r[j] = cols[f["key"]].get(r[ci["geoid"]])
-        continue
-    cdoc["columns"].append(f["key"])
-    cdoc["fields"].append(f)
-    for r in cdoc["rows"]:
-        r.append(cols[f["key"]].get(r[ci["geoid"]]))
-json.dump(cdoc, open(WEB / "counties.json", "w"), ensure_ascii=False, separators=(",", ":"))
 
 for s in NEW:
     s["description"] += f" Coleta: {WF}."
-src = json.load(open(WEB / "sources.json"))
-src = [s for s in src if s["id"] not in {s2["id"] for s2 in NEW}] + NEW
-json.dump(src, open(WEB / "sources.json", "w"), ensure_ascii=False, separators=(",", ":"))
+passo.gravar(NEW)
 json.dump(OUTJ, open(WEB / "trabalho.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print(f"{len(lenses)} lentes novas, {len(fields)} colunas de municípios, {len(NEW)} fontes; web/data/trabalho.json")

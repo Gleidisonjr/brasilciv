@@ -87,7 +87,7 @@ export function muniContent(app, model, m, n = 8) {
     sub: `${st?.name || m.uf} · código IBGE ${m.geoid}`,
     items, sources: sourcesLine(app, items.map((x) => x.source)),
     note: "Posição: 1º = maior valor entre os municípios com dado." + (items.some((x) => x.calc) ? " * razão calculada pelo brasilciv a partir dos dados oficiais." : ""),
-    link: `${SITE}#dados=ficha.${m.geoid}`,
+    link: `${SITE}#municipio=${m.geoid}`,
     highlight: { geoid: m.geoid, uf: m.uf, cell: m.cell },
     file: `brasilciv-${slug(m.name)}-${m.uf.toLowerCase()}`,
   };
@@ -98,12 +98,12 @@ export function muniContent(app, model, m, n = 8) {
 const UF_FIELDS = [
   { key: "population", label: "População (estimativa 2026)", format: "int", source: "ibge_censo2022" },
   { key: "gdp", label: "PIB 2023", format: "money", source: "ibge_pib" },
-  { key: "_gdppc", label: "PIB per capita", format: "money", source: "ibge_pib", calc: true, get: (s) => (s.gdp && s.population ? s.gdp / s.population : null) },
+  { key: "gdp_per_capita", label: "PIB per capita 2023", format: "money", source: "ibge_pib" },
   { key: "idhm", label: "IDHM 2010", format: "float", source: "ipea_idhm" },
   { key: "work_income", label: "Rendimento do trabalho 2022", format: "money", unit: "R$ por mês", source: "ibge_censo2022" },
   { key: "bachelors", label: "Ensino superior 2022", format: "pct", source: "ibge_censo2022" },
   { key: "unemployment", label: "Desocupação 2022", format: "pct", source: "ibge_censo2022" },
-  { key: "formal_jobs", label: "Empregos formais 2024", format: "int", unit: "vínculos", source: "rais" },
+  { key: "formal_jobs", label: "Empregos formais 2025", format: "int", unit: "vínculos", source: "rais_2025" },
 ];
 export function ufContent(app, model, abbr, n = 8) {
   const states = app.data.states || [];
@@ -127,7 +127,7 @@ export function ufContent(app, model, abbr, n = 8) {
     kind: "uf", kicker: "Estado em números", title: s.name,
     sub: `${abbr}${nMuni ? ` · ${int(nMuni)} municípios` : ""} · código IBGE ${s.fips}`,
     items, sources: sourcesLine(app, items.map((x) => x.source)),
-    note: "Posição: 1º = maior valor entre as 27 UFs." + (items.some((x) => x.calc) ? " * PIB 2023 ÷ população estimada de 2026 (cálculo do brasilciv)." : ""),
+    note: "Posição: 1º = maior valor entre as 27 UFs." + (items.some((x) => x.calc) ? " * razão calculada pelo brasilciv a partir dos dados oficiais." : ""),
     link: `${SITE}#state=${s.fips}`,
     highlight: { uf: abbr },
     file: `brasilciv-${abbr.toLowerCase()}`,

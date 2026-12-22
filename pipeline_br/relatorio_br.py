@@ -15,12 +15,13 @@ soma dos setores + impostos = PIB; soma dos municípios = PIB do Brasil publicad
 """
 from __future__ import annotations
 
-import hashlib
 import json
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+import comum
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web" / "data"
@@ -161,10 +162,8 @@ for uf in sorted(uf_of.unique()):
 print(f"web/data/relatorio: {len(files)} UFs, {sum(files.values()) // 1024} kB no total (maior {max(files.values()) // 1024} kB)")
 
 # --- fonte ------------------------------------------------------------------------------------------------------
-src = json.load(open(WEB / "sources.json"))
-src = [x for x in src if x["id"] != "ibge_pib_setores"]
 cj = json.load(open(RR / "coleta.json"))
-src.append({
+comum.grava_fontes([{
     "id": "ibge_pib_setores", "title": "PIB dos Municípios: valor adicionado bruto por atividade, 2021–2023 (SIDRA, tabela 5938)",
     "publisher": "IBGE, API de agregados (coletado via GitHub Actions)",
     "homepage": "https://sidra.ibge.gov.br/tabela/5938",
@@ -174,8 +173,6 @@ src.append({
                     "administração pública) e administração pública de cada município, a preços correntes (R$ mil). "
                     "Conferido contra o espelho 2010–2023 (diferença < 0,1%) e Σ setores + impostos = PIB."),
     "used_for": ["Relatório municipal em PDF (estrutura setorial)"],
-    "files": [{"file": "pib_setores_2021_2023.csv", "url": cj.get("setores", {}).get("url", ""), "retrieved": "2026-12-21",
-               "bytes": setf.stat().st_size, "sha256": hashlib.sha256(setf.read_bytes()).hexdigest()}],
-})
-json.dump(src, open(WEB / "sources.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    "files": [comum.fileinfo(setf, cj.get("setores", {}).get("url", ""))],
+}])
 print("sources.json: + ibge_pib_setores")

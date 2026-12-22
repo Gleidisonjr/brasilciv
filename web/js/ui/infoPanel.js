@@ -18,8 +18,8 @@ export function yieldGrid(nation, yields, ranks = null, rankOf = 0) {
     .map((y) => {
       const v = yields?.[y.key];
       const r = ranks?.[y.key];
-      const label = y.key === "gold" ? "PIB" : y.label;
-      return `<div class="yield-tile" title="${esc(y.label)}${y.key === "gold" ? " (PIB)" : ""}: ${esc(y.description || "")}">
+      const label = y.key === "gold" ? "PIB" : y.label; // os outros contam empregos formais (o título da seção diz)
+      return `<div class="yield-tile" title="${esc(y.label)}: ${esc(y.description || "")}">
         <div class="ico" style="color:${esc(y.color)}">${glyph(y, 20)}</div>
         <div class="val" style="color:${esc(y.color)}">${yieldValue(y, v)}</div>
         <div class="lbl">${esc(label)}</div>
@@ -42,12 +42,12 @@ export function statRow(ic, fallback, label, v, nv, fmt, higherIsGood) {
 }
 
 export function amenities(o, n) {
-  const pc = (x) => (x?.gdp != null && x?.population ? x.gdp / x.population : null);
+  const pc = (x) => (x?.gdp_per_capita != null ? x.gdp_per_capita : x?.gdp != null && x?.population ? x.gdp / x.population : null);
   const f3 = (x) => (x == null ? "–" : x.toFixed(3).replace(".", ","));
   return `
     ${statRow("l-income", "💵", "PIB por habitante", pc(o), pc(n), dollars, true)}
     ${statRow("l-income", "💼", "Rendimento do trabalho (2022)", o.work_income, n.work_income, dollars, true)}
-    ${statRow("unemployment", "😐", "Desocupação (2022)", o.unemployment, n.unemployment, (x) => pct(x), false)}
+    ${statRow("unemployment", "😐", "Desocupação (2022)", o.unemployment, n.unemployment_censo2022 ?? n.unemployment, (x) => pct(x), false)}
     ${statRow("l-bachelors", "🎓", "Ensino superior (2022)", o.bachelors, n.bachelors, (x) => pct(x), true)}
     ${statRow("l-bachelors", "📈", "IDHM (2010)", o.idhm, n.idhm, f3, true)}`;
 }
