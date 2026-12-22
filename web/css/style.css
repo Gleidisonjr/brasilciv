@@ -423,7 +423,7 @@ body.panel-open #lens-area { right: calc(394px + var(--recuo-dir)); }
 .map-layers-btn .ml-count { min-width: 18px; padding: 0 4px; border-radius: 9px; background: var(--gold); color: #1a1208; font-size: 12px; line-height: 18px; text-align: center; }
 .minimap-toggle { display: none; }
 /* Doca estreita (ao lado de um painel): os atalhos ficam só com o ícone. */
-@container (max-width: 760px) { .lens-quick .lens-btn:not(.active) span { display: none; } .lens-quick .lens-btn span { max-width: 130px; } }
+@container (max-width: 900px) { .lens-quick .lens-btn:not(.active) span { display: none; } .lens-quick .lens-btn span { max-width: 130px; } }
 @container (max-width: 520px) { .res-toggle > span { display: none; } }
 @container (max-width: 400px) { .lens-quick { display: none; } }
 
