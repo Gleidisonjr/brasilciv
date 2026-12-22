@@ -1,21 +1,21 @@
 DscFaseUsina,SigTipoGeracao,n,mw
-Construção,CGH,2,0.0
-Construção,EOL,36,0.0
-Construção,PCH,22,0.0
-Construção,UFV,33,0.0
-Construção,UHE,1,0.0
-Construção,UTE,28,0.0
-Construção,UTN,1,0.0
-Construção não iniciada,CGH,5,0.0
-Construção não iniciada,EOL,332,0.0
-Construção não iniciada,PCH,79,0.0
-Construção não iniciada,UFV,1288,0.0
-Construção não iniciada,UHE,4,0.0
-Construção não iniciada,UTE,79,0.0
-Operação,CGH,719,0.0
-Operação,EOL,1165,0.0
-Operação,PCH,433,0.0
-Operação,UFV,17330,0.0
-Operação,UHE,214,0.0
-Operação,UTE,2994,0.0
-Operação,UTN,2,0.0
+Construção,CGH,2,5.5
+Construção,EOL,36,1325.1
+Construção,PCH,22,321.3
+Construção,UFV,33,1909.2
+Construção,UHE,1,48.4
+Construção,UTE,28,3959.0
+Construção,UTN,1,1350.0
+Construção não iniciada,CGH,5,12.9
+Construção não iniciada,EOL,332,13547.2
+Construção não iniciada,PCH,79,984.1
+Construção não iniciada,UFV,1288,56606.8
+Construção não iniciada,UHE,4,211.4
+Construção não iniciada,UTE,79,10285.4
+Operação,CGH,719,944.8
+Operação,EOL,1165,35795.1
+Operação,PCH,433,6121.0
+Operação,UFV,17330,23850.8
+Operação,UHE,214,103499.5
+Operação,UTE,2994,49971.1
+Operação,UTN,2,1990.0

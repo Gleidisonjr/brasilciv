@@ -1,12 +1,11 @@
 {
- "gd": {
+ "siga": {
   "status": "ok",
-  "url": "https://dadosabertos.aneel.gov.br/dataset/5e0fafd2-21b9-4d5b-b622-40438d40aba2/resource/cd29f6eb-e08d-4db7-b6fb-ed6e3b682d27/download/empreendimento-geracao-distribuida.parquet",
-  "pacote": "relacao-de-empreendimentos-de-geracao-distribuida",
-  "gerado": "2026-12-21",
-  "linhas": 4924864,
-  "coluna_data": "DthAtualizaCadastralEmpreend",
-  "data_max": "2026-12-09",
-  "segundos": 71
+  "url": "https://dadosabertos.aneel.gov.br/dataset/6d90b77c-c5f5-4d81-bdec-7bc619494bb9/resource/11ec447d-698d-4ab8-977f-b424d5deee6a/download/siga-empreendimentos-geracao.csv",
+  "pacote": "siga-sistema-de-informacoes-de-geracao-da-aneel",
+  "gerado": "2026-12-01",
+  "usinas": 24767,
+  "futuras": 1910,
+  "segundos": 16
  }
 }
