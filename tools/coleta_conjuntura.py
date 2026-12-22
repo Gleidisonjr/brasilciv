@@ -1,16 +1,15 @@
-"""Coleta da conjuntura econômica mensal (roda no GitHub Actions; BCB e IBGE não respondem fora dele).
+"""Coleta da conjuntura econômica mensal (roda no GitHub Actions; BCB, IBGE e MTE não respondem fora dele).
 
-    python tools/coleta_conjuntura.py <saida> [sgs] [focus] [sidra] [caged]
+    python tools/coleta_conjuntura.py <saida> [sgs] [sidra] [caged] [caged_hist]
 
-Alvos:
-  sgs    séries do SGS/BCB (Selic meta, IPCA, PTAX, IBC-Br, IBCR regionais e estaduais, crédito, inadimplência,
-         CAGED nacional). Os códigos e os títulos são conferidos no catálogo de dados abertos do BCB (CKAN) e gravados
-         em sgs_meta.json; as séries IBCR são descobertas pelo catálogo (busca "IBCR").
-  focus  expectativas anuais do Focus (API Olinda): IPCA, Selic, PIB Total e Câmbio para 2026 e 2027.
-  sidra  IBGE/SIDRA: IPCA por região metropolitana e município (tabela 7060), desocupação mensal (6381) e
-         trimestral por UF (4099).
-  caged  Novo CAGED (MTE): planilha de tabelas da divulgação mais recente (série mensal por UF desde jan/2020).
-         Se a planilha não for encontrada, cai para os microdados CAGEDMOV no FTP (sem ajustes) por UF.
+Só dados oficiais observados (nada de expectativas ou projeções). Alvos:
+  sgs        séries do SGS/BCB: Selic meta, IPCA (mês e 12 meses), dólar PTAX, IBC-Br, IBCR regionais e estaduais
+             (descobertas pelo catálogo de dados abertos do BCB), saldo de crédito PF/PJ e inadimplência.
+  sidra      IBGE/SIDRA: IPCA por região metropolitana e município (tabela 7060), desocupação mensal em trimestre
+             móvel (6381) e trimestral por UF (4099).
+  caged      Novo CAGED (MTE, microdados no FTP do PDET): saldo por UF e competência, do 1º mês do ano anterior até
+             o último divulgado (MOV + FOR − EXC, isto é, a série "com ajustes"). Grava caged_uf_recente.csv.
+  caged_hist o mesmo desde jan/2020 (lento, ~1h30; roda à parte). Grava caged_uf_2020.csv.
 
 Cada alvo é independente (try/except); grava CSVs compactos e <saida>/coleta.json (status, url, edição).
 """
@@ -31,7 +30,7 @@ import requests
 
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "coleta")
 OUT.mkdir(parents=True, exist_ok=True)
-ALVOS = sys.argv[2:] or ["sgs", "focus", "sidra", "caged"]
+ALVOS = sys.argv[2:] or ["sgs", "sidra", "caged"]
 UA = {"User-Agent": "Mozilla/5.0 (brasilciv coleta; +https://github.com/Gleidisonjr/brasilciv)", "Accept": "application/json"}
 REPORT: dict = {}
 INICIO = "01/01/2015"
@@ -52,7 +51,6 @@ SGS = {
     21082: ("inad_total", "Inadimplência da carteira de crédito - Total"),
     21083: ("inad_pj", "Inadimplência da carteira de crédito - Pessoas jurídicas - Total"),
     21084: ("inad_pf", "Inadimplência da carteira de crédito - Pessoas físicas - Total"),
-    28763: ("caged_saldo_br", "Novo Caged - saldo"),
 }
 
 
@@ -71,19 +69,16 @@ def get(url, tries=6, timeout=120, **kw):
     raise RuntimeError(f"{url} → {err}")
 
 
-def ckan_title(code):
-    try:
-        r = get(f"https://dadosabertos.bcb.gov.br/api/3/action/package_show?id={code}-sgs", tries=2, timeout=60).json()
-        res = r["result"]
-        return res.get("title"), (res.get("notes") or "")[:400]
-    except Exception as e:  # noqa: BLE001
-        return None, f"catálogo indisponível: {e!r}"[:200]
+DIARIAS = {1, 432}   # séries diárias: a API aceita no máximo 10 anos por consulta
 
 
 def sgs_series(code, inicio=INICIO):
     url = f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{code}/dados?formato=json&dataInicial={inicio}"
-    data = get(url).json()
-    df = pd.DataFrame(data)
+    if code in DIARIAS:
+        data = get(url + "&dataFinal=31/12/2022").json() + get(f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{code}/dados?formato=json&dataInicial=01/01/2023").json()
+    else:
+        data = get(url).json()
+    df = pd.DataFrame(data).drop_duplicates("data")
     df["data"] = pd.to_datetime(df["data"], dayfirst=True).dt.strftime("%Y-%m-%d")
     df["valor"] = pd.to_numeric(df["valor"], errors="coerce")
     return url, df
@@ -115,12 +110,9 @@ def sgs():
     meta, frames, falhas = {}, [], []
     for code, (sid, esperado) in codes.items():
         try:
-            ini = "01/01/2017" if code == 1 else INICIO   # séries diárias: limite de 10 anos por consulta
-            url, df = sgs_series(code, ini)
-            titulo = found.get(code)
+            url, df = sgs_series(code)
+            titulo = found.get(code) or esperado
             notes = ""
-            if titulo is None:
-                titulo, notes = ckan_title(code)
             meta[str(code)] = {"id": sid, "esperado": esperado, "titulo_catalogo": titulo, "notas": notes, "url": url,
                                "n": len(df), "inicio": df["data"].min(), "fim": df["data"].max()}
             print(f"SGS {code} {sid}: {len(df)} obs {df['data'].min()}–{df['data'].max()} | catálogo: {titulo}", flush=True)
@@ -135,23 +127,6 @@ def sgs():
     json.dump(meta, open(OUT / "sgs_meta.json", "w"), ensure_ascii=False, indent=1)
     fim = max(m["fim"] for m in meta.values())
     return "https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados", len(meta), f"até {fim}" + (f"; falhas: {falhas}" if falhas else "")
-
-
-# ------------------------------------------------------------------ Focus (Olinda)
-def focus():
-    base = "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais"
-    frames = []
-    for ind in ("IPCA", "Selic", "PIB Total", "Câmbio"):
-        flt = f"Indicador eq '{ind}' and (DataReferencia eq '2026' or DataReferencia eq '2027') and Data ge '2025-01-01'"
-        params = {"$filter": flt, "$format": "json", "$top": "100000",
-                  "$select": "Indicador,Data,DataReferencia,Media,Mediana,DesvioPadrao,Minimo,Maximo,numeroRespondentes,baseCalculo"}
-        r = get(base, params=params, timeout=180)
-        df = pd.DataFrame(r.json()["value"])
-        print("Focus", ind, len(df), df.columns.tolist(), df["Data"].max() if len(df) else None, flush=True)
-        frames.append(df)
-    out = pd.concat(frames)
-    out.to_csv(OUT / "focus.csv", index=False)
-    return base, len(out), f"até {out['Data'].max()}"
 
 
 # ------------------------------------------------------------------ SIDRA
@@ -181,41 +156,15 @@ def sidra():
     return " ".join(urls), 3, "ver CSVs"
 
 
-# ------------------------------------------------------------------ CAGED
-MESES = ["janeiro", "fevereiro", "marco", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
+# ------------------------------------------------------------------ CAGED (microdados do PDET)
+def _norm(c):
+    import unicodedata
+    return unicodedata.normalize("NFKD", c).encode("ascii", "ignore").decode().lower().strip()
 
 
-def caged():
-    base = "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged"
-    tried = []
-    for ano in (2026, 2025):
-        for mi in range(11, -1, -1):
-            page = f"{base}/{ano}/{MESES[mi]}"
-            try:
-                r = requests.get(page, headers={"User-Agent": UA["User-Agent"]}, timeout=60)
-            except Exception as e:  # noqa: BLE001
-                tried.append(f"{page} {e!r}"[:120]); continue
-            if r.status_code != 200:
-                tried.append(f"{page} HTTP {r.status_code}"); continue
-            links = sorted(set(re.findall(r'href="([^"]+?\.xlsx?)(?:/@@download[^"]*)?"', r.text, flags=re.I)))
-            print(page, "xlsx:", links, flush=True)
-            tab = [l for l in links if "tabela" in l.lower()]
-            if not tab:
-                tried.append(f"{page} sem tabelas"); continue
-            url = tab[0] if tab[0].startswith("http") else "https://www.gov.br" + tab[0]
-            x = get(url, timeout=300).content
-            (OUT / "caged_tabelas.xlsx").write_bytes(x)
-            xl = pd.ExcelFile(io.BytesIO(x))
-            for sh in xl.sheet_names:
-                d = xl.parse(sh, header=None, nrows=8)
-                print("  aba", sh, "|", " / ".join(str(v) for v in d.fillna("").values.ravel()[:30] if str(v).strip())[:400], flush=True)
-            return url, len(xl.sheet_names), f"{MESES[mi]}/{ano}"
-    print("sem planilha: ", tried, flush=True)
-    raise RuntimeError("planilha de tabelas do Novo CAGED não encontrada: " + "; ".join(tried[:6]))
+def _caged(desde, nome):
+    base = "/pdet/microdados/NOVO CAGED"
 
-
-def caged_ftp():
-    """Plano B (lento): soma saldomovimentação dos CAGEDMOV por UF e competência, 2020–2026 (sem ajustes)."""
     def conn():
         for i in range(8):
             try:
@@ -224,34 +173,69 @@ def caged_ftp():
                 print("FTP conexão falhou", i, e, flush=True); time.sleep(20 * (i + 1))
         raise RuntimeError("FTP inacessível")
     f = conn()
-    rows = []
-    for ano in range(2020, 2027):
-        b = f"/pdet/microdados/NOVO CAGED/{ano}"
-        f.cwd(b)
+    f.cwd(base)
+    anos = sorted(int(a) for a in f.nlst() if a.isdigit() and int(a) >= desde)
+    tot = {}   # (competencia, uf) -> [adm, desl, saldo]
+    ult = None
+    for ano in anos:
+        f.cwd(f"{base}/{ano}")
         for m in sorted(x for x in f.nlst() if x.isdigit()):
-            f.cwd(f"{b}/{m}")
-            name = next((x for x in f.nlst() if x.upper().startswith("CAGEDMOV")), None)
-            if not name:
-                continue
-            dest = Path("/tmp") / name
-            with open(dest, "wb") as fh:
-                f.retrbinary("RETR " + name, fh.write)
-            txt = subprocess.run(["7z", "e", "-so", str(dest)], capture_output=True, check=True).stdout
-            dest.unlink()
-            df = pd.read_csv(io.BytesIO(txt), sep=";", dtype=str, usecols=lambda c: c.lower() in ("uf", "saldomovimentação", "saldomovimentacao", "competênciamov", "competenciamov"),
-                             encoding="utf-8" if b"\xc3" in txt[:5000] else "latin-1")
-            del txt
-            df.columns = ["comp" if "comp" in c.lower() else ("uf" if c.lower() == "uf" else "s") for c in df.columns]
-            df["s"] = pd.to_numeric(df["s"], errors="coerce")
-            g = df.groupby(["comp", "uf"])["s"].sum().reset_index()
-            rows.append(g)
-            print(m, len(df), int(df["s"].sum()), flush=True)
-    out = pd.concat(rows).groupby(["comp", "uf"])["s"].sum().reset_index()
-    out.to_csv(OUT / "caged_mov_uf.csv", index=False)
-    return "ftp://ftp.mtps.gov.br/pdet/microdados/NOVO CAGED", len(out), f"até {out['comp'].max()}"
+            f.cwd(f"{base}/{ano}/{m}")
+            files = f.nlst()
+            for kind in ("MOV", "FOR", "EXC"):
+                name = next((x for x in files if x.upper().startswith(f"CAGED{kind}")), None)
+                if not name:
+                    continue
+                dest = Path("/tmp") / name
+                for i in range(5):
+                    try:
+                        f.cwd(f"{base}/{ano}/{m}")
+                        with open(dest, "wb") as fh:
+                            f.retrbinary("RETR " + name, fh.write)
+                        break
+                    except Exception as e:  # noqa: BLE001
+                        print("RETR falhou", name, i, e, flush=True); time.sleep(15 * (i + 1))
+                        try: f.quit()
+                        except Exception: pass  # noqa: E701
+                        f = conn()
+                else:
+                    raise RuntimeError(f"não baixou {name}")
+                txt = subprocess.run(["7z", "e", "-so", str(dest)], capture_output=True, check=True).stdout
+                dest.unlink()
+                enc = "utf-8" if b"\xc3" in txt[:5000] else "latin-1"
+                df = pd.read_csv(io.BytesIO(txt), sep=";", encoding=enc, dtype=str,
+                                 usecols=lambda c: _norm(c) in ("uf", "saldomovimentacao", "competenciamov"))
+                del txt
+                df.columns = [_norm(c) for c in df.columns]
+                df = df[df["competenciamov"].str[:4].astype(int) >= desde]
+                df["s"] = pd.to_numeric(df["saldomovimentacao"], errors="coerce")
+                sign = -1 if kind == "EXC" else 1
+                g = df.groupby(["competenciamov", "uf"])["s"].agg(adm=lambda s: (s > 0).sum(), desl=lambda s: (s < 0).sum(), saldo="sum")
+                for k, r in g.iterrows():
+                    t = tot.setdefault(k, [0, 0, 0])
+                    t[0] += sign * int(r.adm); t[1] += sign * int(r.desl); t[2] += sign * int(r.saldo)
+                print(f"{m} {kind} {name}: {len(df)} linhas, saldo {sign * df['s'].sum():+.0f}", flush=True)
+            ult = m
+    try: f.quit()
+    except Exception: pass  # noqa: E701
+    out = pd.DataFrame([(*k, *v) for k, v in tot.items()], columns=["competencia", "uf", "admissoes", "desligamentos", "saldo"])
+    out = out.sort_values(["competencia", "uf"])
+    out.to_csv(OUT / nome, index=False)
+    br = out.groupby("competencia").saldo.sum()
+    print("saldo Brasil por competência (últimos 14):", br.tail(14).to_dict(), flush=True)
+    print("saldo Brasil por ano:", br.groupby(br.index.str[:4]).sum().to_dict(), flush=True)
+    return f"ftp://ftp.mtps.gov.br{base}", len(out), f"{desde}-01 a {ult[:4]}-{ult[4:]} (arquivos até {ult})"
 
 
-FUNCS = {"sgs": sgs, "focus": focus, "sidra": sidra, "caged": caged, "caged_ftp": caged_ftp}
+def caged():
+    return _caged(time.gmtime().tm_year - 1, "caged_uf_recente.csv")
+
+
+def caged_hist():
+    return _caged(2020, "caged_uf_2020.csv")
+
+
+FUNCS = {"sgs": sgs, "sidra": sidra, "caged": caged, "caged_hist": caged_hist}
 
 for alvo in ALVOS:
     t0 = time.time()
