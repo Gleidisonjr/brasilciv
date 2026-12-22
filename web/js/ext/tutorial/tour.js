@@ -76,8 +76,6 @@ export function createTour(app, { montar, onFim }) {
     removeEventListener("keydown", onKey, true);
     removeEventListener("resize", onResize);
     if ((app.state.lens?.id ?? null) !== retorno.lens) app.setLens(retorno.lens);
-    const tb = document.getElementById("topbar");
-    if (tb) tb.scrollLeft = 0;
     if (app.state.highlight?._tour) app.setHighlight(null);
     try { retorno.foco?.focus?.(); } catch { /* sem foco anterior */ }
     idx = -1;
@@ -93,7 +91,7 @@ export function createTour(app, { montar, onFim }) {
     if (ant && i !== idx) { try { ant.depois?.(app); } catch (err) { console.error("tour: depois()", err); } }
     idx = i;
     const p = passos[i];
-    try { p.antes?.(app); } catch (err) { console.error("tour: antes()", err); }
+    try { const r = p.antes?.(app); if (r?.then) { await r; if (meu !== token) return; } } catch (err) { console.error("tour: antes()", err); }
     // conteúdo
     balao.querySelector(".tt-titulo").textContent = p.titulo;
     let txt = "";
@@ -112,9 +110,6 @@ export function createTour(app, { montar, onFim }) {
     else await new Promise((r) => requestAnimationFrame(() => r()));
     if (meu !== token) return;
     alvoAtual = p.alvo || null;
-    // um alvo dentro da barra do topo (que rola de lado) precisa estar visível
-    const el = resolver(alvoAtual)?.el;
-    if (el && el.closest?.("#topbar")) { el.scrollIntoView({ block: "nearest", inline: "center" }); await sleep(60); }
     if (meu !== token) return;
     posicionar();
     balao.classList.remove("tt-trocando");

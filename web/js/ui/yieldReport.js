@@ -7,6 +7,7 @@ import { compact, dollars, esc, int, money, pct } from "../format.js";
 import { hasIcon } from "../icons.js";
 import { icon, glyph } from "./icon.js";
 import { DISTRICT_ICON } from "./infoPanel.js";
+import { origem } from "./origem.js";
 
 export const METRO_MIN = 250000; // metros in growth / specialisation / per-person rankings
 export const BIG_METRO_MIN = 500000; // metros in the unemployment rankings
@@ -15,19 +16,6 @@ const GDP_ROWS = 8; // industries shown before "Show all"
 // A related map lens for some reports (shown only when lenses.json has it). These are related measures, not the
 // report's own total, and the button says so.
 const LENS_FOR = { population: "density", gold: "income", food: "agro_share", production: "industry_share", science: "bachelors", unemployment: "unemployment" };
-// The advisor dashboard (ext/advisors) that explores each report further; `industry` preselects the Economy
-// advisor's specialisation ranking. Buttons show only when the advisors extension is installed.
-const ADVISOR_FOR = {
-  population: [{ id: "people", label: "People" }],
-  gold: [{ id: "economy", label: "Economy" }],
-  food: [{ id: "land", label: "Land" }, { id: "economy", label: "Economy (farming)", industry: "agriculture" }],
-  production: [{ id: "economy", label: "Economy (manufacturing)", industry: "manufacturing" }, { id: "energy", label: "Energy & Resources" }],
-  science: [{ id: "knowledge", label: "Knowledge" }],
-  culture: [{ id: "economy", label: "Economy (arts)", industry: "arts" }],
-  unemployment: [{ id: "prosperity", label: "Prosperity" }],
-};
-const advisorApp = () => (typeof window !== "undefined" && window.__app?.hasMode?.("advisor") ? window.__app : null);
-
 const fin = Number.isFinite;
 const ratio = (a, b) => (fin(a) && fin(b) && b > 0 ? a / b : null);
 export const signedPct = (g, d = 1) => (fin(g) ? `${g >= 0 ? "+" : "−"}${Math.abs(g * 100).toFixed(d).replace(".", ",")}%` : "–");
@@ -53,13 +41,36 @@ export function fmtStat(def, v) {
   return compact(v);
 }
 
+// Nomes de jogo que nation.json já usou → o que o número é. Com um nation.json novo (rótulos reais) não muda nada.
+const NOME_REAL = { Comida: "Agropecuária", Produção: "Indústria e construção", Ouro: "PIB", Ciência: "Ciência e tecnologia" };
+export const nomeRendimento = (y) => NOME_REAL[y?.label] || y?.label || y?.key || "";
+const METODO = "https://github.com/Gleidisonjr/brasilciv/blob/main/docs/METODOLOGIA.md";
+const anoDe = (texto) => String(texto || "").match(/\b(?:19|20)\d{2}\b/)?.[0] ?? null;
+
+/** De onde vem cada indicador nacional, no formato de ui/origem.js. */
+export function origemDe(key, nation) {
+  const n = nation?.nation || {};
+  if (key === "population") return { fonte: "ibge_censo2022", ano: anoDe(nation?.population_vintage), tipo: "oficial" };
+  if (key === "gold") return { fonte: "ibge_pib", ano: n.gdp_year, tipo: "calculo", formula: "Soma do PIB de todos os municípios, em reais do próprio ano.", metodologia: METODO };
+  if (key === "unemployment" && n.unemployment_source) return { fonte: "ibge_sidra_conjuntura", ano: n.unemployment_period || n.unemployment_year, tipo: "oficial" };
+  if (key === "unemployment") return { fonte: "ibge_censo2022", ano: n.unemployment_year, tipo: "calculo", formula: "Pessoas desocupadas ÷ força de trabalho, somando os municípios.", metodologia: METODO };
+  const y = (nation?.yields || []).find((x) => x.key === key);
+  const setores = (y?.industries || []).map((k) => nation.industries?.[k] || k).join(" + ");
+  return { fonte: n.jobs_year >= 2025 ? "rais_2025" : "rais", ano: n.jobs_year, tipo: "calculo", metodologia: METODO,
+    formula: setores ? `Empregos com carteira ou estatutários ativos em 31/12/${n.jobs_year}: ${setores}.`
+      : `Empregos formais ativos em 31/12/${n.jobs_year}, somados por grupo de setores. O trabalho informal fica de fora.` };
+}
+
 // Every top-bar stat in display order: population, the yields from nation.json, unemployment.
 export function statDefs(nation) {
   const n = nation?.nation || {};
+  const anos = { gold: n.gdp_year };
   const yields = (nation?.yields || []).map((y) => ({
     key: y.key,
-    label: y.label,
-    name: y.key === "gold" ? `${y.label} (PIB)` : y.label,
+    label: nomeRendimento(y),
+    name: y.key === "gold" ? "Produto Interno Bruto (PIB)" : `Empregos formais: ${nomeRendimento(y)}`,
+    unidade: y.key === "gold" ? "" : "empregos formais",
+    ano: anos[y.key] ?? n.jobs_year ?? nation?.year ?? null,
     color: y.color,
     yield: y,
     unit: y.unit,
@@ -69,13 +80,14 @@ export function statDefs(nation) {
   }));
   return [
     {
-      key: "population", label: "População", name: "População", color: "#e8dcc0", iconId: "pop", emoji: "👥", unit: "people",
+      key: "population", label: "População", name: "População", color: "#e8dcc0", iconId: "pop", emoji: "👥", unit: "people", unidade: "habitantes", ano: anoDe(nation?.population_vintage),
       description: "Habitantes (estimativa da população do IBGE).", source: nation?.population_vintage || nation?.vintage || "", value: n.population ?? null,
     },
     ...yields,
     ...(fin(n.unemployment) ? [{
       key: "unemployment", label: "Desemprego", name: "Taxa de desemprego", color: "#e8dcc0", iconId: "unemployment", emoji: "😐",
-      unit: "rate", description: "Desocupados ÷ força de trabalho.", source: nation?.vintage || "", value: n.unemployment ?? null,
+      unit: "rate", unidade: "da força de trabalho", ano: n.unemployment_year ?? null, periodo: n.unemployment_period,
+      description: "Pessoas que procuravam trabalho e não tinham, divididas pela força de trabalho (ocupadas + desocupadas).", source: n.unemployment_source || nation?.vintage || "", value: n.unemployment ?? null,
     }] : []),
   ];
 }
@@ -206,20 +218,24 @@ function reportPopulation(rep, n, st, metros) {
 function reportUnemployment(rep, n, st, metros) {
   const u = (o) => o.unemployment;
   if (fin(n.unemployment) && n.unemployment > 0) rep.context.push(`Cerca de 1 em cada ${Math.round(1 / n.unemployment)} pessoas da força de trabalho estava sem trabalho`);
+  // O total nacional pode ser da PNAD Contínua (mais novo); estados e regiões só existem no Censo 2022. A comparação
+  // entre lugares usa o Brasil da mesma pesquisa.
+  const base = fin(n.unemployment_censo2022) ? n.unemployment_censo2022 : n.unemployment;
+  const outra = base !== n.unemployment ? " no Censo 2022" : "";
   const ss = sorted(st, u);
-  if (ss.length >= 2) rep.context.push(`Os estados vão de ${pct(ss.at(-1).v)} a ${pct(ss[0].v)}`);
+  if (ss.length >= 2) rep.context.push(`Os estados vão de ${pct(ss.at(-1).v)} a ${pct(ss[0].v)}${outra}`);
 
-  const tone = (v) => (!fin(n.unemployment) || Math.abs(v / n.unemployment - 1) < 0.03 ? null : v > n.unemployment ? "bad" : "good");
+  const tone = (v) => (!fin(base) || Math.abs(v / base - 1) < 0.03 ? null : v > base ? "bad" : "good");
   const row = (label, x) => ({ label: `${label}: ${x.r.name}`, sub: x.r.kind === "city" ? x.r.sub : "", value: x.v, text: pct(x.v), tone: tone(x.v) });
   const spread = (list) => (list.length >= 3 ? [row("Maior", list[0]), row("Mediana", list[Math.floor(list.length / 2)]), row("Menor", list.at(-1))] : []);
   const groups = [];
-  if (fin(n.unemployment)) groups.push({ rows: [{ label: "Brasil", value: n.unemployment, text: pct(n.unemployment), strong: true }] });
+  if (fin(base)) groups.push({ rows: [{ label: "Brasil", value: base, text: pct(base), strong: true }] });
   const sRows = spread(ss), mRows = spread(sorted(metros, u, BIG_METRO_MIN));
   if (sRows.length) groups.push({ title: rep.scope.label, rows: sRows });
   if (mRows.length) groups.push({ title: `Regiões grandes (${compact(BIG_METRO_MIN)}+)`, rows: mRows });
-  if (groups.length) rep.breakdown = { title: "Dispersão", note: rep.scope.note, groups };
+  if (groups.length) rep.breakdown = { title: outra ? "Diferença entre os lugares (Censo 2022)" : "Diferença entre os lugares", note: rep.scope.note, groups };
 
-  const hint = `Regiões com ${compact(BIG_METRO_MIN)}+ habitantes.`;
+  const hint = `${outra ? "Dados do Censo 2022. " : ""}Regiões com ${compact(BIG_METRO_MIN)}+ habitantes.`;
   const o = { fmt: pct, exact: (v) => pct(v, 2) };
   rep.boards.modes = [
     { id: "abs", label: "Maior", hint, states: rank(st, u, o), metros: rank(metros, u, { ...o, min: BIG_METRO_MIN }) },
@@ -229,11 +245,9 @@ function reportUnemployment(rep, n, st, metros) {
 
 function reportGold(rep, nation, n, st, metros) {
   const gdp = (o) => o.gdp ?? o.yields?.gold ?? null;
-  const pp = ratio(rep.total, n.population);
-  // GDP and population can come from different years (BEA GDP lags the ACS by a year): say which.
-  const popYear = fin(nation.year) ? nation.year : null;
-  const years = n.population_year && n.gdp_year && n.population_year !== n.gdp_year ? `PIB ${n.gdp_year} ÷ população ${n.population_year}` : "PIB ÷ habitantes";
-  if (pp != null) rep.context.push(`${money(pp)} por habitante (${years})`);
+  const pp = fin(n.gdp_per_capita) ? n.gdp_per_capita : ratio(rep.total, n.population);
+  const years = fin(n.gdp_per_capita) ? "população do Censo 2022, como faz o IBGE" : n.population_year && n.gdp_year && n.population_year !== n.gdp_year ? `PIB ${n.gdp_year} ÷ população ${n.population_year}` : "PIB ÷ habitantes";
+  if (pp != null) rep.context.push(`${dollars(pp)} por habitante (${years})`);
   if (n.gdp_year) rep.context.push(`Ano de ${n.gdp_year}, em reais correntes`);
 
   // Os setores podem ser de outro ano que o PIB total (gdp_by_industry_year): parcelas sobre a soma dos setores.
@@ -249,11 +263,11 @@ function reportGold(rep, nation, n, st, metros) {
   if (rows.length) rep.breakdown = { title: `PIB por setor${n.gdp_by_industry_year ? ` (${n.gdp_by_industry_year})` : ""}`,
     note: n.gdp_by_industry_year && n.gdp_by_industry_year !== n.gdp_year ? `A divisão por setor mais recente disponível aqui é de ${n.gdp_by_industry_year}.` : "", groups: [{ rows }], collapseAfter: GDP_ROWS };
 
-  const perPerson = (o) => ratio(gdp(o), o.population);
+  const perPerson = (o) => (fin(o.gdp_per_capita) ? o.gdp_per_capita : ratio(gdp(o), o.population));
   rep.boards.modes = [
     { id: "abs", label: "Maior PIB", states: rank(st, gdp, { fmt: money, exact: dollars }), metros: rank(metros, gdp, { fmt: money, exact: dollars }) },
     {
-      id: "rel", label: "Por habitante", hint: `${years}; regiões com ${compact(METRO_MIN)}+ habitantes.`,
+      id: "rel", label: "Por habitante", hint: `PIB por habitante: ${years}. Regiões com ${compact(METRO_MIN)}+ habitantes.`,
       states: rank(st, perPerson, { fmt: money, exact: dollars }), metros: rank(metros, perPerson, { fmt: money, exact: dollars, min: METRO_MIN }),
     },
   ];
@@ -428,10 +442,10 @@ export function initYieldReports(opts) {
     pop.innerHTML = `
       <div class="yr-head">
         <span class="yr-ic" style="color:${esc(def.color)}">${defIcon(def, 26)}</span>
-        <div class="yr-titles"><div class="yr-kind">Relatório nacional</div><h2 id="yr-title">${esc(def.name)}</h2></div>
+        <div class="yr-titles"><div class="yr-kind">O Brasil em números</div><h2 id="yr-title">${esc(def.name)}</h2></div>
         <button class="icon-btn yr-close" aria-label="Fechar relatório (Esc)" title="Fechar (Esc)">${icon("close", "✕", { size: 12 })}</button>
       </div>
-      <div class="yr-total"><b style="color:${esc(def.color)}">${esc(rep.totalText)}</b>
+      <div class="yr-total"><b style="color:${esc(def.color)}">${esc(rep.totalText)}</b><span class="yr-un">${esc([def.unidade, def.periodo || def.ano].filter(Boolean).join(", "))} ${origem(origemDe(def.key, data.nation))}</span>
         ${rep.context.length ? `<ul class="yr-ctx">${rep.context.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}</div>
       ${rep.definition ? `<p class="yr-def">${esc(rep.definition)}</p>` : ""}
       ${rep.source ? `<div class="yr-src">Fonte: ${esc(rep.source)}</div>` : ""}
@@ -450,16 +464,7 @@ export function initYieldReports(opts) {
         <p class="yr-note yr-hint">${esc(hintText(m))}</p>
         <div id="yr-board" role="tabpanel" aria-labelledby="yr-tab-${tab}">${boardHtml(m?.[tab])}</div></section>` : ""}
       ${rep.lens ? `<div class="yr-foot"><p class="yr-note yr-lens-note">Medida relacionada, não este total: ${esc(rep.lens.unit || rep.lens.name)}${rep.lens.vintage ? ` (${esc(rep.lens.vintage)})` : ""}.</p>
-        <button class="btn yr-lens" data-lens="${esc(rep.lens.id)}">${icon("layers", "🗺️", { size: 14 })}Mapa relacionado: lente ${esc(rep.lens.name)}</button></div>` : ""}
-      ${advisorButtons(rep.key)}`;
-  }
-
-  // "Open advisor" buttons (ext/advisors): a full dashboard on the report's subject.
-  function advisorButtons(key) {
-    const list = advisorApp() ? ADVISOR_FOR[key] || [] : [];
-    if (!list.length) return "";
-    return `<div class="yr-foot yr-adv">${list.map((a) => `<button class="btn yr-advisor" data-advisor="${esc(a.id)}"${a.industry ? ` data-industry="${esc(a.industry)}"` : ""}
-      title="Open the ${esc(a.label.replace(/ \(.*\)$/, ""))} advisor: charts, tables and the map linked together">${icon("g-people", "👥", { size: 14 })}Open advisor: ${esc(a.label)}</button>`).join("")}</div>`;
+        <button class="btn yr-lens" data-lens="${esc(rep.lens.id)}">${icon("layers", "🗺️", { size: 14 })}Mapa relacionado: lente ${esc(rep.lens.name)}</button></div>` : ""}`;
   }
 
   // The ranking's hint, plus (on the States tab) which states are ranked.
@@ -504,7 +509,6 @@ export function initYieldReports(opts) {
     pop.scrollTop = 0;
     position();
     // Keep the anchor visible when the bar has scrolled (narrow screens).
-    btn.scrollIntoView?.({ block: "nearest", inline: "nearest" });
     pop.focus({ preventScroll: true });
   }
 
@@ -544,12 +548,6 @@ export function initYieldReports(opts) {
       if (bars) bars.innerHTML = barsHtml(current.rep.breakdown, expanded);
       pop.querySelector("[data-more]")?.focus();
       return;
-    }
-    if (t.dataset.advisor) {
-      const app = advisorApp();
-      const params = { id: t.dataset.advisor, ...(t.dataset.industry ? { industry: t.dataset.industry } : {}) };
-      close(false);
-      return app?.setMode("advisor", params);
     }
     if (t.dataset.lens) {
       const id = t.dataset.lens;
@@ -598,7 +596,7 @@ export function initYieldReports(opts) {
   // Focus moving anywhere else (search via "/" or Cmd+K, the share button, Tab elsewhere) closes the report, so
   // only one popover is ever open.
   document.addEventListener("focusin", (e) => {
-    if (current && !pop.contains(e.target) && e.target !== current.btn) close(false);
+    if (current && !pop.contains(e.target) && e.target !== current.btn && !e.target.closest?.(".origem-balao")) close(false);
   });
 
   // Tabs: arrow keys move between them (WAI-ARIA tabs pattern).
@@ -616,11 +614,9 @@ export function initYieldReports(opts) {
   });
 
   document.addEventListener("pointerdown", (e) => {
-    if (current && !pop.contains(e.target) && !e.target.closest?.("[data-report]")) close(false);
+    if (current && !pop.contains(e.target) && !e.target.closest?.("[data-report], .origem-balao")) close(false);
   });
   window.addEventListener("resize", position);
-  bar.addEventListener("scroll", position, { passive: true });
-  document.getElementById("topbar")?.addEventListener("scroll", position, { passive: true });
 
   return {
     open(key) {

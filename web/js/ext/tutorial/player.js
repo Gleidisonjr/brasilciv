@@ -2,6 +2,7 @@
 // as camadas, troca a lente, abre o painel, move a câmera e mostra o texto com os números calculados na hora.
 // Ao sair, devolve a lente, as camadas e o destaque como estavam.
 import { esc } from "../../format.js";
+import { ico } from "../../ui/icones.js";
 import { createContext } from "./dados.js";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -29,13 +30,13 @@ export function createPlayer(app, historias) {
     menu = document.createElement("div");
     menu.className = "hs-menu-wrap";
     menu.innerHTML = `<div class="hs-menu panel" role="dialog" aria-modal="true" aria-labelledby="hs-menu-t">
-      <button type="button" class="icon-btn hs-x" aria-label="Fechar">✕</button>
+      <button type="button" class="icon-btn hs-x" aria-label="Fechar">${ico("fechar", 18)}</button>
       <h2 id="hs-menu-t">Histórias guiadas</h2>
       <p class="hs-lead">Roteiros curtos: a câmera viaja pelo mapa, troca a lente e abre os painéis enquanto o texto conta o que
         os dados mostram. Todos os números são calculados na hora a partir dos dados oficiais carregados no mapa.</p>
       <ul class="hs-lista">${historias.map((h) => `<li><button type="button" data-h="${esc(h.id)}">
         <span class="hs-ic" aria-hidden="true">${esc(h.icone || "•")}</span>
-        <span><b>${esc(h.titulo)}</b><small>${esc(h.resumo || "")} · ${h.passos.length} passos</small></span></button></li>`).join("")}</ul>
+        <span><b>${esc(h.titulo)}</b><small>${esc(h.resumo || "")} ${h.passos.length} passos.</small></span></button></li>`).join("")}</ul>
     </div>`;
     document.body.appendChild(menu);
     document.getElementById("btn-historias")?.setAttribute("aria-expanded", "true");
@@ -97,7 +98,7 @@ export function createPlayer(app, historias) {
     card.innerHTML = `
       <div class="hs-head"><span class="hs-ic" aria-hidden="true">${esc(hist.icone || "•")}</span>
         <span class="hs-nome">${esc(hist.titulo)}</span>
-        <button type="button" class="icon-btn hs-sair" aria-label="Sair da história" title="Sair (Esc)">✕</button></div>
+        <button type="button" class="icon-btn hs-sair" aria-label="Sair da história" title="Sair (Esc)">${ico("fechar", 16)}</button></div>
       <div class="hs-dots">${hist.passos.map((p, i) => `<button type="button" data-p="${i}" aria-label="Passo ${i + 1}: ${esc(p.titulo)}"></button>`).join("")}</div>
       <h3 class="hs-titulo"></h3>
       <div class="hs-texto"></div>

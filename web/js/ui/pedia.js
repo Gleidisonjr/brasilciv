@@ -24,9 +24,9 @@ export function initPedia(data) {
   const pages = {
     "Sobre o mapa": () => `
       ${h2("pedia", "📖", "Sobre o mapa")}
-      <p>Este é o Brasil real, desenhado como um jogo de estratégia. Nada é inventado: cada hexágono, cidade e número vem
-      de dados públicos, listados em <i>Fontes</i>. É um fork do <a href="https://karpathy.ai/usaciv/" target="_blank" rel="noopener">usaciv</a>,
-      de Andrej Karpathy (código MIT), com os dados trocados pelos do Brasil.</p>
+      <p>O brasilciv mostra o Brasil em dados num mapa interativo. Cada hexágono, cidade e número vem de dados públicos,
+      listados em <i>Fontes</i>. O visual parte do <a href="https://karpathy.ai/usaciv/" target="_blank" rel="noopener">usaciv</a>,
+      de Andrej Karpathy (código MIT).</p>
       <h4>Como é feito</h4>
       <p>O país é projetado (Albers equivalente do IBGE) e cortado em ${data.world.grid.cols}×${data.world.grid.rows}
       hexágonos de ${data.world.grid.radius * 2} km de ponta a ponta. Cada hex pertence ao estado e ao município da maioria
@@ -39,19 +39,18 @@ export function initPedia(data) {
       / ou Ctrl K para buscar · L troca de lente · R mostra ou esconde recursos · ? mostra os atalhos · Esc fecha.</p>
       <p>A barra de endereço sempre guarda um link para o que você está vendo (lente, seleção e visão); use <i>Compartilhar</i>
       para copiar o link ou baixar uma imagem.</p>`,
-    Rendimentos: () => `
-      ${h2("y-production", "⚙️", "Rendimentos")}
-      <p>Os rendimentos do Civilization ligados a medidas reais, como no usaciv: o <b>Ouro é o PIB</b> (IBGE, PIB dos
-      Municípios 2023), e Comida, Produção, Ciência e Cultura contam <b>empregos formais</b> por setor (RAIS 2024, vínculos
-      ativos em 31 de dezembro), contados onde fica o empregador.</p>
-      <table>${data.nation.yields.map((y) => `<tr><td class="ic" style="color:${esc(y.color)}">${glyph(y, 26)}</td><td><b style="color:${esc(y.color)}">${esc(y.label)}${y.key === "gold" ? " (PIB)" : ""}</b><br>${esc(y.description)}</td></tr>`).join("")}</table>
+    Indicadores: () => `
+      ${h2("y-production", "⚙️", "Indicadores nacionais")}
+      <p>A faixa do topo mostra a população, o PIB, o desemprego e os <b>empregos formais</b> em quatro grupos de setores.
+      O PIB é do IBGE (PIB dos Municípios ${esc(data.nation.nation?.gdp_year ?? "")}). Os empregos são da RAIS
+      ${esc(data.nation.nation?.jobs_year ?? "")}: vínculos ativos em 31 de dezembro, contados onde fica o empregador.</p>
+      <table>${data.nation.yields.map((y) => `<tr><td class="ic" style="color:${esc(y.color)}">${glyph(y, 26)}</td><td><b style="color:${esc(y.color)}">${esc(y.label)}</b> ${y.key === "gold" ? "" : `<span class="muted">empregos formais</span>`}<br>${esc(y.description)}</td></tr>`).join("")}</table>
       <p class="muted">A RAIS só vê o emprego com carteira e os servidores. No Brasil, cerca de 4 em cada 10 ocupados são
-      informais, e no campo a parcela é bem maior: a Comida mede a agropecuária empresarial, não toda a gente que vive dela.</p>
+      informais, e no campo a parcela é bem maior: o número da agropecuária não conta toda a gente que vive dela.</p>
       <h4>Desenvolvimento</h4>
-      <p>PIB por habitante = PIB de 2023 ÷ população estimada de 2026 (a estimativa mais recente do IBGE; por isso o valor
-      fica um pouco abaixo do que o IBGE publica com a população de 2023). Não é renda: cidades com refinarias, mineração ou
-      grandes usinas aparecem muito acima da renda dos moradores. Desocupação, rendimento do trabalho e ensino superior são do
-      Censo 2022. O IDHM ainda é o do Censo 2010 (Atlas do Desenvolvimento Humano). A divisão do valor adicionado por setor
+      <p>PIB por habitante = PIB ÷ população${data.nation.nation?.gdp_per_capita ? " do Censo 2022, a mesma conta que o IBGE publica" : ""}. Não é renda: cidades com refinarias, mineração ou
+      grandes usinas aparecem muito acima da renda dos moradores. O desemprego do Brasil no topo é da ${data.nation.nation?.unemployment_source ? "PNAD Contínua" : "base do Censo 2022"}; o de
+      cada cidade e estado, o rendimento do trabalho e o ensino superior são do Censo 2022. O IDHM ainda é o do Censo 2010 (Atlas do Desenvolvimento Humano). A divisão do valor adicionado por setor
       é de 2021, o último ano com setores nas fontes acessíveis daqui.</p>`,
     Estados: () => `
       ${h2("terrain", "🗺️", "Estados")}
@@ -93,7 +92,7 @@ export function initPedia(data) {
       PIB per capita e o IDHM são ponderadas pela população.</p>
       <p>A legenda mostra quantos hexes caem em cada valor. Passe o mouse ou arraste nela para ver só aquela faixa no mapa.</p>
       ${(data.lenses.groups || [{ id: null, name: "" }]).map((g) => {
-        const ls = data.lenses.lenses.filter((l) => !g.id || l.group === g.id);
+        const ls = data.lenses.lenses.filter((l) => !g.id || (Array.isArray(l.groups) && l.groups.length ? l.groups[0] : l.group) === g.id);
         if (!ls.length) return "";
         return `${g.name ? `<h3 class="grp">${icon(`g-${g.id}`, "", { size: 16 })} ${esc(g.name)}</h3>` : ""}${ls.map((l) => `
           <div class="lens-entry"><div class="le-ic">${glyph(l, 26)}</div><div>
@@ -105,30 +104,16 @@ export function initPedia(data) {
     "Análises": () => {
       const a = data.lenses?.analysis;
       if (!a) return `${h2("layers", "📊", "Análises")}<p class="muted">Este build não tem as análises.</p>`;
-      const n = (x, d = 3) => (x == null ? "–" : Number(x).toFixed(d).replace(".", ","));
       const p100 = (x, d = 0) => (x == null ? "–" : (x * 100).toFixed(d).replace(".", ",") + "%");
-      const lc = a.lisa_counts || {};
       const ls = (data.lenses.lenses || []).filter((l) => l.group === "analysis");
       return `
       ${h2("layers", "📊", "Análises")}
       <p>Análises com o PIB dos Municípios do IBGE de ${a.years[0]} a ${a.years[1]} (o último ano divulgado), em reais de
-      ${a.price_year} corrigidos pelo IPCA. O código e os notebooks estão na pasta <code>analysis/</code> do repositório.</p>
-      <h4>1. Linha do tempo</h4>
-      <p>O botão <b>Linha do tempo</b>, no topo, mostra cada ano: o PIB per capita real do Brasil cresceu ${p100(a.pibpc_real_growth)}
+      ${a.price_year} corrigidos pelo IPCA.</p>
+      <h4>Linha do tempo</h4>
+      <p>A <b>Linha do tempo</b>, no menu Explorar, mostra cada ano: o PIB per capita real do Brasil cresceu ${p100(a.pibpc_real_growth)}
       entre ${a.years[0]} e ${a.years[1]} pelo IPCA (o PIB total, ${p100(a.pib_real_growth)}). O IPCA mede o poder de compra do PIB, não o volume
       produzido. Para 2022 e 2023 o IBGE divulgou só o PIB e o PIB per capita, sem os setores.</p>
-      ${a.k == null ? `<p class="muted">As análises além do descritivo (agrupamento, autocorrelação espacial e convergência) estão arquivadas por enquanto.</p>` : `
-      <h4>2. Tipos de município</h4>
-      <p>Um k-means com 10 variáveis padronizadas separa os municípios em ${a.k} tipos (silhueta ${n(a.silhouette, 2)}, a maior entre 4 e 8 grupos).
-      Veja a lente <i>Tipos de município</i>.</p>
-      <h4>3. Polos e bolsões (autocorrelação espacial)</h4>
-      <p>O índice de Moran do PIB per capita é ${n(a.moran_pibpc)} e o do IDHM ${n(a.moran_idhm)} (p = ${n(a.moran_pibpc_p)}): riqueza e
-      desenvolvimento se agrupam no território. O LISA encontra ${lc["Polo rico (alto-alto)"] ?? "–"} municípios em polos ricos e
-      ${lc["Bolsão de pobreza (baixo-baixo)"] ?? "–"} em bolsões de pobreza.</p>
-      <h4>4. Convergência de renda</h4>
-      <p>Municípios mais pobres em ${a.years[0]} cresceram mais rápido: β = ${n(a.beta, 4)} por ano (erro-padrão ${n(a.beta_se, 4)};
-      ${n(a.beta_uf, 4)} comparando dentro de cada UF). No ritmo atual, metade da distância até a média levaria ${n(a.half_life, 0)} anos.
-      A dispersão (σ do log do PIB per capita) caiu de ${n(a.sigma_first)} para ${n(a.sigma_last)}: convergência lenta.</p>`}
       <h4>Lentes desta seção</h4>
       ${ls.map((l) => `<div class="lens-entry"><div class="le-ic">${glyph(l, 26)}</div><div><h4>${esc(l.name)}</h4><p>${esc(l.description)}</p></div></div>`).join("")}`;
     },
@@ -185,7 +170,7 @@ export function initPedia(data) {
   };
 
   const show = (name) => {
-    const ALIAS = { Yields: "Rendimentos", Sources: "Fontes", Terrain: "Terreno", Lenses: "Lentes", Resources: "Recursos", States: "Estados" };
+    const ALIAS = { Yields: "Indicadores", Rendimentos: "Indicadores", Sources: "Fontes", Terrain: "Terreno", Lenses: "Lentes", Resources: "Recursos", States: "Estados" };
     name = ALIAS[name] || name;
     if (!pages[name]) name = "Sobre o mapa";
     body.innerHTML = pages[name]();

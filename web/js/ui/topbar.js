@@ -1,49 +1,34 @@
+// A faixa "O Brasil em números", sob os menus. Cada indicador traz o nome, o ano e o valor, e abre o relatório
+// nacional (ui/yieldReport.js, ligado em main.js). Os quatro que contam empregos formais ficam juntos, sob um rótulo
+// que diz isso; no celular o grupo se recolhe num botão, para a faixa nunca passar da largura da tela.
 import { esc } from "../format.js";
-import { icon, glyph } from "./icon.js";
-import { statDefs, fmtStat } from "./yieldReport.js";
+import { ico } from "./icones.js";
+import { origem } from "./origem.js";
+import { statDefs, fmtStat, origemDe } from "./yieldReport.js";
 
-// The national stats are buttons: each opens its report (ui/yieldReport.js, wired in main.js).
 export function renderTopbar(nation) {
-  const items = statDefs(nation).map((d) => {
-    const ic = d.yield ? glyph(d.yield, 17) : icon(d.iconId, d.emoji, { size: 17 });
-    const value = fmtStat(d, d.value);
-    const tip = `${d.name}: ${d.description} Clique para ver o relatório.`;
-    return `<button type="button" class="yield" data-report="${esc(d.key)}" aria-expanded="false" aria-haspopup="dialog" aria-controls="yield-report"
-      title="${esc(tip)}" aria-label="${esc(d.name)}: ${esc(value)}. Abrir o relatório">
-      <span class="ico" style="color:${esc(d.color)}">${ic}</span><span style="color:${esc(d.color)}">${esc(value)}</span><span class="caret" aria-hidden="true"></span></button>`;
-  });
   const el = document.getElementById("yields");
-  el.innerHTML = items.join("");
-  // When the bar is too narrow for every yield, the row scrolls on its own (search and buttons always fit);
-  // a fade on the right edge shows there is more.
-  const check = () => el.classList.toggle("clipped", el.scrollWidth > el.clientWidth + 1);
-  if (typeof ResizeObserver === "function") new ResizeObserver(check).observe(el);
-  check();
-  watchBarOverflow(document.getElementById("topbar"));
-  document.getElementById("turn").innerHTML = `Turno <b>${esc(nation.year ?? "")}</b> · ${esc(nation.vintage || "")}`;
-}
-
-// Phones scroll the whole bar sideways. Mark which ends have more to show (.more-l / .more-r) so CSS can fade
-// them: without a cue the yields look cut off after the second or third value.
-function watchBarOverflow(bar) {
-  if (!bar || bar.dataset.overflowWatch) return;
-  bar.dataset.overflowWatch = "1";
-  let raf = 0;
-  const update = () => {
-    raf = 0;
-    const max = bar.scrollWidth - bar.clientWidth;
-    bar.classList.toggle("more-l", max > 1 && bar.scrollLeft > 1);
-    bar.classList.toggle("more-r", max > 1 && bar.scrollLeft < max - 1);
+  if (!el) return;
+  const defs = statDefs(nation);
+  const jobs = defs.filter((d) => d.yield && d.key !== "gold");
+  const soltos = ["population", "gold", "unemployment"].map((k) => defs.find((d) => d.key === k)).filter(Boolean);
+  const item = (d, comAno) => {
+    const valor = fmtStat(d, d.value);
+    return `<button type="button" class="yield" data-report="${esc(d.key)}" aria-expanded="false" aria-haspopup="dialog" aria-controls="yield-report"
+      title="${esc(`${d.name}${d.ano ? ` (${d.ano})` : ""}. Clique para ver o relatório.`)}" aria-label="${esc(`${d.name}${d.ano ? `, ${d.ano}` : ""}: ${valor} ${d.unidade || ""}. Abrir o relatório`)}">
+      <span class="yd-nome">${esc(d.key === "unemployment" ? "Desemprego" : d.label)}${comAno && d.ano ? ` <i>${esc(d.ano)}</i>` : ""}</span><b>${esc(valor)}</b></button>`;
   };
-  const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
-  bar.addEventListener("scroll", queue, { passive: true });
-  addEventListener("resize", queue);
-  if (typeof ResizeObserver === "function") {
-    const ro = new ResizeObserver(queue);
-    ro.observe(bar);
-    for (const child of bar.children) ro.observe(child);
-  }
-  // Extensions add top-bar buttons later.
-  if (typeof MutationObserver === "function") new MutationObserver(queue).observe(bar, { childList: true, subtree: true });
-  queue();
+  const anoJobs = jobs[0]?.ano;
+  el.innerHTML = soltos.map((d) => `<span class="yd">${item(d, true)}${origem(origemDe(d.key, nation))}</span>`).join("")
+    + (jobs.length ? `<button type="button" class="yield yd-abre" aria-expanded="false" aria-controls="yd-jobs"><span class="yd-nome">Empregos</span><b>por setor ${ico("seta", 14)}</b></button>
+      <span class="yd-jobs" id="yd-jobs" role="group" aria-label="Empregos formais${anoJobs ? ` em ${anoJobs}` : ""}">
+        <span class="yd-grupo">Empregos formais${anoJobs ? ` <i>${esc(anoJobs)}</i>` : ""}${origem(origemDe("jobs", nation))}</span>
+        ${jobs.map((d) => item(d, false)).join("")}</span>` : "");
+
+  // celular: "Empregos por setor" abre o grupo logo abaixo da faixa
+  const abre = el.querySelector(".yd-abre");
+  const recolhe = (on) => { el.classList.toggle("com-jobs", on); abre?.setAttribute("aria-expanded", String(on)); };
+  abre?.addEventListener("click", () => recolhe(!el.classList.contains("com-jobs")));
+  document.addEventListener("pointerdown", (e) => { if (!el.contains(e.target) && !e.target.closest(".origem-balao")) recolhe(false); });
+  el.addEventListener("click", (e) => { if (e.target.closest("[data-report]")) recolhe(false); });
 }

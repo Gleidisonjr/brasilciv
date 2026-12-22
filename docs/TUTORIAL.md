@@ -1,27 +1,44 @@
-# Tutorial de primeiro acesso e Histórias guiadas
+# Abertura, tour, dicas e histórias guiadas
 
-Módulo: `web/js/ext/tutorial/` (registrado com uma linha em `web/js/ext/index.js`), estilos em `web/css/tutorial.css`.
+Quem chega pela primeira vez encontra três ajudas, da mais curta para a mais longa: o **cartão de boas-vindas**, o
+**tour rápido** de seis passos e as **histórias guiadas**. Cada painel mostra ainda uma **dica** de uma frase na primeira
+vez que abre.
 
 | Arquivo | O que faz |
 |---|---|
-| `index.js` | instala os botões **Tour** e **Histórias**, os links (`#tour`, `#historia`, `#passo`) e a abertura automática na primeira visita |
-| `tour.js` | motor do tour: escurece a tela, recorta o elemento destacado (spotlight) e mostra o balão com Anterior / Próximo / Pular |
-| `passos.js` | os passos do tour; os botões do topo são descobertos na hora |
-| `historias.js` | **as histórias** (arquivo de dados declarativo: é aqui que se escreve uma história nova) |
-| `player.js` | toca uma história: câmera, lente, camadas, painel e texto |
-| `dados.js` | funções descritivas (soma, mediana, razão, ranking) sobre a tabela de municípios do app |
+| `web/js/app/abertura.js` | cartão de boas-vindas da primeira visita |
+| `web/js/ext/tutorial/index.js` | instala o tour, as dicas, as histórias e os links (`#tour`, `#historia`, `#passo`) |
+| `web/js/ext/tutorial/tour.js` | motor do tour: escurece a tela, recorta o elemento destacado e mostra o balão |
+| `web/js/ext/tutorial/passos.js` | os seis passos do tour e a frase de cada painel (`PAINEIS`) |
+| `web/js/ext/tutorial/dicas.js` | mostra a frase na primeira vez que um painel abre |
+| `web/js/ext/tutorial/historias.js` | **as histórias** (arquivo de dados declarativo: é aqui que se escreve uma história nova) |
+| `web/js/ext/tutorial/player.js` | toca uma história: câmera, lente, camadas, painel e texto |
+| `web/js/ext/tutorial/dados.js` | funções descritivas (soma, mediana, razão, ranking) sobre a tabela de municípios do app |
+
+Estilos: `web/css/tutorial.css` (tour e histórias) e `web/css/style.css` (cartão e dicas).
+
+## O cartão de boas-vindas
+
+- Aparece na **primeira visita** e não bloqueia o mapa. Traz quatro números lidos dos dados (`nation.json`, `world.json`,
+  `lenses.json`) e quatro botões: Tour rápido, Ver histórias, Escolher meu município, Explorar o mapa.
+- Não aparece quando o link tem um `#` (quem chega por um link vai direto ao que pediu) nem depois de dispensado
+  (`localStorage`, chave `brasilciv.abertura.v1`). Abrir um painel, um lugar ou uma lente também dispensa.
+- Num teste automatizado, grave essa chave antes de abrir a página para começar sem o cartão.
 
 ## O tour
 
-- Abre sozinho na **primeira visita** (lembrada em `localStorage`, chave `brasilciv.tour.v1`; se o navegador não
-  deixa gravar, o tour não abre sozinho). Não abre sozinho quando o link já tem um `#` (quem chega por um link
-  compartilhado vai direto ao que pediu) nem em navegador automatizado (`navigator.webdriver`, para não cobrir os
-  testes dos outros módulos).
-- Botão **Tour** no topo para rever; link `#tour=1` (ou `#tour=<n>` para começar no passo n).
+- Seis passos: mapa e hexágonos, busca, lentes, legenda, menus, origem dos números. Só abre quando alguém pede: no
+  cartão, no menu **Explorar** ou pelo link `#tour=1` (`#tour=<n>` começa no passo n).
 - Teclado: → e Enter avançam, ← volta, Esc fecha. No celular (≤ 700 px) o balão vira uma faixa embaixo, ou em cima
   quando o elemento destacado está na metade de baixo da tela.
-- Botões novos no topo entram no tour sem mexer em nada: o texto vem do `title` do botão. Para um texto melhor,
-  acrescente o id em `PAINEIS` de `passos.js` (`[nome, o que mostra, de onde vêm os dados]`).
+- Ao fechar, a lente que estava no mapa volta.
+
+## As dicas
+
+- A frase de cada painel está em `PAINEIS`, em `passos.js`: `"btn-<id>": [nome, frase]`. Painel sem frase não mostra dica.
+- As já vistas ficam em `localStorage` (`brasilciv.dicas.v1`). Durante o tour ou uma história nenhuma dica aparece.
+- Um painel que queira mostrar a dica dentro de si ouve o evento `dica` e devolve `true`:
+  `app.on("dica", ({ id, texto }) => { … return true; })`. Também há `app.dicas.texto(id)`, `mostrar(id)` e `marcarVista(id)`.
 
 ## Como escrever uma história
 
@@ -41,7 +58,7 @@ Abra `web/js/ext/tutorial/historias.js` e acrescente um objeto à lista `HISTORI
       titulo: "Onde falta chuva",
       camera: { regiao: "NE" },        // "brasil" | {uf} | {ufs: [...]} | {regiao} | {municipio: "<código IBGE>"}
       lente: "chuva_anomalia_2026",    // id de uma lente; null = só o terreno; omitido = mantém a atual
-      camadas: { territorios: false }, // opcional: liga/desliga camadas do menu Mapa
+      camadas: { territorios: false }, // opcional: liga/desliga camadas do botão Camadas
       painel: { id: "agro", arg: "ranking" }, // opcional: abre app.agro.open("ranking")
       valores: (D, V) => ({            // números deste passo
         n: D.F.int(D.contar({ regiao: "NE" }, (v) => v("desastres_seca") > 0)),
@@ -93,5 +110,5 @@ No lugar de uma coluna pode ir uma função `(linha, get) => número`, por exemp
 
 Abra `index.html#historia=<id>&passo=1` com `python -m http.server` em `web/`. O console avisa quando uma lente não
 existe ou quando um `valores()` falha; um marcador sem valor aparece como “–” no texto. No console do navegador:
-`__app.tutorial.historias.iniciar("<id>")`, `__app.tutorial.tour.abrir()` e `__app.tutorial.resetar()` (esquece que o
-tour já foi visto).
+`__app.tutorial.historias.iniciar("<id>")`, `__app.tutorial.tour.abrir()`, `__app.abertura.abrir()` e
+`__app.tutorial.resetar()` (volta ao estado de primeira visita).
