@@ -17,6 +17,7 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+import unicodedata
 import math
 import pickle
 import sys
@@ -241,7 +242,7 @@ add_col("comex_hhi_destinos", f"HHI dos destinos das exportações ({P26})", "in
         "Índice de Herfindahl-Hirschman: soma dos quadrados das participações (em %) de cada país de destino. "
         "10.000 = um só destino; perto de 0 = muitos destinos pequenos.", d(I.hhi.round(0)))
 for c, nm in fat_nome.items():
-    add_col(f"comex_fator_{nm.lower()}_pct", f"Exportações de produtos {nm.lower()} ({P26}, %)", "pct", "fração",
+    add_col("comex_fator_" + unicodedata.normalize("NFD", nm.lower()).encode("ascii", "ignore").decode().replace(" ", "_") + "_pct", f"Exportações de produtos {nm.lower()} ({P26}, %)", "pct", "fração",
             f"Parcela das exportações em produtos {nm.lower()}, pela classificação por fator agregado do MDIC "
             "(SH4 repartido pelos pesos nacionais das NCMs).", d((I[f"f{c}"] / I.exp).round(4)))
 base = I25.exp.reindex(I.index.union(I25.index)).fillna(0)
