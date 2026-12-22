@@ -37,6 +37,9 @@ STEPS: list[Step] = [
          "saúde e social via GitHub Actions: SIM/SINASC (mortalidade, homicídios), dengue (SINAN), banda larga (Anatel), CadÚnico"),
     Step("economia", "economia_br.py", ("lenses.json", "counties.json", "sources.json"),
          "economia recente via GitHub Actions: Novo CAGED 2026, ComexStat 2025–2026, finanças municipais (SICONFI/DCA)"),
+    Step("trabalho", "trabalho_br.py", ("lenses.json", "counties.json", "sources.json", "trabalho.json"),
+         "mercado de trabalho descritivo via GitHub Actions: RAIS 2025 (salários por sexo, cor/raça, setor, escolaridade) "
+         "e informalidade (PNAD Contínua)"),
     Step("series", "../analysis/build_dataset.py", (), "série do PIB municipal 2002–2023 em analysis/data/"),
     Step("analysis", "analysis_br.py", ("lenses.json", "timeseries.json", "sources.json"),
          "lentes de análise (tipos de município, LISA, crescimento) e linha do tempo"),

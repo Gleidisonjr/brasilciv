@@ -1,0 +1,31 @@
+/* Mercado de trabalho (web/js/ext/trabalho) */
+.tb-dock { padding: 12px 14px 16px; font-size: 13px; color: var(--ink); }
+.tb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tb-title { margin: 0; font: 600 16px var(--serif); color: var(--gold-bright); letter-spacing: .05em; }
+.tb-lead { margin: 6px 0 10px; color: var(--ink-dim); line-height: 1.45; }
+.tb-lead a, .tb-fine a { color: var(--gold-bright); }
+.tb-row { display: flex; align-items: center; gap: 8px; margin: 6px 0 8px; font-size: 12px; color: var(--ink-dim); }
+.tb-geo { background: rgba(0,0,0,.3); color: var(--ink); border: 1px solid rgba(201,164,92,.45); border-radius: 4px; padding: 4px 6px; font: 13px var(--sans); }
+.tb-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid rgba(201,164,92,.3); margin-bottom: 8px; }
+.tb-tab { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--ink-dim); padding: 5px 8px; font: 12.5px var(--sans); cursor: pointer; }
+.tb-tab.on { color: var(--gold-bright); border-bottom-color: var(--gold); }
+.tb-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 6px; margin-bottom: 8px; }
+.tb-kpis > div { background: rgba(0,0,0,.2); border: 1px solid rgba(201,164,92,.2); border-radius: 4px; padding: 6px 7px; }
+.tb-kpis b { display: block; font: 600 15px var(--sans); color: var(--gold-bright); font-variant-numeric: tabular-nums; }
+.tb-kpis span { font-size: 11px; color: var(--ink-dim); }
+.tb-spark { color: var(--gold-bright); display: block; }
+.tb-tablewrap { max-height: 52vh; overflow: auto; border: 1px solid rgba(201,164,92,.3); border-radius: 4px; }
+.tb-table { border-collapse: collapse; width: 100%; font-size: 12px; font-variant-numeric: tabular-nums; }
+.tb-table th, .tb-table td { padding: 4px 6px; border-bottom: 1px solid rgba(201,164,92,.12); text-align: left; }
+.tb-table thead th { position: sticky; top: 0; background: #1c2938; color: var(--gold-bright); font-weight: 600; white-space: nowrap; }
+.tb-table tbody th { font-weight: 400; }
+.tb-table td.num { text-align: right; white-space: nowrap; }
+.tb-table tr.sep > * { border-top: 1px solid rgba(201,164,92,.4); }
+.tb-wide { font-size: 11.5px; }
+.tb-wide tbody th { min-width: 130px; }
+.tb-wide th, .tb-wide td { padding: 3px 5px; }
+.tb-fine { margin: 6px 0 0; font-size: 11px; line-height: 1.45; color: var(--ink-dim); }
+.tb-lenses { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 10px; font-size: 11.5px; color: var(--ink-dim); }
+.tb-chip { background: rgba(0,0,0,.25); color: var(--ink); border: 1px solid rgba(201,164,92,.4); border-radius: 10px; padding: 2px 8px; font: 11.5px var(--sans); cursor: pointer; }
+.tb-chip.on { background: rgba(201,164,92,.3); color: var(--gold-bright); }
+@media (max-width: 700px) { .tb-tablewrap { max-height: 34vh; } }
