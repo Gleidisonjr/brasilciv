@@ -1,5 +1,7 @@
 {
- "status": "erro",
- "erro": "RuntimeError('https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2025_.zip ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host=\\'download.inep.gov.br\\', port=443): Max retries exceeded with url: / | https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2025_.zip ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host=\\'download.inep.gov.br\\', port=443): Max retries exceeded with url: / | https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2025.zip ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host=\\'download.inep.gov.br\\', port=443): Max retries exceeded with url: /d | https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2025.zip ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host=\\'download.inep.gov.br\\', port=443): Max retries exceeded with url: /d | https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2024.zip ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host=\\'download.inep.gov.br\\', port=443",
- "seg": 809
+ "status": "ok",
+ "url": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2025_.zip",
+ "linhas": 5571,
+ "edicao": "Censo Escolar 2025 (microdados_censo_escolar_2025_v2/dados/Tabela_Escola_2025_V2.csv)",
+ "seg": 609
 }
