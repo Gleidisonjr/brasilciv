@@ -293,6 +293,41 @@ def sidra(*tabs):
     return SIDRA, len(feitos), "SIDRA"
 
 
+def censo(*tabs):
+    """Procura no catálogo as tabelas do Censo Demográfico com período 2022 sobre previdência/posição na ocupação e
+    baixa as que têm nível município (n6)."""
+    if tabs:
+        return sidra(*tabs)
+    cat = get_json(AGR)
+    cands = []
+    for p in cat:
+        if "censodemografico" not in norm(p.get("nome", "")):
+            continue
+        for a in p.get("agregados", []):
+            an = norm(a["nome"])
+            if any(k in an for k in ("previd", "posicaonaocupacao", "carteiradetrabalho", "informal")):
+                try:
+                    md = get_json(f"{AGR}/{a['id']}/metadados", tries=2)
+                except Exception:  # noqa: BLE001
+                    continue
+                per = md.get("periodicidade", {})
+                niv = md.get("nivelTerritorial", {}).get("Administrativo", [])
+                print("CENSO", a["id"], per, niv, a["nome"], flush=True)
+                if str(per.get("fim")) == "2022" and "N6" in niv:
+                    cands.append((a["id"], a["nome"]))
+    (OUT / "censo_candidatas.json").write_text(json.dumps(cands, ensure_ascii=False, indent=1))
+    feitos = []
+    for t, _ in cands[:8]:
+        try:
+            feitos.append(baixa_tabela(t, "n6", "2022"))
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc(); print("FALHOU", t, e, flush=True)
+    (OUT / "censo_feitas.json").write_text(json.dumps(feitos, ensure_ascii=False, indent=1))
+    if not feitos:
+        raise RuntimeError(f"nenhuma tabela do Censo 2022 com previdência por município ({len(cands)} candidatas)")
+    return SIDRA, len(feitos), "Censo 2022"
+
+
 t0 = time.time()
 try:
     url, n, ed = globals()[ALVO](*ARGS)
