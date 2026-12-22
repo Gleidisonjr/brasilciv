@@ -1,0 +1,30 @@
+{
+ "pagina": "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/bases-de-dados-do-programa-minha-casa-minha-vida",
+ "links": [
+  "https://www.cidades.gov.br/images/stories/ArquivosSNH/ArquivosZIP/view_dados_abertos_fgts_analitico_20261127.zip",
+  "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/arquivos-1/Dicionarios_SNH_2025_10_09.pdf",
+  "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/arquivos/ComoabriroFinanciadodetalhadoFGTS1.pdf",
+  "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/arquivos/EmpresasQualificadasSiMaC26102026.xlsx",
+  "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/arquivos/ExecucaoOrcamentarioFinanceiraEmendasSNH2024.csv",
+  "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/arquivos/ExecucaoOrcamentarioFinanceiraSNH2024.csv",
+  "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/arquivos/Quantidade_UH_Subsidiadas_Emendas_Parlamentares_SNH.csv",
+  "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/arquivos/dados_abertos_siac_empresas_certificadas_26102026.xlsx",
+  "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/arquivos/pbqphnotainformativa4.pdf",
+  "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/arquivos/view_dados_abertos_fgts_sintetico_20261130.zip",
+  "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/arquivos/view_dados_abertos_ogu_20261127.zip",
+  "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/minha-casa-minha-vida-fnhis-sub-50-1/arquivos-fnhis-sub-50/Dicionarios_SNH_2025_10_09.pdf",
+  "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/minha-casa-minha-vida-fnhis-sub-50-1/arquivos-fnhis-sub-50/FNHIS_SEMANAL_MCID_2026_12_15.xls",
+  "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/minha-casa-minha-vida-fnhis-sub-50-1/arquivos-fnhis-sub-50/copy_of_Dicionarios_SNH_2025_10_09.pdf",
+  "https://www.gov.br/cidades/pt-br/assuntos/emendasparlamentares/ModeloinformaobarragensDNOCS.xlsx",
+  "https://www.gov.br/cidades/pt-br/assuntos/emendasparlamentares/PROSBDadosdasbarragens_V002atualizUSB29102020.xlsx",
+  "https://www.gov.br/cidades/pt-br/assuntos/emendasparlamentares/PUBL_relatorios_004_821_municipios_prioritarios.pdf",
+  "https://www.gov.br/cidades/pt-br/assuntos/emendasparlamentares/Recorrencia20142021Gab.xlsx",
+  "https://www.gov.br/cidades/pt-br/assuntos/outros-programas-e-projetos/carteira-de-projetos.pdf"
+ ],
+ "escolhidos": {
+  "subsidiado": "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/arquivos/mcmv_subsidiado_202606302.zip",
+  "fgts": "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/arquivos/mcmv_financ_sintetico_20260724_v2.zip",
+  "analitico": "https://www.cidades.gov.br/images/stories/ArquivosSNH/ArquivosZIP/mcmv_financ_analitico_20260724.zip"
+ },
+ "atualizado": "15/12/2026 16h04"
+}

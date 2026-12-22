@@ -1,0 +1,23 @@
+{
+ "pagina": {
+  "status": "ok",
+  "url": "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/bases-de-dados-do-programa-minha-casa-minha-vida",
+  "linhas": 19,
+  "edicao": "15/12/2026 16h04",
+  "segundos": 1
+ },
+ "subsidiado": {
+  "status": "ok",
+  "url": "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/arquivos/mcmv_subsidiado_202606302.zip",
+  "linhas": 26111,
+  "edicao": "mcmv_subsidiado_20260630.csv",
+  "segundos": 4
+ },
+ "fgts": {
+  "status": "ok",
+  "url": "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/arquivos/mcmv_financ_sintetico_20260724_v2.zip",
+  "linhas": 795684,
+  "edicao": "mcmv_financ_sintetico_20260724_v2.csv",
+  "segundos": 22
+ }
+}
