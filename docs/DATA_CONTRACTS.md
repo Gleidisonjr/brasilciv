@@ -760,6 +760,18 @@ Gerado por `pipeline_br/previsao_br.py`. Resumo da previsão do PIB municipal 20
 `brasil_pib_real_tri` (ano → R$ tri de 2025), `brasil_fonte`, `crescimento_brasil_2023_2026`, `n_municipios`.
 As colunas `pib_prev_2026` (R$ de 2025) e `cresc_prev_2026` (fração) entram no counties.json com `source: previsao_brasilciv`.
 
+### receitas.json (lido pelo painel web/js/ext/receitas)
+
+Gerado por `pipeline_br/receitas_br.py` a partir da DCA (SICONFI, Anexo I-C). Chaves: `vintage` ("DCA 2025"), `ano`,
+`anos` (ano da DCA → nº de municípios), `fonte` (id no sources.json), `metodologia` (URL), `componentes`
+([{`id`, `nome`, `grupo`, `descricao`}] na ordem das colunas), `portes` (7 rótulos de faixa populacional), `colunas`
+(`ano`, `pop`, `total`, os 11 componentes e `icms_bruto`), `municipios` (geoid → lista na ordem de `colunas`; valores em
+R$ correntes, líquidos de deduções; `total` = receita corrente líquida; `outras` = `total` − demais componentes),
+`medianas` (`brasil`, `uf` → UF, `porte` → lista; cada uma com `n` e, por componente, `<id>_pc` em R$/hab e `<id>_pct`
+em fração da receita, mais `total_pc`, `propria_pc`, `propria_pct`, `iss_icms_pct`, `iss_icms_pc`) e `totais_brasil`
+(soma em R$ de cada componente e do total). Colunas `receita_*` e `porte_populacional` entram no counties.json com
+`source: stn_siconfi_receitas`.
+
 ## sources.json
 
 A list of `{id, title, publisher, homepage, license, description, used_for, vintage, files: [{file, url, retrieved, sha256, bytes}]}`.
