@@ -45,6 +45,8 @@ STEPS: list[Step] = [
          "clima e desastres via GitHub Actions: Atlas de Desastres 2013–2025, população em áreas de risco, AdaptaBrasil, chuva (CHIRPS) e temperatura (NOAA CPC) vs. normal 1991–2020"),
     Step("energia", "energia_br.py", ("lenses.json", "counties.json", "sources.json", "energia_usinas.json"),
          "energia via GitHub Actions: geração distribuída e SIGA (ANEEL), tarifas residenciais, consumo por UF (EPE), sol e vento"),
+    Step("comex", "comex_br.py", ("lenses.json", "counties.json", "sources.json", "comex.json"),
+         "comércio exterior via GitHub Actions: ComexStat município × país × SH4 e URF × país (2025 e 2026 acumulado)"),
     Step("series", "../analysis/build_dataset.py", (), "série do PIB municipal 2002–2023 em analysis/data/"),
     Step("analysis", "analysis_br.py", ("lenses.json", "timeseries.json", "sources.json"),
          "lentes de análise (tipos de município, LISA, crescimento) e linha do tempo"),
