@@ -14,5 +14,8 @@ statsmodels>=0.14
 libpysal>=4.10
 esda>=2.5
 requests>=2.31
+# planilhas: .xlsx (energia, moradia, clima, demografia) e os .xls do CEPEA, que o xlrd não abre (agro)
+openpyxl>=3.1
+python-calamine>=0.2
 # contratos de dados de web/data (python -m pipeline_br check)
 pandera>=0.24

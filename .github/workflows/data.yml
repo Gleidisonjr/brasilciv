@@ -107,7 +107,7 @@ jobs:
           cache-dependency-path: requirements-br.txt
 
       - name: Instalar dependências
-        run: pip install -q -r requirements-br.txt openpyxl
+        run: pip install -q -r requirements-br.txt
 
       - name: Cache das fontes geográficas
         uses: actions/cache@v4
