@@ -98,6 +98,34 @@ As 27 UFs, na ordem de world.json `states`, com os mesmos campos econômicos de 
 
 Os rótulos dos rendimentos vêm de `yields[].label`: a interface não escreve o nome à mão. `gold` é o PIB; os outros quatro
 contam empregos formais.
+## Brasil: números únicos, temas e textos das lentes (passos `econ` e `temas`)
+
+**lenses.json**
+
+* `groups`: os 14 temas, na ordem do menu: `economia`, `trabalho`, `financas`, `agro`, `comercio`, `populacao`, `social`,
+  `saude`, `educacao`, `moradia`, `ambiente`, `clima`, `energia`, `territorio`. Cada um tem `id`, `name`, `icon` e
+  `description` (uma frase). Os grupos antigos (`people`, `recent`, `analysis`…) não existem mais.
+* `lenses`: já vem na ordem de exibição, a mais importante de cada tema primeiro.
+* `destaque: true`: de 1 a 3 lentes por tema. Ausente nas outras.
+* `name` = `nome_curto` + ` (periodo)`. Ex.: `"Dengue (2026)"`, `nome_curto: "Dengue"`, `periodo: "2026"`.
+* `description`: sempre "o que é. Conta: … Período: … Fonte: …".
+* `aliases`: id eliminado → id que ficou. Quem abre `#lens=<id>` deve passar o id por aqui antes de procurar a lente.
+
+**nation.json, states.json e cities.json**
+
+* `gdp_per_capita`: PIB de 2023 ÷ população do Censo 2022, como o IBGE publica. Não divida `gdp` por `population`, que é
+  a estimativa de 2026.
+* `unemployment`: em estados e cidades, Censo 2022. Em `nation.nation`, a PNAD Contínua mais recente, com
+  `unemployment_period`, `unemployment_label` e `unemployment_source`. Para comparar um lugar com o Brasil, use
+  `unemployment_censo2022`, que existe nos três arquivos.
+* `jobs` e `formal_jobs`: RAIS 2025, contagem oficial (`jobs_year: 2025`).
+* `yields[].measure`: o que o rendimento conta, `"empregos formais"` ou `"reais de 2023"`.
+
+**trabalho.json**: `rais.brasil.vinculos` e `rais.uf.*.vinculos` são o total oficial; `rais.base.texto` explica por que as
+tabelas por sexo, raça, setor e escolaridade somam 1,2% a mais.
+
+Lista completa e motivos: `docs/metodologia/numeros-de-referencia.md`.
+
 
 ## lenses.json
 

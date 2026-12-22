@@ -67,6 +67,8 @@ STEPS: list[Step] = [
     Step("conjuntura", "conjuntura_br.py", ("conjuntura.json", "sources.json"),
          "painel de conjuntura mensal (dados oficiais, sem projeções): Selic, IPCA, PTAX, IBC-Br/IBCR, crédito, "
          "PNAD Contínua e Novo CAGED por UF"),
+    Step("temas", "temas_br.py", ("lenses.json",),
+         "organiza todas as lentes por tema, com nome curto, ordem, destaque e descrição (o que é, conta, período, fonte)"),
     Step("empacota", "empacota_br.py", ("pack/manifest.json", "../index.html"),
          "pacote de carregamento rápido do site (web/data/pack/): lentes por grupo sob demanda e tabelas em colunas "
          "(mesmos valores dos JSON, menos bytes com o gzip do Pages); preload no index.html"),

@@ -24,7 +24,9 @@ sys.path.insert(0, str(HERE))
 
 N_MUNICIPIOS = 5570
 N_UF = 27
-REF = {2021: {"pib": 9.012e12, "populacao": 213.3e6}}
+REF = {2021: {"pib": 9.012e12, "populacao": 213.3e6},
+       # nation.json: PIB 2023 e estimativa de população de 2026 (docs/metodologia/numeros-de-referencia.md)
+       2025: {"pib": 10_943_345_438_880, "populacao": 214_211_951}}
 TOL = 0.01
 
 CORE = ["world", "cities", "nation", "states", "lenses", "counties", "resources", "sources"]

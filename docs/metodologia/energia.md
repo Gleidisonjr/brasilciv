@@ -60,8 +60,7 @@ iluminação pública, consumo próprio e o código `REBR` (aparece na base sem 
 
 **Limitações.** A GD é contada onde o sistema está instalado, não onde o crédito é usado. Fazendas solares de
 minigeração (geração compartilhada e autoconsumo remoto) colocam muitos MW em municípios pequenos: é por isso que
-cidades como Santa Clara d'Oeste (SP) passam de 7.000 kW por mil habitantes. Boa Esperança do Norte (MT), instalado em
-2025, entra nas colunas de potência, mas não nas razões por habitante (o mapa ainda não tem população para ele).
+cidades como Santa Clara d'Oeste (SP) passam de 7.000 kW por mil habitantes.
 
 ## 3. Tarifa residencial
 

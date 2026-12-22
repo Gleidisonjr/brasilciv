@@ -11,7 +11,6 @@
 from __future__ import annotations
 
 import csv
-import hashlib
 import json
 import math
 import pickle
@@ -24,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "pipeline_br"))
 from pipeline.core.hexgrid import HexGrid  # noqa: E402
+from comum import Passo  # noqa: E402
 from world_br import Albers, MapProj, UF  # noqa: E402
 
 RAW, RN, WEB = ROOT / "raw", ROOT / "raw_new", ROOT / "web" / "data"
@@ -70,37 +70,8 @@ def site_fields(cell):
     return {"state": uf_abbr[owner[cell]] if owner[cell] >= 0 else None, "cbsa": city_of.get(mun) if mun else None, "county": mun}
 
 
-def fileinfo(name, url):
-    p = RN / name
-    return {"file": name, "url": url, "retrieved": "2026-12-21", "bytes": p.stat().st_size, "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
-
-
-# participação de cada município em cada hex (mesma regra do econ_br.py: treliça de 4 km)
-tot = Counter()
-for cell, cnt in W["cell_mun_pts"].items():
-    for m, n in cnt.items():
-        tot[m] += n
-share = defaultdict(list)
-for cell, cnt in W["cell_mun_pts"].items():
-    for m, n in cnt.items():
-        share[mun_ids[m]].append((cell, n / tot[m]))
-
-
-def spread(values: dict) -> list:
-    """{código IBGE: valor} → valor por hex, repartido pela área."""
-    out = [0.0] * grid.size
-    for cod, v in values.items():
-        parts = share.get(cod)
-        if not parts:
-            if cod in seat:
-                c = nearest_land(*P(*seat[cod][:2]))
-                parts = [(c, 1.0)]
-            else:
-                continue
-        for cell, f in parts:
-            if cell >= 0:
-                out[cell] += v * f
-    return out
+passo = Passo("land", "raw_new")
+spread, share, fileinfo = passo.spread, passo.share, passo.fileinfo
 
 
 res = json.load(open(WEB / "resources.json"))
@@ -309,26 +280,17 @@ print(len(wonders), "maravilhas")
 
 # --- lentes do MapBiomas 2024 -----------------------------------------------------------------------------------
 mb = json.load(open(RN / "mapbiomas_mun_2024.json", encoding="utf-8"))
-lens_doc = json.load(open(WEB / "lenses.json"))
-lens_doc["lenses"] = [l for l in lens_doc["lenses"] if l["id"] not in {"native_veg", "pasture_mb", "agriculture_mb"}]
-us_ramps = {l["id"]: l["ramp"] for l in json.load(open(ROOT / "pipeline_br" / "ref" / "us_lenses.json"))["lenses"]}
-tot_area = spread({cod: sum(v.values()) for cod, v in mb["mun"].items()})
+area = {cod: sum(v.values()) for cod, v in mb["mun"].items()}
 for key, lid, name, emoji, icon, ramp, desc in (
         ("natural", "native_veg", "Vegetação nativa", "🌳", "l-forest", "forest", "floresta, savana, campo e mangue nativos"),
         ("past", "pasture_mb", "Pastagem", "🐄", "l-farmland", "farmland", "pastagem"),
         ("agri", "agriculture_mb", "Agricultura", "🌱", "l-farmland", "homeownership", "lavouras temporárias e perenes, silvicultura")):
-    part = spread({cod: v.get(key, 0) for cod, v in mb["mun"].items()})
-    vals = [round(part[i] / tot_area[i], 3) if owner[i] >= 0 and tot_area[i] > 0 else None for i in range(grid.size)]
-    lens_doc["lenses"].append({"id": lid, "group": "land", "name": f"{name} (MapBiomas)", "icon": icon, "emoji": emoji, "unit": "da área",
-                               "format": "pct", "scale": "linear", "higher_is": "neutral", "source": "mapbiomas", "ramp": us_ramps[ramp],
-                               "domain": [0, 1], "description": f"Parcela da área dos municípios do hex coberta por {desc} em {mb['ano']} (MapBiomas, coleção {mb['colecao']}, estatísticas por município). Mais recente que a camada de cobertura do terreno (MODIS 2019).",
-                               "values": vals})
-json.dump(lens_doc, open(WEB / "lenses.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    passo.add_lens(lid, f"{name} (MapBiomas)", emoji, icon, "da área", "pct", ramp, "neutral", "mapbiomas",
+                   f"Parcela da área dos municípios do hex coberta por {desc} em {mb['ano']} (MapBiomas, coleção {mb['colecao']}).",
+                   passo.ratio_lens({cod: v.get(key, 0) for cod, v in mb["mun"].items()}, area), domain=[0, 1])
 
 # --- fontes ------------------------------------------------------------------------------------------------------
-src = json.load(open(WEB / "sources.json"))
-src = [s for s in src if s["id"] not in {"ibge_pam", "anp_petroleo", "mapbiomas", "icmbio_visitacao", "ruf", "unesco"}]
-src += [
+NEW = [
     {"id": "ibge_pam", "title": "Produção Agrícola Municipal 2025 (área plantada)", "publisher": "IBGE, SIDRA 1612 e 1613 (agregado por rschapo/pam-dashboard)",
      "homepage": "https://www.ibge.gov.br/estatisticas/economicas/agricultura-e-pecuaria/9117-producao-agricola-municipal-culturas-temporarias-e-permanentes.html",
      "license": "Dados públicos do IBGE", "vintage": f"PAM {pam['ano_pam']}", "description": "Área plantada por município e cultura: soja, milho, cana, café e algodão viram recursos nos hexes onde ocupam mais área.",
@@ -356,5 +318,5 @@ src += [
      "description": "Os 26 patrimônios mundiais do Brasil, incluindo os inscritos depois de 2014 (Pampulha 2016, Cais do Valongo 2017, Paraty e Ilha Grande 2019, Sítio Burle Marx 2021, Lençóis Maranhenses 2024, Peruaçu 2025 e Teatros da Amazônia 2026).",
      "used_for": ["Maravilhas: marcos e sítios naturais"], "files": []},
 ]
-json.dump(src, open(WEB / "sources.json", "w"), ensure_ascii=False, separators=(",", ":"))
+passo.gravar(NEW)
 print("ok")

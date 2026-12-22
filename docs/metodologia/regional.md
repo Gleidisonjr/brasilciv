@@ -132,6 +132,26 @@ setor que cresceu pouco no país (estrutural negativo), e sua indústria cresceu
 * **Lentes** em % do emprego de 2015 (*variação*, *efeito estrutural*, *efeito diferencial*); hexes com menos de 100 vínculos
   em 2015 ficam sem cor. Rankings relativos só com municípios de pelo menos 1.000 vínculos em 2015.
 
+**Cuidado com a administração pública.** Em alguns lugares o número de vínculos desse setor mudou muito entre 2015 e
+2025, e ele domina o efeito diferencial:
+
+| Lugar | Vínculos em 2015 | Vínculos em 2025 | Efeito diferencial do setor | Efeito diferencial total |
+|---|---|---|---|---|
+| São Paulo (SP) | 852.295 | 424.776 | −612.984 | −1.183.379 |
+| Brasília (DF) | 478.339 | 806.248 | +223.819 | +238.050 |
+| Curitiba (PR) | 200.797 | 104.992 | −139.500 | −154.598 |
+| Cuiabá (MT) | 73.534 | 181.813 | +92.277 | +103.133 |
+
+O tamanho do problema, tirando o setor da conta:
+
+* o efeito diferencial **troca de sinal** em 850 das 5.569 áreas (15%) e em cinco estados: BA, CE, ES, PR e RO;
+* o setor responde por mais da metade do efeito em 1.141 áreas (20%).
+
+A RAIS não diz a causa. Pode ser contratação de verdade ou mudança na forma de registrar: o emprego conta no endereço do
+CNPJ que declara, e um governo que centraliza ou separa a declaração muda o número da capital sem contratar ninguém. Este
+projeto **não verificou** qual das duas ocorreu em cada lugar. Antes de concluir algo sobre uma capital ou um estado,
+olhe o resultado por setor. Os números por UF estão em `regional.json`, em `shiftshare.adm_publica`.
+
 **O que o shift-share não faz:** não explica *por que* um lugar teve diferencial positivo (é identidade contábil, não
 modelo causal); o resultado muda com o nível de agregação setorial e com os anos escolhidos. Entre 2015 e 2025 a RAIS
 migrou para o eSocial (2019–2023), o que pode mexer em registros de alguns setores e municípios.
@@ -223,7 +243,7 @@ entre os dois períodos.
 | Saída | Conteúdo |
 |---|---|
 | `web/data/lenses.json`, grupo `regional` | `especializacao_ql_2025`, `ql_max_2025`, `ql_agro_2025`, `ql_industria_2025`, `ql_extrativa_2025`, `hhi_emprego_2025`, `entropia_emprego_2025`, `ss_variacao_2015_2025`, `ss_estrutural_2015_2025`, `ss_diferencial_2015_2025` |
-| `web/data/counties.json` | `emprego_rais_2025_microdados`, `emprego_rais_2015`, `especializacao_principal_2025`, `especializacoes_top3_2025`, `especializacao_principal_2015`, `ql_max_2025`, `n_setores_especializados_2025`, `hhi_emprego_2025`, `entropia_emprego_2025`, `ss_variacao`, `ss_nacional`, `ss_estrutural`, `ss_diferencial` |
+| `web/data/counties.json` | `vinculos_rais_2025` (passo `more`), `emprego_rais_2015`, `especializacao_principal_2025`, `especializacoes_top3_2025`, `especializacao_principal_2015`, `ql_max_2025`, `n_setores_especializados_2025`, `hhi_emprego_2025`, `entropia_emprego_2025`, `ss_variacao`, `ss_nacional`, `ss_estrutural`, `ss_diferencial` |
 | `web/data/regional.json` | validação contra o oficial, tabela por setor, shift-share por UF e região, rankings, séries de Gini e Theil e decomposições |
 | `web/data/regional_mun.json` | emprego por seção de cada município em 2015 e 2025 (carregado só quando o painel abre a ficha de um município) |
 

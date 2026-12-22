@@ -10,12 +10,8 @@ Cada bloco só roda se o arquivo coletado existir, para o passo não quebrar qua
 
 from __future__ import annotations
 
-import hashlib
 import json
 import math
-import pickle
-import sys
-from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -25,35 +21,20 @@ from shapely.geometry import Polygon, shape as shp_shape
 import shapely
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "pipeline_br"))
-from pipeline.core.hexgrid import HexGrid  # noqa: E402
+from comum import Passo  # noqa: E402
 from world_br import Albers, MapProj  # noqa: E402
 
 RA, WEB = ROOT / "raw_ambiente", ROOT / "web" / "data"
-W = pickle.load(open(ROOT / "pipeline_br" / "_cache" / "world.pkl", "rb"))
-grid = HexGrid(**W["grid"])
-owner = W["owner"]
-mun_ids = W["mun_ids"]
+passo = Passo("ambiente", "raw_ambiente", piso_log=0.01)
+grid, owner, W, cdoc, ci = passo.grid, passo.owner, passo.W, passo.cdoc, passo.ci
+ratio_lens, add_col, add_lens, fileinfo = passo.ratio_lens, passo.add_col, passo.add_lens, passo.fileinfo
+fields, lenses = passo.fields, passo.lenses
+NEW: list[dict] = []
 P = W["proj"]
 proj = MapProj(Albers(**P["albers"]), P["min_x"], P["max_y"], P["margin"])
 HEX_KM2 = 1.5 * math.sqrt(3) * grid.radius ** 2
 WF = "https://github.com/Gleidisonjr/brasilciv/blob/main/tools/coleta_ambiente.py"
 
-# --- parcelas município → hex (as mesmas do econ_br) ---------------------------------------------------------------
-tot = defaultdict(int)
-for cell, cnt in W["cell_mun_pts"].items():
-    for m, n in cnt.items():
-        tot[m] += n
-share = defaultdict(list)
-for cell, cnt in W["cell_mun_pts"].items():
-    for m, n in cnt.items():
-        share[mun_ids[m]].append((cell, n / tot[m]))
-cdoc = json.load(open(WEB / "counties.json"))
-ci = {k: j for j, k in enumerate(cdoc["columns"])}
-for r in cdoc["rows"]:  # municípios pequenos demais para a treliça: hex da sede
-    if not share.get(r[ci["geoid"]]) and r[ci["cell"]] is not None:
-        share[r[ci["geoid"]]] = [(r[ci["cell"]], 1.0)]
 land = {r[ci["geoid"]]: r[ci["land_km2"]] for r in cdoc["rows"] if r[ci["land_km2"]]}
 known = set(land)
 # área de terra de cada hex (km²): fração dos pontos da treliça que caem em municípios
@@ -62,57 +43,9 @@ for cell, cnt in W["cell_mun_pts"].items():
     land_frac[cell] = min(1.0, sum(cnt.values()) / W["lattice_n"])
 
 
-def spread(values: dict) -> list:
-    out = [0.0] * grid.size
-    for cod, v in values.items():
-        if v is None:
-            continue
-        for cell, f in share.get(cod, ()):
-            out[cell] += v * f
-    return out
-
-
-def ratio_lens(num: dict, den: dict, scale=1.0, digits=3, min_den=0.0):
-    """num/den por hex, só com os municípios presentes em num (os demais ficam sem dado, não zero)."""
-    a, b = spread(num), spread({k: den[k] for k in num if k in den})
-    return [round(a[i] / b[i] * scale, digits) if owner[i] >= 0 and b[i] > min_den else None for i in range(grid.size)]
-
-
-def pct_rank(vals, lo=0.02, hi=0.98):
-    v = sorted(x for x in vals if x is not None)
-    return [v[int(lo * (len(v) - 1))], v[int(hi * (len(v) - 1))]] if v else [0, 1]
-
-
-def fileinfo(name, url):
-    p = RA / name
-    return {"file": name, "url": url, "retrieved": "2026-12-21", "bytes": p.stat().st_size,
-            "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
-
-
 def report(name):
     p = RA / name
     return json.load(open(p)) if p.exists() else {}
-
-
-cols, fields, lenses, NEW = {}, [], [], []
-US = {l["id"]: l["ramp"] for l in json.load(open(ROOT / "pipeline_br" / "ref" / "us_lenses.json"))["lenses"]}
-
-
-def add_col(key, label, fmt, unit, source, desc, values, higher="neutral"):
-    cols[key] = values
-    fields.append({"key": key, "label": label, "format": fmt, "unit": unit, "higher_is": higher, "source": source, "description": desc})
-
-
-def add_lens(id_, name, emoji, icon, unit, fmt, ramp, higher, source, desc, vals, scale="linear", note=None, domain=None):
-    d = domain or pct_rank([x for x in vals if x is not None and (scale != "log" or x > 0)])
-    if scale == "log":
-        d = [max(d[0], 0.01), d[1]]  # piso legível na legenda (abaixo disso, tudo vira a cor mais escura)
-    L = {"id": id_, "group": "ambiente", "name": name, "icon": icon, "emoji": emoji, "unit": unit, "format": fmt, "scale": scale,
-         "higher_is": higher, "source": source, "ramp": US[ramp], "domain": [round(d[0], 4), round(d[1], 4)],
-         "description": desc, "values": vals}
-    if note:
-        L["note"] = note
-    lenses.append(L)
 
 
 def codes(s):
@@ -327,30 +260,8 @@ if (RA / "uc_contorno.geojson").exists():
                           fileinfo("uc_contorno.geojson", rep.get("url", "https://dados.mma.gov.br/dataset/unidadesdeconservacao"))]})
     print(f"UCs: {sum(uck.values()):.0f} km² sem APAs, {sum(pik.values()):.0f} km² de proteção integral")
 
-# --- gravar ------------------------------------------------------------------------------------------------------
-ld = json.load(open(WEB / "lenses.json"))
-ids = {l["id"] for l in lenses}
-ld["lenses"] = [l for l in ld["lenses"] if l["id"] not in ids] + lenses
-if not any(g["id"] == "ambiente" for g in ld["groups"]):
-    ld["groups"].append({"id": "ambiente", "name": "Meio ambiente e território", "icon": "g-land"})
-json.dump(ld, open(WEB / "lenses.json", "w"), ensure_ascii=False, separators=(",", ":"))
 
-for f in fields:
-    if f["key"] in cdoc["columns"]:
-        j = cdoc["columns"].index(f["key"])
-        cdoc["fields"][j] = f
-        for r in cdoc["rows"]:
-            r[j] = cols[f["key"]].get(r[ci["geoid"]])
-        continue
-    cdoc["columns"].append(f["key"])
-    cdoc["fields"].append(f)
-    for r in cdoc["rows"]:
-        r.append(cols[f["key"]].get(r[ci["geoid"]]))
-json.dump(cdoc, open(WEB / "counties.json", "w"), ensure_ascii=False, separators=(",", ":"))
-
-src = json.load(open(WEB / "sources.json"))
-src = [s for s in src if s["id"] not in {s2["id"] for s2 in NEW}] + NEW
-json.dump(src, open(WEB / "sources.json", "w"), ensure_ascii=False, separators=(",", ":"))
+passo.gravar(NEW)
 
 if layer:
     out = {"version": 1, "units": "km do mapa (x, y), anéis como [x0, y0, x1, y1, …]",

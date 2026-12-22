@@ -51,7 +51,7 @@ def schemas(fontes: set[str], n_hexes: int | None = None, grupos: set[str] | Non
         },
         checks=[
             Check(lambda df: len(df) == N_MUNICIPIOS, error=f"counties.json deve ter {N_MUNICIPIOS} municípios"),
-            Check(lambda df: df["population"].notna().mean() > 0.999, error="mais de 0,1% dos municípios sem população"),
+            Check(lambda df: df["population"].notna().all(), error="município sem população"),
             Check(lambda df: df["geoid"].str[:2].map(lambda c: c in COD_UF).all(), error="código IBGE com UF inexistente"),
         ],
         strict=False,
@@ -75,6 +75,9 @@ def schemas(fontes: set[str], n_hexes: int | None = None, grupos: set[str] | Non
             "id": Column(str, unique=True),
             "group": Column(str, Check.isin(sorted(grupos or [])) if grupos else None),
             "name": Column(str, nullable=False),
+            # passo temas: toda lente diz o que é, a conta, o período e a fonte
+            "description": Column(str, [Check.str_contains(p, error=f"descrição sem '{p}'") for p in ("Conta", "Período:", "Fonte:")]),
+            "periodo": Column(str, nullable=False),
             "format": Column(str, Check.isin(FORMATOS_LENTE)),
             "scale": Column(str, Check.isin(ESCALAS)),
             "higher_is": Column(str, Check.isin(SENTIDOS)),
@@ -139,6 +142,7 @@ def frames(web: Path = WEB) -> dict[str, pd.DataFrame]:
     if lj is not None:
         out["lentes"] = pd.DataFrame([{
             "id": x["id"], "group": x.get("group"), "name": x.get("name"), "format": x.get("format"),
+            "description": x.get("description"), "periodo": x.get("periodo"),
             "scale": x.get("scale"), "higher_is": x.get("higher_is"), "source": x.get("source"),
             "n_values": len(x.get("values") or []),
             "domain_min": float(x["domain"][0]) if x.get("domain") else None} for x in lj["lenses"]])

@@ -109,7 +109,7 @@ procura no catálogo do IBGE tabelas do Censo com período 2022, nível municíp
 ocupação. Usou-se a tabela **10264** (ocupados de 14 anos ou mais por sexo, cor ou raça, contribuição para instituto
 de previdência oficial no trabalho principal e grandes grupos de ocupação), baixada UF a UF (o SIDRA limita 100 mil
 valores por consulta). Indicador: \( \text{não contribuintes} / \text{ocupados} \), total e por sexo, para os 5.570
-municípios. Não é a taxa oficial de informalidade (que olha carteira assinada e CNPJ), mas mede a mesma ideia de
+municípios que existiam em 2022. Não é a taxa oficial de informalidade (que olha carteira assinada e CNPJ), mas mede a mesma ideia de
 proteção social e é o único dado municipal do tema. É de 2022, anterior à RAIS 2025 e à PNAD 2026.
 
 ## 7. Conferência com os totais oficiais
@@ -128,12 +128,15 @@ Resultado (Brasil, RAIS 2025):
 | Mediana | R$ 2.740,56 | R$ 2.740,60 | 0,00% |
 | Mediana homens | R$ 2.891,21 | R$ 2.891,39 | +0,01% |
 | Mediana mulheres | R$ 2.549,07 | R$ 2.549,15 | 0,00% |
-| Vínculos ativos em 31/12 | 59.970.945 | 60.691.770 | +1,20% |
+| Vínculos ativos em 31/12 (sem abandonados) | 59.970.945 | 59.970.945 | 0,00% |
+| Vínculos nos recortes por sexo, raça, setor e escolaridade | 59.970.945 | 60.691.770 | +1,20% |
 
 Médias e medianas batem com o oficial (diferenças de centavos, de arredondamento e da mediana do Brasil por
-histograma). O número de vínculos dos microdados é 1,2% maior que o do Sumário Executivo — e idêntico ao total por
-município já usado no projeto (lente "Empregos formais", 60.688.704 + 3.066 sem município). A diferença vem da
-versão: os microdados públicos incluem declarações entregues depois do fechamento do Sumário. Razão das médias no
+histograma). A diferença de 1,2% no número de vínculos tem causa conhecida: os microdados trazem 720.825 vínculos
+ativos marcados como **abandonados** (campo do eSocial), que o Sumário Executivo não conta (60.691.770 − 720.825 =
+59.970.945). O total de vínculos do painel é o oficial. Os recortes por sexo, cor ou raça, setor e escolaridade vieram
+da coleta já somados com os abandonados e não podem ser refeitos: usam essa base, dita em `rais.base` no
+`trabalho.json`. Veja `docs/metodologia/numeros-de-referencia.md`. Razão das médias no
 Brasil: mulheres/homens 0,88 (mulheres ganham em média 12,0% menos, como no Sumário); negros/brancos 0,68.
 
 Censo 2022: a soma dos municípios dá 88.679.486 ocupados (oficial do Brasil 88.679.494; a diferença de 8 pessoas vem
@@ -147,7 +150,7 @@ fora do mapa); razão mulheres/homens publicada em 5.546 municípios e negros/br
 
 | Item | Local |
 |---|---|
-| Lentes do mapa (grupo "Mercado de trabalho") | `rais_rem_media_2025`, `rais_rem_mediana_2025`, `rais_razao_mulheres_homens`, `rais_razao_negros_brancos`, `rais_part_feminina`, `rais_pct_superior`, `pnad_informalidade_uf` |
+| Lentes do mapa (tema "Trabalho e renda") | `rais_rem_media_2025`, `rais_rem_mediana_2025`, `rais_razao_mulheres_homens`, `rais_razao_negros_brancos`, `rais_part_feminina`, `rais_pct_superior`, `pnad_informalidade_uf` |
 | Colunas por município (`counties.json`) | `rais_rem_media_2025`, `rais_rem_mediana_2025`, `rais_rem_media_{h,m,b,n}_2025`, `rais_rem_mediana_{h,m,b,n}_2025`, `rais_razao_mulheres_homens`, `rais_razao_negros_brancos`, `rais_part_feminina`, `rais_pct_superior`, `rais_pct_medio_mais`, `rais_pct_fund_incompleto` |
 | Tabelas Brasil/UF por setor e escolaridade, PNAD, conferência | `web/data/trabalho.json` |
 | Dados brutos agregados | `raw_trabalho2/` (branches `coleta-trabalho2-*`) |
