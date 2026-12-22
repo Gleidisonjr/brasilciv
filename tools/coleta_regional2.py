@@ -1,0 +1,180 @@
+"""Coleta para economia regional (roda no GitHub Actions): RAIS (PDET/MTE), vínculos ativos em 31/12 por município × divisão CNAE 2.0.
+
+    python tools/coleta_regional2.py <saida> [probe] [2025:SP] [2025:SUL,NORDESTE] [2015:SP,MG] [2015:*] ...
+
+Cada alvo é "<ano>:<filtro>" — o filtro escolhe os arquivos RAIS_VINC_PUB_* do ano (pela parte do nome, ex. SP, SUL,
+MG_ES_RJ; nos anos antigos a sigla da UF, ex. AC2015.7z) ou "*" para todos. Assim a coleta pode ser dividida em várias
+execuções paralelas do Actions. Os arquivos do FTP do PDET (ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/<ano>/) são
+baixados, descompactados em fluxo com 7z e reduzidos aqui mesmo, lendo só três colunas (município, CNAE 2.0 classe,
+vínculo ativo 31/12). Saída: rais_<ano>_<tag>.csv (municipio, divisao, vinculos) + coleta.json com status, URL,
+data dos arquivos, linhas lidas e totais de vínculos ativos (para conferir com o total oficial divulgado pelo MTE).
+"""
+from __future__ import annotations
+
+import ftplib
+import json
+import re
+import subprocess
+import sys
+import time
+import traceback
+import unicodedata
+from collections import defaultdict
+from pathlib import Path
+
+import pandas as pd
+
+OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "coleta")
+OUT.mkdir(parents=True, exist_ok=True)
+ALVOS = sys.argv[2:] or ["probe"]
+TMP = Path("/tmp/rais"); TMP.mkdir(exist_ok=True)
+HOST = "ftp.mtps.gov.br"
+BASE = "/pdet/microdados/RAIS"
+REPORT: dict = {}
+
+
+def save():
+    json.dump(REPORT, open(OUT / "coleta.json", "w"), ensure_ascii=False, indent=1)
+
+
+def norm(s: str) -> str:
+    s = str(s)
+    try:  # cabeçalho UTF-8 lido como latin-1
+        s = s.encode("latin-1").decode("utf-8")
+    except (UnicodeEncodeError, UnicodeDecodeError):
+        pass
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower().strip()
+    return re.sub(r"\s+", " ", s)
+
+
+def conn():
+    for i in range(8):
+        try:
+            c = ftplib.FTP(HOST, timeout=900, encoding="latin-1"); c.login(); return c
+        except Exception as e:  # noqa: BLE001
+            print("FTP conexão falhou", i, e, flush=True); time.sleep(20 * (i + 1))
+    raise RuntimeError("FTP inacessível")
+
+
+def listdir(path):
+    f = conn(); f.cwd(path)
+    out: list = []
+    try:
+        f.retrlines("LIST", out.append)
+    finally:
+        f.quit()
+    return out
+
+
+def download(path, name):
+    dst = TMP / name
+    for i in range(6):
+        try:
+            f = conn(); f.cwd(path)
+            size = f.size(name)
+            with open(dst, "wb") as fh:
+                f.retrbinary(f"RETR {name}", fh.write, blocksize=1 << 20)
+            f.quit()
+            if size and dst.stat().st_size != size:
+                raise RuntimeError(f"tamanho {dst.stat().st_size} != {size}")
+            return dst
+        except Exception as e:  # noqa: BLE001
+            print("download falhou", name, i, e, flush=True); time.sleep(30 * (i + 1))
+    raise RuntimeError(f"não baixou {name}")
+
+
+def pick(cols):
+    nc = {c: norm(c) for c in cols}
+    mun = next((c for c, n in nc.items() if n == "municipio"), None) or next((c for c, n in nc.items() if n.startswith("municipio")), None)
+    cnae = next((c for c, n in nc.items() if n == "cnae 2.0 classe"), None) or next((c for c, n in nc.items() if n.startswith("cnae 2.0 classe")), None)
+    ativo = next((c for c, n in nc.items() if n.startswith("vinculo ativo 31/12")), None) or next((c for c, n in nc.items() if n.startswith("vinculo ativo")), None)
+    return mun, cnae, ativo
+
+
+def reduce_file(arc: Path, agg: dict, st: dict):
+    head = subprocess.run(f"7z e -so '{arc}' 2>/dev/null | head -c 20000", shell=True, capture_output=True).stdout
+    first = head.split(b"\n")[0].decode("latin-1").rstrip("\r")
+    sep = ";" if first.count(";") >= first.count(",") else ","
+    cols = first.split(sep)
+    mun, cnae, ativo = pick(cols)
+    print("  colunas:", cols, "\n  →", mun, "|", cnae, "|", ativo, "| sep", sep, flush=True)
+    st.setdefault("colunas_usadas", {})[arc.name] = [mun, cnae, ativo]
+    if not (mun and cnae and ativo):
+        raise RuntimeError(f"colunas não encontradas em {arc.name}: {cols}")
+    p = subprocess.Popen(["7z", "e", "-so", str(arc)], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    it = pd.read_csv(p.stdout, sep=sep, encoding="latin-1", dtype=str, usecols=[mun, cnae, ativo],
+                     chunksize=2_000_000, on_bad_lines="warn")
+    for ch in it:
+        a = ch[ativo].str.strip() == "1"
+        st["linhas"] = st.get("linhas", 0) + len(ch)
+        st["ativos"] = st.get("ativos", 0) + int(a.sum())
+        m = ch.loc[a, mun].str.strip().str[:6]
+        c = ch.loc[a, cnae].str.strip()
+        ok = c.str.fullmatch(r"\d{4,5}").fillna(False).astype(bool)
+        d = c.str.zfill(5).str[:2].where(ok, "ig")
+        for (mm, dd), n in pd.DataFrame({"m": m, "d": d}).value_counts().items():
+            agg[(mm, dd)] += int(n)
+    p.wait()
+
+
+def rais(ano: int, filtro: str):
+    path = f"{BASE}/{ano}"
+    ls = listdir(path)
+    info = {}
+    for l in ls:
+        p = l.split(None, 3)
+        if len(p) == 4 and p[2].isdigit():
+            info[p[3]] = {"bytes": int(p[2]), "data": f"{p[0]} {p[1]}"}
+    names = list(info)
+    vinc = [n for n in names if "VINC" in n.upper() and n.lower().endswith((".7z", ".zip"))]
+    if vinc:
+        tags = {n: re.sub(r"(?i)^RAIS_VINC_PUB_?|\.(7z|zip)$", "", n) for n in vinc}
+    else:  # anos antigos: um arquivo por UF (ex.: AC2015.7z); ESTB = estabelecimentos
+        vinc = [n for n in names if re.fullmatch(rf"[A-Z]{{2}}{ano}\.(7z|zip)", n, re.I)]
+        tags = {n: n[:2].upper() for n in vinc}
+    want = None if filtro == "*" else set(filtro.upper().split(","))
+    sel = [n for n in vinc if want is None or tags[n].upper() in want]
+    tag = "todos" if want is None else "_".join(sorted(want))
+    key = f"rais{ano}_{tag}"
+    print(ano, filtro, "→", sel, flush=True)
+    st: dict = {"status": "andamento", "url": f"ftp://{HOST}{path}/", "arquivos": {n: info[n] for n in sel}, "por_arquivo": {}}
+    REPORT[key] = st
+    if not sel:
+        raise RuntimeError(f"nenhum arquivo para {filtro}: {vinc}")
+    agg: dict = defaultdict(int)
+    for n in sel:
+        t0 = time.time()
+        arc = download(path, n)
+        t1 = time.time()
+        before = st.get("ativos", 0)
+        reduce_file(arc, agg, st)
+        arc.unlink()
+        st["por_arquivo"][n] = {"ativos": st["ativos"] - before, "seg_download": round(t1 - t0), "seg_reducao": round(time.time() - t1)}
+        print(" ", n, st["por_arquivo"][n], flush=True)
+        save()
+    df = pd.DataFrame([(m, d, v) for (m, d), v in agg.items()], columns=["municipio", "divisao", "vinculos"])
+    df.sort_values(["municipio", "divisao"]).to_csv(OUT / f"rais_{ano}_{tag}.csv", index=False)
+    df["uf"] = df.municipio.str[:2]
+    st["ativos_por_uf"] = {k: int(v) for k, v in df.groupby("uf").vinculos.sum().items()}
+    st["municipios"] = int(df.municipio.nunique())
+    st["status"] = "ok"
+    print(key, "ativos", st["ativos"], "municípios", st["municipios"], flush=True)
+
+
+for alvo in ALVOS:
+    try:
+        if alvo == "probe":
+            for p in [BASE, f"{BASE}/2025", f"{BASE}/2015"]:
+                REPORT.setdefault("probe", {})[p] = listdir(p)
+        else:
+            ano, filtro = alvo.split(":", 1)
+            rais(int(ano), filtro)
+    except Exception as e:  # noqa: BLE001
+        traceback.print_exc()
+        REPORT.setdefault(alvo, {})
+        if isinstance(REPORT[alvo], dict):
+            REPORT[alvo].update({"status": "erro", "erro": repr(e)})
+        for v in REPORT.values():
+            if isinstance(v, dict) and v.get("status") == "andamento":
+                v.update({"status": "erro", "erro": repr(e)})
+    save()
