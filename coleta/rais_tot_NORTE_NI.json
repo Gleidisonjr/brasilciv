@@ -1,0 +1,12 @@
+{
+ "ano": 2025,
+ "linhas": 5651245,
+ "ativos": 3914087,
+ "rem_pos": 3132174,
+ "soma_rem": 13026425704.28,
+ "mun_nulo": 0,
+ "arquivos": [
+  "RAIS_VINC_PUB_NORTE.7z",
+  "RAIS_VINC_PUB_NI.7z"
+ ]
+}
