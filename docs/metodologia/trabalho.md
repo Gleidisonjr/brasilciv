@@ -106,7 +106,11 @@ Outros cuidados:
 
 O Censo 2022 publicou em 2025 os resultados de trabalho e rendimento. A coleta (`tools/coleta_trabalho2.py censo`)
 procura no catálogo do IBGE tabelas do Censo com período 2022, nível município e tema previdência/posição na
-ocupação. Situação desta versão: ver a seção "Conferência e cobertura" abaixo.
+ocupação. Usou-se a tabela **10264** (ocupados de 14 anos ou mais por sexo, cor ou raça, contribuição para instituto
+de previdência oficial no trabalho principal e grandes grupos de ocupação), baixada UF a UF (o SIDRA limita 100 mil
+valores por consulta). Indicador: \( \text{não contribuintes} / \text{ocupados} \), total e por sexo, para os 5.570
+municípios. Não é a taxa oficial de informalidade (que olha carteira assinada e CNPJ), mas mede a mesma ideia de
+proteção social e é o único dado municipal do tema. É de 2022, anterior à RAIS 2025 e à PNAD 2026.
 
 ## 7. Conferência com os totais oficiais
 
@@ -114,7 +118,30 @@ O passo compara os agregados do Brasil com o Sumário Executivo da RAIS 2025 (MT
 medianas por sexo. A tabela de conferência fica em `web/data/trabalho.json` (`conferencia`) e na aba "Conferência" do
 painel.
 
-<!-- CONFERENCIA -->
+Resultado (Brasil, RAIS 2025):
+
+| Indicador | Oficial (MTE) | Calculado | Desvio |
+|---|---|---|---|
+| Remuneração média | R$ 4.434,38 | R$ 4.434,13 | −0,01% |
+| Média homens | R$ 4.691,27 | R$ 4.690,97 | −0,01% |
+| Média mulheres | R$ 4.128,13 | R$ 4.127,94 | 0,00% |
+| Mediana | R$ 2.740,56 | R$ 2.740,60 | 0,00% |
+| Mediana homens | R$ 2.891,21 | R$ 2.891,39 | +0,01% |
+| Mediana mulheres | R$ 2.549,07 | R$ 2.549,15 | 0,00% |
+| Vínculos ativos em 31/12 | 59.970.945 | 60.691.770 | +1,20% |
+
+Médias e medianas batem com o oficial (diferenças de centavos, de arredondamento e da mediana do Brasil por
+histograma). O número de vínculos dos microdados é 1,2% maior que o do Sumário Executivo — e idêntico ao total por
+município já usado no projeto (lente "Empregos formais", 60.688.704 + 3.066 sem município). A diferença vem da
+versão: os microdados públicos incluem declarações entregues depois do fechamento do Sumário. Razão das médias no
+Brasil: mulheres/homens 0,88 (mulheres ganham em média 12,0% menos, como no Sumário); negros/brancos 0,68.
+
+Censo 2022: a soma dos municípios dá 88.679.486 ocupados (oficial do Brasil 88.679.494; a diferença de 8 pessoas vem
+do arredondamento da expansão da amostra por município) e 32,75% de não contribuintes, igual ao oficial.
+
+Cobertura: 5.571 códigos de município com vínculos na RAIS (inclui os 3.066 vínculos com município ignorado,
+fora do mapa); razão mulheres/homens publicada em 5.546 municípios e negros/brancos em 5.178 (regra dos 30 vínculos).
+
 
 ## 8. Onde está cada coisa
 
