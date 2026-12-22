@@ -125,15 +125,25 @@ def sicor():
 
 
 def sicorprobe():
-    """Mede o tamanho de um mês no SICOR e se o $skip funciona (diagnóstico)."""
-    rec = "CusteioInvestimentoComercialIndustrialSemFiltros"
-    sel = "codMunicIbge,cdEstado,AnoEmissao,MesEmissao,cdPrograma,Atividade,VlCusteio"
+    """Testa quais $select o SICOR aceita (diagnóstico)."""
     f = "AnoEmissao eq '2025' and MesEmissao eq '03'"
-    for skip in (0, 20000, 100000, 200000, 400000, 800000, 1600000):
-        t0 = time.time()
-        r = requests.get(f"{OLINDA}/{rec}?$format=json&$top=3&$skip={skip}&$select={sel}&$filter={f}", headers=UA, timeout=600)
-        v = r.json()["value"] if r.status_code == 200 else r.text[:200]
-        print("skip", skip, r.status_code, v, f"{time.time() - t0:.1f}s", flush=True)
+    testes = [("CusteioInvestimentoComercialIndustrialSemFiltros", "codMunicIbge,AnoEmissao,cdPrograma,Atividade,VlCusteio"),
+              ("CusteioInvestimentoComercialIndustrialSemFiltros", "codMunicIbge,cdEstado,AnoEmissao,VlCusteio"),
+              ("CusteioInvestimentoComercialIndustrialSemFiltros", "codMunicIbge,AnoEmissao,MesEmissao,cdPrograma,Atividade,QtdCusteio,VlCusteio,QtdInvestimento,VlInvestimento,QtdComercializacao,VlComercializacao,QtdIndustrializacao,VlIndustrializacao,AreaCusteio,AreaInvestimento"),
+              ("CusteioInvestimentoComercialIndustrialSemFiltros", None),
+              ("ProgramaSubprogramaRegiaoUF", "nomeUF,AnoEmissao,MesEmissao,cdPrograma,nomePrograma,Atividade,VlCusteio"),
+              ("ProgramaSubprogramaRegiaoUF", "cdEstado,AnoEmissao,cdPrograma,nomePrograma,VlCusteio"),
+              ("ProgramaSubprogramaRegiaoUF", None)]
+    for rec, sel in testes:
+        for skip in (0, 40000):
+            t0 = time.time()
+            u = f"{OLINDA}/{rec}?$format=json&$top=2&$skip={skip}&$filter={f}" + (f"&$select={sel}" if sel else "")
+            try:
+                r = requests.get(u, headers=UA, timeout=300)
+                v = r.json()["value"] if r.status_code == 200 else r.text[:120]
+            except Exception as e:  # noqa: BLE001
+                v, r = repr(e)[:150], None
+            print("TESTE", rec[:20], sel, skip, getattr(r, "status_code", None), str(v)[:400], f"{time.time() - t0:.1f}s", flush=True)
     return OLINDA, 0, "probe"
 
 
