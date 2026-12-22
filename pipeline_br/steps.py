@@ -56,6 +56,8 @@ STEPS: list[Step] = [
          "e informalidade (PNAD Contínua)"),
     Step("agro", "agro_br.py", ("lenses.json", "counties.json", "sources.json", "agro.json"),
          "agronegócio via GitHub Actions: crédito rural (SICOR/BCB), valor da produção (PAM, PPM, PEVS), preços CEPEA/Conab, PSR e Garantia-Safra"),
+    Step("regional", "regional_br.py", ("lenses.json", "counties.json", "sources.json", "regional.json", "regional_mun.json"),
+         "economia regional descritiva: quociente locacional, shift-share 2015–2025 (RAIS via Actions), HHI, entropia, Gini e Theil"),
     Step("series", "../analysis/build_dataset.py", (), "série do PIB municipal 2002–2023 em analysis/data/"),
     Step("analysis", "analysis_br.py", ("lenses.json", "timeseries.json", "sources.json"),
          "lentes de análise (tipos de município, LISA, crescimento) e linha do tempo"),

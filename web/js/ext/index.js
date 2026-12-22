@@ -14,6 +14,7 @@ const MODULES = ["./cityView/index.js", "./layers/index.js", "./timeline/index.j
 const MODULES = ["./cityView/index.js", "./layers/index.js", "./timeline/index.js", "./dados/index.js", "./pergunte/index.js", "./trabalho/index.js"]; // advisors: ainda não adaptados ao Brasil
 const MODULES = ["./cityView/index.js", "./layers/index.js", "./timeline/index.js", "./dados/index.js", "./pergunte/index.js", "./agro/index.js"]; // advisors: ainda não adaptados ao Brasil
 const MODULES = ["./cityView/index.js", "./layers/index.js", "./timeline/index.js", "./dados/index.js", "./pergunte/index.js", "./conjuntura/index.js"]; // advisors: ainda não adaptados ao Brasil
+const MODULES = ["./cityView/index.js", "./layers/index.js", "./timeline/index.js", "./dados/index.js", "./pergunte/index.js", "./regional/index.js"]; // advisors: ainda não adaptados ao Brasil
 
 export async function installExtensions(app, list = MODULES) {
   const loads = list.map((spec) => import(spec).then((m) => ({ m }), (err) => ({ err })));
