@@ -1,91 +1,16 @@
 {
- "migracao": {
-  "status": "ok",
-  "mig22_imig_n6": {
-   "linhas": 5570,
-   "url": "https://apisidra.ibge.gov.br/values/t/10160/n6/all/v/13435/p/all/c2/6794/c58/95253",
-   "soma": 13485037.0
-  },
-  "mig22_imig_n3": {
-   "linhas": 27,
-   "url": "https://apisidra.ibge.gov.br/values/t/10160/n3/all/v/13435/p/all/c2/6794/c58/95253",
-   "soma": 13485027.0
-  },
-  "mig22_imig_n1": {
-   "linhas": 1,
-   "url": "https://apisidra.ibge.gov.br/values/t/10160/n1/all/v/13435/p/all/c2/6794/c58/95253",
-   "soma": 13485025.0
-  },
-  "mig22_uf_od": {
-   "linhas": 837,
-   "url": "https://apisidra.ibge.gov.br/values/t/10159/n3/all/v/13339/p/all/c2083/77808,77809,77810,77814,77815,77816,77817,77818,77819,77820,77821,77822,77823,77824,77825,77826,77827,77828,77829,77830,77831,77832,77833,77834,77835,77836,77837,77838,77839,77840,77841",
-   "soma": 10254528.0
-  },
-  "mig22_mun_origem": {
-   "linhas": 172670,
-   "url": "https://apisidra.ibge.gov.br/values/t/10159/n6/all/v/13339/p/all/c2083/77808,77809,77810,77814,77815,77816,77817,77818,77819,77820,77821,77822,77823,77824,77825,77826,77827,77828,77829,77830,77831,77832,77833,77834,77835,77836,77837,77838,77839,77840,77841",
-   "soma": 10254495.0
-  },
-  "mig10_imig_n6": {
-   "linhas": 5565,
-   "url": "https://apisidra.ibge.gov.br/values/t/3207/n6/all/v/375/p/all/c2/0/c1/0/c58/0",
-   "soma": 14420633.0
-  },
-  "mig10_imig_n3": {
-   "linhas": 27,
-   "url": "https://apisidra.ibge.gov.br/values/t/3207/n3/all/v/375/p/all/c2/0/c1/0/c58/0",
-   "soma": 14420587.0
-  },
-  "mig10_imig_n1": {
-   "linhas": 1,
-   "url": "https://apisidra.ibge.gov.br/values/t/3207/n1/all/v/375/p/all/c2/0/c1/0/c58/0",
-   "soma": 14420587.0
-  },
-  "mig10_uf_od": {
-   "linhas": 837,
-   "url": "https://apisidra.ibge.gov.br/values/t/3206/n3/all/v/1476/p/all/c508/0,3687,3867,3871,3872,3894,3896,3897,3898,3899,3902,3903,3905,3906,3908,3909,3910,12932,12945,12956,12961,12963,12969,12975,12976,12984,12991,13017,13018,13019,13020",
-   "soma": 11505123.0
-  },
-  "segundos": 47,
-  "coletado_em": "2026-12-22 02:34 UTC"
- },
  "idade": {
   "status": "ok",
   "idade22_n6": {
-   "linhas": 233940,
-   "url": "https://apisidra.ibge.gov.br/values/t/10089/n6/all/v/93/p/all/c2/4,5/c58/1140,1141,1142,1143,1144,1145,1146,1147,1148,1149,1150,1151,1152,1153,1154,1155,6802,6803,92963,92964,92965/c2661/32776/c1/6795",
-   "soma": 203080756.0
+   "erro": "RuntimeError('https://servicodados.ibge.gov.br/api/v3/agregados/10089/metadados: HTTP 403: <!DOCTYPE html>\\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\\n<!--[if IE 8]>    <html class=\"no-')"
   },
   "idade10_n6": {
-   "linhas": 244860,
-   "url": "https://apisidra.ibge.gov.br/values/t/3107/n6/all/v/93/p/all/c1/0/c2/4,5/c58/1140,1141,1142,1143,1144,1145,1146,1147,1148,1149,1150,1151,1152,1153,1154,1155,2503,6802,6803,92963,92964,92965",
-   "soma": 193691384.0
+   "erro": "RuntimeError('https://servicodados.ibge.gov.br/api/v3/agregados/3107/metadados: HTTP 403: <!DOCTYPE html>\\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\\n<!--[if IE 8]>    <html class=\"no-')"
   },
   "pop_estimada_n6": {
-   "erro": "RuntimeError('https://apisidra.ibge.gov.br/values/t/6579/n6/all/v/9324/p/-3?formato=json: HTTP 400: Parâmetro P (Período) mal especificado')"
+   "erro": "RuntimeError('https://servicodados.ibge.gov.br/api/v3/agregados/6579/metadados: HTTP 403: <!DOCTYPE html>\\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\\n<!--[if IE 8]>    <html class=\"no-')"
   },
-  "segundos": 116,
-  "coletado_em": "2026-12-22 02:36 UTC"
- },
- "inss": {
-  "status": "ok",
-  "ben_municipios_especie_2026.xlsx": {
-   "erro": "RuntimeError('https://www.gov.br/previdencia/pt-br/assuntos/previdencia-social/arquivos/ben_municipios_especie_2026.xlsx: HTTP 404: {\"error_type\": \"NotFound\"}')",
-   "url": "https://www.gov.br/previdencia/pt-br/assuntos/previdencia-social/arquivos/ben_municipios_especie_2026.xlsx"
-  },
-  "ben_municipios_clientela_2026.xlsx": {
-   "erro": "RuntimeError('https://www.gov.br/previdencia/pt-br/assuntos/previdencia-social/arquivos/ben_municipios_clientela_2026.xlsx: HTTP 404: {\"error_type\": \"NotFound\"}')",
-   "url": "https://www.gov.br/previdencia/pt-br/assuntos/previdencia-social/arquivos/ben_municipios_clientela_2026.xlsx"
-  },
-  "ben_municipios_especie_2025.xlsx": {
-   "bytes": 3171583,
-   "url": "https://www.gov.br/previdencia/pt-br/assuntos/previdencia-social/arquivos/ben_municipios_especie_2025.xlsx"
-  },
-  "ben_municipios_clientela_2025.xlsx": {
-   "bytes": 918024,
-   "url": "https://www.gov.br/previdencia/pt-br/assuntos/previdencia-social/arquivos/ben_municipios_clientela_2025.xlsx"
-  },
-  "segundos": 110,
-  "coletado_em": "2026-12-22 02:38 UTC"
+  "segundos": 151,
+  "coletado_em": "2026-12-22 02:42 UTC"
  }
 }
