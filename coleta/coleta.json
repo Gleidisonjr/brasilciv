@@ -1,0 +1,9 @@
+{
+ "sicorprobe": {
+  "status": "ok",
+  "url": "https://olinda.bcb.gov.br/olinda/servico/SICOR/versao/v2/odata",
+  "linhas": 0,
+  "edicao": "probe",
+  "seg": 64
+ }
+}
