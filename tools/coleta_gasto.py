@@ -71,7 +71,7 @@ def probe():
 
 
 # ---------------------------------------------------------------- SICONFI: despesa por função (I-E) + receita (I-C)
-FUNC = re.compile(r"^\D*?(\d{2})(?:\.(\d{3}))?\b")
+FUNC = re.compile(r"^(\d{2})(?:\.(\d{3}))? - ")
 KEEP_R = {"RO1.0.0.0.00.0.0": "rec_corr", "RO1.1.1.0.00.0.0": "impostos", "RO1.7.0.0.00.0.0": "transf_corr"}
 
 
@@ -81,17 +81,20 @@ def um_ente(ente):
         if not ie:
             continue
         out = {"cod": ente, "ano": ano}
-        for x in ie:
-            cc = str(x.get("cod_conta") or "")
-            intra = cc.upper().startswith("FTI") or "intra" in str(x.get("conta", "")).lower()
-            m = FUNC.match(cc)
-            if not m or m.group(1) not in ("10", "12"):
-                continue
-            col = str(x.get("coluna", ""))
-            tag = {"Despesas Liquidadas": "liq", "Despesas Empenhadas": "emp", "Despesas Pagas": "pag"}.get(col)
+        for x in ie:  # cod_conta é sempre "TotalDespesas"; a função/subfunção vem no texto da conta ("10 - Saúde", "10.301 - ...")
+            tag = {"Despesas Liquidadas": "liq", "Despesas Empenhadas": "emp", "Despesas Pagas": "pag"}.get(str(x.get("coluna", "")))
             if not tag:
                 continue
-            k = f"f{m.group(1)}" + (f"_{m.group(2)}" if m.group(2) else "") + f"_{tag}" + ("_intra" if intra else "")
+            conta = str(x.get("conta", ""))
+            if conta.startswith("Despesas Exceto"):
+                k = f"total_{tag}"
+            elif conta.startswith("Despesas Intra"):
+                k = f"intra_{tag}"
+            else:
+                m = FUNC.match(conta)
+                if not m or m.group(1) not in ("10", "12"):
+                    continue
+                k = f"f{m.group(1)}" + (f"_{m.group(2)}" if m.group(2) else "") + f"_{tag}"
             out[k] = out.get(k, 0) + float(x.get("valor") or 0)
         rc = dca(ano, "DCA-Anexo I-C", ente) or []
         for x in rc:
