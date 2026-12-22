@@ -1,0 +1,47 @@
+{
+ "censo_domicilios": {
+  "status": "ok",
+  "url": "https://apisidra.ibge.gov.br/values/t/4712",
+  "linhas": 5570,
+  "edicao": "Censo 2022",
+  "segundos": 4
+ },
+ "censo_ocupacao": {
+  "status": "ok",
+  "url": "https://apisidra.ibge.gov.br/values/t/10202/n6/all/v/13436/p/2022/c63/all/c86/95251/c133/95278",
+  "linhas": 5570,
+  "edicao": "Censo 2022 (tabela 10202: Moradores com 10 anos ou mais de idade em domicílios particulares permanentes ocupados, por condição de ocupação do domicílio, cor ou raça e segundo a religião; variável Moradores com 10 anos ou mais de idade em domicílios particulares permanentes ocupados)",
+  "segundos": 139
+ },
+ "fjp": {
+  "status": "ok",
+  "url": {
+   "fjp_deficit_2024.xlsx": "https://docs.google.com/spreadsheets/d/1AwlL17JBmASv8Jurnkb6zhfXc0fzGQwp/export?format=xlsx",
+   "fjp_deficit_2023.xlsx": "https://docs.google.com/spreadsheets/d/1lQzsAuzhRCEJufiIEI_tVzO4vllcBT38/export?format=xlsx",
+   "fjp_deficit_2022.xlsx": "https://docs.google.com/spreadsheets/d/1OqAuggLve9HoPrI8jJcaAfSu1q5DCvdc/export?format=xlsx",
+   "fjp_deficit_2010_municipal.xlsx": "https://docs.google.com/spreadsheets/d/18D1UwSU4SkmGhdEpqA-5INN9TUzGfn2e/export?format=xlsx"
+  },
+  "linhas": 4,
+  "edicao": "Déficit Habitacional no Brasil 2024, 2023, 2022; municipal 2010",
+  "segundos": 6
+ },
+ "mcmv": {
+  "status": "erro",
+  "erro": "RuntimeError('portal CKAN do Ministério das Cidades inacessível')",
+  "segundos": 123
+ },
+ "fipezap": {
+  "status": "ok",
+  "url": "https://downloads.fipe.org.br/indices/fipezap/fipezap_consolidado.zip",
+  "linhas": 2,
+  "edicao": "FipeZap (planilha consolidada)",
+  "segundos": 2
+ },
+ "bcb": {
+  "status": "ok",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.21340/dados",
+  "linhas": 308,
+  "edicao": "01/10/2026",
+  "segundos": 94
+ }
+}

@@ -1,0 +1,4289 @@
+[
+ {
+  "id": "10202",
+  "nome": "Moradores com 10 anos ou mais de idade em domicílios particulares permanentes ocupados, por condição de ocupação do domicílio, cor ou raça e segundo a religião",
+  "anos": [
+   "2022"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N6",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    10
+   ],
+   [
+    86,
+    "Cor ou raça",
+    6
+   ],
+   [
+    133,
+    "Religião",
+    10
+   ]
+  ],
+  "variaveis": [
+   [
+    13436,
+    "Moradores com 10 anos ou mais de idade em domicílios particulares permanentes ocupados"
+   ],
+   [
+    1013436,
+    "Moradores com 10 anos ou mais de idade em domicílios particulares permanentes ocupados - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "10205",
+  "nome": "Moradores indígenas com 10 anos ou mais de idade em domicílios particulares permanentes ocupados, por condição de ocupação do domicílio e segundo a religião",
+  "anos": [
+   "2022"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N6",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    10
+   ],
+   [
+    133,
+    "Religião",
+    10
+   ]
+  ],
+  "variaveis": [
+   [
+    13437,
+    "Moradores indígenas com 10 anos ou mais de idade em domicílios particulares permanentes ocupados"
+   ],
+   [
+    1013437,
+    "Moradores indígenas com 10 anos ou mais de idade em domicílios particulares permanentes ocupados - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "10270",
+  "nome": "Pessoas indígenas de 14 anos ou mais de idade, por condição em relação à força de trabalho e condição de ocupação na semana de referência, sexo e nível de instrução",
+  "anos": [
+   "2022"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N6",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    629,
+    "Condição em relação à força de trabalho e condição de ocupação",
+    5
+   ],
+   [
+    2,
+    "Sexo",
+    3
+   ],
+   [
+    1568,
+    "Nível de instrução",
+    5
+   ]
+  ],
+  "variaveis": [
+   [
+    13440,
+    "Pessoas indígenas de 14 anos ou mais de idade"
+   ],
+   [
+    1013440,
+    "Pessoas indígenas de 14 anos ou mais de idade - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "10299",
+  "nome": "Pessoas de 14 anos ou mais de idade, Valor do rendimento nominal mensal médio e mediano, por sexo, condição em relação à força de trabalho e condição de ocupação na semana de referência e grupos de idade",
+  "anos": [
+   "2022"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N6",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    2,
+    "Sexo",
+    3
+   ],
+   [
+    629,
+    "Condição em relação à força de trabalho e condição de ocupação",
+    5
+   ],
+   [
+    58,
+    "Grupo de idade",
+    20
+   ]
+  ],
+  "variaveis": [
+   [
+    1641,
+    "Pessoas de 14 anos ou mais de idade"
+   ],
+   [
+    1001641,
+    "Pessoas de 14 anos ou mais de idade - percentual do total geral"
+   ],
+   [
+    13502,
+    "Valor do rendimento nominal médio mensal das pessoas de 14 anos ou mais de idade"
+   ],
+   [
+    13503,
+    "Valor do rendimento nominal mediano mensal das pessoas de 14 anos ou mais de idade"
+   ]
+  ]
+ },
+ {
+  "id": "10300",
+  "nome": "Pessoas de 14 anos ou mais de idade moradoras em domicílios particulares permanentes ocupados, exclusive os cuja condição no domicílio era pensionista, empregado(a) doméstico(a) ou parente do(a) empregado(a) doméstico(a), por condição em relação à força de trabalho e condição de ocupação na semana de referência e as classes de rendimento nominal mensal em salários mínimos",
+  "anos": [
+   "2022"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N6",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    629,
+    "Condição em relação à força de trabalho e condição de ocupação",
+    5
+   ],
+   [
+    386,
+    "Classes de rendimento nominal mensal domiciliar per capita",
+    12
+   ]
+  ],
+  "variaveis": [
+   [
+    13432,
+    "Pessoas de 14 anos ou mais de idade moradoras em domicílios particulares permanentes, exclusive as cuja condição no domicílio era pensionista, empregado(a) doméstico(a) ou parente do(a) empregado(a) doméstico(a)"
+   ],
+   [
+    1013432,
+    "Pessoas de 14 anos ou mais de idade moradoras em domicílios particulares permanentes, exclusive as cuja condição no domicílio era pensionista, empregado(a) doméstico(a) ou parente do(a) empregado(a) doméstico(a) - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "1394",
+  "nome": "Domicílios particulares permanentes, por situação do domicílio e existência de banheiro ou sanitário e número de banheiros de uso exclusivo do domicílio, segundo o tipo do domicílio, a condição de ocupação e o tipo de esgotamento sanitário",
+  "anos": [
+   "2010"
+  ],
+  "niveis": [
+   "N15",
+   "N102",
+   "N1",
+   "N10",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N11",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ],
+   [
+    458,
+    "Existência de banheiro ou sanitário e número de banheiros de uso exclusivo do domicílio",
+    8
+   ],
+   [
+    125,
+    "Tipo de domicílio",
+    6
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ],
+   [
+    11558,
+    "Tipo de esgotamento sanitário",
+    8
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "1397",
+  "nome": "Domicílios particulares permanentes e Moradores em domicílios particulares permanentes, cuja condição no domicílio não era pensionista, nem empregado(a) doméstico(a) ou seu parente, por classes de rendimento nominal mensal domiciliar, a situação do domicílio, o tipo de domicílio, a condição de ocupação e a existência de banheiro ou sanitário e esgotamento sanitário",
+  "anos": [
+   "2010"
+  ],
+  "niveis": [
+   "N15",
+   "N102",
+   "N1",
+   "N10",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N11",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    12065,
+    "Classes de rendimento nominal mensal domiciliar",
+    14
+   ],
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ],
+   [
+    125,
+    "Tipo de domicílio",
+    6
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ],
+   [
+    299,
+    "Existência de banheiro ou sanitário e esgotamento sanitário",
+    16
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ],
+   [
+    888,
+    "Moradores em domicílios particulares permanentes, cuja condição no domicílio não era pensionista, nem empregado(a) doméstico(a) ou seu parente"
+   ],
+   [
+    1000888,
+    "Moradores em domicílios particulares permanentes, cuja condição no domicílio não era pensionista, nem empregado(a) doméstico(a) ou seu parente - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "1435",
+  "nome": "Domicílios particulares permanentes e Moradores em Domicílios particulares permanentes por situação e condição de ocupação do domicílio",
+  "anos": [
+   "2000"
+  ],
+  "niveis": [
+   "N102",
+   "N1",
+   "N10",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N11",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ],
+   [
+    137,
+    "Moradores em domicílios particulares permanentes"
+   ],
+   [
+    1000137,
+    "Moradores em domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "1440",
+  "nome": "Domicílios particulares permanentes por situação, tipo do domicílio e condição de ocupação do domicílio",
+  "anos": [
+   "2000"
+  ],
+  "niveis": [
+   "N102",
+   "N1",
+   "N10",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N11",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ],
+   [
+    11557,
+    "Tipo do domicílio",
+    4
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "1449",
+  "nome": "Domicílios particulares permanentes por número de banheiros e condição de ocupação do domicílio",
+  "anos": [
+   "2000"
+  ],
+  "niveis": [
+   "N102",
+   "N1",
+   "N10",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N11",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    66,
+    "Número de banheiros",
+    7
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "1456",
+  "nome": "Domicílios particulares permanentes próprios e Moradores em Domicílios particulares permanentes próprios por situação, condição de aquisição do domicílio e condição de ocupação do terreno",
+  "anos": [
+   "2000"
+  ],
+  "niveis": [
+   "N102",
+   "N1",
+   "N10",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N11",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ],
+   [
+    11559,
+    "Condição de aquisição do domicílio",
+    3
+   ],
+   [
+    11285,
+    "Condição de ocupação do terreno",
+    4
+   ]
+  ],
+  "variaveis": [
+   [
+    627,
+    "Domicílios particulares permanentes próprios"
+   ],
+   [
+    1000627,
+    "Domicílios particulares permanentes próprios - percentual do total geral"
+   ],
+   [
+    626,
+    "Moradores em domicílios particulares permanentes próprios"
+   ],
+   [
+    1000626,
+    "Moradores em domicílios particulares permanentes próprios - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "1460",
+  "nome": "Domicílios particulares permanentes por número de moradores, situação do domicílio e condição de ocupação do domicílio",
+  "anos": [
+   "2000"
+  ],
+  "niveis": [
+   "N102",
+   "N1",
+   "N10",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N11",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    68,
+    "Número de moradores",
+    16
+   ],
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "1461",
+  "nome": "Domicílios particulares permanentes próprios por número de moradores, situação do domicílio e condição de ocupação do terreno",
+  "anos": [
+   "2000"
+  ],
+  "niveis": [
+   "N102",
+   "N1",
+   "N10",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N11",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    68,
+    "Número de moradores",
+    16
+   ],
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ],
+   [
+    11285,
+    "Condição de ocupação do terreno",
+    4
+   ]
+  ],
+  "variaveis": [
+   [
+    627,
+    "Domicílios particulares permanentes próprios"
+   ],
+   [
+    1000627,
+    "Domicílios particulares permanentes próprios - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "1476",
+  "nome": "Domicílios particulares permanentes por grupos de anos de estudo da pessoa responsável pelo domicílio e condição de ocupação do domicílio",
+  "anos": [
+   "2000"
+  ],
+  "niveis": [
+   "N102",
+   "N1",
+   "N10",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N11",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    11567,
+    "Grupos de anos de estudo da pessoa responsável pelo domicílio",
+    8
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "1477",
+  "nome": "Domicílios particulares permanentes próprios por grupos de anos de estudo da pessoa responsável pelo domicílio e condição de ocupação do terreno",
+  "anos": [
+   "2000"
+  ],
+  "niveis": [
+   "N102",
+   "N1",
+   "N10",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N11",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    11567,
+    "Grupos de anos de estudo da pessoa responsável pelo domicílio",
+    8
+   ],
+   [
+    11285,
+    "Condição de ocupação do terreno",
+    4
+   ]
+  ],
+  "variaveis": [
+   [
+    627,
+    "Domicílios particulares permanentes próprios"
+   ],
+   [
+    1000627,
+    "Domicílios particulares permanentes próprios - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "1483",
+  "nome": "Domicílios particulares permanentes por classes de rendimento nominal mensal da pessoa responsável pelo domicílio e condição de ocupação do domicílio",
+  "anos": [
+   "2000"
+  ],
+  "niveis": [
+   "N102",
+   "N1",
+   "N10",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N11",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    11565,
+    "Classes de rendimento nominal mensal da pessoa responsável pelo domicílio",
+    16
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "1484",
+  "nome": "Domicílios particulares permanentes próprios por classes de rendimento nominal mensal da pessoa responsável pelo domicílio e condição de ocupação do terreno",
+  "anos": [
+   "2000"
+  ],
+  "niveis": [
+   "N102",
+   "N1",
+   "N10",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N11",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    11565,
+    "Classes de rendimento nominal mensal da pessoa responsável pelo domicílio",
+    16
+   ],
+   [
+    11285,
+    "Condição de ocupação do terreno",
+    4
+   ]
+  ],
+  "variaveis": [
+   [
+    627,
+    "Domicílios particulares permanentes próprios"
+   ],
+   [
+    1000627,
+    "Domicílios particulares permanentes próprios - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "1674",
+  "nome": "Domicílios particulares permanentes e Moradores em Domicílios particulares permanentes por densidade de moradores por cômodo e condição de ocupação do domicílio",
+  "anos": [
+   "2000"
+  ],
+  "niveis": [
+   "N1"
+  ],
+  "classificacoes": [
+   [
+    143,
+    "Densidade de moradores por cômodo",
+    5
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    7
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ],
+   [
+    702,
+    "Coeficiente de variação"
+   ],
+   [
+    137,
+    "Moradores em domicílios particulares permanentes"
+   ],
+   [
+    1000137,
+    "Moradores em domicílios particulares permanentes - percentual do total geral"
+   ],
+   [
+    704,
+    "Coeficiente de variação - Moradores"
+   ]
+  ]
+ },
+ {
+  "id": "173",
+  "nome": "Pessoas moradoras em domicílios particulares permanentes por situação e condição de ocupação",
+  "anos": [
+   "1991"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ]
+  ],
+  "variaveis": [
+   [
+    237,
+    "Pessoas moradoras em domicílios particulares permanentes"
+   ],
+   [
+    1000237,
+    "Pessoas moradoras em domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "181",
+  "nome": "Domicílios particulares permanentes por situação e condição de ocupação",
+  "anos": [
+   "1991"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "2011",
+  "nome": "Domicílios particulares permanentes por classes de rendimento nominal mensal domiciliar e condição de ocupação do domicílio",
+  "anos": [
+   "2000"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    12065,
+    "Classes de rendimento nominal mensal domiciliar",
+    9
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    7
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "2016",
+  "nome": "Moradores em domicílios particulares permanentes por densidade de moradores por cômodo e condição de ocupação do domicílio",
+  "anos": [
+   "2000"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    143,
+    "Densidade de moradores por cômodo",
+    5
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    7
+   ]
+  ],
+  "variaveis": [
+   [
+    137,
+    "Moradores em domicílios particulares permanentes"
+   ],
+   [
+    1000137,
+    "Moradores em domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "2021",
+  "nome": "Moradores em domicílios particulares permanentes por densidade de moradores por dormitório e condição de ocupação do domicílio",
+  "anos": [
+   "2000"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    132,
+    "Densidade de moradores por dormitório",
+    5
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    7
+   ]
+  ],
+  "variaveis": [
+   [
+    137,
+    "Moradores em domicílios particulares permanentes"
+   ],
+   [
+    1000137,
+    "Moradores em domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "2116",
+  "nome": "Pessoas de 10 anos ou mais de idade, portadoras ou não de deficiência por condição de ocupação na semana de referência, sexo e grupos de idade",
+  "anos": [
+   "2000"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    12096,
+    "Condição de ocupação na semana de referência",
+    3
+   ],
+   [
+    12082,
+    "Indicativo de deficiência física",
+    4
+   ],
+   [
+    2,
+    "Sexo",
+    3
+   ],
+   [
+    58,
+    "Grupo de idade",
+    23
+   ]
+  ],
+  "variaveis": [
+   [
+    140,
+    "Pessoas de 10 anos ou mais de idade"
+   ],
+   [
+    1000140,
+    "Pessoas de 10 anos ou mais de idade - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "2415",
+  "nome": "Domicílios particulares permanentes com rendimento, Valor do rendimento nominal médio mensal e Valor do rendimento nominal mediano mensal dos domicílios particulares permamentes com rendimento por situação do domicílio, adequação da moradia e condição de ocupação do domicílio",
+  "anos": [
+   "2000"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ],
+   [
+    12236,
+    "Adequação da moradia",
+    4
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    5
+   ]
+  ],
+  "variaveis": [
+   [
+    884,
+    "Domicílios particulares permanentes com rendimento domiciliar"
+   ],
+   [
+    1000884,
+    "Domicílios particulares permanentes com rendimento domiciliar - percentual do total geral"
+   ],
+   [
+    878,
+    "Valor do rendimento nominal médio mensal dos domicílios particulares permanentes com rendimento domiciliar"
+   ],
+   [
+    879,
+    "Valor do rendimento nominal mediano mensal dos domicílios particulares permanentes com rendimento domicíliar"
+   ]
+  ]
+ },
+ {
+  "id": "2419",
+  "nome": "Domicílios particulares permanentes e Moradores em Domicílios particulares permanentes por situação do domicílio, densidade de moradores por dormitório e condição de ocupação do domicílio",
+  "anos": [
+   "2000"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ],
+   [
+    132,
+    "Densidade de moradores por dormitório",
+    5
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    7
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ],
+   [
+    137,
+    "Moradores em domicílios particulares permanentes"
+   ],
+   [
+    1000137,
+    "Moradores em domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "2428",
+  "nome": "Domicílios particulares permanentes com rendimento, Valor do rendimento nominal médio mensal e Valor do rendimento nominal mediano mensal dos domicílios particulares permamentes com rendimento por situação do domicílio e condição de ocupação do domicílio",
+  "anos": [
+   "2000"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    7
+   ]
+  ],
+  "variaveis": [
+   [
+    884,
+    "Domicílios particulares permanentes com rendimento domiciliar"
+   ],
+   [
+    1000884,
+    "Domicílios particulares permanentes com rendimento domiciliar - percentual do total geral"
+   ],
+   [
+    878,
+    "Valor do rendimento nominal médio mensal dos domicílios particulares permanentes com rendimento domiciliar"
+   ],
+   [
+    879,
+    "Valor do rendimento nominal mediano mensal dos domicílios particulares permanentes com rendimento domicíliar"
+   ]
+  ]
+ },
+ {
+  "id": "2461",
+  "nome": "Pessoas de 10 anos ou mais de idade residentes em domicílios particulares por condição na família, situação do domicílio, sexo, condição de atividade e condição de ocupação",
+  "anos": [
+   "2000"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    116,
+    "Condição na família",
+    9
+   ],
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ],
+   [
+    2,
+    "Sexo",
+    3
+   ],
+   [
+    12251,
+    "Condição de atividade e condição de ocupação",
+    5
+   ]
+  ],
+  "variaveis": [
+   [
+    1326,
+    "Pessoas de 10 anos ou mais de idade, residentes em domicílios particulares"
+   ],
+   [
+    1001326,
+    "Pessoas de 10 anos ou mais de idade, residentes em domicílios particulares - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "274",
+  "nome": "Domicílios particulares permanentes por número de moradores, condição de ocupação, localização, tipo de cobertura, tipo de parede e situação",
+  "anos": [
+   "1991"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    68,
+    "Número de moradores",
+    12
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ],
+   [
+    60,
+    "Localização",
+    8
+   ],
+   [
+    182,
+    "Tipo de cobertura",
+    3
+   ],
+   [
+    181,
+    "Tipo de parede",
+    3
+   ],
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "275",
+  "nome": "Domicílios particulares permanentes por classes de rendimento nominal médio mensal domiciliar, condição de ocupação, localização, tipo de cobertura, tipo de parede e situação",
+  "anos": [
+   "1991"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    144,
+    "Classes de rendimento nominal médio mensal domiciliar",
+    14
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ],
+   [
+    60,
+    "Localização",
+    8
+   ],
+   [
+    182,
+    "Tipo de cobertura",
+    3
+   ],
+   [
+    181,
+    "Tipo de parede",
+    3
+   ],
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "276",
+  "nome": "Domicílios particulares permanentes por condição de ocupação, abastecimento de água e situação",
+  "anos": [
+   "1991"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ],
+   [
+    61,
+    "Forma de abastecimento de água",
+    9
+   ],
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "287",
+  "nome": "Domicílios particulares permanentes por classes de aluguel nominal mensal domiciliar, condição de ocupação, localização, tipo de cobertura, tipo de parede e situação",
+  "anos": [
+   "1991"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    192,
+    "Classes de aluguel nominal mensal domiciliar",
+    11
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ],
+   [
+    60,
+    "Localização",
+    8
+   ],
+   [
+    182,
+    "Tipo de cobertura",
+    3
+   ],
+   [
+    181,
+    "Tipo de parede",
+    3
+   ],
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "3157",
+  "nome": "Domicílios particulares permanentes, por condição de ocupação do domicílio, da existência de energia elétrica, da forma de abastecimento de água e do destino do lixo - Resultados Preliminares do Universo",
+  "anos": [
+   "2010"
+  ],
+  "niveis": [
+   "N15",
+   "N1",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    5
+   ],
+   [
+    309,
+    "Existência de energia elétrica",
+    5
+   ],
+   [
+    61,
+    "Forma de abastecimento de água",
+    4
+   ],
+   [
+    67,
+    "Destino do lixo",
+    5
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "3168",
+  "nome": "Domicílios particulares permanentes, total e com rendimento domiciliar, e valor do rendimento nominal médio e mediano mensal dos domicílios particulares permanentes, total e com rendimento domiciliar, segundo a situação do domicílio, o tipo de domicílio, a condição de ocupação e a existência de banheiro ou sanitário e esgotamento sanitário",
+  "anos": [
+   "2010"
+  ],
+  "niveis": [
+   "N102",
+   "N1",
+   "N10",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N11",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ],
+   [
+    125,
+    "Tipo de domicílio",
+    6
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ],
+   [
+    299,
+    "Existência de banheiro ou sanitário e esgotamento sanitário",
+    16
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ],
+   [
+    884,
+    "Domicílios particulares permanentes com rendimento domiciliar"
+   ],
+   [
+    1000884,
+    "Domicílios particulares permanentes com rendimento domiciliar - percentual do total geral"
+   ],
+   [
+    847,
+    "Valor do rendimento nominal médio mensal dos domicílios particulares permanentes"
+   ],
+   [
+    878,
+    "Valor do rendimento nominal médio mensal dos domicílios particulares permanentes com rendimento domiciliar"
+   ],
+   [
+    848,
+    "Valor do rendimento nominal mediano mensal dos domicílios particulares permanentes"
+   ],
+   [
+    879,
+    "Valor do rendimento nominal mediano mensal dos domicílios particulares permanentes com rendimento domicíliar"
+   ]
+  ]
+ },
+ {
+  "id": "3216",
+  "nome": "Domicílios particulares permanentes e Moradores em domicílios particulares permanentes, por situação do domicílio, segundo o tipo do domicílio, a condição de ocupação, a existência de banheiro ou sanitário e esgotamento sanitário e a existência e número de banheiros de uso exclusivo do domicílio",
+  "anos": [
+   "2010"
+  ],
+  "niveis": [
+   "N15",
+   "N102",
+   "N1",
+   "N10",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N11",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ],
+   [
+    125,
+    "Tipo de domicílio",
+    6
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ],
+   [
+    299,
+    "Existência de banheiro ou sanitário e esgotamento sanitário",
+    16
+   ],
+   [
+    300,
+    "Existência e número de banheiros de uso exclusivo do domicílio",
+    13
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ],
+   [
+    137,
+    "Moradores em domicílios particulares permanentes"
+   ],
+   [
+    1000137,
+    "Moradores em domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "3219",
+  "nome": "Domicílios particulares permanentes, por número de moradores, segundo a situação do domicílio, o tipo de domicílio, a condição de ocupação e a existência de banheiro ou sanitário e esgotamento sanitário",
+  "anos": [
+   "2010"
+  ],
+  "niveis": [
+   "N15",
+   "N102",
+   "N1",
+   "N10",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N11",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    68,
+    "Número de moradores",
+    15
+   ],
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ],
+   [
+    125,
+    "Tipo de domicílio",
+    6
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ],
+   [
+    299,
+    "Existência de banheiro ou sanitário e esgotamento sanitário",
+    16
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "3359",
+  "nome": "Domicílios particulares permanentes e Moradores em domicílios particulares permanentes, em áreas urbanas com ordenamento regular, por condição de ocupação do domicílio e existência e características do entorno",
+  "anos": [
+   "2010"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    5
+   ],
+   [
+    14,
+    "Características do entorno",
+    10
+   ],
+   [
+    467,
+    "Existência de características do entorno",
+    4
+   ]
+  ],
+  "variaveis": [
+   [
+    701,
+    "Domicílios particulares permanentes em áreas urbanas com ordenamento regular"
+   ],
+   [
+    1000701,
+    "Domicílios particulares permanentes em áreas urbanas com ordenamento regular - percentual do total geral"
+   ],
+   [
+    599,
+    "Moradores em domicílios particulares permanentes em áreas urbanas com ordenamento regular"
+   ],
+   [
+    1000599,
+    "Moradores em domicílios particulares permanentes em áreas urbanas com ordenamento regular - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "3472",
+  "nome": "Domicílios particulares permanentes com pelo menos um morador indígena e Moradores em domicílios particulares permanentes com pelo menos um morador indígena, total e moradores indígenas, por localização do domicílio, segundo o tipo de domicílio, a condição de ocupação do domicílio, a existência de banheiro ou sanitário e tipo de esgotamento sanitário",
+  "anos": [
+   "2010"
+  ],
+  "niveis": [
+   "N1",
+   "N2"
+  ],
+  "classificacoes": [
+   [
+    2661,
+    "Localização do domicílio",
+    3
+   ],
+   [
+    11557,
+    "Tipo do domicílio",
+    6
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    5
+   ],
+   [
+    299,
+    "Existência de banheiro ou sanitário e esgotamento sanitário",
+    16
+   ]
+  ],
+  "variaveis": [
+   [
+    1429,
+    "Domicílios particulares permanentes com pelo menos um morador indígena"
+   ],
+   [
+    1001429,
+    "Domicílios particulares permanentes com pelo menos um morador indígena - percentual do total geral"
+   ],
+   [
+    1430,
+    "Moradores em domicílios particulares permanentes com pelo menos um morador indígena"
+   ],
+   [
+    1001430,
+    "Moradores em domicílios particulares permanentes com pelo menos um morador indígena - percentual do total geral"
+   ],
+   [
+    1431,
+    "Moradores indígenas em domicílios particulares permanentes com pelo menos um morador indígena"
+   ],
+   [
+    1001431,
+    "Moradores indígenas em domicílios particulares permanentes com pelo menos um morador indígena - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "3473",
+  "nome": "Domicílios particulares permanentes com pelo menos um morador indígena, por localização do domicílio, tipo de domicílio, existência de energia elétrica e a condição de ocupação do domicílio",
+  "anos": [
+   "2010"
+  ],
+  "niveis": [
+   "N1",
+   "N2"
+  ],
+  "classificacoes": [
+   [
+    2661,
+    "Localização do domicílio",
+    3
+   ],
+   [
+    11557,
+    "Tipo do domicílio",
+    4
+   ],
+   [
+    309,
+    "Existência de energia elétrica",
+    3
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    5
+   ]
+  ],
+  "variaveis": [
+   [
+    1429,
+    "Domicílios particulares permanentes com pelo menos um morador indígena"
+   ],
+   [
+    1001429,
+    "Domicílios particulares permanentes com pelo menos um morador indígena - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "3481",
+  "nome": "Domicílios particulares permanentes localizados em terras indígenas, por existência de energia elétrica, condição de ocupação do domicílio, existência de banheiro ou sanitário e tipo de esgotamento sanitário, forma de abastecimento de água e destino do lixo, segundo as Terras Indígenas",
+  "anos": [
+   "2010"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    11557,
+    "Tipo do domicílio",
+    4
+   ],
+   [
+    309,
+    "Existência de energia elétrica",
+    3
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    5
+   ],
+   [
+    11861,
+    "Existência de banheiro ou sanitário e tipo de esgotamento sanitário",
+    8
+   ],
+   [
+    61,
+    "Forma de abastecimento de água",
+    11
+   ],
+   [
+    67,
+    "Destino do lixo",
+    7
+   ]
+  ],
+  "variaveis": [
+   [
+    1439,
+    "Domicílios particulares permanentes localizados em terras indígenas"
+   ],
+   [
+    1001439,
+    "Domicílios particulares permanentes localizados em terras indígenas - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "3502",
+  "nome": "Domicílios particulares permanentes, por tipo de material das paredes externas, segundo o tipo de domicílio, a condição de ocupação do domicílio, o número de cômodos, o número de dormitórios e a existência de banheiro ou sanitário e esgotamento sanitário",
+  "anos": [
+   "2010"
+  ],
+  "niveis": [
+   "N15",
+   "N1",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    137,
+    "Tipo de material das paredes externas",
+    6
+   ],
+   [
+    125,
+    "Tipo de domicílio",
+    6
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    7
+   ],
+   [
+    65,
+    "Número de cômodos",
+    11
+   ],
+   [
+    74,
+    "Número de dormitórios",
+    7
+   ],
+   [
+    299,
+    "Existência de banheiro ou sanitário e esgotamento sanitário",
+    10
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "3504",
+  "nome": "Domicílios particulares permanentes, por densidade de moradores por cômodo, segundo o tipo de domicílio, a condição de ocupação do domicílio, o tipo de material das paredes externas, a existência de banheiro ou sanitário e esgotamento sanitário e a existência de água canalizada e forma de abastecimento de água",
+  "anos": [
+   "2010"
+  ],
+  "niveis": [
+   "N15",
+   "N1",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    143,
+    "Densidade de moradores por cômodo",
+    5
+   ],
+   [
+    125,
+    "Tipo de domicílio",
+    6
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    7
+   ],
+   [
+    137,
+    "Tipo de material das paredes externas",
+    10
+   ],
+   [
+    299,
+    "Existência de banheiro ou sanitário e esgotamento sanitário",
+    10
+   ],
+   [
+    471,
+    "Existência de água canalizada e forma de abastecimento",
+    12
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "3505",
+  "nome": "Domicílios particulares permanentes, por densidade de moradores por cômodo, segundo o tipo de domicílio, a condição de ocupação do domicílio, a existência de banheiro ou sanitário e esgotamento sanitário, a existência de água canalizada e forma de abastecimento de água e a existência de energia elétrica",
+  "anos": [
+   "2010"
+  ],
+  "niveis": [
+   "N15",
+   "N1",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    143,
+    "Densidade de moradores por cômodo",
+    5
+   ],
+   [
+    125,
+    "Tipo de domicílio",
+    6
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    7
+   ],
+   [
+    299,
+    "Existência de banheiro ou sanitário e esgotamento sanitário",
+    10
+   ],
+   [
+    471,
+    "Existência de água canalizada e forma de abastecimento",
+    12
+   ],
+   [
+    309,
+    "Existência de energia elétrica",
+    7
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "3506",
+  "nome": "Domicílios particulares permanentes, por número de dormitórios, segundo a condição de ocupação do domicílio, a existência de banheiro ou sanitário e esgotamento sanitário, a existência de água canalizada e forma de abastecimento de água, o destino do lixo e a existência de energia elétrica",
+  "anos": [
+   "2010"
+  ],
+  "niveis": [
+   "N15",
+   "N1",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    74,
+    "Número de dormitórios",
+    7
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    7
+   ],
+   [
+    299,
+    "Existência de banheiro ou sanitário e esgotamento sanitário",
+    10
+   ],
+   [
+    471,
+    "Existência de água canalizada e forma de abastecimento",
+    12
+   ],
+   [
+    67,
+    "Destino do lixo",
+    5
+   ],
+   [
+    309,
+    "Existência de energia elétrica",
+    7
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "3507",
+  "nome": "Domicílios particulares permanentes, por densidade de moradores por dormitório, segundo o tipo de domicílio, a condição de ocupação do domicílio, o tipo de material das paredes externas, a existência de banheiro ou sanitário e esgotamento sanitário e a existência de água canalizada e forma de abastecimento de água",
+  "anos": [
+   "2010"
+  ],
+  "niveis": [
+   "N15",
+   "N1",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    132,
+    "Densidade de moradores por dormitório",
+    5
+   ],
+   [
+    125,
+    "Tipo de domicílio",
+    6
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    7
+   ],
+   [
+    137,
+    "Tipo de material das paredes externas",
+    10
+   ],
+   [
+    299,
+    "Existência de banheiro ou sanitário e esgotamento sanitário",
+    10
+   ],
+   [
+    471,
+    "Existência de água canalizada e forma de abastecimento",
+    12
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "3508",
+  "nome": "Domicílios particulares permanentes, por densidade de moradores por dormitório, segundo o tipo de domicílio, a condição de ocupação do domicílio, a existência de banheiro ou sanitário e esgotamento sanitário, a existência de água canalizada e forma de abastecimento de água e a existência de energia elétrica",
+  "anos": [
+   "2010"
+  ],
+  "niveis": [
+   "N15",
+   "N1",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    132,
+    "Densidade de moradores por dormitório",
+    5
+   ],
+   [
+    125,
+    "Tipo de domicílio",
+    6
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    7
+   ],
+   [
+    299,
+    "Existência de banheiro ou sanitário e esgotamento sanitário",
+    10
+   ],
+   [
+    471,
+    "Existência de água canalizada e forma de abastecimento",
+    12
+   ],
+   [
+    309,
+    "Existência de energia elétrica",
+    7
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "3513",
+  "nome": "Domicílios particulares permanentes e Moradores em Domicílios particulares permanentes por adequação da moradia, segundo o tipo de domicílio, a condição de ocupação do domicílio, o tipo de material das paredes externas e a existência de energia elétrica",
+  "anos": [
+   "2010"
+  ],
+  "niveis": [
+   "N15",
+   "N1",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    12236,
+    "Adequação da moradia",
+    4
+   ],
+   [
+    125,
+    "Tipo de domicílio",
+    6
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    7
+   ],
+   [
+    137,
+    "Tipo de material das paredes externas",
+    10
+   ],
+   [
+    309,
+    "Existência de energia elétrica",
+    7
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ],
+   [
+    137,
+    "Moradores em domicílios particulares permanentes"
+   ],
+   [
+    1000137,
+    "Moradores em domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "3514",
+  "nome": "Valor do rendimento nominal médio mensal e Valor do rendimento nominal mediano mensal dos domicílios particulares permanentes, por adequação da moradia, tipo de domicílio, condição de ocupação do domicílio e tipo de material das paredes externas",
+  "anos": [
+   "2010"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    12236,
+    "Adequação da moradia",
+    4
+   ],
+   [
+    125,
+    "Tipo de domicílio",
+    6
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    7
+   ],
+   [
+    137,
+    "Tipo de material das paredes externas",
+    10
+   ]
+  ],
+  "variaveis": [
+   [
+    847,
+    "Valor do rendimento nominal médio mensal dos domicílios particulares permanentes"
+   ],
+   [
+    848,
+    "Valor do rendimento nominal mediano mensal dos domicílios particulares permanentes"
+   ]
+  ]
+ },
+ {
+  "id": "3527",
+  "nome": "Valor do rendimento nominal médio mensal e Valor do rendimento nominal mediano mensal dos domicílios particulares permanentes, por adequação da moradia, tipo de domicílio, condição de ocupação do domicílio e existência de energia elétrica",
+  "anos": [
+   "2010"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N8",
+   "N9",
+   "N6",
+   "N14",
+   "N7",
+   "N13",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    12236,
+    "Adequação da moradia",
+    4
+   ],
+   [
+    125,
+    "Tipo de domicílio",
+    6
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    7
+   ],
+   [
+    309,
+    "Existência de energia elétrica",
+    7
+   ]
+  ],
+  "variaveis": [
+   [
+    847,
+    "Valor do rendimento nominal médio mensal dos domicílios particulares permanentes"
+   ],
+   [
+    848,
+    "Valor do rendimento nominal mediano mensal dos domicílios particulares permanentes"
+   ]
+  ]
+ },
+ {
+  "id": "441",
+  "nome": "Domicílios particulares permanentes por instalação sanitária, condição de ocupação e situação",
+  "anos": [
+   "1991"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    1612,
+    "Instalação sanitária",
+    20
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ],
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "448",
+  "nome": "Domicílios particulares permanentes por condição de ocupação, combustível usado para cozinhar e situação",
+  "anos": [
+   "1991"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ],
+   [
+    191,
+    "Combustível usado para cozinhar",
+    8
+   ],
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "449",
+  "nome": "Domicílios particulares permanentes por número de cômodos, condição de ocupação e situação",
+  "anos": [
+   "1991"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    65,
+    "Número de cômodos",
+    12
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ],
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "450",
+  "nome": "Domicílios particulares permanentes por número de dormitórios, condição de ocupação e situação",
+  "anos": [
+   "1991"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    74,
+    "Número de dormitórios",
+    10
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ],
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "451",
+  "nome": "Domicílios particulares permanentes por condição de ocupação, número de banheiros e situação",
+  "anos": [
+   "1991"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ],
+   [
+    66,
+    "Número de banheiros",
+    7
+   ],
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "452",
+  "nome": "Domicílios particulares permanentes por destino do lixo, condição de ocupação e situação",
+  "anos": [
+   "1991"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    67,
+    "Destino do lixo",
+    10
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ],
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "453",
+  "nome": "Domicílios particulares permanentes por utilidades existentes, condição de ocupação e situação",
+  "anos": [
+   "1991"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    160,
+    "Utilidades existentes",
+    13
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ],
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ]
+  ]
+ },
+ {
+  "id": "6580",
+  "nome": "Pessoas de 14 anos ou mais de idade, por condição em relação à força de trabalho e condição de ocupação na semana de referência, sexo e grupos de idade",
+  "anos": [
+   "2022"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N6",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    629,
+    "Condição em relação à força de trabalho e condição de ocupação",
+    5
+   ],
+   [
+    2,
+    "Sexo",
+    3
+   ],
+   [
+    58,
+    "Grupo de idade",
+    16
+   ]
+  ],
+  "variaveis": [
+   [
+    1641,
+    "Pessoas de 14 anos ou mais de idade"
+   ],
+   [
+    1001641,
+    "Pessoas de 14 anos ou mais de idade - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "9517",
+  "nome": "Pessoas de 14 anos ou mais de idade, por condição em relação à força de trabalho e condição de ocupação na semana de referência, sexo, cor ou raça e nível de instrução",
+  "anos": [
+   "2022"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N6",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    629,
+    "Condição em relação à força de trabalho e condição de ocupação",
+    5
+   ],
+   [
+    2,
+    "Sexo",
+    3
+   ],
+   [
+    86,
+    "Cor ou raça",
+    6
+   ],
+   [
+    1568,
+    "Nível de instrução",
+    5
+   ]
+  ],
+  "variaveis": [
+   [
+    1641,
+    "Pessoas de 14 anos ou mais de idade"
+   ],
+   [
+    1001641,
+    "Pessoas de 14 anos ou mais de idade - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "9928",
+  "nome": "Domicílios particulares permanentes ocupados, por tipo de material das paredes externas, condição de ocupação do domicílio e tipo do domicílio",
+  "anos": [
+   "2022"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N6",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    137,
+    "Tipo de material das paredes externas",
+    8
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    10
+   ],
+   [
+    125,
+    "Tipo de domicílio",
+    7
+   ]
+  ],
+  "variaveis": [
+   [
+    381,
+    "Domicílios particulares permanentes ocupados"
+   ],
+   [
+    1000381,
+    "Domicílios particulares permanentes ocupados - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "9929",
+  "nome": "Domicílios particulares permanentes ocupados, por condição de ocupação do domicílio, segundo o número de moradores com 15 anos ou mais de idade e número de moradores com 14 anos ou menos de idade",
+  "anos": [
+   "2022"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N6",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    10
+   ],
+   [
+    1986,
+    "Número de moradores com 15 anos ou mais de idade",
+    5
+   ],
+   [
+    1988,
+    "Número de moradores com 14 anos ou menos de idade",
+    5
+   ]
+  ],
+  "variaveis": [
+   [
+    381,
+    "Domicílios particulares permanentes ocupados"
+   ],
+   [
+    1000381,
+    "Domicílios particulares permanentes ocupados - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "9930",
+  "nome": "Domicílios particulares permanentes ocupados, por número de cômodos, condição de ocupação do domicílio e tipo do domicílio",
+  "anos": [
+   "2022"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N6",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    65,
+    "Número de cômodos",
+    8
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    10
+   ],
+   [
+    125,
+    "Tipo de domicílio",
+    7
+   ]
+  ],
+  "variaveis": [
+   [
+    381,
+    "Domicílios particulares permanentes ocupados"
+   ],
+   [
+    1000381,
+    "Domicílios particulares permanentes ocupados - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "9932",
+  "nome": "Domicílios particulares permanentes ocupados, por número de cômodos, número de banheiros de uso exclusivo do domicílio, número de dormitórios, condição de ocupação do domicílio e tipo do domicílio",
+  "anos": [
+   "2022"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    65,
+    "Número de cômodos",
+    8
+   ],
+   [
+    1973,
+    "Número de banheiros de uso exclusivo do domicílio",
+    5
+   ],
+   [
+    74,
+    "Número de dormitórios",
+    5
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    10
+   ],
+   [
+    125,
+    "Tipo de domicílio",
+    7
+   ]
+  ],
+  "variaveis": [
+   [
+    381,
+    "Domicílios particulares permanentes ocupados"
+   ],
+   [
+    1000381,
+    "Domicílios particulares permanentes ocupados - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "9933",
+  "nome": "Domicílios particulares permanentes ocupados, por número de moradores por dormitório, condição de ocupação do domicílio e tipo do domicílio",
+  "anos": [
+   "2022"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N6",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    1975,
+    "Número de moradores por cômodos utilizados como dormitório",
+    5
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    10
+   ],
+   [
+    125,
+    "Tipo de domicílio",
+    7
+   ]
+  ],
+  "variaveis": [
+   [
+    381,
+    "Domicílios particulares permanentes ocupados"
+   ],
+   [
+    1000381,
+    "Domicílios particulares permanentes ocupados - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "9935",
+  "nome": "Domicílios particulares permanentes ocupados, por presença de máquina de lavar roupas, condição de ocupação do domicílio e tipo do domicílio",
+  "anos": [
+   "2022"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N6",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    1977,
+    "Presença de máquina de lavar roupas",
+    3
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    10
+   ],
+   [
+    125,
+    "Tipo de domicílio",
+    7
+   ]
+  ],
+  "variaveis": [
+   [
+    381,
+    "Domicílios particulares permanentes ocupados"
+   ],
+   [
+    1000381,
+    "Domicílios particulares permanentes ocupados - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "9936",
+  "nome": "Domicílios particulares permanentes ocupados, por existência de conexão domiciliar à Internet, condição de ocupação do domicílio e tipo do domicílio",
+  "anos": [
+   "2022"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N6",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    2072,
+    "Existência de conexão domiciliar à Internet",
+    3
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    10
+   ],
+   [
+    125,
+    "Tipo de domicílio",
+    7
+   ]
+  ],
+  "variaveis": [
+   [
+    381,
+    "Domicílios particulares permanentes ocupados"
+   ],
+   [
+    1000381,
+    "Domicílios particulares permanentes ocupados - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "9938",
+  "nome": "Moradores em domicílios particulares permanentes ocupados, por condição de ocupação do domicílio, segundo a cor ou raça e os grupos de idade",
+  "anos": [
+   "2022"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N6",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    10
+   ],
+   [
+    86,
+    "Cor ou raça",
+    6
+   ],
+   [
+    58,
+    "Grupo de idade",
+    16
+   ]
+  ],
+  "variaveis": [
+   [
+    382,
+    "Moradores em domicílios particulares permanentes ocupados"
+   ],
+   [
+    1000382,
+    "Moradores em domicílios particulares permanentes ocupados - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "9944",
+  "nome": "Moradores indígenas em domicílios particulares permanentes ocupados, por condição de ocupação do domicílio e os grupos de idade",
+  "anos": [
+   "2022"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N6",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    10
+   ],
+   [
+    58,
+    "Grupo de idade",
+    16
+   ]
+  ],
+  "variaveis": [
+   [
+    8691,
+    "Moradores indígenas em domicílios particulares permanentes ocupados"
+   ],
+   [
+    1008691,
+    "Moradores indígenas em domicílios particulares permanentes ocupados - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "160",
+  "nome": "Domicílios por condição de ocupação, abastecimento de água, tipo de domicílio, instalação sanitária e número de famílias",
+  "anos": [
+   "1987",
+   "1995"
+  ],
+  "niveis": [
+   "N6",
+   "N7"
+  ],
+  "classificacoes": [
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ],
+   [
+    61,
+    "Forma de abastecimento de água",
+    9
+   ],
+   [
+    125,
+    "Tipo de domicílio",
+    5
+   ],
+   [
+    1612,
+    "Instalação sanitária",
+    5
+   ],
+   [
+    197,
+    "Número de famílias",
+    4
+   ]
+  ],
+  "variaveis": [
+   [
+    162,
+    "Domicílios"
+   ],
+   [
+    1000162,
+    "Domicílios - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "169",
+  "nome": "Domicílios por número de cômodos, condição de ocupação, tipo de domicílio e número de famílias",
+  "anos": [
+   "1987",
+   "1995"
+  ],
+  "niveis": [
+   "N6",
+   "N7"
+  ],
+  "classificacoes": [
+   [
+    65,
+    "Número de cômodos",
+    9
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ],
+   [
+    125,
+    "Tipo de domicílio",
+    5
+   ],
+   [
+    197,
+    "Número de famílias",
+    4
+   ]
+  ],
+  "variaveis": [
+   [
+    162,
+    "Domicílios"
+   ],
+   [
+    1000162,
+    "Domicílios - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "300",
+  "nome": "Pessoas moradoras por condição de ocupação, abastecimento de água, tipo de domicílio, instalação sanitária e número de famílias",
+  "anos": [
+   "1987",
+   "1995"
+  ],
+  "niveis": [
+   "N6",
+   "N7"
+  ],
+  "classificacoes": [
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ],
+   [
+    61,
+    "Forma de abastecimento de água",
+    9
+   ],
+   [
+    125,
+    "Tipo de domicílio",
+    5
+   ],
+   [
+    1612,
+    "Instalação sanitária",
+    5
+   ],
+   [
+    197,
+    "Número de famílias",
+    4
+   ]
+  ],
+  "variaveis": [
+   [
+    164,
+    "Pessoas moradoras"
+   ],
+   [
+    1000164,
+    "Pessoas moradoras - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "301",
+  "nome": "Domicílios por classes de recebimento mensal domiciliar e condição de ocupação",
+  "anos": [
+   "1987",
+   "1995"
+  ],
+  "niveis": [
+   "N6",
+   "N7"
+  ],
+  "classificacoes": [
+   [
+    198,
+    "Classes de recebimento mensal domiciliar",
+    12
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ]
+  ],
+  "variaveis": [
+   [
+    162,
+    "Domicílios"
+   ],
+   [
+    1000162,
+    "Domicílios - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "302",
+  "nome": "Pessoas moradoras por número de cômodos, condição de ocupação, tipo de domicílio e número de famílias",
+  "anos": [
+   "1987",
+   "1995"
+  ],
+  "niveis": [
+   "N6",
+   "N7"
+  ],
+  "classificacoes": [
+   [
+    65,
+    "Número de cômodos",
+    9
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ],
+   [
+    125,
+    "Tipo de domicílio",
+    5
+   ],
+   [
+    197,
+    "Número de famílias",
+    4
+   ]
+  ],
+  "variaveis": [
+   [
+    164,
+    "Pessoas moradoras"
+   ],
+   [
+    1000164,
+    "Pessoas moradoras - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "304",
+  "nome": "Pessoas moradoras por classes de recebimento mensal domiciliar e condição de ocupação",
+  "anos": [
+   "1987",
+   "1995"
+  ],
+  "niveis": [
+   "N6",
+   "N7"
+  ],
+  "classificacoes": [
+   [
+    198,
+    "Classes de recebimento mensal domiciliar",
+    12
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    9
+   ]
+  ],
+  "variaveis": [
+   [
+    164,
+    "Pessoas moradoras"
+   ],
+   [
+    1000164,
+    "Pessoas moradoras - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "1868",
+  "nome": "Pessoas de 10 anos ou mais de idade que procuraram trabalho na semana de referência, por condição de ocupação, sexo e grupos de idade",
+  "anos": [
+   "2001",
+   "2002",
+   "2003",
+   "2004",
+   "2005",
+   "2006",
+   "2007",
+   "2008",
+   "2009",
+   "2011",
+   "2012",
+   "2013",
+   "2014",
+   "2015"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N7",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    11284,
+    "Condição de ocupação",
+    3
+   ],
+   [
+    2,
+    "Sexo",
+    3
+   ],
+   [
+    58,
+    "Grupo de idade",
+    6
+   ]
+  ],
+  "variaveis": [
+   [
+    777,
+    "Pessoas de 10 anos ou mais de idade que procuraram trabalho na semana de referência"
+   ],
+   [
+    1000777,
+    "Pessoas de 10 anos ou mais de idade que procuraram trabalho na semana de referência - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "1952",
+  "nome": "Domicílios particulares permanentes e Moradores em domicílios particulares permanentes, por tipo de domicílio, condição de ocupação e material das paredes",
+  "anos": [
+   "2001",
+   "2002",
+   "2003",
+   "2004",
+   "2005",
+   "2006",
+   "2007",
+   "2008",
+   "2009",
+   "2011",
+   "2012",
+   "2013",
+   "2014",
+   "2015"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N7",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    125,
+    "Tipo de domicílio",
+    4
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    4
+   ],
+   [
+    126,
+    "Material das paredes",
+    4
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    137,
+    "Moradores em domicílios particulares permanentes"
+   ]
+  ]
+ },
+ {
+  "id": "1953",
+  "nome": "Domicílios particulares permanentes e Moradores em domicílios particulares permanentes, por tipo de domicílio, condição de ocupação e material da cobertura",
+  "anos": [
+   "2001",
+   "2002",
+   "2003",
+   "2004",
+   "2005",
+   "2006",
+   "2007",
+   "2008",
+   "2009",
+   "2011",
+   "2012",
+   "2013",
+   "2014",
+   "2015"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N7",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    125,
+    "Tipo de domicílio",
+    4
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    4
+   ],
+   [
+    127,
+    "Material da cobertura",
+    4
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    137,
+    "Moradores em domicílios particulares permanentes"
+   ]
+  ]
+ },
+ {
+  "id": "2864",
+  "nome": "Domicílios particulares permanentes e Moradores em domicílios particulares permanentes, por tipo de domicílio e condição de ocupação",
+  "anos": [
+   "2002",
+   "2003",
+   "2004",
+   "2005",
+   "2006",
+   "2007",
+   "2008",
+   "2009",
+   "2011",
+   "2012",
+   "2013",
+   "2014",
+   "2015"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N7",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    125,
+    "Tipo de domicílio",
+    4
+   ],
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    6
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ],
+   [
+    137,
+    "Moradores em domicílios particulares permanentes"
+   ],
+   [
+    1000137,
+    "Moradores em domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "391",
+  "nome": "Domicilios particulares permanentes, por situação, condição de ocupação e número de moradores",
+  "anos": [
+   "2005",
+   "2006"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N7",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    1,
+    "Situação do domicílio",
+    3
+   ],
+   [
+    11284,
+    "Condição de ocupação",
+    8
+   ],
+   [
+    68,
+    "Número de moradores",
+    10
+   ]
+  ],
+  "variaveis": [
+   [
+    96,
+    "Domicílios particulares permanentes"
+   ],
+   [
+    1000096,
+    "Domicílios particulares permanentes - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "4024",
+  "nome": "Pessoas de 15 anos ou mais de idade que procuraram trabalho na semana de referência, por condição de ocupação, sexo e grupos de idade",
+  "anos": [
+   "2012",
+   "2013",
+   "2014",
+   "2015"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N7",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    11284,
+    "Condição de ocupação",
+    3
+   ],
+   [
+    2,
+    "Sexo",
+    3
+   ],
+   [
+    58,
+    "Grupo de idade",
+    5
+   ]
+  ],
+  "variaveis": [
+   [
+    4005,
+    "Pessoas de 15 anos ou mais de idade que procuraram trabalho na semana de referência"
+   ],
+   [
+    1004005,
+    "Pessoas de 15 anos ou mais de idade que procuraram trabalho na semana de referência - percentual do total geral"
+   ]
+  ]
+ },
+ {
+  "id": "4360",
+  "nome": "Pessoas de 14 anos ou mais de idade, por condição em relação à força de trabalho e condição de ocupação",
+  "anos": [
+   "2012",
+   "2013",
+   "2014",
+   "2015",
+   "2016",
+   "2017",
+   "2018",
+   "2019",
+   "2020",
+   "2021",
+   "2022",
+   "2023",
+   "2024",
+   "2025"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    629,
+    "Condição em relação à força de trabalho e condição de ocupação",
+    5
+   ]
+  ],
+  "variaveis": [
+   [
+    1641,
+    "Pessoas de 14 anos ou mais de idade"
+   ],
+   [
+    4087,
+    "Coeficiente de variação - Pessoas de 14 anos ou mais de idade"
+   ]
+  ]
+ },
+ {
+  "id": "6821",
+  "nome": "Domicílios e Moradores, por condição de ocupação do domicílio",
+  "anos": [
+   "2016",
+   "2017",
+   "2018",
+   "2019",
+   "2022",
+   "2023",
+   "2024",
+   "2025"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N6",
+   "N14",
+   "N7",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    63,
+    "Condição de ocupação do domicílio",
+    6
+   ]
+  ],
+  "variaveis": [
+   [
+    162,
+    "Domicílios"
+   ],
+   [
+    5123,
+    "Coeficiente de variação - Domicílios"
+   ],
+   [
+    9784,
+    "Distribuição percentual dos domicílios"
+   ],
+   [
+    9785,
+    "Coeficiente de variação - Distribuição percentual dos domicílios"
+   ],
+   [
+    10114,
+    "Moradores em domicílios"
+   ],
+   [
+    10116,
+    "Coeficiente de variação - Moradores em domicílios"
+   ],
+   [
+    10117,
+    "Distribuição percentual dos moradores em domicílios"
+   ],
+   [
+    10118,
+    "Coeficiente de variação - Distribuição percentual dos moradores em domicílios"
+   ]
+  ]
+ },
+ {
+  "id": "6318",
+  "nome": "Pessoas de 14 anos ou mais de idade - Total, coeficiente de variação, variações percentuais e absolutas em relação aos três trimestres móveis anteriores e ao mesmo trimestre móvel do ano anterior, por condição em relação à força de trabalho e condição de ocupação",
+  "anos": [
+   "201203",
+   "201204",
+   "201205",
+   "201206",
+   "201207",
+   "201208",
+   "201209",
+   "201210",
+   "201211",
+   "201212",
+   "201301",
+   "201302",
+   "201303",
+   "201304",
+   "201305",
+   "201306",
+   "201307",
+   "201308",
+   "201309",
+   "201310",
+   "201311",
+   "201312",
+   "201401",
+   "201402",
+   "201403",
+   "201404",
+   "201405",
+   "201406",
+   "201407",
+   "201408",
+   "201409",
+   "201410",
+   "201411",
+   "201412",
+   "201501",
+   "201502",
+   "201503",
+   "201504",
+   "201505",
+   "201506",
+   "201507",
+   "201508",
+   "201509",
+   "201510",
+   "201511",
+   "201512",
+   "201601",
+   "201602",
+   "201603",
+   "201604",
+   "201605",
+   "201606",
+   "201607",
+   "201608",
+   "201609",
+   "201610",
+   "201611",
+   "201612",
+   "201701",
+   "201702",
+   "201703",
+   "201704",
+   "201705",
+   "201706",
+   "201707",
+   "201708",
+   "201709",
+   "201710",
+   "201711",
+   "201712",
+   "201801",
+   "201802",
+   "201803",
+   "201804",
+   "201805",
+   "201806",
+   "201807",
+   "201808",
+   "201809",
+   "201810",
+   "201811",
+   "201812",
+   "201901",
+   "201902",
+   "201903",
+   "201904",
+   "201905",
+   "201906",
+   "201907",
+   "201908",
+   "201909",
+   "201910",
+   "201911",
+   "201912",
+   "202001",
+   "202002",
+   "202003",
+   "202004",
+   "202005",
+   "202006",
+   "202007",
+   "202008",
+   "202009",
+   "202010",
+   "202011",
+   "202012",
+   "202101",
+   "202102",
+   "202103",
+   "202104",
+   "202105",
+   "202106",
+   "202107",
+   "202108",
+   "202109",
+   "202110",
+   "202111",
+   "202112",
+   "202201",
+   "202202",
+   "202203",
+   "202204",
+   "202205",
+   "202206",
+   "202207",
+   "202208",
+   "202209",
+   "202210",
+   "202211",
+   "202212",
+   "202301",
+   "202302",
+   "202303",
+   "202304",
+   "202305",
+   "202306",
+   "202307",
+   "202308",
+   "202309",
+   "202310",
+   "202311",
+   "202312",
+   "202401",
+   "202402",
+   "202403",
+   "202404",
+   "202405",
+   "202406",
+   "202407",
+   "202408",
+   "202409",
+   "202410",
+   "202411",
+   "202412",
+   "202501",
+   "202502",
+   "202503",
+   "202504",
+   "202505",
+   "202506",
+   "202507",
+   "202508",
+   "202509",
+   "202510",
+   "202511",
+   "202512",
+   "202601",
+   "202602",
+   "202603",
+   "202604",
+   "202605",
+   "202606",
+   "202607",
+   "202608",
+   "202609",
+   "202610"
+  ],
+  "niveis": [
+   "N1"
+  ],
+  "classificacoes": [
+   [
+    629,
+    "Condição em relação à força de trabalho e condição de ocupação",
+    5
+   ]
+  ],
+  "variaveis": [
+   [
+    1641,
+    "Pessoas de 14 anos ou mais de idade"
+   ],
+   [
+    4087,
+    "Coeficiente de variação - Pessoas de 14 anos ou mais de idade"
+   ],
+   [
+    8399,
+    "Variação percentual em relação a três trimestres móveis anteriores - Pessoas de 14 anos ou mais de idade"
+   ],
+   [
+    8400,
+    "Variação absoluta em relação a três trimestres móveis anteriores - Pessoas de 14 anos ou mais de idade"
+   ],
+   [
+    8403,
+    "Situação da Variação em relação a três trimestres móveis anteriores - Pessoas de 14 anos ou mais de idade"
+   ],
+   [
+    8404,
+    "Variação percentual em relação ao mesmo trimestre móvel do ano anterior - Pessoas de 14 anos ou mais de idade"
+   ],
+   [
+    8405,
+    "Variação absoluta em relação ao mesmo trimestre móvel do ano anterior - Pessoas de 14 anos ou mais de idade"
+   ],
+   [
+    8408,
+    "Situação da Variação em relação ao mesmo trimestre móvel do ano anterior - Pessoas de 14 anos ou mais de idade"
+   ]
+  ]
+ },
+ {
+  "id": "4092",
+  "nome": "Pessoas de 14 anos ou mais de idade, por condição em relação à força de trabalho e condição de ocupação",
+  "anos": [
+   "201201",
+   "201202",
+   "201203",
+   "201204",
+   "201301",
+   "201302",
+   "201303",
+   "201304",
+   "201401",
+   "201402",
+   "201403",
+   "201404",
+   "201501",
+   "201502",
+   "201503",
+   "201504",
+   "201601",
+   "201602",
+   "201603",
+   "201604",
+   "201701",
+   "201702",
+   "201703",
+   "201704",
+   "201801",
+   "201802",
+   "201803",
+   "201804",
+   "201901",
+   "201902",
+   "201903",
+   "201904",
+   "202001",
+   "202002",
+   "202003",
+   "202004",
+   "202101",
+   "202102",
+   "202103",
+   "202104",
+   "202201",
+   "202202",
+   "202203",
+   "202204",
+   "202301",
+   "202302",
+   "202303",
+   "202304",
+   "202401",
+   "202402",
+   "202403",
+   "202404",
+   "202501",
+   "202502",
+   "202503",
+   "202504",
+   "202601",
+   "202602",
+   "202603"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N6",
+   "N14",
+   "N7",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    629,
+    "Condição em relação à força de trabalho e condição de ocupação",
+    5
+   ]
+  ],
+  "variaveis": [
+   [
+    1641,
+    "Pessoas de 14 anos ou mais de idade"
+   ],
+   [
+    4087,
+    "Coeficiente de variação - Pessoas de 14 anos ou mais de idade"
+   ],
+   [
+    4104,
+    "Distribuição percentual das pessoas de 14 anos ou mais de idade"
+   ],
+   [
+    4105,
+    "Coeficiente de variação - Distribuição percentual das pessoas de 14 anos ou mais de idade"
+   ]
+  ]
+ },
+ {
+  "id": "6463",
+  "nome": "Pessoas de 14 anos ou mais de idade - Total, coeficiente de variação, variações percentuais e absolutas em relação ao trimestre anterior e ao mesmo trimestre do ano anterior, por condição em relação à força de trabalho e condição de ocupação",
+  "anos": [
+   "201201",
+   "201202",
+   "201203",
+   "201204",
+   "201301",
+   "201302",
+   "201303",
+   "201304",
+   "201401",
+   "201402",
+   "201403",
+   "201404",
+   "201501",
+   "201502",
+   "201503",
+   "201504",
+   "201601",
+   "201602",
+   "201603",
+   "201604",
+   "201701",
+   "201702",
+   "201703",
+   "201704",
+   "201801",
+   "201802",
+   "201803",
+   "201804",
+   "201901",
+   "201902",
+   "201903",
+   "201904",
+   "202001",
+   "202002",
+   "202003",
+   "202004",
+   "202101",
+   "202102",
+   "202103",
+   "202104",
+   "202201",
+   "202202",
+   "202203",
+   "202204",
+   "202301",
+   "202302",
+   "202303",
+   "202304",
+   "202401",
+   "202402",
+   "202403",
+   "202404",
+   "202501",
+   "202502",
+   "202503",
+   "202504",
+   "202601",
+   "202602",
+   "202603"
+  ],
+  "niveis": [
+   "N1",
+   "N2",
+   "N3"
+  ],
+  "classificacoes": [
+   [
+    629,
+    "Condição em relação à força de trabalho e condição de ocupação",
+    5
+   ]
+  ],
+  "variaveis": [
+   [
+    1641,
+    "Pessoas de 14 anos ou mais de idade"
+   ],
+   [
+    4087,
+    "Coeficiente de variação - Pessoas de 14 anos ou mais de idade"
+   ],
+   [
+    6550,
+    "Variação percentual em relação ao trimestre anterior - Pessoas de 14 anos ou mais de idade"
+   ],
+   [
+    6551,
+    "Variação absoluta em relação ao trimestre anterior - Pessoas de 14 anos ou mais de idade"
+   ],
+   [
+    9110,
+    "Situação da Variação em relação ao trimestre anterior - Pessoas de 14 anos ou mais de idade"
+   ],
+   [
+    6555,
+    "Variação percentual em relação ao mesmo trimestre do ano anterior - Pessoas de 14 anos ou mais de idade"
+   ],
+   [
+    6556,
+    "Variação absoluta em relação ao mesmo trimestre do ano anterior - Pessoas de 14 anos ou mais de idade"
+   ],
+   [
+    9111,
+    "Situação da Variação em relação ao mesmo trimestre do ano anterior - Pessoas de 14 anos ou mais de idade"
+   ]
+  ]
+ }
+]
