@@ -101,6 +101,10 @@ def censo_ocupacao():
     cand = df[df.nome.map(norm).str.contains("condicao de ocupacao")]
     log("candidatas condição de ocupação:\n", cand.to_string())
     escolha, metas = None, []
+    # tabelas que contam DOMICÍLIOS (não pessoas) primeiro; entre elas, as com menos classificações extras
+    cand = cand.assign(_dom=~cand.nome.map(norm).str.startswith("domicilios"),
+                       _pref=~cand.id.astype(str).isin(["9930", "9935", "9936", "9928", "9933"]))
+    cand = cand.sort_values(["_dom", "_pref", "id"])
     for _, r in cand.iterrows():
         try:
             m = get(f"{AGR}/{r.id}/metadados").json()
@@ -114,8 +118,9 @@ def censo_ocupacao():
         metas.append({"id": r.id, "nome": r.nome, "anos": anos, "niveis": niv, "classificacoes": cls,
                       "variaveis": [(v["id"], v["nome"]) for v in m.get("variaveis", [])]})
         log(r.id, r.nome, anos, niv, cls)
-        if "2022" in anos and "N6" in niv and escolha is None:
+        if "2022" in anos and "N6" in niv and escolha is None and norm(r.nome).startswith("domicilios"):
             escolha = (r.id, m)
+            break
     json.dump(metas, open(OUT / "catalogo_ocupacao.json", "w"), ensure_ascii=False, indent=1)
     if escolha is None:
         raise RuntimeError("nenhuma tabela do Censo 2022 com condição de ocupação no nível municipal")
