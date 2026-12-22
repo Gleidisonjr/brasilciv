@@ -1,0 +1,50 @@
+{
+ "gd": {
+  "status": "erro",
+  "erro": "RuntimeError(\"recurso não achado: ('empreendimento-geracao-distribuida\\\\\\\\.csv', 'empreendimento.*distribu', 'distribu')\")",
+  "segundos": 1
+ },
+ "siga": {
+  "status": "ok",
+  "url": "https://dadosabertos.aneel.gov.br/dataset/6d90b77c-c5f5-4d81-bdec-7bc619494bb9/resource/11ec447d-698d-4ab8-977f-b424d5deee6a/download/siga-empreendimentos-geracao.csv",
+  "pacote": "siga-sistema-de-informacoes-de-geracao-da-aneel",
+  "gerado": "2026-12-01",
+  "usinas": 24767,
+  "futuras": 1910,
+  "segundos": 2
+ },
+ "tarifas": {
+  "status": "ok",
+  "url": "https://dadosabertos.aneel.gov.br/dataset/5a583f3e-1646-4f67-bf0f-69db4203e89e/resource/fcf2906c-7c32-4b9b-a637-054e7a5234f4/download/tarifas-homologadas-distribuidoras-energia-eletrica.csv",
+  "pacote": "tarifas-distribuidoras-energia-eletrica",
+  "linhas_b1": 26604,
+  "gerado": "2026-12-21",
+  "segundos": 9
+ },
+ "consumo": {
+  "status": "ok",
+  "epe": [
+   {
+    "url": "https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/Documents/CONSUMO%20MENSAL%20DE%20ENERGIA%20EL%c3%89TRICA%20POR%20CLASSE.xlsx",
+    "bytes": 1622901
+   }
+  ],
+  "samp_erro": "UnicodeDecodeError('utf-8', b'Sistema de Compensa\\xe7\\xe3o GD II - Refaturamento', 19, 20, 'invalid continuation byte')",
+  "segundos": 45
+ },
+ "solar": {
+  "status": "ok",
+  "url": "https://labren.ccst.inpe.br/projetos/atlas_2017/GLOBAL_HORIZONTAL_(csv).zip",
+  "arquivo": "GLOBAL_HORIZONTAL/global_horizontal_means.csv",
+  "pontos": 72272,
+  "edicao": "Atlas Brasileiro de Energia Solar, 2ª ed. (2017)",
+  "segundos": 3
+ },
+ "vento": {
+  "status": "ok",
+  "url": "https://globalwindatlas.info/api/gis/country/BRA/wind-speed/100",
+  "pontos": 90469,
+  "edicao": "Global Wind Atlas 3 (camada de velocidade média a 100 m)",
+  "segundos": 19
+ }
+}
