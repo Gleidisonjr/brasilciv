@@ -2,8 +2,9 @@
 // `app` is the API object built in main.js (also window.__app). A missing folder is fine: it is reported with
 // console.info and skipped, so an extension can be left out without breaking the app. A failing install() is logged
 // as an error and does not stop the others. Modules are fetched in parallel and installed in list order.
+// municipio/ vem primeiro: guarda o município atual, que os outros módulos leem.
 // layers/: static map layers (roads, rail, ports, forts, wonders, trade routes) and their toggles.
-const MODULES = ["./cityView/index.js", "./layers/index.js", "./timeline/index.js", "./dados/index.js", "./pergunte/index.js", "./cartoes/index.js", "./conjuntura/index.js", "./regional/index.js", "./trabalho/index.js", "./demografia/index.js", "./receitas/index.js", "./gasto/index.js", "./agro/index.js", "./comex/index.js", "./energia/index.js", "./moradia/index.js", "./relatorio/index.js", "./tutorial/index.js"]; // advisors: ainda não adaptados ao Brasil
+const MODULES = ["./municipio/index.js", "./cityView/index.js", "./layers/index.js", "./timeline/index.js", "./dados/index.js", "./pergunte/index.js", "./cartoes/index.js", "./conjuntura/index.js", "./regional/index.js", "./trabalho/index.js", "./demografia/index.js", "./receitas/index.js", "./gasto/index.js", "./agro/index.js", "./comex/index.js", "./energia/index.js", "./moradia/index.js", "./relatorio/index.js", "./territorio/index.js", "./tutorial/index.js"]; // advisors: ainda não adaptados ao Brasil
 
 export async function installExtensions(app, list = MODULES) {
   const loads = list.map((spec) => import(spec).then((m) => ({ m }), (err) => ({ err })));
