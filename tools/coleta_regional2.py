@@ -67,20 +67,30 @@ def listdir(path):
 
 
 def download(path, name):
+    """Baixa com retomada (FTP REST): o servidor do PDET derruba conexões longas no meio dos arquivos grandes."""
     dst = TMP / name
-    for i in range(6):
+    if dst.exists():
+        dst.unlink()
+    size = None
+    for i in range(60):
         try:
-            f = conn(); f.cwd(path)  # noqa
-            size = f.size(name)
-            with open(dst, "wb") as fh:
-                f.retrbinary(f"RETR {name}", fh.write, blocksize=1 << 20)
+            f = conn(); f.cwd(path)
+            size = size or f.size(name)
+            have = dst.stat().st_size if dst.exists() else 0
+            if size and have >= size:
+                f.quit()
+                break
+            with open(dst, "ab") as fh:
+                f.retrbinary(f"RETR {name}", fh.write, blocksize=1 << 20, rest=have or None)
             f.quit()
-            if size and dst.stat().st_size != size:
-                raise RuntimeError(f"tamanho {dst.stat().st_size} != {size}")
-            return dst
         except Exception as e:  # noqa: BLE001
-            print("download falhou", name, i, e, flush=True); time.sleep(30 * (i + 1))
-    raise RuntimeError(f"não baixou {name}")
+            have = dst.stat().st_size if dst.exists() else 0
+            print("download interrompido", name, i, e, f"{have}/{size}", flush=True); time.sleep(10)
+        if size and dst.exists() and dst.stat().st_size >= size:
+            break
+    if not (size and dst.exists() and dst.stat().st_size == size):
+        raise RuntimeError(f"não baixou {name}")
+    return dst
 
 
 def pick(cols):
