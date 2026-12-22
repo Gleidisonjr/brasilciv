@@ -106,7 +106,7 @@ function municipio(ctx, m, r, G) {
       ${cartao({ rotulo: "FPM", valor: pct(r.fpm / r.total), sub: `da receita; mediana do porte ${pct(med(G, `porte:${p}`, porteRows, ["fpm"]).pct)}` })}
       ${cartao({ rotulo: "Receita corrente", valor: rs(r.total / r.pop), sub: "por habitante" })}</div>
     ${secao(`De onde vem o dinheiro (R$ por habitante, ${r.ano})`, `${bar(m.name, "", mv, max)}${bar(`Mediana ${m.uf}`, `${ufRows.length} municípios`, uv, max, true)}
-      ${bar("Mediana do porte", `${data.portes[p]}, ${int(porteRows.length)} municípios`, pv, max, true)}${bar("Mediana Brasil", `${int(G.all.length)} municípios`, bv, max, true)}${legenda(SEGS)}${nota(NOTA_BARRAS)}`)}
+      ${bar("Mediana do porte", `${data.portes[p]}, ${int(porteRows.length)}`, pv, max, true)}${bar("Mediana Brasil", `${int(G.all.length)} municípios`, bv, max, true)}${legenda(SEGS)}${nota(NOTA_BARRAS)}`)}
     ${secao(`Cada fonte, em % da receita corrente ${etiqueta("ca")}`, `${tabela(["Fonte", { t: "R$/hab.", n: 1 }, { t: esc(m.name.length > 12 ? "Município" : m.name), n: 1 }, { t: `Mediana ${esc(m.uf)}`, n: 1 }, { t: "Mediana do porte", n: 1 }, { t: "Mediana Brasil", n: 1 }], linhas)}
       ${nota(`Cota-parte do ICMS e FPM aparecem líquidos dos 20% retidos para o Fundeb (que voltam na linha Fundeb). ICMS bruto, antes da retenção: ${rsMi(r.icms_bruto)}.`)}`)}
     ${secao("E a reforma tributária?", `${paragrafo(`Em ${r.ano}, o ISS (${rsMi(r.iss)}) e a cota-parte do ICMS (${rsMi(r.icms)}) somaram <b>${pct(both)}</b> da receita corrente

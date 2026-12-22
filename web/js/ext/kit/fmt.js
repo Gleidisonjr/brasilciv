@@ -30,7 +30,7 @@ export const reais = (v) => (ok(v) ? `R$ ${compacto(v)}` : "–");
 /** Reais com casas fixas: brl(3141.56) → "R$ 3.142". */
 export const brl = (v, d = 0) => (ok(v) ? `R$ ${num(v, d)}` : "–");
 /** Reais em milhões ou bilhões. */
-export const brlMi = (v) => (!ok(v) ? "–" : Math.abs(v) >= 1e9 ? `R$ ${ate(v / 1e9, 1)} bi` : `R$ ${ate(v / 1e6, Math.abs(v) >= 1e8 ? 0 : 1)} mi`);
+export const brlMi = (v) => (!ok(v) ? "–" : Math.abs(v) >= 1e12 ? `R$ ${ate(v / 1e12, 2)} tri` : Math.abs(v) >= 1e9 ? `R$ ${ate(v / 1e9, 1)} bi` : `R$ ${ate(v / 1e6, Math.abs(v) >= 1e8 ? 0 : 1)} mi`);
 export const usd = (v) => {
   if (!ok(v)) return "–";
   const a = Math.abs(v);

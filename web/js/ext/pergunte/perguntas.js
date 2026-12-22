@@ -45,7 +45,7 @@ ORDER BY faixa`,
     id: "agro", grupo: "Economia",
     titulo: "Capitais do agro: maior peso da agropecuária (mais de 50 mil hab.)",
     sql: `SELECT geoid, name AS municipio, state AS uf,
-       round(agro_share * 100, 1) AS agro_pct_do_pib,
+       round(agro_share * 100, 1) AS agro_pct_do_valor_adicionado,
        income AS pib_per_capita
 FROM municipios
 WHERE population > 50000
@@ -54,12 +54,12 @@ LIMIT 15`,
   },
   {
     id: "emprego", grupo: "Economia",
-    titulo: "Onde o emprego formal mais cresceu (RAIS 2024 → 2025, mais de 20 mil hab.)",
+    titulo: "Onde o emprego formal mais cresceu (RAIS, 2015 a 2025, mais de 20 mil hab.)",
     sql: `SELECT geoid, name AS municipio, state AS uf,
-       formal_jobs AS empregos_2024, vinculos_rais_2025 AS empregos_2025,
-       round((vinculos_rais_2025 / formal_jobs - 1) * 100, 1) AS variacao_pct
+       emprego_rais_2015 AS empregos_2015, emprego_rais_2015 + ss_variacao AS empregos_2025,
+       round(ss_variacao / emprego_rais_2015 * 100, 1) AS variacao_pct
 FROM municipios
-WHERE population > 20000 AND formal_jobs > 2000 AND vinculos_rais_2025 IS NOT NULL
+WHERE population > 20000 AND emprego_rais_2015 > 2000 AND ss_variacao IS NOT NULL
 ORDER BY variacao_pct DESC
 LIMIT 15`,
   },
@@ -96,7 +96,7 @@ LIMIT 15`,
     id: "regioes", grupo: "Social",
     titulo: "Resumo por região",
     sql: `SELECT regiao, count(*) AS municipios, sum(population) AS populacao,
-       round(sum(gdp) / sum(pop_censo2022)) AS pib_per_capita_2023,
+       round(sum(income * pop_censo2022) / sum(pop_censo2022)) AS pib_per_capita_2023,
        round(sum(bf_familias) / sum(population) * 100, 1) AS bolsa_familia_por_100_hab,
        round(sum(veiculos_2026) / sum(population) * 100, 1) AS veiculos_por_100_hab
 FROM municipios

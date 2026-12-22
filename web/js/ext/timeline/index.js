@@ -17,7 +17,7 @@ export function install(app) {
   let ts = null, yi = null, metric = "pibpc", timer = null, saved = null, uf = null, doMuni = null, pedido = null;
 
   const p = criarPainel(app, {
-    id: "timeline", botao: "btn-timeline", icone: "terrain", rotulo: "Linha do tempo", grupo: "explorar", municipal: true, largura: 460,
+    id: "timeline", botao: "btn-timeline", icone: "g-life", rotulo: "Linha do tempo", grupo: "explorar", municipal: true, largura: 460,
     dica: "Linha do tempo: o PIB de cada município de 2002 a 2023, em reais de 2025", titulo: "Linha do tempo do PIB", chave: "tempo",
     lerLink: () => (ts && yi != null ? String(ts.years[yi]) : "1"),
     abrirLink(v) { if (/^\d{4}$/.test(v)) { if (ts) yi = Math.max(0, ts.years.indexOf(+v)); else pedido = +v; } return null; },
@@ -116,7 +116,7 @@ export function install(app) {
       id: `${PREFIX}${metric}:${y}`, group: "analysis", source: ts.sources?.[0] || "ibge_pib_serie", values, higher_is: "good",
     };
     if (key === "pibpc" && !growth) {
-      return { ...base, name: `PIB per capita ${y}`, icon: "l-income", emoji: "💵", unit: `R$ de ${ts.price_year} por habitante`,
+      return { ...base, name: `PIB per capita real ${y}`, icon: "l-income", emoji: "💵", unit: `R$ de ${ts.price_year} por habitante`,
         format: "usd", scale: "log", domain: ts.domain.pibpc, ramp: RAMP_PC,
         description: `PIB de ${y} dividido pela população, somando os municípios de cada hex, em reais de ${ts.price_year} (IPCA). A escala é a mesma em todos os anos, para comparar.`,
         note: "PIB por habitante não é renda: mede onde a produção acontece." };
@@ -140,7 +140,7 @@ export function install(app) {
     const keys = Object.keys(row).filter((k) => Array.isArray(row[k]) && row[k].length === Y && row[k].some((v) => v != null));
     const out = keys.map((k) => ({ key: k, name: label(k), values: row[k], money: isMoney(k), scale: isMoney(k) ? 1e6 : 1 }));
     if (row.pib && row.pop) {
-      out.unshift({ key: "pibpc", name: "PIB per capita", money: true, scale: 1,
+      out.unshift({ key: "pibpc", name: `PIB per capita real, em R$ de ${ts.price_year}`, money: true, scale: 1,
         values: row.pib.map((v, i) => (v == null || !row.pop[i] ? null : (v * 1e6) / row.pop[i])) });
     }
     return out;
@@ -158,7 +158,7 @@ export function install(app) {
     const out = [];
     for (const key of ks) {
       if (key === "pibpc") {
-        out.push(["pibpc", "PIB per capita"], ["growth", `Crescimento desde ${ts.years[0]}`]);
+        out.push(["pibpc", `PIB per capita real, em R$ de ${ts.price_year}`], ["growth", `Crescimento real desde ${ts.years[0]}`]);
       } else out.push([key, label(key)], [`${key}:growth`, `${label(key)}: variação`]);
     }
     return out;
@@ -198,8 +198,8 @@ export function install(app) {
     b.setAttribute("aria-label", timer ? "Pausar" : "Animar os anos");
     el.querySelector("input[type=range]").value = String(k);
     const din = el.querySelector(".tl-din");
-    din.innerHTML = `<h3 class="k-h3">Brasil em ${y}</h3><div class="k-kpis">${cartao({ rotulo: "PIB", valor: reais(n.pib[k] * 1e6) })}${cartao({ rotulo: "Habitantes", valor: compact(n.pop[k]) })}
-        ${cartao({ rotulo: "PIB per capita", valor: reais(pcs[k]), sub: k ? `${var1(ch)} desde ${ts.years[0]}` : "" })}</div>
+    din.innerHTML = `<h3 class="k-h3">Brasil em ${y}</h3><div class="k-kpis">${cartao({ rotulo: `PIB real, em R$ de ${ts.price_year}`, valor: reais(n.pib[k] * 1e6) })}${cartao({ rotulo: "Habitantes", valor: compact(n.pop[k]) })}
+        ${cartao({ rotulo: `PIB per capita real, em R$ de ${ts.price_year}`, valor: reais(pcs[k]), sub: k ? `${var1(ch)} desde ${ts.years[0]}` : "" })}</div>
       ${cur ? `<h3 class="k-h3">${esc(sc.name)}</h3>${controles(escolha("s", "Série", series.map((x) => [x.key, x.name]), seriesKey))}
         <div class="k-grande">${fmt(cur, sv)} <small>em ${ts.years[sk]}${sch != null && sk ? `; ${var1(sch)} de ${ts.years[cur.values.indexOf(s0)]} a ${ts.years[sk]}` : ""}</small></div><div class="tl-g"></div>` : ""}
       ${nota(`Reais de ${ts.price_year}, corrigidos pelo IPCA (não é crescimento em volume). Os estandartes do mapa mostram a população e o PIB de ${y}${

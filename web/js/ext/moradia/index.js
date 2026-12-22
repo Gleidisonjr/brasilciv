@@ -24,7 +24,7 @@ export function install(app) {
   const st = { ano: null, nivel: "uf", sort: "relativo", cidade: BR_FZ, usort: "alugado", msort: "por_mil_dom" };
 
   const p = criarPainel(app, {
-    id: "moradia", botao: "btn-moradia", icone: "l-homeownership", rotulo: "Moradia", grupo: "social", municipal: true,
+    id: "moradia", botao: "btn-moradia", icone: "l-home", rotulo: "Moradia", grupo: "social", municipal: true,
     dica: "Moradia: déficit habitacional (FJP), preços de imóveis (FipeZAP, IVG-R), casa própria × aluguel (Censo 2022) e Minha Casa, Minha Vida",
     titulo: "Moradia", chave: "moradia",
     abas: [["deficit", "Déficit"], ["precos", "Preços"], ["censo", "Casa própria"], ["mcmv", "Minha Casa, Minha Vida"], ["sobre", "Sobre"]].map(([id, nome]) => ({ id, nome })),

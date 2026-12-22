@@ -113,11 +113,22 @@ export function install(app) {
       ${paragrafo(`<b>Especialização 2025:</b> ${esc(col("especializacoes_top3_2025") || `nenhum setor com QL > 1 e ao menos ${min} vínculos`)}.
         ${col("especializacao_principal_2015") ? `Em 2015 o setor principal era <b>${esc(col("especializacao_principal_2015"))}</b>.` : ""}`)}
       ${secao(`Shift-share do emprego formal 2015→2025 ${CALC}`, `${["5101837", "5107925", "5106240"].includes(g) ? `<p class="k-aviso">Valores da área comparável Sorriso + Nova Ubiratã + Boa Esperança do Norte (MT), município instalado em 2025.</p>` : ""}
-        ${ss[0][1] == null ? nota("Sem os dois anos para comparar.") : barras(ss.map(([nome, v, t]) => ({ nome, sub: t, v, texto: sgn(v), cor: v < 0 ? "#e76624" : "#338ced" })), { numeradas: false })}`)}
+        ${ss[0][1] == null ? nota("Sem os dois anos para comparar.") : barras(ss.map(([nome, v, t]) => ({ nome, sub: t, v, texto: sgn(v), cor: v < 0 ? "#e76624" : "#338ced" })), { numeradas: false })}${ss[3][1] != null ? origemDoDiferencial(items, ss[3][1]) : ""}`)}
       ${secao(`Quociente locacional por setor ${CALC}`, `${nota(`QL = (emprego do setor no município ÷ emprego do município) ÷ (emprego do setor no Brasil ÷ emprego do Brasil).
         Linhas esmaecidas: menos de ${min} vínculos (QL alto com poucos empregos diz pouco).`)}
         ${tabela(["Seção", { t: "Vínculos 2025", n: 1 }, { t: "QL 2025", n: 1 }, { t: "Vínculos 2015", n: 1 }, { t: "QL 2015", n: 1 }], items.map((x) => { const forte = x.ql25 > 1 && x.a >= min && !fora.has(x.s);
           return [[`${am(x.s)}${x.s} ${esc(R.secoes[x.s].curto)}`, int(x.a), forte ? `<b>${nf(x.ql25, 2)}</b>` : nf(x.ql25, 2), int(x.b), nf(x.ql15, 2)], { cls: x.a < min || fora.has(x.s) ? "fraca" : "" }]; }))}`)}`;
+  }
+
+  /** Que setores formam o efeito diferencial, e a ressalva quando a administração pública responde por boa parte. */
+  function origemDoDiferencial(items, total) {
+    const r = R.shiftshare?.e_setor;
+    if (!r) return "";
+    const l = items.map((x) => ({ ...x, d: r[x.s]?.[0] ? x.a - x.b * (r[x.s][1] / r[x.s][0]) : 0 })).sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
+    const adm = l.find((x) => x.s === "O"), pesa = adm && Math.abs(adm.d) >= 100 && adm.d * total > 0 && Math.abs(adm.d) >= Math.abs(total) * 0.4;
+    return `<h4 class="k-h4">Setores que mais pesam no diferencial</h4>${barras(l.slice(0, 5).filter((x) => Math.abs(x.d) >= 1).map((x) => ({ nome: R.secoes[x.s].curto, sub: `${int(x.b)} → ${int(x.a)} vínculos`, v: x.d, texto: sgn(x.d), cor: x.d < 0 ? "#e76624" : "#338ced" })), { numeradas: false })}
+      ${pesa ? `<p class="k-aviso"><b>Leia com cuidado.</b> ${sgn(adm.d)} dos ${sgn(total)} do diferencial vêm da administração pública, que passou de ${int(adm.b)} para ${int(adm.a)} vínculos entre 2015 e 2025.
+        Pode ser mudança no registro desses vínculos na RAIS, e não emprego novo: é uma hipótese, não verificada aqui.</p>` : ""}`;
   }
 
   // Shift-share -------------------------------------------------------------------------------------------------
@@ -134,6 +145,7 @@ export function install(app) {
         setores que cresceram mais no país) e <b>diferencial</b> (os setores locais crescerem mais ou menos que os mesmos setores no Brasil).`)}
       ${nota(`É uma conta contábil: descreve, não explica causas. Brasil: ${sgn(T.variacao)} = ${sgn(T.nacional)} + ${int(T.estrutural)} + ${int(T.diferencial)}
         (no país inteiro estrutural e diferencial somam zero).`)}
+      <p class="k-aviso">O efeito diferencial pode misturar emprego novo com mudança na forma de registrar o vínculo na RAIS, sobretudo na administração pública. Em Cuiabá, por exemplo, ela responde pela maior parte. Essa explicação é uma hipótese, não verificada aqui.</p>
       ${lentes(app, [["ss_variacao_2015_2025", "Variação"], ["ss_estrutural_2015_2025", "Estrutural"], ["ss_diferencial_2015_2025", "Diferencial"]])}
       ${secao(`Crescimento de cada setor no Brasil, 2015–2025 ${OFICIAL}`, `${tabela(["Seção", { t: "2015", n: 1 }, { t: "2025", n: 1 }, { t: "Crescimento", n: 1 }],
         Object.entries(S.r_setor).sort((a, b) => b[1] - a[1]).map(([s, r]) => [`${am(s)}${s} ${esc(R.secoes[s].curto)}`, int(S.e_setor[s][0]), int(S.e_setor[s][1]), `<span class="${r < S.r ? "neg" : "pos"}">${pctS(r)}</span>`]))}

@@ -1,5 +1,5 @@
 /* Painel "Receitas" (web/js/ext/receitas): só o que o kit não tem. */
 .rc-bar { margin: 10px 0; }
-.rc-bar-l { display: flex; gap: 6px; align-items: baseline; font-size: 13px; } .rc-bar-l b { font-weight: 600; } .rc-bar-l span { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rc-bar-l { display: flex; gap: 6px; align-items: baseline; font-size: 13px; } .rc-bar-l b { font-weight: 600; white-space: nowrap; } .rc-bar-l small { min-width: 0; } .rc-bar-l span { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rc-track { display: flex; gap: 2px; height: 16px; margin-top: 4px; } .rc-track i { min-width: 1px; } .rc-track i:last-child { border-radius: 0 4px 4px 0; }
 .rc-crono { list-style: none; padding: 0; margin: 6px 0; } .rc-crono li { display: grid; grid-template-columns: 48px 1fr; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--k-fio); line-height: 1.5; } .rc-crono b { color: var(--gold-bright); }

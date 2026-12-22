@@ -3,12 +3,12 @@
 // de fonte desconhecida, cai em "Economia". Nada aqui traz valores: rótulos, unidades e fontes vêm do arquivo.
 
 export const SECOES = [
-  { id: "resumo", nome: "Resumo", ic: "w-landmark" },
+  { id: "resumo", nome: "Resumo", ic: "l-developed" },
   { id: "economia", nome: "Economia", ic: "g-prosperity", painel: ["regional", "Regional"], metodologia: "regional",
     principais: ["gdp", "income", "services_share", "industry_share", "government_share", "agro_share"] },
   { id: "trabalho", nome: "Trabalho", ic: "i-construction", painel: ["trabalho", "Trabalho"], metodologia: "trabalho",
     principais: ["vinculos_rais_2025", "rais_rem_media_2025", "rais_rem_mediana_2025", "caged_saldo_2026", "work_income", "unemployment", "rais_razao_mulheres_homens", "rais_razao_negros_brancos", "censo_nao_contrib_prev", "especializacao_principal_2025"] },
-  { id: "financas", nome: "Finanças", ic: "i-finance", painel: ["receitas", "Receitas"], painel2: ["gasto", "Gasto"], metodologia: "receitas",
+  { id: "financas", nome: "Finanças", ic: "d-commercial-hub", painel: ["receitas", "Receitas"], painel2: ["gasto", "Gasto"], metodologia: "receitas",
     principais: ["receita_corrente", "receita_corrente_pc", "receita_propria_pc", "dependencia_transferencias", "receita_iss_icms_pct", "receita_fpm_pct", "despesa_prefeitura", "gasto_educ_hab", "gasto_saude_hab"] },
   { id: "agro", nome: "Agro", ic: "i-agriculture", painel: ["agro", "Agro"], metodologia: "agro",
     principais: ["vpa_2025", "vpa_pib_2023", "area_lavouras_2025", "credito_rural_2025", "credito_pronaf_2025", "bovinos_2025", "psr_subvencao_2025"] },
@@ -20,7 +20,7 @@ export const SECOES = [
     principais: ["idhm", "bf_familias", "cadunico_pessoas_pobreza", "inss_benef_100hab_2025", "inss_pct_pib", "mortalidade_infantil_2025", "leitos_hosp", "leitos_uti", "homicidios_2025", "obitos_transito_2025", "dengue_2026"] },
   { id: "educacao", nome: "Educação", ic: "i-education", painel: ["gasto", "Gasto"], metodologia: "gasto",
     principais: ["ideb_2023", "bachelors", "matriculas_municipais_2025", "gasto_educ_aluno", "gasto_pct_educ"] },
-  { id: "moradia", nome: "Moradia e serviços", ic: "l-homeownership", painel: ["moradia", "Moradia"], metodologia: "moradia",
+  { id: "moradia", nome: "Moradia e serviços", ic: "l-home", painel: ["moradia", "Moradia"], metodologia: "moradia",
     principais: ["domicilios_2022", "moradores_domicilio_2022", "pct_alugado_2022", "sewer", "broadband", "coleta_lixo_2024", "mcmv_uh_2009_2026", "fipezap_venda_m2", "fipezap_aluguel_m2"] },
   { id: "ambiente", nome: "Ambiente e clima", ic: "g-hazards", tema: ["ambiente", "clima"],
     principais: ["land_km2", "forest", "prodes_acum", "focos_2026", "chuva_anomalia_2026", "temp_anomalia_2026", "desastres_registros", "risco_pct_mapeadas", "adapta_estresse_hidrico", "uc_km2"] },
@@ -41,7 +41,7 @@ const POR_FONTE = {
 };
 const FONTE_SECAO = new Map(Object.entries(POR_FONTE).flatMap(([s, l]) => l.map((f) => [f, s])));
 // Colunas que servem ao site (chaves e controle), não ao leitor.
-const FORA = new Set(["geoid", "name", "state", "cbsa", "cell", "receita_dca_ano", "gasto_dca_ano", "porte_grupo", "emprego_rais_2025_microdados"]);
+const FORA = new Set(["geoid", "name", "state", "cbsa", "cell", "receita_dca_ano", "gasto_dca_ano", "porte_grupo", "emprego_rais_2025_microdados", "formal_jobs"]);
 const PRINCIPAL = new Map(SECOES.flatMap((s) => (s.principais || []).map((k) => [k, s.id])));
 const SECAO_FIXA = { gasto_educacao_2025: "educacao", gasto_pct_saude: "financas" };
 

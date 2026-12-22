@@ -4,7 +4,7 @@
 import { icon } from "../../ui/icon.js";
 import { fmtValue, unitOf, downloadCsv, slug } from "../dados/model.js";
 import { criarPainel, carregarDados, celular, esc, int, num, ate, pct, pctv, reais, brl, usd, ord, sinal, mediana, origem, etiqueta, cartoes, secao, vazio, esqueleto, erro, nota, detalhes,
-  composicao, barras, piramide, noTempo, tabela, CORES, NEUTRA } from "../kit/index.js";
+  composicao, barras, piramide, noTempo, lentes, ligar, tabela, CORES, NEUTRA } from "../kit/index.js";
 import { SECOES, camposDa, nomeEAno, tipoDe, porque, frases } from "./indicadores.js";
 import { SEGS, rowOf } from "../receitas/muni.js";
 
@@ -17,7 +17,7 @@ export function instalarPagina(app) {
   const atual = () => (M.get() ? model.byGeoid.get(M.get()) : null);
 
   const p = criarPainel(app, {
-    id: "municipio", botao: "btn-municipio", icone: "w-landmark", rotulo: "Município", grupo: "explorar",
+    id: "municipio", botao: "btn-municipio", icone: "l-developed", rotulo: "Município", grupo: "explorar",
     dica: "Município: todos os números de um município num lugar só, com a posição dele no estado e no país",
     titulo: "Município", municipal: true, cheia: true,
     largura: () => Math.round(Math.max(520, Math.min(900, innerWidth * (innerWidth > 1500 ? 0.46 : 0.54)))),
@@ -68,7 +68,7 @@ export function instalarPagina(app) {
   }
 
   // --- resumo -----------------------------------------------------------------------------------------------------------
-  const EMPREGO = ["vinculos_rais_2025", "emprego_rais_2025_microdados", "formal_jobs"];
+  const EMPREGO = ["vinculos_rais_2025", "formal_jobs"];
   const campo = (k) => model.fields.find((f) => f.key === k);
   function resumo(m) {
     const chaves = ["population", "gdp", "income", "idhm", EMPREGO.find((k) => model.idx[k] != null)].filter(Boolean);
@@ -163,17 +163,17 @@ export function instalarPagina(app) {
     const cid = m.city ? app.cityById.get(m.city) : null;
     el.innerHTML = `<header class="mu-cab"><h3>${esc(m.name)}</h3><p>${esc(texto[0])}. Código IBGE ${esc(m.geoid)}.${cid && cid.metro !== false ? ` Faz parte da região de ${esc(cid.name)}.` : ""}</p>
         <div class="mu-acoes">
-          <button type="button" class="k-btn" data-a="comparar">${icon("layers", "", { size: 14 })}Comparar</button>
-          <button type="button" class="k-btn" data-a="csv">${icon("resources", "", { size: 14 })}Baixar CSV</button>
-          ${app.cartoes ? `<button type="button" class="k-btn" data-a="cartao">${icon("share", "", { size: 14 })}Cartão</button>` : ""}
-          ${app.relatorio ? `<button type="button" class="k-btn" data-a="pdf">${icon("book", "", { size: 14 })}Relatório PDF</button>` : ""}
-          <button type="button" class="k-btn" data-a="link">${icon("share", "", { size: 14 })}Copiar link</button>
-          <button type="button" class="k-btn" data-a="voar">${icon("map", "", { size: 14 })}Ver no mapa</button>
-          ${cid ? `<button type="button" class="k-btn" data-a="cidade">${icon("people", "", { size: 14 })}Abrir a região no jogo</button>` : ""}</div></header>
+          <button type="button" class="k-btn" data-a="comparar">Comparar</button>
+          <button type="button" class="k-btn" data-a="csv">Baixar CSV</button>
+          ${app.cartoes ? `<button type="button" class="k-btn" data-a="cartao">Cartão</button>` : ""}
+          ${app.relatorio ? `<button type="button" class="k-btn" data-a="pdf">Relatório PDF</button>` : ""}
+          <button type="button" class="k-btn" data-a="link">Copiar link</button>
+          <button type="button" class="k-btn" data-a="voar">Ver no mapa</button>
+          ${cid ? `<button type="button" class="k-btn" data-a="cidade">Ver a região</button>` : ""}</div></header>
       <div class="mu-pagina"><nav class="mu-indice" aria-label="Seções da página">${SECOES.map((s) => `<a href="#" data-ir="${s.id}">${icon(s.ic, "", { size: 15 })}<span>${esc(s.nome)}</span></a>`).join("")}</nav>
       <div class="mu-secoes">${SECOES.map((s) => `<section class="k-sec mu-sec" id="mu-${s.id}" data-sec="${s.id}" aria-labelledby="mu-h-${s.id}"><h3 id="mu-h-${s.id}">${icon(s.ic, "", { size: 18 })}<span>${esc(s.nome)}</span></h3>
         <div class="mu-corpo">${s.id === "resumo" ? resumo(m) : esqueleto(`Carregando ${s.nome}`, 3)}</div></section>`).join("")}</div></div>`;
-    ligar(el, m);
+    acoes(el, m);
     preencher(el, m);
     if (irPara) { const alvo = irPara; irPara = null; requestAnimationFrame(() => rolar(el, alvo, false)); }
   }
@@ -185,7 +185,8 @@ export function instalarPagina(app) {
       ${secao("O país em números", cartoes([
         { rotulo: "População", valor: int(n.population), sub: n.population_year ? `estimativa ${n.population_year}` : "", tipo: "of" },
         { rotulo: "PIB", valor: reais(n.gdp), sub: n.gdp_year ? String(n.gdp_year) : "", tipo: "of" },
-        { rotulo: "Desocupação", valor: pct(n.unemployment), sub: String(n.unemployment_year || ""), tipo: "ca" },
+        { rotulo: "PIB per capita", valor: brl(n.gdp_per_capita), sub: String(n.gdp_per_capita_year || ""), tipo: "of" },
+        { rotulo: "Desocupação", valor: pct(n.unemployment_censo2022 ?? n.unemployment), sub: "Censo 2022, comparável com os municípios", tipo: "ca" },
         { rotulo: "Ensino superior", valor: pct(n.bachelors), sub: "Censo 2022", tipo: "ca" }]))}
       ${secao("O município do meio", `${nota("A mediana é o valor do meio quando os municípios são postos em ordem: metade fica acima, metade abaixo.")}${tabela(["Indicador", { t: "Mediana", n: 1 }, "Ano"],
         ["population", "income", "work_income", "unemployment", "idhm", "ideb_2023", "sewer", "receita_corrente_pc", "mortalidade_infantil_2025"].map(campo).filter(Boolean).map((f) => { const [nome, ano] = nomeEAno(f, fontes.get(f.source)); return [esc(nome), `${esc(fmtValue(f, sm(f.key)))}`, esc(ano)]; }))}`)}`;
@@ -200,10 +201,10 @@ export function instalarPagina(app) {
       feitas.add(s.id);
       const cx = el.querySelector(`#mu-${s.id} .mu-corpo`);
       const b = [s.painel, s.painel2].filter((x) => x && app[x[0]]?.open).map(([id, nome]) => `<button type="button" class="k-btn" data-painel="${id}">Ver painel completo: ${esc(nome)}</button>`);
-      const lt = s.tema ? (app.atalhosTerritorio || []).filter((a) => s.tema.includes(a.tema)).slice(0, 5).map((a) => `<button type="button" class="k-chip" data-atalho="${esc(a.id)}">${esc(a.nome)}</button>`) : [];
-      cx.innerHTML = `<div class="mu-extra"></div>${corpoDaSecao(m, s)}<div class="mu-pe">${b.join("")}${lt.length ? `<div class="k-chips"><span class="k-chips-t">Ver no mapa</span>${lt.join("")}</div>` : ""}</div>`;
+      const lt = s.tema ? lentesDoTema(s.tema) : [];
+      cx.innerHTML = `<div class="mu-extra"></div>${corpoDaSecao(m, s)}<div class="mu-pe">${b.join("")}</div>${lt.length ? lentes(app, lt) : ""}`;
+      ligar(app, cx);
       cx.querySelectorAll("[data-painel]").forEach((x) => (x.onclick = () => abrirPainel(x.dataset.painel)));
-      cx.querySelectorAll("[data-atalho]").forEach((x) => (x.onclick = () => (app.atalhosTerritorio || []).find((a) => a.id === x.dataset.atalho)?.abrir()));
       const ex = cx.querySelector(".mu-extra");
       const f = EXTRA[s.id];
       if (!f) { ex.remove(); return; }
@@ -252,12 +253,18 @@ export function instalarPagina(app) {
     p.corpo.scrollTo({ top: y, behavior: suave && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto" });
   }
 
+  /** As lentes mais usadas de um tema (as marcadas como destaque em lenses.json, se houver). */
+  function lentesDoTema(temas) {
+    const l = (app.data.lenses?.lenses || []).filter((x) => temas.includes(x.group)), d = l.filter((x) => x.destaque);
+    return (d.length ? d : l).slice(0, 5).map((x) => [x.id, x.nome_curto || x.name]);
+  }
+
   function abrirPainel(id) {
     const arg = { regional: "municipio", comex: "mun", demografia: "piramide", receitas: "muni", agro: "ficha" }[id];
     app[id].open(arg);
   }
 
-  function ligar(el, m) {
+  function acoes(el, m) {
     el.querySelectorAll("[data-ir]").forEach((a) => (a.onclick = (e) => { e.preventDefault(); rolar(el, a.dataset.ir); }));
     const A = {
       comparar: () => app.dados?.comparar?.(m.geoid),
@@ -265,11 +272,11 @@ export function instalarPagina(app) {
       cartao: () => app.cartoes.open({ kind: "muni", geoid: m.geoid }),
       pdf: async (b) => {
         b.disabled = true;
-        const t = b.lastChild, antes = t.textContent;
-        t.textContent = "Gerando…";
+        const antes = b.textContent;
+        b.textContent = "Gerando…";
         await app.relatorio.gerar({ kind: "muni", geoid: m.geoid }, { onStatus: (msg, c) => c === "err" && app.ui.toast(msg) });
         b.disabled = false;
-        t.textContent = antes;
+        b.textContent = antes;
       },
       link: async () => {
         const url = `${location.origin}${location.pathname}#municipio=${m.geoid}`;

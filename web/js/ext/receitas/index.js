@@ -13,7 +13,7 @@ export function install(app) {
   let data = null, model = null;
   const ctx = { app, get data() { return data; }, get model() { return model; }, get muni() { return M.get() ? model.byGeoid.get(M.get()) : null; }, setTab: (t) => p.ir(t) };
   const p = criarPainel(app, {
-    id: "receitas", botao: "btn-receitas", icone: "i-finance", rotulo: "Receitas", grupo: "economia",
+    id: "receitas", botao: "btn-receitas", icone: "d-commercial-hub", rotulo: "Receitas", grupo: "economia",
     dica: "Receitas das prefeituras: de onde vem o dinheiro e o que a reforma tributária substitui (ISS e ICMS)",
     titulo: "Receitas das prefeituras",
     abas: [{ id: "muni", nome: "De onde vem", municipal: true }, { id: "reforma", nome: "A reforma tributária", municipal: true }, { id: "sobre", nome: "Sobre os dados" }],

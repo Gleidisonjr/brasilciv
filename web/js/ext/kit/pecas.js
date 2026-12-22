@@ -51,7 +51,7 @@ export const secao = (titulo, html, { ic = "", extra = "", cls = "" } = {}) =>
  * Tabela. colunas: [{t: título, n: número?, ordena: chave, dica}]; linhas: [[células html], {cls, attrs}] ou [células].
  * opções: ordem (chave atual), desc, alta (rola dentro de uma caixa), legenda, pe (html de rodapé).
  */
-export function tabela(colunas, linhas, { ordem = "", desc = true, alta = false, legenda = "", larga = false } = {}) {
+export function tabela(colunas, linhas, { ordem = "", desc = true, alta = false, legenda = "" } = {}) {
   const th = colunas.map((c) => {
     const o = typeof c === "string" ? { t: c } : c;
     const n = o.n ? " n" : "";
@@ -67,11 +67,15 @@ export function tabela(colunas, linhas, { ordem = "", desc = true, alta = false,
       return i === 0 ? `<th scope="row">${v}</th>` : `<td class="${c.n ? "n" : ""}">${v}</td>`;
     }).join("")}</tr>`;
   }).join("");
-  return `<div class="k-tabw${alta ? " alta" : ""}" tabindex="0" role="group" aria-label="${esc(legenda.replace(/<[^>]*>/g, "") || "Tabela")}"><table class="k-tab${larga ? " larga" : ""}">${legenda ? `<caption>${legenda}</caption>` : ""}
+  // No celular, tabela larga com nome comprido na 1ª coluna: o nome ocupa uma linha e os números ficam embaixo.
+  const longo = Math.max(0, ...linhas.map((l) => String(Array.isArray(l[0]) ? l[0][0] : l[0]).replace(/<[^>]*>/g, "").length)) > 14;
+  const emp = colunas.length >= 5 && longo && !alta;
+  return `<div class="k-tabw${alta ? " alta" : ""}" tabindex="0" role="group" aria-label="${esc(legenda.replace(/<[^>]*>/g, "") || "Tabela")}"><table class="k-tab${emp ? " emp" : ""}" style="--c:${colunas.length - 1}">${legenda ? `<caption>${legenda}</caption>` : ""}
     <thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table></div>`;
 }
 
 export const botaoLente = (app, id, txt) => {
+  if (!app.lensById?.get(id)) id = app.data.lenses?.aliases?.[id] || id; // lente que mudou de nome
   if (!app.lensById?.get(id)) return "";
   const on = app.state.lens?.id === id;
   return `<button type="button" class="k-chip k-lente" data-lente="${esc(id)}" aria-pressed="${on}" title="Pintar o mapa com esta lente">${icon("layers", "", { size: 14 })}${esc(txt)}</button>`;

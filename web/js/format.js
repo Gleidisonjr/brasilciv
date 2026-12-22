@@ -21,9 +21,10 @@ export function yieldValue(y, v) {
 }
 
 export function popShort(n) {
-  if (n >= 1e7) return Math.round(n / 1e6) + "M";
-  if (n >= 1e6) return dec((n / 1e6).toFixed(1)) + "M";
-  return Math.round(n / 1e3) + "K";
+  if (n >= 9.95e6) return Math.round(n / 1e6) + " mi";
+  if (n >= 999500) return dec((n / 1e6).toFixed(1)) + " mi";
+  if (n >= 1e3) return Math.round(n / 1e3) + " mil";
+  return String(Math.round(n || 0));
 }
 
 export const esc = (s) =>

@@ -37,7 +37,7 @@ export function install(app) {
       el.innerHTML = `${aba === "conferencia" ? "" : `${aba === "resumo" ? municipio() : ""}${controles(escolha("geo", "Recorte", [["BR", "Brasil"], ...ufs.map((u) => [u, nomeUf(u)])], geo))}`}${html}${lentes(app, LENTES)}`;
       ligar(app, el, { escolhe: (_, v) => { geo = v; p.redesenhar(); app.hash.update(); } });
     },
-    fontes: () => `<p>Emprego formal: ${esc(data.rais?.edicao || "RAIS")}, microdados do MTE agregados pelo projeto. Informalidade: PNAD Contínua, IBGE. Só estatística descritiva.</p><p>${metodologia("trabalho")}.</p>`,
+    fontes: () => `<p>Emprego formal: ${esc(data.rais?.edicao || "RAIS")}, microdados do MTE agregados pelo projeto. Informalidade: PNAD Contínua, IBGE. Só estatística descritiva.</p>${data.rais?.base?.texto ? `<p>${esc(data.rais.base.texto)}</p>` : ""}<p>${metodologia("trabalho")}.</p>`,
   });
   app.on("lens", () => p.redesenhar());
 
@@ -63,7 +63,7 @@ export function install(app) {
         [["Brancos", brl(r.media_b), brl(r.mediana_b), "1,00"], { cls: "sep" }], ["Negros (pretos + pardos)", brl(r.media_n), brl(r.mediana_n), rzCel(r.razao_nb)]])}
       ${nota(`Razão das medianas: mulheres/homens ${rz(raz(r.mediana_m, r.mediana_h))}, negros/brancos
         ${rz(raz(r.mediana_n, r.mediana_b))}. Diferença <b>bruta</b>: compara médias de grupos que diferem em setor,
-        escolaridade, jornada e ocupação; as abas Setor e Escolaridade mostram a mesma razão dentro de cada grupo.`)}`;
+        escolaridade, jornada e ocupação; as abas Setor e Escolaridade mostram a mesma razão dentro de cada grupo.`)}${data.rais?.base?.texto ? nota(esc(data.rais.base.texto)) : ""}`;
   }
 
   function tabelaDe(kind) {

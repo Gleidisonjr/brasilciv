@@ -7,24 +7,24 @@ export const INDUSTRY = {
   industry: { short: "Indústria", color: "#9a5a22" },
   services: { short: "Serviços", color: "#7a6420" },
   taxes: { short: "Impostos", color: "#4b5a68" },
-  mining: { short: "Mining", color: "#6a5038" },
-  construction: { short: "Construction", color: "#8a5426" },
-  manufacturing: { short: "Manufacturing", color: "#9a5a22" },
-  wholesale: { short: "Wholesale", color: "#7a6420" },
-  retail: { short: "Retail", color: "#8a6a1e" },
-  transportation: { short: "Logistics", color: "#3d5f73" },
-  utilities: { short: "Utilities", color: "#2a5f86" },
-  information: { short: "Information", color: "#25557e" },
-  finance: { short: "Finance", color: "#7a6420" },
-  real_estate: { short: "Real estate", color: "#6b4a2f" },
-  professional: { short: "Professional", color: "#2b4f8a" },
-  management: { short: "Management", color: "#4a4a7a" },
-  admin: { short: "Admin services", color: "#4b5a68" },
-  education: { short: "Education", color: "#2a3f7a" },
-  health: { short: "Health care", color: "#7a2f2f" },
-  arts: { short: "Arts", color: "#5b3a7e" },
-  accommodation: { short: "Hospitality", color: "#6e3a5e" },
-  other: { short: "Other services", color: "#4b4b4b" },
+  mining: { short: "Mineração", color: "#6a5038" },
+  construction: { short: "Construção", color: "#8a5426" },
+  manufacturing: { short: "Transformação", color: "#9a5a22" },
+  wholesale: { short: "Atacado", color: "#7a6420" },
+  retail: { short: "Comércio", color: "#8a6a1e" },
+  transportation: { short: "Transporte", color: "#3d5f73" },
+  utilities: { short: "Energia e água", color: "#2a5f86" },
+  information: { short: "Informação", color: "#25557e" },
+  finance: { short: "Finanças", color: "#7a6420" },
+  real_estate: { short: "Imobiliário", color: "#6b4a2f" },
+  professional: { short: "Técnico-científico", color: "#2b4f8a" },
+  management: { short: "Gestão", color: "#4a4a7a" },
+  admin: { short: "Serv. administrativos", color: "#4b5a68" },
+  education: { short: "Educação", color: "#2a3f7a" },
+  health: { short: "Saúde", color: "#7a2f2f" },
+  arts: { short: "Artes e lazer", color: "#5b3a7e" },
+  accommodation: { short: "Hotéis e bares", color: "#6e3a5e" },
+  other: { short: "Outros serviços", color: "#4b4b4b" },
   public_admin: { short: "Governo", color: "#3a5a4a" },
   government: { short: "Setor público", color: "#3a5a4a" },
 };
@@ -42,7 +42,7 @@ export const LAND = [
 const sum = (o) => Object.values(o || {}).reduce((a, v) => a + (Number.isFinite(v) ? v : 0), 0);
 const HEX_AREA = (R) => (3 * Math.sqrt(3) / 2) * R * R; // km² of one hex
 
-/** Industries by jobs (ACS C24030, where residents work) with location quotients vs the nation. */
+/** Empregos formais por setor (RAIS), com o quociente locacional em relação ao Brasil. */
 export function jobIndustries(city, nation) {
   const n = nation.nation;
   const total = city.formal_jobs || sum(city.jobs) || city.employed || 1; // [newdata] RAIS: base = vínculos formais
@@ -61,7 +61,7 @@ export function jobIndustries(city, nation) {
     .sort((a, b) => b.jobs - a.jobs);
 }
 
-/** GDP by industry (BEA CAGDP2) with shares and location quotients vs U.S. GDP shares. */
+/** PIB por setor, com a parcela e o quociente locacional em relação ao Brasil. */
 export function gdpIndustries(city, nation) {
   const g = city.gdp_by_industry;
   const ng = nation.nation.gdp_by_industry || {};
@@ -84,7 +84,7 @@ export function gdpIndustries(city, nation) {
       };
     })
     .sort((a, b) => b.value - a.value);
-  // What BEA still withholds after recovery, as its own grey row.
+  // O que a fonte não divulga, numa linha cinza.
   const und = Number.isFinite(city.gdp_undisclosed) ? city.gdp_undisclosed
     : Object.values(g).some((v) => v == null) && Number.isFinite(city.gdp) ? Math.max(0, city.gdp - sum(g)) : 0;
   if (und > 0) {
@@ -157,8 +157,7 @@ export function buildModel(app, city) {
     };
   });
 
-  // Industries (ACS) and GDP by industry (BEA). The map's districts are the real ones from districts.json (BLS
-  // QCEW), placed by placeDistricts() once that file arrives; until then there are none.
+  // Empregos formais por setor e PIB por setor.
   const inds = jobIndustries(city, nation);
   const gdpInds = gdpIndustries(city, nation);
   // District plaques go on footprint hexes near the centre that have no resource site and no other city; the rest
@@ -197,21 +196,6 @@ export function buildModel(app, city) {
   };
 }
 
-/**
- * Put the metro's districts on the map (schematic positions): the first ones on the free footprint hexes nearest
- * the city, the rest in a row inside the city's own hex. list = [{id, short, mapLq, color, icon, …}] (districts.js
- * cityDistricts). Sets m.districts, m.placed and m.inCity; the map layer reads them on its next frame.
- */
-export function placeDistricts(m, list) {
-  const ds = (list || []).map((d) => ({ ...d, lq: d.mapLq ?? null }));
-  m.districts = ds;
-  m.placed = [];
-  m.inCity = [];
-  ds.forEach((d, k) => {
-    if (k < m.free.length) m.placed.push({ ...d, cell: m.free[k] });
-    else m.inCity.push(d);
-  });
-}
 
 /** Population series [{year, value}] from pop_series (null years dropped). */
 export function popSeries(city) {
