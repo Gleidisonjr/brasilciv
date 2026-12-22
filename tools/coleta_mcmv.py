@@ -134,6 +134,14 @@ def descreve(df, tag):
             log(f"[{tag}] {c}: {u} valores distintos, ex.", df[c].dropna().head(3).tolist())
 
 
+def br_num(s: pd.Series) -> pd.Series:
+    """Número no formato brasileiro (1.234.567,89) ou simples (45340.11)."""
+    s = s.astype(str).str.strip()
+    br = s.str.contains(",", regex=False) | s.str.fullmatch(r"\d{1,3}(\.\d{3})+")
+    out = s.where(~br, s.str.replace(".", "", regex=False).str.replace(",", ".", regex=False))
+    return pd.to_numeric(out, errors="coerce")
+
+
 def grava(df, nome):
     df.to_csv(OUT / f"{nome}.csv.gz", index=False, compression="gzip")
     log("gravado", nome, (OUT / f"{nome}.csv.gz").stat().st_size, "bytes")
@@ -154,7 +162,7 @@ def fgts():
     descreve(df, "fgts")
     c = {norm(x): x for x in df.columns}
     pick = lambda *ps: next((c[k] for k in c if any(p in k for p in ps)), None)  # noqa: E731
-    num = lambda col: pd.to_numeric(df[col].str.replace(",", ".", regex=False), errors="coerce")  # noqa: E731
+    num = lambda col: br_num(df[col])  # noqa: E731
     ano, fx, uf = pick("ano"), pick("faixa"), pick("uf")
     g = pd.DataFrame({"data_referencia": df[pick("data_referencia")], "cod_ibge": df[pick("cod_ibge")], "uf": df[uf],
                       "ano": df[ano], "faixa": df[fx].fillna("sem faixa") if fx else "não informada"})
@@ -163,8 +171,15 @@ def fgts():
     agg = g.groupby(["data_referencia", "cod_ibge", "uf", "ano", "faixa"], dropna=False).sum(numeric_only=True).reset_index()
     log("FGTS total UH", agg.qtd_uh_financiadas.sum(), "por ano", agg.groupby("ano").qtd_uh_financiadas.sum().to_dict())
     log("FGTS por faixa", agg.groupby("faixa").qtd_uh_financiadas.sum().to_dict())
-    grava(agg, "mcmv_fgts_agg")
+    grava(agg, "mcmv_fgts_agg_" + str(agg.data_referencia.iloc[0]).replace("/", "-"))
+    grava(df, "mcmv_fgts_sintetico_" + str(df[pick("data_referencia")].iloc[0]).replace("/", "-"))
     return LINKS["fgts"], len(df), inner
+
+
+def fgts_faixa():
+    """Edição de 24/07/2026 do sintético FGTS, a última que traz a coluna de faixa de renda (compatibilidade)."""
+    LINKS["fgts"] = FGTS_JUL
+    return fgts()
 
 
 def analitico():
@@ -215,10 +230,11 @@ def analitico():
     return url, total, n
 
 
-ALVOS = {"pagina": pagina, "subsidiado": subsidiado, "fgts": fgts, "analitico": analitico}
+FGTS_JUL = ARQ + "mcmv_financ_sintetico_20260724_v2.zip"
+ALVOS = {"pagina": pagina, "subsidiado": subsidiado, "fgts": fgts, "fgts_faixa": fgts_faixa, "analitico": analitico}
 
 if __name__ == "__main__":
-    pedidos = [a for a in sys.argv[2:] if a in ALVOS] or ["pagina", "subsidiado", "fgts", "analitico"]
+    pedidos = [a for a in sys.argv[2:] if a in ALVOS] or ["pagina", "subsidiado", "fgts", "fgts_faixa"]
     for nome in pedidos:
         t0 = time.time()
         log(f"==== {nome}")
