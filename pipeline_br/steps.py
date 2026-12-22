@@ -54,6 +54,8 @@ STEPS: list[Step] = [
     Step("trabalho", "trabalho_br.py", ("lenses.json", "counties.json", "sources.json", "trabalho.json"),
          "mercado de trabalho descritivo via GitHub Actions: RAIS 2025 (salários por sexo, cor/raça, setor, escolaridade) "
          "e informalidade (PNAD Contínua)"),
+    Step("agro", "agro_br.py", ("lenses.json", "counties.json", "sources.json", "agro.json"),
+         "agronegócio via GitHub Actions: crédito rural (SICOR/BCB), valor da produção (PAM, PPM, PEVS), preços CEPEA/Conab, PSR e Garantia-Safra"),
     Step("series", "../analysis/build_dataset.py", (), "série do PIB municipal 2002–2023 em analysis/data/"),
     Step("analysis", "analysis_br.py", ("lenses.json", "timeseries.json", "sources.json"),
          "lentes de análise (tipos de município, LISA, crescimento) e linha do tempo"),
