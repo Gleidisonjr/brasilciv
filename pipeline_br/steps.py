@@ -47,6 +47,8 @@ STEPS: list[Step] = [
          "energia via GitHub Actions: geração distribuída e SIGA (ANEEL), tarifas residenciais, consumo por UF (EPE), sol e vento"),
     Step("comex", "comex_br.py", ("lenses.json", "counties.json", "sources.json", "comex.json"),
          "comércio exterior via GitHub Actions: ComexStat município × país × SH4 e URF × país (2025 e 2026 acumulado)"),
+    Step("moradia", "moradia_br.py", ("lenses.json", "counties.json", "sources.json", "moradia.json"),
+         "moradia via GitHub Actions: domicílios e condição de ocupação (Censo 2022), déficit habitacional (FJP), FipeZAP e IVG-R"),
     Step("series", "../analysis/build_dataset.py", (), "série do PIB municipal 2002–2023 em analysis/data/"),
     Step("analysis", "analysis_br.py", ("lenses.json", "timeseries.json", "sources.json"),
          "lentes de análise (tipos de município, LISA, crescimento) e linha do tempo"),
