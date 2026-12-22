@@ -48,10 +48,9 @@ export function initPedia(data) {
       <p class="muted">A RAIS só vê o emprego com carteira e os servidores. No Brasil, cerca de 4 em cada 10 ocupados são
       informais, e no campo a parcela é bem maior: o número da agropecuária não conta toda a gente que vive dela.</p>
       <h4>Desenvolvimento</h4>
-      <p>PIB por habitante = PIB de 2023 ÷ população estimada de 2026 (a estimativa mais recente do IBGE; por isso o valor
-      fica um pouco abaixo do que o IBGE publica com a população de 2023). Não é renda: cidades com refinarias, mineração ou
-      grandes usinas aparecem muito acima da renda dos moradores. Desocupação, rendimento do trabalho e ensino superior são do
-      Censo 2022. O IDHM ainda é o do Censo 2010 (Atlas do Desenvolvimento Humano). A divisão do valor adicionado por setor
+      <p>PIB por habitante = PIB ÷ população${data.nation.nation?.gdp_per_capita ? " do Censo 2022, a mesma conta que o IBGE publica" : ""}. Não é renda: cidades com refinarias, mineração ou
+      grandes usinas aparecem muito acima da renda dos moradores. O desemprego do Brasil no topo é da ${data.nation.nation?.unemployment_source ? "PNAD Contínua" : "base do Censo 2022"}; o de
+      cada cidade e estado, o rendimento do trabalho e o ensino superior são do Censo 2022. O IDHM ainda é o do Censo 2010 (Atlas do Desenvolvimento Humano). A divisão do valor adicionado por setor
       é de 2021, o último ano com setores nas fontes acessíveis daqui.</p>`,
     Estados: () => `
       ${h2("terrain", "🗺️", "Estados")}

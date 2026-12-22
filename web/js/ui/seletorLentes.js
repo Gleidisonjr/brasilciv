@@ -20,11 +20,13 @@ export function createSeletor(opts) {
   const temas = (opts.lensFile?.groups || []).map((g) => ({ ...g, n: lentes.filter((l) => temasDe(l).includes(g.id)).length })).filter((g) => g.n);
   const orfas = lentes.filter((l) => !temasDe(l).some((t) => temas.some((g) => g.id === t)));
   if (orfas.length) temas.push({ id: "__outras", name: "Outras", n: orfas.length });
-  const indice = lentes.map((l) => ({ l, nome: semAcento(l.name), desc: semAcento(`${l.description} ${l.unit} ${temasDe(l).map((t) => temas.find((g) => g.id === t)?.name).join(" ")} ${fonteLente(l, src)}`) }));
+  const indice = lentes.map((l) => ({ l, nome: semAcento(`${nomeLente(l)} ${l.name}`), desc: semAcento(`${l.description} ${l.unit} ${temasDe(l).map((t) => temas.find((g) => g.id === t)?.name).join(" ")} ${fonteLente(l, src)}`) }));
   let fav = ler(CH_FAV).filter((id) => byId.has(id));
   let rec = ler(CH_REC).filter((id) => byId.has(id));
   let tema = "inicio", q = "", volta = null, montado = false;
-  const destaques = (() => { const m = lentes.filter((l) => l.destaque); return m.length ? m : DESTAQUES.map((id) => byId.get(id)).filter(Boolean); })();
+  const destaques = DESTAQUES.map((id) => byId.get(id)).filter(Boolean);
+  // Dentro de um tema, as marcadas como destaque em lenses.json vêm primeiro.
+  const emOrdem = (ls) => [...ls.filter((l) => l.destaque), ...ls.filter((l) => !l.destaque)];
 
   function monta() {
     if (montado) return;
@@ -80,10 +82,10 @@ export function createSeletor(opts) {
       const f = fav.map((id) => byId.get(id)).filter(Boolean);
       const r = rec.filter((id) => !fav.includes(id)).map((id) => byId.get(id)).filter(Boolean).slice(0, 4);
       h = secao("Favoritas", f) + secao("Usadas há pouco", r) + secao("Destaques", destaques);
-    } else if (tema === "todas") h = secao("Todas as lentes", [...lentes].sort((a, b) => a.name.localeCompare(b.name, "pt-BR")));
+    } else if (tema === "todas") h = secao("Todas as lentes", [...lentes].sort((a, b) => nomeLente(a).localeCompare(nomeLente(b), "pt-BR")));
     else {
       const g = temas.find((x) => x.id === tema);
-      h = secao(g?.name || "", tema === "__outras" ? orfas : lentes.filter((l) => temasDe(l).includes(tema)));
+      h = secao(g?.name || "", emOrdem(tema === "__outras" ? orfas : lentes.filter((l) => temasDe(l).includes(tema))));
     }
     el.dataset.vista = q ? "busca" : tema === "inicio" ? "inicio" : "tema";
     box.innerHTML = `<button type="button" class="sl-volta">${ico("voltar", 18)}Todos os temas</button>${h}`;

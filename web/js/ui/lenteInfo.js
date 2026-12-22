@@ -1,18 +1,18 @@
 // O que a interface diz sobre uma lente: nome sem o ano, ano, fonte curta, temas e origem (ui/origem.js).
-// Tudo sai de lenses.json e sources.json; os campos opcionais ano, tipo, formula, metodologia, groups e destaque são
-// usados quando existem.
+// Tudo sai de lenses.json (nome_curto, periodo, destaque, groups) e sources.json; tipo, formula e metodologia são
+// opcionais. Sem formula, vale o trecho "Conta: …" da descrição.
 const semAcento = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 export { semAcento };
 
 const PAREN_ANO = /\s*\(([^()]*(?:19|20)\d{2}[^()]*)\)\s*$/;
-export const nomeLente = (l) => (l?.name || "").replace(PAREN_ANO, "") || l?.name || "";
+export const nomeLente = (l) => l?.nome_curto || (l?.name || "").replace(PAREN_ANO, "") || l?.name || "";
 
 // Fontes com mais de uma edição num registro só: o ano que vale para cada lente enquanto lenses.json não traz `ano`.
 const ANO_DA_LENTE = { density: "2026", agro_share: "2021", industry_share: "2021", services_share: "2021", government_share: "2021", perfil: "2021" };
 
 export function anoLente(l, sources = []) {
   if (!l) return "";
-  const dado = l.ano ?? l.year ?? l.vintage;
+  const dado = l.periodo ?? l.ano;
   if (dado != null && dado !== "") return String(dado);
   const p = (l.name || "").match(PAREN_ANO);
   if (p) return p[1];
@@ -43,10 +43,11 @@ export function fonteLente(l, sources = []) {
 
 export const temasDe = (l) => (Array.isArray(l?.groups) && l.groups.length ? l.groups : l?.group ? [l.group] : []);
 
+const contaDe = (l) => l.formula || String(l.description || "").match(/\bConta:\s*(.+?)(?=\s(?:Brasil|Período|Fonte):|$)/)?.[1] || "";
 const METODO = "https://github.com/Gleidisonjr/brasilciv/blob/main/docs/METODOLOGIA.md";
 export const origemLente = (l, sources) => ({
   fonte: l.source, ano: anoLente(l, sources), tipo: l.tipo || "calculo",
-  formula: l.formula || "O valor de cada município é repartido entre os hexágonos que ele cobre, na proporção da área; médias e taxas são ponderadas.",
+  formula: contaDe(l) || "O valor de cada município é repartido entre os hexágonos que ele cobre, na proporção da área; médias e taxas são ponderadas.",
   metodologia: l.metodologia || METODO,
 });
 export const primeiraFrase = (t) => { const m = String(t || "").match(/^.{18,}?[.;:](?=\s|$)/); return (m ? m[0] : String(t || "")).replace(/[.;:]$/, ""); };

@@ -52,10 +52,11 @@ export function origemDe(key, nation) {
   const n = nation?.nation || {};
   if (key === "population") return { fonte: "ibge_censo2022", ano: anoDe(nation?.population_vintage), tipo: "oficial" };
   if (key === "gold") return { fonte: "ibge_pib", ano: n.gdp_year, tipo: "calculo", formula: "Soma do PIB de todos os municípios, em reais do próprio ano.", metodologia: METODO };
+  if (key === "unemployment" && n.unemployment_source) return { fonte: "ibge_sidra_conjuntura", ano: n.unemployment_period || n.unemployment_year, tipo: "oficial" };
   if (key === "unemployment") return { fonte: "ibge_censo2022", ano: n.unemployment_year, tipo: "calculo", formula: "Pessoas desocupadas ÷ força de trabalho, somando os municípios.", metodologia: METODO };
   const y = (nation?.yields || []).find((x) => x.key === key);
   const setores = (y?.industries || []).map((k) => nation.industries?.[k] || k).join(" + ");
-  return { fonte: "rais", ano: n.jobs_year, tipo: "calculo", metodologia: METODO,
+  return { fonte: n.jobs_year >= 2025 ? "rais_2025" : "rais", ano: n.jobs_year, tipo: "calculo", metodologia: METODO,
     formula: setores ? `Empregos com carteira ou estatutários ativos em 31/12/${n.jobs_year}: ${setores}.`
       : `Empregos formais ativos em 31/12/${n.jobs_year}, somados por grupo de setores. O trabalho informal fica de fora.` };
 }
@@ -85,8 +86,8 @@ export function statDefs(nation) {
     ...yields,
     ...(fin(n.unemployment) ? [{
       key: "unemployment", label: "Desemprego", name: "Taxa de desemprego", color: "#e8dcc0", iconId: "unemployment", emoji: "😐",
-      unit: "rate", unidade: "da força de trabalho", ano: n.unemployment_year ?? null,
-      description: "Pessoas que procuravam trabalho e não tinham, divididas pela força de trabalho (ocupadas + desocupadas).", source: nation?.vintage || "", value: n.unemployment ?? null,
+      unit: "rate", unidade: "da força de trabalho", ano: n.unemployment_year ?? null, periodo: n.unemployment_period,
+      description: "Pessoas que procuravam trabalho e não tinham, divididas pela força de trabalho (ocupadas + desocupadas).", source: n.unemployment_source || nation?.vintage || "", value: n.unemployment ?? null,
     }] : []),
   ];
 }
@@ -217,20 +218,24 @@ function reportPopulation(rep, n, st, metros) {
 function reportUnemployment(rep, n, st, metros) {
   const u = (o) => o.unemployment;
   if (fin(n.unemployment) && n.unemployment > 0) rep.context.push(`Cerca de 1 em cada ${Math.round(1 / n.unemployment)} pessoas da força de trabalho estava sem trabalho`);
+  // O total nacional pode ser da PNAD Contínua (mais novo); estados e regiões só existem no Censo 2022. A comparação
+  // entre lugares usa o Brasil da mesma pesquisa.
+  const base = fin(n.unemployment_censo2022) ? n.unemployment_censo2022 : n.unemployment;
+  const outra = base !== n.unemployment ? " no Censo 2022" : "";
   const ss = sorted(st, u);
-  if (ss.length >= 2) rep.context.push(`Os estados vão de ${pct(ss.at(-1).v)} a ${pct(ss[0].v)}`);
+  if (ss.length >= 2) rep.context.push(`Os estados vão de ${pct(ss.at(-1).v)} a ${pct(ss[0].v)}${outra}`);
 
-  const tone = (v) => (!fin(n.unemployment) || Math.abs(v / n.unemployment - 1) < 0.03 ? null : v > n.unemployment ? "bad" : "good");
+  const tone = (v) => (!fin(base) || Math.abs(v / base - 1) < 0.03 ? null : v > base ? "bad" : "good");
   const row = (label, x) => ({ label: `${label}: ${x.r.name}`, sub: x.r.kind === "city" ? x.r.sub : "", value: x.v, text: pct(x.v), tone: tone(x.v) });
   const spread = (list) => (list.length >= 3 ? [row("Maior", list[0]), row("Mediana", list[Math.floor(list.length / 2)]), row("Menor", list.at(-1))] : []);
   const groups = [];
-  if (fin(n.unemployment)) groups.push({ rows: [{ label: "Brasil", value: n.unemployment, text: pct(n.unemployment), strong: true }] });
+  if (fin(base)) groups.push({ rows: [{ label: "Brasil", value: base, text: pct(base), strong: true }] });
   const sRows = spread(ss), mRows = spread(sorted(metros, u, BIG_METRO_MIN));
   if (sRows.length) groups.push({ title: rep.scope.label, rows: sRows });
   if (mRows.length) groups.push({ title: `Regiões grandes (${compact(BIG_METRO_MIN)}+)`, rows: mRows });
-  if (groups.length) rep.breakdown = { title: "Dispersão", note: rep.scope.note, groups };
+  if (groups.length) rep.breakdown = { title: outra ? "Diferença entre os lugares (Censo 2022)" : "Diferença entre os lugares", note: rep.scope.note, groups };
 
-  const hint = `Regiões com ${compact(BIG_METRO_MIN)}+ habitantes.`;
+  const hint = `${outra ? "Dados do Censo 2022. " : ""}Regiões com ${compact(BIG_METRO_MIN)}+ habitantes.`;
   const o = { fmt: pct, exact: (v) => pct(v, 2) };
   rep.boards.modes = [
     { id: "abs", label: "Maior", hint, states: rank(st, u, o), metros: rank(metros, u, { ...o, min: BIG_METRO_MIN }) },
@@ -240,11 +245,9 @@ function reportUnemployment(rep, n, st, metros) {
 
 function reportGold(rep, nation, n, st, metros) {
   const gdp = (o) => o.gdp ?? o.yields?.gold ?? null;
-  const pp = ratio(rep.total, n.population);
-  // GDP and population can come from different years (BEA GDP lags the ACS by a year): say which.
-  const popYear = fin(nation.year) ? nation.year : null;
-  const years = n.population_year && n.gdp_year && n.population_year !== n.gdp_year ? `PIB ${n.gdp_year} ÷ população ${n.population_year}` : "PIB ÷ habitantes";
-  if (pp != null) rep.context.push(`${money(pp)} por habitante (${years})`);
+  const pp = fin(n.gdp_per_capita) ? n.gdp_per_capita : ratio(rep.total, n.population);
+  const years = fin(n.gdp_per_capita) ? "população do Censo 2022, como faz o IBGE" : n.population_year && n.gdp_year && n.population_year !== n.gdp_year ? `PIB ${n.gdp_year} ÷ população ${n.population_year}` : "PIB ÷ habitantes";
+  if (pp != null) rep.context.push(`${dollars(pp)} por habitante (${years})`);
   if (n.gdp_year) rep.context.push(`Ano de ${n.gdp_year}, em reais correntes`);
 
   // Os setores podem ser de outro ano que o PIB total (gdp_by_industry_year): parcelas sobre a soma dos setores.
@@ -260,11 +263,11 @@ function reportGold(rep, nation, n, st, metros) {
   if (rows.length) rep.breakdown = { title: `PIB por setor${n.gdp_by_industry_year ? ` (${n.gdp_by_industry_year})` : ""}`,
     note: n.gdp_by_industry_year && n.gdp_by_industry_year !== n.gdp_year ? `A divisão por setor mais recente disponível aqui é de ${n.gdp_by_industry_year}.` : "", groups: [{ rows }], collapseAfter: GDP_ROWS };
 
-  const perPerson = (o) => ratio(gdp(o), o.population);
+  const perPerson = (o) => (fin(o.gdp_per_capita) ? o.gdp_per_capita : ratio(gdp(o), o.population));
   rep.boards.modes = [
     { id: "abs", label: "Maior PIB", states: rank(st, gdp, { fmt: money, exact: dollars }), metros: rank(metros, gdp, { fmt: money, exact: dollars }) },
     {
-      id: "rel", label: "Por habitante", hint: `${years}; regiões com ${compact(METRO_MIN)}+ habitantes.`,
+      id: "rel", label: "Por habitante", hint: `PIB por habitante: ${years}. Regiões com ${compact(METRO_MIN)}+ habitantes.`,
       states: rank(st, perPerson, { fmt: money, exact: dollars }), metros: rank(metros, perPerson, { fmt: money, exact: dollars, min: METRO_MIN }),
     },
   ];
@@ -442,7 +445,7 @@ export function initYieldReports(opts) {
         <div class="yr-titles"><div class="yr-kind">O Brasil em números</div><h2 id="yr-title">${esc(def.name)}</h2></div>
         <button class="icon-btn yr-close" aria-label="Fechar relatório (Esc)" title="Fechar (Esc)">${icon("close", "✕", { size: 12 })}</button>
       </div>
-      <div class="yr-total"><b style="color:${esc(def.color)}">${esc(rep.totalText)}</b><span class="yr-un">${esc([def.unidade, def.ano].filter(Boolean).join(", "))} ${origem(origemDe(def.key, data.nation))}</span>
+      <div class="yr-total"><b style="color:${esc(def.color)}">${esc(rep.totalText)}</b><span class="yr-un">${esc([def.unidade, def.periodo || def.ano].filter(Boolean).join(", "))} ${origem(origemDe(def.key, data.nation))}</span>
         ${rep.context.length ? `<ul class="yr-ctx">${rep.context.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}</div>
       ${rep.definition ? `<p class="yr-def">${esc(rep.definition)}</p>` : ""}
       ${rep.source ? `<div class="yr-src">Fonte: ${esc(rep.source)}</div>` : ""}
