@@ -1,5 +1,7 @@
 {
- "status": "erro",
- "erro": "RuntimeError('https://olinda.bcb.gov.br/olinda/servico/SICOR/versao/v2/odata/CusteioMunicipioProduto?$format=json&$top=50000&$skip=0: HTTP 500 \\'/*{\\\\n  \"codigo\" : 500,\\\\n  \"mensagem\" : \"Erro desconhecido\"\\\\n}*/\\'')",
- "seg": 108
+ "status": "ok",
+ "url": "https://olinda.bcb.gov.br/olinda/servico/SICOR/versao/v2/odata/",
+ "linhas": 396306,
+ "edicao": "SICOR [2025, 2026]; falhas: []",
+ "seg": 502
 }
