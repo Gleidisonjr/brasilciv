@@ -48,11 +48,11 @@ def norm(s: str) -> str:
 
 
 def conn():
-    for i in range(8):
+    for i in range(12):
         try:
             c = ftplib.FTP(HOST, timeout=900, encoding="latin-1"); c.login(); return c
         except Exception as e:  # noqa: BLE001
-            print("FTP conexão falhou", i, e, flush=True); time.sleep(20 * (i + 1))
+            print("FTP conexão falhou", i, e, flush=True); time.sleep(30 * (i + 1))
     raise RuntimeError("FTP inacessível")
 
 
@@ -70,7 +70,7 @@ def download(path, name):
     dst = TMP / name
     for i in range(6):
         try:
-            f = conn(); f.cwd(path)
+            f = conn(); f.cwd(path)  # noqa
             size = f.size(name)
             with open(dst, "wb") as fh:
                 f.retrbinary(f"RETR {name}", fh.write, blocksize=1 << 20)
@@ -96,22 +96,34 @@ def pick(cols):
     return mun, cnae, ativo
 
 
+def pick_abandonado(cols):
+    """RAIS 2022+ (eSocial): "Ind Vínculo Abandonado". O estoque oficial do MTE exclui os vínculos abandonados
+    (conferido: Norte 2025 sem abandonados = 3.869.191, exatamente a soma das 7 UFs no Sumário Executivo)."""
+    return next((c for c in cols if "vinculo abandonado" in norm(c).strip('"')), None)
+
+
 def reduce_file(arc: Path, agg: dict, st: dict):
     head = subprocess.run(f"7z e -so '{arc}' 2>/dev/null | head -c 20000", shell=True, capture_output=True).stdout
     first = head.split(b"\n")[0].decode("latin-1").rstrip("\r")
     sep = ";" if first.count(";") >= first.count(",") else ","
     cols = [c.strip().strip('"') for c in first.split(sep)]
     mun, cnae, ativo = pick(cols)
-    print("  colunas:", cols, "\n  →", mun, "|", cnae, "|", ativo, "| sep", sep, flush=True)
-    st.setdefault("colunas_usadas", {})[arc.name] = [mun, cnae, ativo]
+    aband = pick_abandonado(cols)
+    print("  colunas:", cols, "\n  →", mun, "|", cnae, "|", ativo, "|", aband, "| sep", sep, flush=True)
+    st.setdefault("colunas_usadas", {})[arc.name] = [mun, cnae, ativo, aband]
     if not (mun and cnae and ativo):
         raise RuntimeError(f"colunas não encontradas em {arc.name}: {cols}")
     p = subprocess.Popen(["7z", "e", "-so", str(arc)], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
-    it = pd.read_csv(p.stdout, sep=sep, encoding="latin-1", dtype=str, usecols=[mun, cnae, ativo],
+    it = pd.read_csv(p.stdout, sep=sep, encoding="latin-1", dtype=str, usecols=[mun, cnae, ativo] + ([aband] if aband else []),
                      chunksize=2_000_000, on_bad_lines="warn")
     for ch in it:
         a = ch[ativo].str.strip().str.lstrip("0") == "1"
         st["linhas"] = st.get("linhas", 0) + len(ch)
+        st["ativos_brutos"] = st.get("ativos_brutos", 0) + int(a.sum())
+        if aband:
+            ab = a & (ch[aband].str.strip().str.lstrip("0") == "1")
+            st["ativos_abandonados_excluidos"] = st.get("ativos_abandonados_excluidos", 0) + int(ab.sum())
+            a = a & ~ab
         st["ativos"] = st.get("ativos", 0) + int(a.sum())
         m = ch.loc[a, mun].str.strip().str[:6]
         c = ch.loc[a, cnae].str.strip()
