@@ -99,6 +99,10 @@ export function createHashState(opts) {
     return sig(parseHash(hash), ex);
   };
   let entrySig = hashSig(location.hash);
+  // Os módulos registram suas chaves só depois de baixar. Até lá, uma chave do link que ainda não tem dono
+  // (ex.: #municipio=5103403) é mantida no endereço; sem isso, a primeira escrita a apagaria e o link não abriria nada.
+  let esperandoModulos = true;
+  const semDono = () => (esperandoModulos ? [...params(location.hash)].filter(([k, v]) => v && !CORE_KEYS.has(k) && !extras.has(k)) : []);
 
   function write(force = false) {
     timer = 0;
@@ -106,7 +110,7 @@ export function createHashState(opts) {
     if (!force && opts.busy?.()) return schedule(); // wait for the camera to settle
     const core = opts.read();
     const ex = readExtras();
-    const hash = format(core, ex);
+    const hash = format(core, [...ex, ...semDono()]);
     if (hash === location.hash || (!hash && !location.hash)) {
       lastWritten = location.hash;
       return;
@@ -188,6 +192,8 @@ export function createHashState(opts) {
     },
     applyCurrent,
     register,
+    /** Todos os módulos já carregaram: chaves sem dono podem sair do endereço. */
+    modulosProntos() { esperandoModulos = false; },
     flush() {
       clearTimeout(timer);
       write(true);
