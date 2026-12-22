@@ -1,0 +1,38 @@
+# Teste do site num navegador de verdade (tests_web/), em cada push e pull request: abre em tela de computador e de
+# celular, passa por todas as lentes e botões, busca, abre links. Quando falha, as telas ficam como artefato.
+name: site
+
+on:
+  push:
+    branches-ignore: [insumos, insumos-envio, coleta, "coleta-*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  navegador:
+    runs-on: ubuntu-latest   # já vem com o Google Chrome
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tests_web/requirements.txt
+      - run: pip install -q -r tests_web/requirements.txt
+      - name: Testes no navegador
+        run: python -m pytest tests_web -q -rxX --durations=5
+      - name: Telas dos testes que falharam
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: telas-${{ github.run_number }}
+          path: tests_web/_falhas/
+          if-no-files-found: ignore

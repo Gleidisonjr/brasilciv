@@ -1,0 +1,516 @@
+# Catálogo das coletas do workflow mensal (.github/workflows/data.yml). Lido por tools/atualiza.py.
+#
+# Cada [[coleta]] vira um trabalho separado no GitHub Actions: roda `python tools/<script> <destino> <args>`, com tempo
+# próprio. Se der errado, só ela é ignorada: o dado anterior (branch `insumos`) continua valendo.
+#
+#   id         nome curto (aparece no Actions e no relatório)
+#   nome       o que é, em português claro
+#   args       argumentos do script; `partes` = lista de args quando a coleta é dividida em várias execuções
+#              (as partes só entram se TODAS derem certo, para não misturar edições)
+#   destino    pasta raw_* onde o pipeline lê
+#   arquivos   o que precisa existir no fim para a coleta contar como boa (padrões com *)
+#   relatorio  nome com que o coleta.json entra na pasta de destino (padrão: coleta.json, somado ao que já existe)
+#   meses      meses em que roda sozinha ("todos" ou lista). O dia é o do agendamento (dia 3)
+#   minutos    limite de tempo da coleta
+#   pip        pacotes extras · limpar  arquivos antigos a apagar quando a coleta nova entra
+#   minimo     fração mínima de linhas em relação ao arquivo anterior (padrão 0.8)
+#
+# Os scripts têm anos escritos no código (ex.: 2025 e 2026). Na virada do ano é preciso atualizá-los: ver docs/OPERACAO.md.
+ano_base = 2026
+
+# ------------------------------------------------------------------ todo mês
+[[coleta]]
+id = "bolsa-familia"
+nome = "Bolsa Família (MDS)"
+script = "coleta.py"
+args = "bolsa_familia"
+destino = "raw_coleta"
+arquivos = ["bolsa_familia.csv"]
+meses = "todos"
+minutos = 15
+
+[[coleta]]
+id = "leitos"
+nome = "Leitos hospitalares (CNES)"
+script = "coleta.py"
+args = "leitos"
+destino = "raw_coleta"
+arquivos = ["leitos.csv"]
+meses = "todos"
+minutos = 20
+
+[[coleta]]
+id = "agro-credito"
+nome = "Crédito rural (Banco Central, SICOR)"
+script = "coleta_agro.py"
+args = "sicor"
+destino = "raw_agro"
+arquivos = ["sicor_CusteioI_*.csv.gz", "sicor_Programa_*.csv.gz"]
+meses = "todos"
+minutos = 60
+
+[[coleta]]
+id = "agro-precos"
+nome = "Preços agrícolas (CEPEA e Conab)"
+script = "coleta_agro.py"
+args = "precos"
+destino = "raw_agro"
+arquivos = ["cepea_*.xls", "conab_PrecosMensalUF.csv.gz"]
+meses = "todos"
+minutos = 20
+pip = "xlrd"
+
+[[coleta]]
+id = "agro-seguro"
+nome = "Seguro rural (MAPA, PSR)"
+script = "coleta_agro.py"
+args = "psr"
+destino = "raw_agro"
+arquivos = ["psr_mun.csv", "psr_culturas.csv"]
+meses = "todos"
+minutos = 20
+
+[[coleta]]
+id = "agro-garantia"
+nome = "Garantia-Safra (Portal da Transparência)"
+script = "coleta_agro.py"
+args = "garantia"
+destino = "raw_agro"
+arquivos = ["garantia_safra_mes.csv"]
+meses = "todos"
+minutos = 20
+
+[[coleta]]
+id = "alertas-desmatamento"
+nome = "Alertas de desmatamento (INPE, DETER)"
+script = "coleta_ambiente.py"
+args = "deter"
+destino = "raw_ambiente"
+arquivos = ["deter_municipio.csv"]
+relatorio = "coleta_deter.json"
+meses = "todos"
+minutos = 40
+pip = "geopandas pyogrio"
+
+[[coleta]]
+id = "queimadas"
+nome = "Focos de queimadas (INPE)"
+script = "coleta_ambiente.py"
+args = "queimadas"
+destino = "raw_ambiente"
+arquivos = ["queimadas_municipio.csv", "queimadas_grade01.csv"]
+relatorio = "coleta_geo.json"
+meses = "todos"
+minutos = 30
+pip = "geopandas pyogrio"
+
+[[coleta]]
+id = "comex"
+nome = "Comércio exterior por município (MDIC, ComexStat)"
+script = "coleta_comex.py"
+args = "tabelas api mun urf"
+destino = "raw_comex"
+arquivos = ["mun_pais_sh4_exp_*.csv.gz", "mun_pais_sh4_imp_*.csv.gz", "urf_via_pais_exp_*.csv", "api_totais.json", "mun_totais.json", "ncm_totais.json"]
+meses = "todos"
+minutos = 30
+
+[[coleta]]
+id = "comex-resumo"
+nome = "Exportação e importação por município, resumo (MDIC)"
+script = "coleta_economia.py"
+args = "comex"
+destino = "raw_economia"
+arquivos = ["comex_mun.csv", "comex_sh4.csv", "comex_meses.json"]
+meses = "todos"
+minutos = 20
+
+[[coleta]]
+id = "caged-municipios"
+nome = "Emprego formal por município (Novo CAGED)"
+script = "coleta_economia.py"
+args = "caged"
+destino = "raw_economia"
+arquivos = ["caged_2026.csv"]
+meses = "todos"
+minutos = 60
+
+[[coleta]]
+id = "conjuntura-bcb"
+nome = "Selic, câmbio, IPCA, IBC-Br e crédito (Banco Central)"
+script = "coleta_conjuntura.py"
+args = "sgs"
+destino = "raw_conjuntura"
+arquivos = ["sgs.csv", "sgs_meta.json"]
+meses = "todos"
+minutos = 20
+
+[[coleta]]
+id = "conjuntura-ibge"
+nome = "Inflação por região e desemprego (IBGE)"
+script = "coleta_conjuntura.py"
+args = "sidra"
+destino = "raw_conjuntura"
+arquivos = ["sidra_7060.csv", "sidra_6381.csv", "sidra_4099.csv"]
+meses = "todos"
+minutos = 15
+
+[[coleta]]
+id = "caged-estados"
+nome = "Emprego formal por estado, últimos meses (Novo CAGED)"
+script = "coleta_conjuntura.py"
+args = "caged"
+destino = "raw_conjuntura"
+arquivos = ["caged_uf_recente.csv"]
+meses = "todos"
+minutos = 75
+
+[[coleta]]
+id = "energia-solar"
+nome = "Geração solar em telhados (ANEEL)"
+script = "coleta_energia.py"
+args = "gd"
+destino = "raw_energia"
+arquivos = ["gd_mun.csv", "gd_distrib_mun.csv", "gd_totais.json"]
+relatorio = "coleta_gd.json"
+meses = "todos"
+minutos = 40
+
+[[coleta]]
+id = "usinas"
+nome = "Usinas em construção e outorgadas (ANEEL, SIGA)"
+script = "coleta_energia.py"
+args = "siga"
+destino = "raw_energia"
+arquivos = ["siga_futuro.csv", "siga_fases.csv"]
+relatorio = "coleta_siga.json"
+meses = "todos"
+minutos = 20
+minimo = 0.6
+
+[[coleta]]
+id = "tarifas-energia"
+nome = "Tarifas residenciais de energia (ANEEL)"
+script = "coleta_energia.py"
+args = "tarifas"
+destino = "raw_energia"
+arquivos = ["tarifas_b1.csv"]
+meses = "todos"
+minutos = 30
+
+[[coleta]]
+id = "consumo-energia"
+nome = "Consumo de energia por estado (EPE)"
+script = "coleta_energia.py"
+args = "consumo"
+destino = "raw_energia"
+arquivos = ["CONSUMO*.xlsx"]
+limpar = ["CONSUMO*.xlsx"]
+meses = "todos"
+minutos = 20
+pip = "openpyxl"
+
+[[coleta]]
+id = "indicadores-ibge"
+nome = "PIB trimestral, população e IPCA (IBGE)"
+script = "coleta_ia.py"
+args = "pib_trimestral pib_trimestral_nominal populacao ipca"
+destino = "raw_ia"
+arquivos = ["populacao_2024_2025.csv", "ipca_1737.csv", "pib_trimestral.csv", "pib_trimestral_nominal.csv"]
+meses = "todos"
+minutos = 15
+
+[[coleta]]
+id = "mcmv"
+nome = "Minha Casa, Minha Vida (Ministério das Cidades)"
+script = "coleta_mcmv.py"
+args = "pagina subsidiado fgts"
+destino = "raw_mcmv"
+arquivos = ["mcmv_subsidiado.csv.gz", "mcmv_fgts_agg_*.csv.gz", "mcmv_pagina.json"]
+meses = "todos"
+minutos = 30
+
+[[coleta]]
+id = "imoveis-bcb"
+nome = "Índice de valor de imóveis e crédito imobiliário (Banco Central)"
+script = "coleta_moradia.py"
+args = "bcb"
+destino = "raw_moradia"
+arquivos = ["bcb_sgs.csv"]
+meses = "todos"
+minutos = 20
+
+[[coleta]]
+id = "fipezap"
+nome = "Preços de imóveis anunciados (FipeZAP)"
+script = "coleta_moradia.py"
+args = "fipezap"
+destino = "raw_moradia"
+arquivos = ["fipezap_fipezap-serieshistoricas.xlsx"]
+meses = "todos"
+minutos = 15
+pip = "openpyxl"
+
+[[coleta]]
+id = "banda-larga"
+nome = "Banda larga fixa (Anatel)"
+script = "coleta_social.py"
+args = "banda_larga"
+destino = "raw_social"
+arquivos = ["banda_larga.csv"]
+meses = "todos"
+minutos = 30
+
+[[coleta]]
+id = "cadunico"
+nome = "Cadastro Único (MDS)"
+script = "coleta_social.py"
+args = "cadunico"
+destino = "raw_social"
+arquivos = ["cadunico.csv"]
+meses = "todos"
+minutos = 20
+
+[[coleta]]
+id = "dengue"
+nome = "Dengue (DATASUS, SINAN)"
+script = "coleta_social.py"
+args = "dengue"
+destino = "raw_social"
+arquivos = ["dengue.csv"]
+meses = "todos"
+minutos = 30
+pip = "pyreaddbc"
+
+[[coleta]]
+id = "informalidade"
+nome = "Informalidade e ocupação por estado (IBGE, PNAD Contínua)"
+script = "coleta_trabalho2.py"
+partes = ["sidra", "sidra 8529:n1:last%208 4093:n1:last%208 6402:n1:last%208"]
+destino = "raw_trabalho2"
+arquivos = ["sidra_8529_n*.csv.gz", "sidra_4093_n*.csv.gz", "sidra_6402_n*.csv.gz"]
+meses = "todos"
+minutos = 20
+
+# ------------------------------------------------------------------ uma ou duas vezes por ano
+[[coleta]]
+id = "chuva"
+nome = "Chuva por satélite, 1991 até hoje (CHIRPS)"
+script = "coleta_clima2.py"
+args = "chirps"
+destino = "raw_clima2/chirps"
+arquivos = ["chirps_normal_mensal_1991_2020.csv.gz", "chirps_mensal_2024.csv.gz"]
+meses = [2]
+minutos = 90
+pip = "rasterio xarray netCDF4"
+
+[[coleta]]
+id = "temperatura"
+nome = "Temperatura, 1991 até hoje (NOAA CPC)"
+script = "coleta_clima2.py"
+args = "clima"
+destino = "raw_clima2/cpc"
+arquivos = ["cpc_normal_mensal_1991_2020.csv.gz", "cpc_mensal_2024.csv.gz", "cpc_anual.csv.gz"]
+meses = [2]
+minutos = 90
+pip = "xarray netCDF4 dask"
+
+[[coleta]]
+id = "aeroportos"
+nome = "Passageiros por aeroporto (ANAC)"
+script = "coleta_infra.py"
+args = "anac"
+destino = "raw_infra"
+arquivos = ["anac_aeroportos.csv"]
+meses = [3]
+minutos = 60
+
+[[coleta]]
+id = "linhas-transmissao"
+nome = "Linhas de transmissão e subestações (EPE)"
+script = "coleta_infra.py"
+args = "energia"
+destino = "raw_infra"
+arquivos = ["linhas_transmissao.geojson", "subestacoes.geojson"]
+meses = [3]
+minutos = 60
+pip = "geopandas pyogrio"
+
+[[coleta]]
+id = "ferrovias"
+nome = "Ferrovias (IBGE)"
+script = "coleta_infra.py"
+args = "ibgerail"
+destino = "raw_infra"
+arquivos = ["ferrovias_ibge.geojson"]
+meses = [3]
+minutos = 30
+pip = "geopandas pyogrio"
+
+[[coleta]]
+id = "matriculas"
+nome = "Matrículas da rede municipal (INEP, Censo Escolar)"
+script = "coleta_gasto.py"
+args = "censo"
+destino = "raw_gasto"
+arquivos = ["censo_matriculas.csv"]
+meses = [4]
+minutos = 60
+
+[[coleta]]
+id = "inss"
+nome = "Benefícios do INSS por município (Previdência)"
+script = "coleta_demografia.py"
+args = "inss"
+destino = "raw_demografia"
+arquivos = ["ben_municipios_especie_*.xlsx"]
+meses = [5]
+minutos = 30
+pip = "openpyxl"
+
+[[coleta]]
+id = "financas"
+nome = "Finanças das prefeituras (Tesouro, SICONFI)"
+script = "coleta_economia.py"
+partes = ["siconfi 0 4", "siconfi 1 4", "siconfi 2 4", "siconfi 3 4"]
+destino = "raw_economia"
+arquivos = ["siconfi_dca_*.csv"]
+meses = [6, 10]
+minutos = 170
+
+[[coleta]]
+id = "receitas"
+nome = "Composição da receita das prefeituras (Tesouro, SICONFI)"
+script = "coleta_receitas.py"
+partes = ["receitas 0 4", "receitas 1 4", "receitas 2 4", "receitas 3 4"]
+destino = "raw_receitas"
+arquivos = ["receitas_dca_*.csv"]
+meses = [6, 10]
+minutos = 170
+
+[[coleta]]
+id = "gasto"
+nome = "Gasto das prefeituras por área (Tesouro, SICONFI)"
+script = "coleta_gasto.py"
+partes = ["funcao 0 4", "funcao 1 4", "funcao 2 4", "funcao 3 4"]
+destino = "raw_gasto"
+arquivos = ["dca_funcao_*.csv"]
+meses = [6, 10]
+minutos = 170
+
+[[coleta]]
+id = "terras"
+nome = "Terras indígenas e unidades de conservação (FUNAI e MMA)"
+script = "coleta_ambiente.py"
+args = "ti uc"
+destino = "raw_ambiente"
+arquivos = ["ti_municipio.csv", "ti_contorno.geojson", "uc_municipio.csv", "uc_contorno.geojson", "uc_sem_apa_municipio.csv"]
+relatorio = "coleta_terras.json"
+meses = [7]
+minutos = 90
+pip = "geopandas pyogrio"
+
+[[coleta]]
+id = "mortalidade"
+nome = "Mortes e nascimentos (DATASUS, SIM e SINASC)"
+script = "coleta_social.py"
+args = "sim sinasc"
+destino = "raw_social"
+arquivos = ["sim_obitos.csv", "sinasc_nascidos.csv"]
+meses = [7]
+minutos = 60
+pip = "pyreaddbc"
+
+[[coleta]]
+id = "desastres"
+nome = "Atlas de Desastres (MIDR)"
+script = "coleta_clima2.py"
+args = "atlas"
+destino = "raw_clima2/atlas"
+arquivos = ["atlas_2013.csv.gz", "atlas_colunas.json"]
+meses = [9]
+minutos = 60
+pip = "openpyxl"
+
+[[coleta]]
+id = "agro-producao"
+nome = "Valor da produção agropecuária (IBGE, PAM e PPM)"
+script = "coleta_agro.py"
+args = "sidra"
+destino = "raw_agro"
+arquivos = ["pam_total.csv", "pam_produtos_*.csv.gz", "ppm_origem_animal.csv", "brasil_*.csv"]
+meses = [10]
+minutos = 30
+
+[[coleta]]
+id = "pecuaria"
+nome = "Rebanhos, silvicultura e aquicultura (IBGE)"
+script = "coleta.py"
+args = "rebanhos silvicultura aquicultura"
+destino = "raw_coleta"
+arquivos = ["ppm_rebanhos.csv", "pevs_valor.csv", "ppm_aquicultura.csv"]
+meses = [10]
+minutos = 20
+
+[[coleta]]
+id = "rais-salarios"
+nome = "Salários por sexo, cor e escolaridade (RAIS)"
+script = "coleta_trabalho2.py"
+partes = ["rais SP", "rais MG_ES_RJ", "rais SUL", "rais NORDESTE", "rais CENTRO_OESTE", "rais NORTE NI"]
+destino = "raw_trabalho2"
+arquivos = ["rais_mun_*.csv.gz", "rais_set_*.csv.gz", "rais_med_*.csv.gz", "rais_hist_*.csv.gz", "rais_tot_*.json"]
+meses = [11]
+minutos = 170
+
+[[coleta]]
+id = "rais-setores"
+nome = "Empregos por setor e município (RAIS)"
+script = "coleta_regional2.py"
+partes = ["2025:SP", "2025:MG_ES_RJ,NI", "2025:SUL", "2025:CENTRO_OESTE,NORDESTE,NORTE"]
+relatorios = ["coleta_a.json", "coleta_b.json", "coleta_c.json", "coleta_d.json"]
+destino = "raw_regional2"
+arquivos = ["rais_2025_*.csv"]
+meses = [11]
+minutos = 170
+
+[[coleta]]
+id = "desmatamento-amazonia"
+nome = "Desmatamento anual na Amazônia (INPE, PRODES)"
+script = "coleta_ambiente.py"
+args = "prodes_amz"
+destino = "raw_ambiente"
+arquivos = ["prodes_amz_municipio_ano.csv"]
+relatorio = "coleta_prodes_amz.json"
+meses = [12]
+minutos = 150
+pip = "geopandas pyogrio"
+
+[[coleta]]
+id = "desmatamento-cerrado"
+nome = "Desmatamento anual no Cerrado (INPE, PRODES)"
+script = "coleta_ambiente.py"
+args = "prodes_cerrado"
+destino = "raw_ambiente"
+arquivos = ["prodes_cerrado_municipio_ano.csv"]
+relatorio = "coleta_prodes_cerrado.json"
+meses = [12]
+minutos = 150
+pip = "geopandas pyogrio"
+
+[[coleta]]
+id = "pib-setores"
+nome = "PIB municipal por setor (IBGE)"
+script = "coleta_relatorio.py"
+args = ""
+destino = "raw_relatorio"
+arquivos = ["pib_setores_2021_2023.csv"]
+meses = [12]
+minutos = 30
+
+# ------------------------------------------------------------------ não são coletadas de novo
+# Bases fixas, que não mudam mais ou foram montadas à mão. Ficam só na branch `insumos`:
+#   Censo 2022 e 2010 (raw_demografia, raw_moradia, raw_trabalho2), RAIS 2015 (raw_regional2), déficit habitacional da FJP,
+#   áreas de risco, Cemaden, AdaptaBrasil e população 2010 (raw_clima2), Novo CAGED desde 2020 (raw_conjuntura),
+#   atlas solar e eólico (raw_energia), portos da ANTAQ (raw_infra), PAM/PPM 2023 (raw_agro), malha municipal 2025
+#   (raw_ambiente), série do PIB 2002-2023 (raw_analysis), raw_new e raw_more.
+# Rodovias federais (SNV, raw_infra/snv_202604A.geojson): o servidor do DNIT (servicos.dnit.gov.br) não responde fora do
+#   Brasil, então nenhuma execução no GitHub conseguiu baixar. Edição nova: baixar à mão e rodar tools/insumos.sh.

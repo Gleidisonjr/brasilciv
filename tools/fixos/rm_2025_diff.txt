@@ -1,0 +1,23 @@
+# Diferença entre Composicao_RMs_RIDEs_AglomUrbanas_2021_v2.xlsx e Composicao_RM_2025.xlsx (IBGE geoftp, 29/07/2026),
+# calculada no navegador do usuário em 21/12/2026. CHG|id|nome|+entram|-saem · NEW|id|nome|membros · DEL|id|nome
+CHG|RM00601|Região Metropolitana de Belém|+1501303|-
+CHG|RM00901|Região Metropolitana de Palmas|+1704600,1712405,1715002,1711951,1712702,1713700,1715101,1717909,1718758,1719004,1706100,1707108,1711902,1718709,1720150|-
+CHG|RM03301|Região Metropolitana do Agreste|+2704005,2704203|-
+DEL|RM03401|Região Metropolitana do Vale do Paraíba
+DEL|RM03501|Região Metropolitana da Zona da Mata
+DEL|RM03601|Região Metropolitana de Palmeira dos Índios
+DEL|RM03701|Região Metropolitana de Caetés
+DEL|RM03801|Região Metropolitana do Sertão
+DEL|RM03901|Região Metropolitana do Médio Sertão
+DEL|RM04001|Região Metropolitana do São Francisco
+CHG|RM06401|Região Metropolitana do Vale Europeu|+|-
+CHG|RM07601|Região Metropolitana do Vale do Rio Cuiabá|+5102678|-
+NEW|RM08701|Região Metropolitana de Parnaíba|2204659,2202083,2207702,2205706
+NEW|RM08801|Região Metropolitana da Grande Pedreiras|2105203,2112233,2101939,2108207,2105609,2108900,2106003,2105948
+NEW|RM08901|Região Metropolitana do Entorno do Distrito Federal|5217609,5200258,5221858,5208004,5205513,5219753,5205497,5212501,5215231,5215603,5206206
+NEW|RM09001|Região Metropolitana do Vale do Jari|1600279,1600808
+NEW|RM09101|Região Metropolitana da Região dos Lagos|1600105,1600709,1600550
+NEW|RM09201|Região Metropolitana do Norte do Estado|1600204,1600501
+NEW|RM09301|Região Metropolitana do Vale do Amapari|1600154,1600055
+NEW|RM09401|Região Metropolitana do Vale do Araguari|1600535,1600238
+NEW|RM09501|Região Metropolitana do Leste do Estado|1600212,1600253

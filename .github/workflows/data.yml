@@ -1,49 +1,100 @@
-# Atualização mensal dos dados: coleta as fontes oficiais nos servidores do GitHub (onde gov.br e IBGE respondem),
-# refaz o web/data com os passos que têm entrada disponível, roda qualidade e testes e abre um pull request.
+# Atualização mensal dos dados. Explicação em linguagem simples: docs/OPERACAO.md.
 #
-#   1. raw/            fontes geográficas e do IBGE (python -m pipeline_br fetch, espelhos fixos), com cache
-#   2. raw_analysis/   série do PIB municipal 2002–2023 e IPCA (espelhos no GitHub)
-#   3. raw_coleta/     tools/coleta.py (Bolsa Família, PPM, PEVS, leitos...)
-#      raw_<nome>/     cada tools/coleta_<nome>.py (ex.: coleta_ia.py → raw_ia/, PIB trimestral e população;
-#                      coleta_conjuntura.py → raw_conjuntura/: SGS/BCB, SIDRA e Novo CAGED dos últimos ~2 anos, que o
-#                      passo conjuntura junta aos meses antigos do web/data/conjuntura.json versionado)
-#   4. raw_new/ e raw_more/ (insumos montados à mão uma vez) vêm do release "insumos", se existir
-#      (ver tools/insumos.sh); sem ele, os passos que dependem deles são pulados e o web/data versionado continua valendo
-#   5. tools/build_disponivel.py roda os passos possíveis; check, testes, artefato e PR
+#   planejar   lê tools/coletas.toml e decide quais coletas rodam neste mês
+#   coletar    um trabalho por coleta, cada um com seu limite de tempo; se falhar, só ela fica de fora
+#   montar     pega os insumos guardados (branch insumos), põe por cima as coletas que deram certo, refaz web/data,
+#              roda qualidade e testes, guarda as coletas boas e abre o pull request
 #
-# Não mexe no pages.yml: o site só é publicado quando o PR for aceito na main.
+# O site só muda quando alguém aceita o pull request (o pages.yml publica a main).
 name: data
 
 on:
   schedule:
-    - cron: "17 6 3 * *"   # dia 3 de cada mês, 06:17 UTC
+    - cron: "17 6 3 * *"   # dia 3 de cada mês, 06:17 UTC (03:17 em Brasília)
   workflow_dispatch:
     inputs:
-      official:
-        description: "Tentar antes as APIs oficiais (IBGE, NOAA) em raw/; experimental: o ETOPO oficial vem em outra resolução e quebra o passo world"
-        type: boolean
-        default: false
-      coleta_alvos:
-        description: "Alvos do tools/coleta.py (vazio = os que o pipeline usa)"
+      coletas:
+        description: "O que coletar: do-mes, mensal, tudo, nenhuma ou nomes separados por vírgula (ver tools/coletas.toml)"
         required: false
-        default: ""
+        default: "do-mes"
       abrir_pr:
-        description: "Abrir o pull request no fim (desligue para testar)"
+        description: "Guardar as coletas e abrir o pull request no fim (desligue para só testar)"
         type: boolean
         default: true
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: data
   cancel-in-progress: false
 
+defaults:
+  run:
+    shell: bash   # liga o pipefail: sem ele, "comando | tee" esconde a falha do comando
+
 jobs:
-  pipeline:
+  planejar:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 5
+    outputs:
+      matriz: ${{ steps.m.outputs.matriz }}
+      ids: ${{ steps.m.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: m
+        env:
+          COLETAS: ${{ inputs.coletas }}
+        run: |
+          m=$(python tools/atualiza.py matriz --coletas "$COLETAS")
+          echo "matriz=$m" >> "$GITHUB_OUTPUT"
+          echo "ids=$(jq -r 'map(.id) | join(" ")' <<< "$m")" | tee -a "$GITHUB_OUTPUT"
+
+  coletar:
+    needs: planejar
+    if: needs.planejar.outputs.matriz != '[]'
+    name: coleta ${{ matrix.c.id }}
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ matrix.c.minutos }}
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        c: ${{ fromJSON(needs.planejar.outputs.matriz) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dependências
+        env:
+          EXTRAS: ${{ matrix.c.pip }}
+        run: pip install -q pandas requests pyarrow $EXTRAS
+      - name: Coletar
+        env:
+          ID: ${{ matrix.c.id }}
+        run: python tools/atualiza.py coletar "$ID" "saida/$ID"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coleta-${{ matrix.c.id }}
+          path: saida/
+          retention-days: 30
+          if-no-files-found: ignore
+
+  montar:
+    needs: [planejar, coletar]
+    if: ${{ !cancelled() && needs.planejar.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write   # para disparar os testes no branch do pull request
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -56,119 +107,80 @@ jobs:
           cache-dependency-path: requirements-br.txt
 
       - name: Instalar dependências
-        run: pip install -r requirements-br.txt geopandas pyogrio pyreaddbc dbfread
+        run: pip install -q -r requirements-br.txt openpyxl
 
-      - name: Cache das fontes brutas
+      - name: Cache das fontes geográficas
         uses: actions/cache@v4
         with:
           path: raw
           key: raw-${{ hashFiles('pipeline_br/sources.py') }}
           restore-keys: raw-
 
-      - name: 1. Baixar fontes (raw/)
-        run: python -m pipeline_br fetch ${{ inputs.official && '--official' || '' }}
-
-      - name: 1b. Reduzir o SIGA da ANEEL (o espelho entrega o CSV bruto; o econ e o warehouse leem o formato reduzido)
-        continue-on-error: true
+      - name: 1. Fontes geográficas (raw/)
         run: |
-          if ! head -c 20 raw/aneel_siga.txt | grep -q '^#'; then
-            python -c "import sys; sys.path.insert(0, 'pipeline_br'); import sources, pathlib; p = pathlib.Path('raw/aneel_siga.txt'); sources.reduce_siga(p.read_bytes(), p)"
-          fi
-          head -3 raw/aneel_siga.txt
-
-      - name: 2. Série do PIB municipal (raw_analysis/)
-        continue-on-error: true
-        run: python tools/baixa_serie.py raw_analysis
-
-      - name: 3. Coletas oficiais (tools/coleta.py e tools/coleta_*.py)
-        run: |
-          echo "### Coletas" > coleta-relatorio.md
-          # Cada coleta roda com limite de tempo e de memória: uma coleta que estoure a memória derruba o runner
-          # inteiro ("lost communication"), então ela é morta antes. Alvos pesados do coleta.py (sim, malha,
-          # banda_larga, cadunico, cfem) não entram por padrão porque o pipeline não os usa.
-          ALVOS="${{ inputs.coleta_alvos }}"
-          ALVOS="${ALVOS:-rebanhos silvicultura aquicultura bolsa_familia leitos}"
-          roda() { ( ulimit -v 10000000; timeout "$1" python "${@:2}" ); }
-          roda 60m tools/coleta.py raw_coleta $ALVOS || echo "- tools/coleta.py terminou com erro ou estourou tempo/memória" >> coleta-relatorio.md
-          for f in tools/coleta_*.py; do
-            [ -e "$f" ] || continue
-            nome=$(basename "$f" .py); nome=${nome#coleta_}
-            echo "== $f → raw_$nome"
-            roda 45m "$f" "raw_$nome" || echo "- $f terminou com erro ou estourou tempo/memória" >> coleta-relatorio.md
-          done
-          df -h . | tail -1
-          python - <<'EOF' >> coleta-relatorio.md
-          import json, pathlib
-          for rep in sorted(pathlib.Path(".").glob("raw_*/coleta.json")):
-              for alvo, r in json.loads(rep.read_text()).items():
-                  st = "ok" if r.get("ok") else "falhou: " + str(r.get("erro", ""))[:160].replace("\n", " ")
-                  print(f"- `{rep.parent.name}/{alvo}`: {st} (edição {r.get('edicao', '–')})")
-          EOF
-          cat coleta-relatorio.md
-
-      - name: "4. Insumos (branch insumos, pastas raw_* empacotadas)"
-        run: |
-          if git fetch --depth 1 origin insumos 2>/dev/null; then
-            mkdir -p /tmp/insumos && git --work-tree=/tmp/insumos checkout FETCH_HEAD -- . && git reset -q
-            cat /tmp/insumos/insumos.tar.gz.part* | tar xz --skip-old-files
-            echo "insumos restaurados: $(ls -d raw_* 2>/dev/null | tr '\n' ' ')"
+          mkdir -p raw && cp tools/fixos/*.txt raw/
+          python -m pipeline_br fetch
+          # usinas (ANEEL): tenta a versão do dia, que vem inteira e é reduzida aqui; se não der, fica a do repositório
+          if python -m pipeline_br fetch aneel_siga --force && python -c "import sys; sys.path.insert(0, 'pipeline_br'); import sources, pathlib; p = pathlib.Path('raw/aneel_siga.txt'); sources.reduce_siga(p.read_bytes(), p)"; then
+            head -2 raw/aneel_siga.txt
           else
-            echo "sem branch 'insumos': passos sem entrada ficam com o web/data versionado"
+            echo "::warning title=ANEEL (usinas)::não foi possível baixar a lista do dia; vale a guardada no repositório"
+            cp tools/fixos/aneel_siga.txt raw/
           fi
 
-      - name: 5. Build (passos com entrada disponível)
+      - name: 2. Insumos guardados (branch insumos)
+        run: bash tools/insumos.sh baixar
+
+      - name: 3. Coletas de hoje
+        uses: actions/download-artifact@v4
+        with:
+          pattern: coleta-*
+          path: artefatos
+          merge-multiple: true
+
+      - name: 4. Conferir e aplicar as que deram certo
+        env:
+          IDS: ${{ needs.planejar.outputs.ids }}
+        run: |
+          mkdir -p artefatos
+          python tools/atualiza.py aplicar artefatos --esperadas " $IDS"
+
+      - name: 5. Refazer web/data
         run: python tools/build_disponivel.py
 
-      - name: Warehouse DuckDB e marts
+      - name: 6. Warehouse DuckDB e marts
         continue-on-error: true
         run: python -m pipeline_br warehouse
 
-      - name: Qualidade dos dados
+      - name: 7. Qualidade dos dados
         run: python -m pipeline_br check | tee quality-report.txt
 
-      - name: Testes
+      - name: 8. Testes
         run: python -m pytest -q tests_br
 
-      - name: Corpo do PR
+      - name: Relatório
         if: always()
         run: |
-          {
-            echo "Atualização automática mensal (run ${{ github.run_number }})."
-            echo
-            cat coleta-relatorio.md 2>/dev/null || true
-            echo
-            cat build-plano.md 2>/dev/null || true
-            echo
-            echo "### Qualidade"
-            echo '```'
-            tail -n 60 quality-report.txt 2>/dev/null || true
-            echo '```'
-          } > pr-body.md
+          git diff --stat -- web/data > mudancas.txt || true
+          python tools/atualiza.py relatorio --numero "${{ github.run_number }}" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Publicar web/data, marts e coletas como artefato
+      - uses: actions/upload-artifact@v4
         if: always()
-        uses: actions/upload-artifact@v4
         with:
           name: brasilciv-data-${{ github.run_number }}
           path: |
             web/data/
             data/marts/
-            analysis/data/*.json
             analysis/data/*.csv
-            raw_*/coleta.json
+            coletas-aplicadas.json
             pr-body.md
-            raw/manifest.json
+          if-no-files-found: ignore
 
-      - name: Abrir PR se os dados mudaram
+      - name: 9. Guardar as coletas boas na branch insumos
         if: github.event_name == 'schedule' || inputs.abrir_pr
-        uses: peter-evans/create-pull-request@v6
-        with:
-          branch: data/atualizacao-automatica
-          commit-message: "dados: atualização automática (${{ github.run_number }})"
-          title: "Atualização automática dos dados"
-          body-path: pr-body.md
-          add-paths: |
-            web/data/*.json
-            analysis/data/*.json
-            analysis/data/*.csv
-          delete-branch: true
+        run: bash tools/insumos.sh somar coletas-aplicadas.json
+
+      - name: 10. Abrir o pull request
+        env:
+          ABRIR: ${{ github.event_name == 'schedule' || inputs.abrir_pr }}
+        run: bash tools/abre_pr.sh

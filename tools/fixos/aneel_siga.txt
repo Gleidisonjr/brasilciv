@@ -1,0 +1,262 @@
+# ANEEL SIGA, siga-empreendimentos-geracao-diario.csv, gerado em 2026-12-21; só usinas em operação.
+# S|tipo|nome|MW (potência fiscalizada)|lat|lon|ano de entrada em operação|municípios
+# C|tipo (w eólica, s solar, b biomassa)|MW somados na célula de ~0,45°|lat média ponderada|lon|nº de usinas|maior usina
+S|hydro|Água Vermelha (Antiga José Ermírio de Moraes)|1396|-19.863|-50.346|1978|Iturama - MG, Indiaporã - SP
+S|hydro|Aimorés|330|-19.457|-41.098|2005|Baixo Guandu - ES, Aimorés - MG
+S|nuclear|Angra 1 (Almirante Álvaro Alberto - Unidade I)|640|-23.009|-44.457|1985|Angra dos Reis - RJ
+S|nuclear|Angra 2 (Almirante Álvaro Alberto - Unidade II)|1350|-23.007|-44.459|2001|Angra dos Reis - RJ
+S|hydro|Cachoeira Dourada|658|-18.504|-49.490|1959|Cachoeira Dourada - GO
+S|hydro|Cana Brava|450|-13.402|-48.143|2002|Cavalcante - GO, Minaçu - GO
+S|hydro|Capivara (Escola de Engenharia Mackenzie)|643|-22.655|-51.357|1977|Taciba - SP, Porecatu - PR
+S|hydro|Chavantes|414|-23.128|-49.733|1970|Chavantes - SP
+S|hydro|Corumbá I|375|-17.988|-48.532|1996|Caldas Novas - GO
+S|hydro|Estreito (Luiz Carlos Barreto de Carvalho)|1050|-20.151|-47.280|1969|Sacramento - MG, Pedregulho - SP
+S|hydro|Foz do Areia (Governador Bento Munhoz da Rocha Netto)|1676|-26.010|-51.666|1980|Bituruna - PR, Pinhão - PR
+S|hydro|Furnas|1216|-20.669|-46.318|1963|São João Batista do Glória - MG
+S|hydro|Henry Borden|889|-23.862|-46.462|1926|Cubatão - SP
+S|hydro|Ilha Solteira|3444|-20.383|-51.367|1973|Selvíria - MS, Ilha Solteira - SP
+S|hydro|Irapé|399|-16.738|-42.575|2006|Berilo - MG, Grão Mogol - MG
+S|hydro|Itá|1450|-27.277|-52.382|2000|Aratiba - RS, Itá - SC
+S|hydro|Itaipu (Parte Brasileira)|7000|-25.408|-54.587|1989|Foz do Iguaçu - PR
+S|hydro|Luiz Gonzaga (Itaparica)|1480|-9.144|-38.312|1988|Jatobá - PE, Petrolândia - PE
+S|hydro|Itapebi|462|-15.966|-39.593|2003|Itapebi - BA
+S|hydro|Itumbiara|2082|-18.424|-49.118|1980|Araporã - MG
+S|hydro|Jaguara|424|-20.023|-47.434|1971|Sacramento - MG, Rifaina - SP
+S|hydro|Jupiá (Eng° Souza Dias)|1551|-20.776|-51.627|1969|Três Lagoas - MS, Castilho - SP
+S|hydro|Luís Eduardo Magalhães (Lajeado)|903|-9.757|-48.372|2001|Miracema do Tocantins - TO
+S|hydro|Machadinho|1140|-27.527|-51.790|2002|Piratuba - SC, Maximiliano de Almeida - RS
+S|hydro|Marimbondo|1440|-20.303|-49.198|1975|Fronteira - MG, Icém - SP
+S|hydro|Miranda|408|-18.910|-48.041|1998|Indianópolis - MG, Uberlândia - MG
+S|hydro|Apolônio Sales (Moxotó)|400|-9.358|-38.208|1977|Delmiro Gouveia - AL
+S|hydro|Nilo Peçanha|380|-22.683|-43.873|1953|Piraí - RJ
+S|gas_plant|Norte Fluminense|827|-22.303|-41.873|2004|Macaé - RJ
+S|hydro|Nova Avanhandava (Rui Barbosa)|347|-21.119|-50.201|1982|Buritama - SP
+S|hydro|Nova Ponte|510|-19.130|-47.697|1994|Nova Ponte - MG
+S|hydro|Mascarenhas de Moraes (Peixoto)|476|-20.286|-47.064|1957|Delfinópolis - MG, Ibiraci - MG
+S|hydro|Porto Colômbia|320|-20.124|-48.572|1973|Planura - MG, Guaíra - SP
+S|hydro|Porto Primavera (Eng° Sérgio Motta)|1540|-22.476|-52.959|1999|Anaurilândia - MS, Rosana - SP
+S|hydro|Rosana|354|-22.600|-52.869|1987|Diamante do Norte - PR, Rosana - SP
+S|hydro|Salto Caxias (Governador José Richa)|1240|-25.543|-53.498|1999|Capitão Leônidas Marques - PR
+S|hydro|Salto Osório|1104|-25.538|-53.009|1975|Quedas do Iguaçu - PR
+S|hydro|Salto Santiago|1420|-25.629|-52.615|1980|Saudade do Iguaçu - PR
+S|hydro|São Simão|1710|-19.018|-50.499|1978|Santa Vitória - MG, São Simão - GO
+S|hydro|Segredo (Governador Ney Aminthas de Barros Braga)|1260|-25.790|-52.112|1992|Mangueirinha - PR
+S|hydro|Serra da Mesa|1275|-13.834|-48.305|1998|Cavalcante - GO, Minaçu - GO
+S|hydro|Sobradinho|1050|-9.430|-40.827|1982|Sobradinho - BA
+S|hydro|Taquaruçu (Escola Politécnica)|525|-22.544|-52.000|1992|Sandovalina - SP
+S|hydro|Três Irmãos|808|-20.669|-51.300|1993|Andradina - SP
+S|hydro|Tucuruí|8535|-3.832|-49.643|1984|Tucuruí - PA
+S|gas_plant|Uruguaiana|640|-29.760|-56.991|2000|Uruguaiana - RS
+S|hydro|Volta Grande|380|-20.033|-48.222|1974|Conceição das Alagoas - MG
+S|hydro|Santo Antônio do Jari|393|-0.650|-52.517|2014|Almeirim - PA, Laranjal do Jari - AP
+S|gas_plant|Cuiabá (Mário Covas)|529|-15.596|-56.097|2001|Cuiabá - MT
+S|hydro|Itaúba|500|-29.261|-53.236|1979|Pinhal Grande - RS
+S|hydro|Paulo Afonso II|443|-9.397|-38.203|1961|Delmiro Gouveia - AL, Paulo Afonso - BA
+S|hydro|Paulo Afonso III|794|-9.396|-38.202|1971|Delmiro Gouveia - AL, Paulo Afonso - BA
+S|hydro|Paulo Afonso IV|2462|-9.416|-38.208|1979|Delmiro Gouveia - AL, Paulo Afonso - BA
+S|hydro|Xingó|3162|-9.620|-37.793|1994|Piranhas - AL, Canindé de São Francisco - SE
+S|oil_plant|CST|225|-20.125|-40.299|2003|Serra - ES
+S|coal_plant|Jorge Lacerda III|220|-28.454|-48.969|1979|Capivari de Baixo - SC
+S|coal_plant|Jorge Lacerda IV|330|-28.454|-48.969|1997|Capivari de Baixo - SC
+S|hydro|Três Marias|396|-18.215|-45.259|1962|Três Marias - MG
+S|hydro|Emborcação (Theodomiro Carneiro Santiago)|1192|-18.452|-47.985|1982|Catalão - GO, Cascalho Rico - MG
+S|gas_plant|Santa Cruz|500|-22.914|-43.765|1967|Rio de Janeiro - RJ
+S|hydro|Campos Novos|880|-27.604|-51.327|2007|Abdon Batista - SC
+S|hydro|Barra Grande|690|-27.780|-51.192|2005|Anita Garibaldi - SC
+S|gas_plant|Araucária|484|-25.588|-49.356|2002|Araucária - PR
+S|gas_plant|Termorio (Governador Leonel Brizola)|989|-22.710|-43.246|2004|Duque de Caxias - RJ
+S|gas_plant|Seropédica (Barbosa Lima Sobrinho)|360|-22.720|-43.647|2001|Seropédica - RJ
+S|gas_plant|Termomacaé (Mário Lago)|900|-22.306|-41.866|2001|Macaé - RJ
+S|gas_plant|Termopernambuco|550|-8.399|-34.957|2004|Ipojuca - PE
+S|gas_plant|Termo Norte II|349|-8.769|-63.831|2001|Porto Velho - RO
+S|gas_plant|Nova Piratininga (Fernando Gasparian)|386|-23.699|-46.679|2004|São Paulo - SP
+S|hydro|Peixe Angical|499|-12.235|-48.386|2006|Peixe - TO
+S|hydro|Foz do Chapecó|855|-27.140|-53.043|2010|Águas de Chapecó - SC
+S|hydro|Estreito|1087|-6.589|-47.466|2011|Aguiarnópolis - TO, Estreito - MA
+S|hydro|Simplício|334|-21.921|-42.793|2013|Além Paraíba - MG, Sapucaia - RJ
+S|hydro|Mauá (Governador Jayme Canet Junior)|363|-24.062|-50.707|2012|Ortigueira - PR, Telêmaco Borba - PR
+S|coal_plant|Porto do Itaqui|360|-2.525|-44.296|2013|São Luís - MA
+S|hydro|Santo Antônio|3568|-8.797|-63.952|2012|Porto Velho - RO
+S|oil_plant|Suape II|381|-8.352|-35.023|2013|Cabo de Santo Agostinho - PE
+S|coal_plant|Porto do Pecém I|720|-3.552|-38.808|2012|São Gonçalo do Amarante - CE
+S|hydro|Jirau|3750|-9.268|-64.646|2013|Porto Velho - RO
+S|coal_plant|Candiota III|350|-31.546|-53.657|2011|Candiota - RS
+S|coal_plant|Porto do Pecém II|360|-3.592|-38.866|2013|São Gonçalo do Amarante - CE
+S|oil_plant|Pernambuco III|201|-7.859|-35.008|2013|Igarassu - PE
+S|gas_plant|Maranhão IV|338|-4.822|-44.355|2013|Santo Antônio dos Lopes - MA
+S|gas_plant|Maranhão V|338|-4.822|-44.355|2013|Santo Antônio dos Lopes - MA
+S|hydro|Belo Monte|11233|-3.127|-51.775|2016|Altamira - PA, Vitória do Xingu - PA
+S|hydro|Colíder|300|-10.985|-55.766|2019|Nova Canaã do Norte - MT
+S|hydro|Teles Pires|1820|-9.352|-56.778|2015|Jacareacanga - PA, Paranaíta - MT
+S|gas_plant|Baixada Fluminense|530|-22.722|-43.643|2014|Seropédica - RJ
+S|gas_plant|Maranhão III|519|-4.822|-44.355|2016|Santo Antônio dos Lopes - MA
+S|hydro|Baixo Iguaçu|350|-25.503|-53.672|2019|Capanema - PR
+S|hydro|Sinop|402|-11.267|-55.450|2019|Cláudia - MT, Itaúba - MT
+S|hydro|São Manoel|700|-9.190|-57.052|2017|Jacareacanga - PA, Paranaíta - MT
+S|gas_plant|Mauá 3|591|-3.117|-59.930|2017|Manaus - AM
+S|gas_plant|Marlim Azul|566|-22.362|-41.869|2023|Macaé - RJ
+S|gas_plant|Porto de Sergipe I|1593|-10.816|-36.937|2020|Barra dos Coqueiros - SE
+S|coal_plant|Pampa Sul|345|-31.451|-53.779|2019|Candiota - RS
+S|gas_plant|GNA I|1338|-21.837|-41.042|2021|São João da Barra - RJ
+S|gas_plant|Azulão|362|-2.738|-58.188|2026|Silves - AM
+S|gas_plant|Novo Tempo Barcarena|629|-1.549|-48.746|2026|Barcarena - PA
+S|gas_plant|GNA II|1673|-21.843|-41.013|2025|São João da Barra - RJ
+C|b|238|-19.84|-40.07|1|Aracruz
+C|b|218|-18.04|-39.92|2|Suzano Mucuri
+C|b|228|-21.16|-48.90|9|Catanduva I
+C|b|253|-21.57|-48.21|7|Bonfim
+C|b|207|-21.16|-50.89|5|Univalem Bioenergia
+C|b|616|-21.12|-48.12|19|Bazan
+C|b|864|-22.54|-48.75|12|Bracell
+C|b|228|-21.94|-47.36|6|Ferrari
+C|b|208|-21.55|-54.44|3|Santa Luzia I
+C|w|650|-5.33|-35.56|23|RN 15 - Rio do Fogo
+C|w|240|-2.88|-39.99|8|Volta do Rio
+C|w|329|-5.13|-36.39|9|Alegria II
+C|w|397|-4.49|-37.77|16|Canoa Quebrada
+C|w|357|-3.10|-39.59|14|Icaraizinho
+C|w|166|-2.83|-41.73|7|Porto do Delta
+C|w|408|-30.07|-50.30|12|Parque Eólico de Osório
+C|b|250|-21.94|-53.94|3|Eldorado
+C|b|503|-21.02|-51.79|4|Fibria MS-II
+C|b|207|-22.51|-54.77|4|Caarapó
+C|w|528|-5.47|-36.33|17|Monte Verde IV
+C|w|180|-12.28|-42.36|5|Morro 1
+C|w|194|-9.44|-41.01|7|Baraúnas IV
+C|w|2846|-5.36|-35.99|91|São Fernando 1
+C|w|671|-3.28|-39.30|26|Mundaú
+C|w|792|-14.01|-42.65|37|Dos Araçás
+C|w|834|-14.36|-42.60|45|Brejinhos B
+C|w|1069|-5.06|-37.01|36|Vila Piauí III
+C|w|377|-30.99|-55.84|8|Coxilha Negra 3
+C|w|982|-5.11|-35.95|36|São Fernando 4
+C|w|663|-9.89|-41.02|22|Baraúnas XV
+C|b|270|-20.66|-51.60|3|Eldorado Brasil
+C|w|172|-32.33|-52.30|7|Vento Aragano I
+C|w|1044|-5.85|-36.35|32|Cajuína B11
+C|w|178|-5.13|-35.70|7|Cumaru I
+C|w|732|-6.19|-36.42|16|Ventos de São Rafael 01
+C|b|265|-30.13|-51.30|2|CMPC
+C|w|733|-11.63|-41.34|22|Ventos de Santa Esperança 15
+C|w|251|-33.58|-53.28|11|Verace IV
+C|w|186|-33.28|-53.04|10|Aura Mirim II
+C|w|266|-33.65|-53.39|14|Chuí V
+C|w|179|-9.04|-38.10|5|Pau Ferro II
+C|w|586|-10.39|-40.48|15|Ventos de São Januário 20
+C|b|255|-5.34|-47.57|1|Suzano Maranhão
+C|w|173|-14.12|-42.49|6|Caetité D
+C|b|465|-24.24|-50.74|2|Klabin Celulose
+C|w|393|-7.36|-40.63|14|Ventos de Santa Edwiges
+C|w|928|-11.21|-42.63|31|Serra do Assuruá 1
+C|w|436|-8.88|-36.75|16|Serra das Vacas A
+C|w|900|-7.65|-40.67|27|Ventos de São Zacarias 01
+C|w|357|-7.54|-40.74|12|Ventos de Santo Onofre II
+C|w|153|-2.95|-39.88|7|Itarema IX
+C|s|213|-7.37|-40.57|7|Caldeirão Grande VII
+C|s|1001|-5.55|-37.04|25|Assu Sol 6
+C|w|1250|-10.80|-41.40|38|Ventos de Santa Luzia 16
+C|w|364|-12.05|-41.49|11|Ventos da Bahia XIII
+C|w|205|-8.73|-36.74|7|Ventos de São Clemente 1
+C|w|247|-4.75|-37.33|7|Gravier
+C|s|85|-7.89|-37.96|5|São Pedro e Paulo I
+C|s|415|-12.32|-42.62|8|Sol do Sertão VIII
+C|s|216|-6.95|-38.00|9|Coremas I
+C|s|81|-21.46|-51.59|3|Dracena 1
+C|s|276|-12.60|-44.10|10|Horizonte MP 1
+C|s|150|-21.89|-49.87|5|Guaimbé 1
+C|s|1364|-17.44|-44.86|32|Hélio Valgas 1
+C|w|1084|-11.09|-41.30|24|Ventos de São Januário 15
+C|w|322|-11.29|-38.80|8|Tucano VII
+C|w|1513|-5.81|-36.06|29|Ventos de Santa Leia 01
+C|w|180|-13.67|-42.58|7|Aura Caetité 03
+C|w|151|-8.72|-41.64|5|Ventos de São Roque 01
+C|s|214|-13.32|-43.33|8|Bom Jesus da Lapa I
+C|w|854|-8.64|-41.51|25|Aura Queimada Nova 02
+C|w|487|-8.89|-41.57|11|Ventos de São Roque 04
+C|s|210|-8.16|-42.56|7|Nova Olinda 8
+C|w|552|-8.01|-40.61|15|Ventos de Santo Antero
+C|s|60|-18.42|-47.06|2|Coromandel 2
+C|s|99|-16.30|-43.67|3|Francisco Sá 1
+C|s|445|-12.05|-45.08|11|Sertão Solar Barreiras XIX
+C|s|327|-5.08|-37.00|5|Serra do Mel I
+C|s|240|-8.07|-39.34|8|Solar Salgueiro
+C|w|688|-10.46|-41.48|26|Campo Largo XII
+C|w|575|-6.91|-36.80|17|Serra do Seridó XI
+C|w|426|-2.67|-42.61|15|Delta 7 II
+C|s|756|-10.11|-45.28|17|São Gonçalo 2
+C|s|35|-10.13|-45.30|1|São Gonçalo 7
+C|s|497|-4.94|-37.83|12|Arapuá 1
+C|s|466|-9.59|-40.56|14|Juazeiro V
+C|s|607|-17.21|-47.17|17|Boa Sorte 1
+C|s|47|-4.60|-37.64|1|Pitombeira
+C|s|65|-18.82|-46.68|2|Guimarânia 1
+C|s|54|-6.91|-37.56|2|Angico I
+C|s|2109|-15.90|-43.49|46|Janaúba 1
+C|s|105|-20.79|-51.53|3|Castilho 1
+C|s|558|-20.67|-51.35|14|Castilho 5
+C|s|31|-10.99|-42.36|1|Assuruá
+C|s|155|-19.88|-50.38|6|Água Vermelha VII
+C|s|458|-7.93|-38.67|11|Bom Nome 1-5
+C|s|119|-8.36|-36.14|4|Sol do Agreste I
+C|s|90|-20.20|-50.04|3|Pedranópolis 1
+C|s|30|-8.55|-42.29|1|Sertão 1
+C|s|30|-9.38|-41.81|1|Sobrado 1
+C|s|216|-8.28|-42.18|7|ETESA 17 São João do Piauí I
+C|s|1430|-15.36|-43.71|38|AC XV
+C|w|493|-7.02|-36.85|14|Serra do Seridó IX
+C|w|586|-10.97|-42.57|16|Assuruá 5 II
+C|s|81|-3.96|-38.40|4|Sol do Futuro I
+C|w|261|-14.80|-42.58|6|Serra das Almas II
+C|s|278|-5.25|-37.98|9|Alex I
+C|w|154|-5.23|-37.10|4|Ventos de Vila Mato Grosso I
+C|s|504|-9.69|-40.68|16|Futura 5
+C|s|256|-11.19|-41.46|6|Solar Irecê
+C|s|290|-5.64|-37.05|8|Mendubim II
+C|s|360|-4.12|-41.47|12|Marangatu 4
+C|s|164|-3.80|-38.92|7|Lavras 1
+C|s|222|-3.67|-38.94|4|Lins 02
+C|w|331|-11.42|-42.16|9|Serra da Mangabeira
+C|w|188|-11.51|-42.13|5|Ventos de Santa Eugenia 10
+C|w|882|-9.00|-41.72|19|Ventos de São Roque 02
+C|s|344|-7.37|-38.79|9|Mauriti 1
+C|s|230|-5.34|-38.81|8|Panatí 1
+C|w|259|-5.24|-37.14|6|Potiguar B 33
+C|s|405|-7.86|-38.83|9|Belmonte 1-1
+C|s|90|-19.77|-47.04|2|Araxá 1
+C|b|203|-18.84|-47.92|1|LD Celulose
+C|s|423|-7.65|-45.19|9|Panorama 01
+C|s|130|-17.63|-44.70|4|Hélio Valgas 3
+C|s|69|-6.80|-38.48|5|Rio do Peixe I
+C|s|85|-16.73|-44.06|1|Advogado Eduardo Soares
+C|s|368|-6.88|-36.95|7|Luzia 2
+C|s|101|-3.32|-39.39|2|Serra do Mato IV
+C|s|164|-7.39|-38.99|6|Milagres I
+C|w|873|-6.74|-36.47|32|Serra da Palmeira XIII
+C|s|118|-5.80|-36.64|4|Dunamis I
+C|s|85|-5.42|-36.23|2|Monte Verde Solar V
+C|s|127|-5.42|-36.21|4|Monte Verde Solar VII
+C|s|48|-8.02|-40.61|1|Sol do Piauí
+C|s|195|-12.32|-42.32|6|Sol de Brotas 1
+C|s|132|-11.17|-42.34|3|Fótons de São Claus 01
+C|s|1647|-15.76|-45.94|35|Arinos 1
+C|s|145|-5.27|-37.13|4|Serra do Mel V
+C|s|105|-16.10|-45.61|4|Urucuia 2
+C|s|750|-17.20|-46.61|17|Boa Sorte 4
+C|w|545|-11.53|-42.57|16|Serra do Assuruá 9
+C|w|396|-12.70|-42.04|9|Ventos de Santa Luzia 13
+C|s|100|-7.61|-45.23|1|Panorama 02
+C|s|235|-3.82|-41.14|3|Fótons de São George 01
+C|s|156|-3.83|-41.14|2|Fótons de São George 04
+C|b|384|-20.48|-53.68|1|Central Geradora Suzano RRP1
+C|w|176|-6.20|-36.08|3|Ventos de São Rafael 08
+C|s|200|-10.95|-41.35|4|Fótons de Santa Larissa 01
+C|s|55|-7.49|-35.00|3|Maravilhas I
+C|s|60|-18.20|-45.27|6|Jusante 1
+C|s|144|-6.34|-38.86|3|Bom Jardim I
+C|s|90|-19.39|-43.82|2|Pedro Leopoldo 1
+C|s|400|-19.77|-51.40|8|Seriemas 1
+C|s|81|-8.31|-36.22|4|Sol do Agreste V
+C|s|350|-14.98|-48.88|7|Barro Alto I
+C|s|43|-8.59|-37.61|9|Ibimirim 1
+C|s|44|-8.69|-41.69|1|Solar Lagoa do Barro I
+C|s|100|-21.54|-53.84|2|Fótons de São Paulino 01

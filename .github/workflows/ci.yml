@@ -20,6 +20,10 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+defaults:
+  run:
+    shell: bash   # liga o pipefail: sem ele, "check | tee" passava mesmo com o check reprovado
+
 jobs:
   dados:
     runs-on: ubuntu-latest
