@@ -63,10 +63,10 @@ def setores():
             want["vab_agro"] = v["id"]
         elif "industria" in n:
             want["vab_industria"] = v["id"]
+        elif "servicos" in n:  # "serviços, exclusive administração…" (antes do teste de administração)
+            want["vab_servicos"] = v["id"]
         elif "administracao" in n:
             want["vab_adm_publica"] = v["id"]
-        elif "servicos" in n:
-            want["vab_servicos"] = v["id"]
     print("variáveis escolhidas:", want, flush=True)
     per = get(f"{API}/periodos")
     anos = [p["id"] for p in per]
