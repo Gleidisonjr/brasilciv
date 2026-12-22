@@ -50,74 +50,78 @@ def get(url, timeout=300, tries=4, **kw):
 
 # ====================================================================== SICOR (BCB)
 OLINDA = "https://olinda.bcb.gov.br/olinda/servico/SICOR/versao/v2/odata"
-RECURSOS = ["CusteioInvestimentoComercialIndustrialSemFiltros", "CusteioMunicipioProduto", "InvestMunicipioProduto",
-            "ProgramaSubprograma", "RegiaoUF"]
+UFS2 = ["11", "12", "13", "14", "15", "16", "17", "21", "22", "23", "24", "25", "26", "27", "28", "29", "31", "32", "33",
+        "35", "41", "42", "43", "50", "51", "52", "53"]
+NUMS = ["QtdCusteio", "VlCusteio", "QtdInvestimento", "VlInvestimento", "QtdComercializacao", "VlComercializacao",
+        "QtdIndustrializacao", "VlIndustrializacao", "AreaCusteio", "AreaInvestimento"]
+# recurso -> (colunas-chave a manter, colunas numéricas)
+SICOR_REC = {
+    "CusteioInvestimentoComercialIndustrialSemFiltros": (["codMunicIbge", "cdEstado", "AnoEmissao", "cdPrograma", "Atividade"], NUMS),
+    "ProgramaSubprogramaRegiaoUF": (["cdEstado", "AnoEmissao", "cdPrograma", "nomePrograma", "Atividade"], NUMS),
+}
+ANOS_SICOR = [2025, 2026]
 
 
 def metadata():
     x = get(f"{OLINDA}/$metadata").text
     (OUT / "sicor_metadata.xml").write_text(x)
-    root = ET.fromstring(x)
-    props = {}
-    for et in root.iter():
-        if et.tag.endswith("EntityType"):
-            props[et.get("Name")] = {p.get("Name"): p.get("Type") for p in et if p.tag.endswith("Property")}
-    print(json.dumps(props, indent=1), flush=True)
-    return props
 
 
-def odata_all(recurso, filt, top=50000):
+def odata_page_all(recurso, filt, select, top=20000):
     rows, skip = [], 0
     while True:
-        url = f"{OLINDA}/{recurso}?$format=json&$top={top}&$skip={skip}" + (f"&$filter={filt}" if filt else "")
-        v = get(url, timeout=900).json()["value"]
+        url = f"{OLINDA}/{recurso}?$format=json&$top={top}&$skip={skip}&$select={select}&$filter={filt}"
+        v = get(url, timeout=900, tries=3).json()["value"]
         rows += v
-        print(f"  {recurso} skip={skip} +{len(v)}", flush=True)
         if len(v) < top:
-            return pd.DataFrame(rows)
+            return rows
         skip += top
 
 
 def sicor():
-    props = metadata()
-    ent = {k.lower(): v for k, v in props.items()}
+    metadata()
     info = {}
-    for rec in RECURSOS:
-        p = ent.get(rec.lower()) or next((v for k, v in ent.items() if rec.lower() in k), None)
-        if p is None:
-            print("sem metadados para", rec, list(ent)[:40], flush=True)
+    for rec, (keys, nums) in SICOR_REC.items():
+        select = ",".join(dict.fromkeys(keys + nums + (["MesEmissao"])))
+        parts = []
+        for ano in ANOS_SICOR:
+            for m in range(1, 13):
+                f = f"AnoEmissao eq '{ano}' and MesEmissao eq '{m:02d}'"
+                try:
+                    rows = odata_page_all(rec, f, select)
+                except Exception as e:  # noqa: BLE001
+                    print(" falhou mês inteiro, tentando por UF:", rec, ano, m, repr(e)[:200], flush=True)
+                    rows = []
+                    for uf in UFS2:
+                        try:
+                            rows += odata_page_all(rec, f + f" and cdEstado eq '{uf}'", select)
+                        except Exception as e2:  # noqa: BLE001
+                            print("  FALHOU", rec, ano, m, uf, repr(e2)[:200], flush=True)
+                            info.setdefault(rec, {}).setdefault("falhas", []).append(f"{ano}-{m:02d}-{uf}")
+                if not rows:
+                    print(" vazio", rec, ano, m, flush=True)
+                    continue
+                d = pd.DataFrame(rows)
+                for c in nums:
+                    d[c] = pd.to_numeric(d[c], errors="coerce")
+                g = d.groupby([k for k in keys], dropna=False)[nums].sum().reset_index()
+                g["mes"] = m
+                parts.append(g)
+                print(f" {rec} {ano}-{m:02d}: {len(d)} linhas, R$ {d.VlCusteio.sum() + d.VlInvestimento.sum() + d.VlComercializacao.sum() + d.VlIndustrializacao.sum():,.0f}", flush=True)
+        if not parts:
             continue
-        ano = next((c for c in p if norm(c) in ("anoemissao", "ano")), None) or next((c for c in p if "ano" in norm(c)), None)
-        filt = None
-        if ano:
-            q = "'2024'" if p[ano] == "Edm.String" else "2024"
-            filt = f"{ano} ge {q}"
-        t0 = time.time()
-        try:
-            df = odata_all(rec, filt)
-        except Exception as e:  # noqa: BLE001
-            print("falhou com filtro", filt, e, flush=True)
-            df = odata_all(rec, None)
-        print(rec, df.shape, f"{time.time() - t0:.0f}s", flush=True)
-        print(df.head(5).to_string(), flush=True)
-        info[rec] = {"linhas_brutas": len(df), "colunas": list(df.columns), "filtro": filt}
-        if df.empty:
-            continue
-        num = [c for c in df.columns if pd.api.types.is_numeric_dtype(df[c]) and norm(c).startswith(("vl", "qtd", "area", "valor"))]
-        keys = [c for c in df.columns if c not in num]
-        # descarta colunas textuais redundantes com códigos (nomes de município/UF), mantém produto/programa
-        drop = [c for c in keys if norm(c) in ("municipio", "nomemunicipio", "nomeuf", "uf", "regiao", "nomeregiao")]
-        if any("ibge" in norm(c) or norm(c) in ("cdmunicipio", "codmunicipio") for c in keys):
-            keys = [c for c in keys if c not in drop]
-        g = df.groupby(keys, dropna=False)[num].sum().reset_index()
-        g.to_csv(OUT / f"sicor_{rec}.csv.gz", index=False, compression="gzip")
-        info[rec]["linhas_agregadas"] = len(g)
-        for c in num:
-            if "ano" in "".join(norm(k) for k in keys):
-                anoc = next(k for k in keys if "ano" in norm(k))
-                print("  soma", c, g.groupby(anoc)[c].sum().to_dict(), flush=True)
+        df = pd.concat(parts, ignore_index=True)
+        # mensal fica só no recurso nacional/UF (pequeno); municipal agrega no ano
+        if rec.startswith("Custeio"):
+            df = df.groupby(keys, dropna=False)[nums].sum().reset_index()
+        df.to_csv(OUT / f"sicor_{rec}.csv.gz", index=False, compression="gzip")
+        info.setdefault(rec, {})["linhas"] = len(df)
+        print(rec, df.shape, flush=True)
+        print(df.groupby("AnoEmissao")[nums].sum().to_string(), flush=True)
     (OUT / "sicor_info.json").write_text(json.dumps(info, ensure_ascii=False, indent=1))
-    return f"{OLINDA}/", sum(v.get("linhas_agregadas", 0) for v in info.values()), "SICOR emissões 2024–2026 (Matriz de Dados do Crédito Rural)"
+    if not info:
+        raise RuntimeError("SICOR sem dados")
+    return f"{OLINDA}/", sum(v.get("linhas", 0) for v in info.values()), "SICOR emissões 2025–2026 (Matriz de Dados do Crédito Rural)"
 
 
 # ====================================================================== SIDRA (IBGE)
@@ -152,28 +156,28 @@ def tidy(df, cat=None):
 
 def sidra_alvo():
     feitos = {}
-    # PAM 5457: área plantada (8331), área colhida (216) e valor da produção (215) — total das lavouras
-    df = sidra("t/5457/n6/all/v/8331,216,215/p/2023,2024,2025/c782/40471")
+    # PAM 5457: área plantada (8331), área colhida (216), valor da produção (215) — total das lavouras (c782 = 0)
+    df = sidra("t/5457/n6/all/v/8331,216,215/p/2024,2025/c782/0")
     d = tidy(df); d.to_csv(OUT / "pam_total.csv", index=False); feitos["pam_total"] = len(d)
     print(d.groupby(["ano", "var"]).valor.apply(lambda s: pd.to_numeric(s, errors="coerce").sum()), flush=True)
-    # PAM 5457 por produto, 2025: valor (215) e área colhida (216)
-    df = sidra_uf("t/5457/{n6}/v/215,216/p/2025/c782/allxt")
-    d = tidy(df, "Produto"); d = d[pd.to_numeric(d.valor, errors="coerce") > 0]
-    d.to_csv(OUT / "pam_produtos_2025.csv.gz", index=False, compression="gzip"); feitos["pam_produtos"] = len(d)
-    # PPM 74: produção de origem animal, valor (215)
-    df = sidra("t/74/n6/all/v/215/p/2023,2024,2025/c80/all")
-    d = tidy(df, "Tipo de produto"); d.to_csv(OUT / "ppm_origem_animal.csv", index=False); feitos["ppm74"] = len(d)
-    # PPM 3940: aquicultura, valor (215) — total
-    df = sidra("t/3940/n6/all/v/215/p/2023,2024,2025")
-    d = tidy(df); d.to_csv(OUT / "ppm_aquicultura.csv", index=False); feitos["ppm3940"] = len(d)
-    # PPM 3939: rebanhos (105) 2023 (2025 já está em raw_coleta)
-    # PEVS: silvicultura (291, v143) e extração vegetal (289, v145), valor
+    # PAM 5457 por produto, 2025: valor (215), uma variável por consulta (limite de 100 mil valores)
     out = []
-    for t, v, nome in [(291, 143, "silvicultura"), (289, 145, "extracao")]:
-        d = tidy(sidra(f"t/{t}/n6/all/v/{v}/p/2023,2024,2025")); d["tipo"] = nome; out.append(d)
-    pd.concat(out).to_csv(OUT / "pevs_valor.csv", index=False); feitos["pevs"] = sum(map(len, out))
+    for v in (215,):
+        df = sidra_uf("t/5457/{n6}/v/%d/p/2025/c782/allxt" % v)
+        d = tidy(df, "Produto"); d = d[pd.to_numeric(d.valor, errors="coerce") > 0]; out.append(d)
+    d = pd.concat(out); d.to_csv(OUT / "pam_produtos_2025.csv.gz", index=False, compression="gzip"); feitos["pam_produtos"] = len(d)
+    # PPM 74: produção de origem animal, valor (215)
+    df = sidra("t/74/n6/all/v/215/p/2024,2025/c80/all")
+    d = tidy(df, "Tipo de produto"); d.to_csv(OUT / "ppm_origem_animal.csv", index=False); feitos["ppm74"] = len(d)
+    print(d.groupby(["ano", "cat"]).valor.apply(lambda s: pd.to_numeric(s, errors="coerce").sum()), flush=True)
+    # totais Brasil para conferência
+    for t, extra in [("5457", "v/8331,216,215/p/2025/c782/0"), ("74", "v/215/p/2025/c80/all"), ("3940", "v/215/p/2025"),
+                     ("291", "v/143/p/2025"), ("289", "v/145/p/2025")]:
+        df = sidra(f"t/{t}/n1/all/{extra}")
+        df.to_csv(OUT / f"brasil_{t}.csv", index=False)
+        print(t, df.to_string()[:1500], flush=True)
     print(feitos, flush=True)
-    return f"{SIDRA}/t/5457,74,3940,291,289", sum(feitos.values()), "PAM/PPM/PEVS 2023–2025"
+    return f"{SIDRA}/t/5457,74", sum(feitos.values()), "PAM 2025 (5457), PPM 2025 (74)"
 
 
 # ====================================================================== preços
@@ -247,9 +251,17 @@ def precos():
 CKAN = "https://dados.agricultura.gov.br/api/3/action/package_show?id=sisser3"
 
 
+PSR_DIRETO = [("PSR - 2025", "https://dados.agricultura.gov.br/dataset/baefdc68-9bad-4204-83e8-f2888b79ab48/resource/"
+                            "ac7e4351-974f-4958-9294-627c5cbf289a/download/dados_abertos_psr_2025csv.csv")]
+
+
 def psr():
-    pk = get(CKAN).json()["result"]
-    res = [(r.get("name") or "", r["url"]) for r in pk["resources"]]
+    try:
+        pk = get(CKAN, timeout=120, tries=2).json()["result"]
+        res = [(r.get("name") or "", r["url"]) for r in pk["resources"]]
+    except Exception as e:  # noqa: BLE001
+        print("CKAN indisponível, usando URL direta:", repr(e)[:200], flush=True)
+        res = PSR_DIRETO
     print(json.dumps(res, ensure_ascii=False, indent=1), flush=True)
     alvo = [(n, u) for n, u in res if re.search(r"2025|2026", n + u) and u.lower().split("?")[0].endswith((".csv", ".zip"))]
     if not alvo:
