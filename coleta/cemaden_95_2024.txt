@@ -1,0 +1,196 @@
+=== página 1
+GeocodigMounicípio UF
+1301100 Careiro AM
+2109452 Raposa MA
+2701704 Capela AL
+3110509 Camanducaia MG
+3503208 Araraquara SP
+3512209 Conchal SP
+3523404 Itatiba SP
+3537800 Piedade SP
+3538709 Piracicaba SP
+3545803 Santa Bárbara D´oeste SP
+3548906 São Carlos SP
+4200101 Abelardo Luz SC
+4200507 Águas de Chapecó SC
+4200903 Angelina SC
+4201307 Araquari SC
+4201505 Armazém SC
+4201802 Atalanta SC
+4202073 Balneário Gaivota SC
+4202305 Biguaçu SC
+4202438 Bocaina do Sul SC
+4203501 Campo Erê SC
+4204194 Chapadão do Lageado SC
+4204301 Concórdia SC
+4204806 Curitibanos SC
+4205001 Dionísio Cerqueira SC
+4205209 Erval Velho SC
+4205506 Fraiburgo SC
+4206108 Grão Pará SC
+4207007 Içara SC
+4207502 Indaial SC
+4207700 Ipumirim SC
+4207809 Irani SC
+4207908 Irineópolis SC
+4208005 Itá SC
+4208104 Itaiópolis SC
+4209409 Laguna SC
+4209805 Leoberto Leal SC
+4209854 Lindóia do Sul SC
+4210605 Massaranduba SC
+4211108 Monte Castelo SC
+4211256 Morro Grande SC e?
+4211751 Otacílio Costa SC
+4212205 Papanduva SC
+4212700 Petrolândia SC
+4213401 Ponte Serrada SC
+4213807 Praia Grande SC
+4214102 Presidente Nereu SC
+4214201 Quilombo SC
+=== tabela
+Geocodi|gMounicípio|UF||e?
+1301100|Careiro|AM||
+2109452|Raposa|MA||
+2701704|Capela|AL||
+3110509|Camanducaia|MG||
+3503208|Araraquara|SP||
+3512209|Conchal|SP||
+3523404|Itatiba|SP||
+3537800|Piedade|SP||
+3538709|Piracicaba|SP||
+3545803|Santa Bárbara D´oeste|SP||
+3548906|São Carlos|SP||
+4200101|Abelardo Luz|SC||
+4200507|Águas de Chapecó|SC||
+4200903|Angelina|SC||
+4201307|Araquari|SC||
+4201505|Armazém|SC||
+4201802|Atalanta|SC||
+4202073|Balneário Gaivota|SC||
+4202305|Biguaçu|SC||
+4202438|Bocaina do Sul|SC||
+4203501|Campo Erê|SC||
+4204194|Chapadão do Lageado|SC||
+4204301|Concórdia|SC||
+4204806|Curitibanos|SC||
+4205001|Dionísio Cerqueira|SC||
+4205209|Erval Velho|SC||
+4205506|Fraiburgo|SC||
+4206108|Grão Pará|SC||
+4207007|Içara|SC||
+4207502|Indaial|SC||
+4207700|Ipumirim|SC||
+4207809|Irani|SC||
+4207908|Irineópolis|SC||
+4208005|Itá|SC||
+4208104|Itaiópolis|SC||
+4209409|Laguna|SC||
+4209805|Leoberto Leal|SC||
+4209854|Lindóia do Sul|SC||
+4210605|Massaranduba|SC||
+4211108|Monte Castelo|SC||
+4211256|Morro Grande|SC||
+4211751|Otacílio Costa|SC||
+4212205|Papanduva|SC||
+4212700|Petrolândia|SC||
+4213401|Ponte Serrada|SC||
+4213807|Praia Grande|SC||
+4214102|Presidente Nereu|SC||
+4214201|Quilombo|SC||
+=== página 2
+4215059 Rio Rufino SC
+4215604 Santa Rosa de Lima SC
+4215653 Santa Rosa do Sul SC
+4215679 Santa Terezinha SC
+4216107 São Domingos SC
+4216404 São João do Sul SC
+4216800 São José do Cerrito SC e
+4217105 São Martinho SC
+4217253 São Pedro de Alcântara SC
+4217501 Seara SC
+4217907 Tangará SC
+4218251 Timbó Grande SC
+4219309 Videira SC
+4219705 Xaxim SC
+4302352 Bom Princípio RS
+4311775 Maquiné RS
+4318002 São Borja RS
+4321832 Três Forquilhas RS
+5006606 Ponta Porã MS
+5101803 Barra do Garças MT
+5201405 Aparecida de Goiânia GO
+5204508 Caldas Novas GO
+5208707 Goiânia GO
+5300108 Brasília DF
+2308005 Massapê CE
+3126802 Frei Gaspar MG
+3131802 Itabirinha MG
+3202652 Irupi ES
+3205069 Venda Nova do Imigrante ES
+4101804 Araucária PR
+4203808 Canoinhas SC
+4203907 Capinzal SC
+4206306 Guabiruba SC
+4206504 Guaramirim SC
+4210506 Maravilha SC
+4211702 Orleans SC
+4214607 Rio do Oeste SC
+4215307 Salete SC
+4216206 São Francisco do Sul SC
+4218608 Trombudo Central SC
+4219408 Witmarsum SC
+4310504 Iraí RS
+4318705 São Leopoldo RS
+5001102 Aquidauana MS
+5002100 Bela Vista MS
+5003306 Coxim MS
+5003702 Dourados MS
+=== tabela
+4215059|Rio Rufino|SC||e
+4215604|Santa Rosa de Lima|SC||
+4215653|Santa Rosa do Sul|SC||
+4215679|Santa Terezinha|SC||
+4216107|São Domingos|SC||
+4216404|São João do Sul|SC||
+4216800|São José do Cerrito|SC||
+4217105|São Martinho|SC||
+4217253|São Pedro de Alcântara|SC||
+4217501|Seara|SC||
+4217907|Tangará|SC||
+4218251|Timbó Grande|SC||
+4219309|Videira|SC||
+4219705|Xaxim|SC||
+4302352|Bom Princípio|RS||
+4311775|Maquiné|RS||
+4318002|São Borja|RS||
+4321832|Três Forquilhas|RS||
+5006606|Ponta Porã|MS||
+5101803|Barra do Garças|MT||
+5201405|Aparecida de Goiânia|GO||
+5204508|Caldas Novas|GO||
+5208707|Goiânia|GO||
+5300108|Brasília|DF||
+2308005|Massapê|CE||
+3126802|Frei Gaspar|MG||
+3131802|Itabirinha|MG||
+3202652|Irupi|ES||
+3205069|Venda Nova do Imigrante|ES||
+4101804|Araucária|PR||
+4203808|Canoinhas|SC||
+4203907|Capinzal|SC||
+4206306|Guabiruba|SC||
+4206504|Guaramirim|SC||
+4210506|Maravilha|SC||
+4211702|Orleans|SC||
+4214607|Rio do Oeste|SC||
+4215307|Salete|SC||
+4216206|São Francisco do Sul|SC||
+4218608|Trombudo Central|SC||
+4219408|Witmarsum|SC||
+4310504|Iraí|RS||
+4318705|São Leopoldo|RS||
+5001102|Aquidauana|MS||
+5002100|Bela Vista|MS||
+5003306|Coxim|MS||
+5003702|Dourados|MS||

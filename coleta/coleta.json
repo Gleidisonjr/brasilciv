@@ -1,0 +1,215 @@
+{
+ "risco": {
+  "status": "ok",
+  "diretorios": [
+   "https://geoftp.ibge.gov.br/organizacao_do_territorio/tipologias_do_territorio/populacao_em_areas_de_risco_no_brasil/"
+  ],
+  "arquivos": [
+   {
+    "url": "https://geoftp.ibge.gov.br/organizacao_do_territorio/tipologias_do_territorio/populacao_em_areas_de_risco_no_brasil/Tabelas/PARBR2018_VariaveisDomicilio.ods",
+    "file": "ao_do_territorio_tipologias_do_territorio_populacao_em_areas_de_risco_no_brasil_Tabelas_PARBR2018_VariaveisDomicilio.ods",
+    "bytes": 2238393
+   },
+   {
+    "url": "https://geoftp.ibge.gov.br/organizacao_do_territorio/tipologias_do_territorio/populacao_em_areas_de_risco_no_brasil/Tabelas/PARBR2018_VariaveisDomicilio.xls",
+    "file": "ao_do_territorio_tipologias_do_territorio_populacao_em_areas_de_risco_no_brasil_Tabelas_PARBR2018_VariaveisDomicilio.xls",
+    "bytes": 5495808
+   },
+   {
+    "url": "https://geoftp.ibge.gov.br/organizacao_do_territorio/tipologias_do_territorio/populacao_em_areas_de_risco_no_brasil/Tabelas/PARBR2018_VariaveisDomicilio.xlsx",
+    "file": "o_do_territorio_tipologias_do_territorio_populacao_em_areas_de_risco_no_brasil_Tabelas_PARBR2018_VariaveisDomicilio.xlsx",
+    "bytes": 3224234
+   },
+   {
+    "url": "https://geoftp.ibge.gov.br/organizacao_do_territorio/tipologias_do_territorio/populacao_em_areas_de_risco_no_brasil/Tabelas/PARBR2018_VariaveisMorador.ods",
+    "file": "acao_do_territorio_tipologias_do_territorio_populacao_em_areas_de_risco_no_brasil_Tabelas_PARBR2018_VariaveisMorador.ods",
+    "bytes": 3446449
+   },
+   {
+    "url": "https://geoftp.ibge.gov.br/organizacao_do_territorio/tipologias_do_territorio/populacao_em_areas_de_risco_no_brasil/Tabelas/PARBR2018_VariaveisMorador.xls",
+    "file": "acao_do_territorio_tipologias_do_territorio_populacao_em_areas_de_risco_no_brasil_Tabelas_PARBR2018_VariaveisMorador.xls",
+    "bytes": 7550976
+   },
+   {
+    "url": "https://geoftp.ibge.gov.br/organizacao_do_territorio/tipologias_do_territorio/populacao_em_areas_de_risco_no_brasil/Tabelas/PARBR2018_VariaveisMorador.xlsx",
+    "file": "cao_do_territorio_tipologias_do_territorio_populacao_em_areas_de_risco_no_brasil_Tabelas_PARBR2018_VariaveisMorador.xlsx",
+    "bytes": 4834089
+   },
+   {
+    "url": "https://geoftp.ibge.gov.br/organizacao_do_territorio/tipologias_do_territorio/populacao_em_areas_de_risco_no_brasil/base_de_dados/PARBR2018_BATER.zip",
+    "file": "ganizacao_do_territorio_tipologias_do_territorio_populacao_em_areas_de_risco_no_brasil_base_de_dados_PARBR2018_BATER.zip",
+    "bytes": 5025488
+   },
+   {
+    "url": "https://geoftp.ibge.gov.br/organizacao_do_territorio/tipologias_do_territorio/populacao_em_areas_de_risco_no_brasil/base_de_dados/PARBR2018_BATER_LEIA_ME.txt",
+    "file": "o_do_territorio_tipologias_do_territorio_populacao_em_areas_de_risco_no_brasil_base_de_dados_PARBR2018_BATER_LEIA_ME.txt",
+    "bytes": 1500
+   }
+  ],
+  "segundos": 43
+ },
+ "cemaden": {
+  "status": "ok",
+  "arquivos": {
+   "cemaden_1038_2021": {
+    "url": "https://www.gov.br/cemaden/pt-br/cemaden-amplia-a-lista-de-municipios-monitorados-de-1038-para-1133/MunicipiosMonitorados2021.pdf",
+    "paginas": 21,
+    "bytes_pdf": 640794
+   },
+   "cemaden_95_2024": {
+    "url": "https://www.gov.br/cemaden/pt-br/cemaden-amplia-a-lista-de-municipios-monitorados-de-1038-para-1133/95_munic_Lista_.pdf",
+    "paginas": 2,
+    "bytes_pdf": 440583
+   },
+   "casacivil_suscetiveis_2025": {
+    "url": "https://www.gov.br/casacivil/pt-br/assuntos/cadastro-de-municipios-suscetiveis-a-eventos-de-enxurradas-e-inundacoes/NotaTecnica1.2025_SADJVISEPACCCeAnexoI.pdf",
+    "paginas": 18,
+    "bytes_pdf": 878962
+   },
+   "midr_prioritarios_2024": {
+    "url": "https://www.gov.br/mdr/pt-br/centrais-de-conteudo/publicacoes/protecao-e-defesa-civil-sedec/municpios_prioritarios_2024.pdf",
+    "paginas": 59,
+    "bytes_pdf": 333290
+   }
+  },
+  "segundos": 20
+ },
+ "adapta": {
+  "status": "ok",
+  "indicadores": {
+   "2": {
+    "url": "https://sistema.adaptabrasil.mcti.gov.br/api/mapa-dados/BR/municipio/2/2020/null/adaptabrasil",
+    "ano": 2020,
+    "desc": "Recursos hídricos: risco de estresse hídrico",
+    "n": 5570
+   },
+   "3": {
+    "url": "https://sistema.adaptabrasil.mcti.gov.br/api/mapa-dados/BR/municipio/3/2020/null/adaptabrasil",
+    "ano": 2020,
+    "desc": "RH: vulnerabilidade",
+    "n": 5570
+   },
+   "4": {
+    "url": "https://sistema.adaptabrasil.mcti.gov.br/api/mapa-dados/BR/municipio/4/2020/null/adaptabrasil",
+    "ano": 2020,
+    "desc": "RH: exposição",
+    "n": 5570
+   },
+   "5": {
+    "url": "https://sistema.adaptabrasil.mcti.gov.br/api/mapa-dados/BR/municipio/5/2020/null/adaptabrasil",
+    "ano": 2020,
+    "desc": "RH: ameaça de escassez hídrica",
+    "n": 5570
+   },
+   "6": {
+    "url": "https://sistema.adaptabrasil.mcti.gov.br/api/mapa-dados/BR/municipio/6/2020/null/adaptabrasil",
+    "ano": 2020,
+    "desc": "RH: sensibilidade",
+    "n": 5570
+   },
+   "7": {
+    "url": "https://sistema.adaptabrasil.mcti.gov.br/api/mapa-dados/BR/municipio/7/2020/null/adaptabrasil",
+    "ano": 2020,
+    "desc": "RH: capacidade adaptativa",
+    "n": 5570
+   },
+   "60001": {
+    "url": "https://sistema.adaptabrasil.mcti.gov.br/api/mapa-dados/BR/municipio/60001/2015/null/adaptabrasil",
+    "ano": 2015,
+    "desc": "Desastres: risco de deslizamento",
+    "n": 5570
+   },
+   "60002": {
+    "url": "https://sistema.adaptabrasil.mcti.gov.br/api/mapa-dados/BR/municipio/60002/2015/null/adaptabrasil",
+    "ano": 2015,
+    "desc": "Deslizamento: vulnerabilidade",
+    "n": 5570
+   },
+   "60003": {
+    "url": "https://sistema.adaptabrasil.mcti.gov.br/api/mapa-dados/BR/municipio/60003/2015/null/adaptabrasil",
+    "ano": 2015,
+    "desc": "Deslizamento: exposição",
+    "n": 5570
+   },
+   "60004": {
+    "url": "https://sistema.adaptabrasil.mcti.gov.br/api/mapa-dados/BR/municipio/60004/2015/null/adaptabrasil",
+    "ano": 2015,
+    "desc": "Deslizamento: ameaça",
+    "n": 5570
+   },
+   "60005": {
+    "url": "https://sistema.adaptabrasil.mcti.gov.br/api/mapa-dados/BR/municipio/60005/2015/null/adaptabrasil",
+    "ano": 2015,
+    "desc": "Deslizamento: capacidade adaptativa",
+    "n": 5570
+   },
+   "60006": {
+    "url": "https://sistema.adaptabrasil.mcti.gov.br/api/mapa-dados/BR/municipio/60006/2015/null/adaptabrasil",
+    "ano": 2015,
+    "desc": "Deslizamento: sensibilidade",
+    "n": 5570
+   },
+   "60041": {
+    "url": "https://sistema.adaptabrasil.mcti.gov.br/api/mapa-dados/BR/municipio/60041/2015/null/adaptabrasil",
+    "ano": 2015,
+    "desc": "Desastres: risco de inundações, enxurradas e alagamentos",
+    "n": 5570
+   },
+   "60042": {
+    "url": "https://sistema.adaptabrasil.mcti.gov.br/api/mapa-dados/BR/municipio/60042/2015/null/adaptabrasil",
+    "ano": 2015,
+    "desc": "Inundação: vulnerabilidade",
+    "n": 5570
+   },
+   "60043": {
+    "url": "https://sistema.adaptabrasil.mcti.gov.br/api/mapa-dados/BR/municipio/60043/2015/null/adaptabrasil",
+    "ano": 2015,
+    "desc": "Inundação: exposição",
+    "n": 5570
+   },
+   "60044": {
+    "url": "https://sistema.adaptabrasil.mcti.gov.br/api/mapa-dados/BR/municipio/60044/2015/null/adaptabrasil",
+    "ano": 2015,
+    "desc": "Inundação: ameaça",
+    "n": 5570
+   },
+   "60045": {
+    "url": "https://sistema.adaptabrasil.mcti.gov.br/api/mapa-dados/BR/municipio/60045/2015/null/adaptabrasil",
+    "ano": 2015,
+    "desc": "Inundação: capacidade adaptativa",
+    "n": 5570
+   },
+   "60046": {
+    "url": "https://sistema.adaptabrasil.mcti.gov.br/api/mapa-dados/BR/municipio/60046/2015/null/adaptabrasil",
+    "ano": 2015,
+    "desc": "Inundação: sensibilidade",
+    "n": 5570
+   },
+   "5001": {
+    "url": "https://sistema.adaptabrasil.mcti.gov.br/api/mapa-dados/BR/municipio/5001/2017/null/adaptabrasil",
+    "ano": 2017,
+    "desc": "Segurança alimentar: risco à disponibilidade de alimentos",
+    "n": 5570
+   },
+   "5002": {
+    "url": "https://sistema.adaptabrasil.mcti.gov.br/api/mapa-dados/BR/municipio/5002/2017/null/adaptabrasil",
+    "ano": 2017,
+    "desc": "SA disp.: vulnerabilidade",
+    "n": 5570
+   },
+   "5005": {
+    "url": "https://sistema.adaptabrasil.mcti.gov.br/api/mapa-dados/BR/municipio/5005/2017/null/adaptabrasil",
+    "ano": 2017,
+    "desc": "SA disp.: sensibilidade",
+    "n": 5570
+   },
+   "5006": {
+    "url": "https://sistema.adaptabrasil.mcti.gov.br/api/mapa-dados/BR/municipio/5006/2017/null/adaptabrasil",
+    "ano": 2017,
+    "desc": "SA disp.: capacidade adaptativa",
+    "n": 5570
+   }
+  },
+  "segundos": 20
+ }
+}

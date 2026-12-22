@@ -1,0 +1,2120 @@
+=== página 1
+MUNICÍPIO UF
+Brasiléia AC
+Epitaciolândia AC
+Feijó AC
+Jordão AC
+Rio Branco AC
+Tarauacá AC
+Xapuri AC
+Barra de São Miguel AL
+Branquinha AL
+Cajueiro AL
+Campestre AL
+Colônia Leopoldina AL
+Coruripe AL
+Feliz Deserto AL
+Joaquim Gomes AL
+Limoeiro de Anadia AL
+Maceió AL
+Maragogi AL
+Marechal Deodoro AL
+Matriz de Camaragibe AL
+Murici AL
+Paripueira AL
+Paulo Jacinto AL
+Quebrangulo AL
+Santana do Mundaú AL
+São José da Laje AL
+São Luís do Quitunde AL
+São Miguel dos Campos AL
+Satuba AL
+União dos Palmares AL
+Viçosa AL
+Alvarães AM
+Amaturá AM
+Anamã AM
+Anori AM
+Apuí AM
+Atalaia do Norte AM
+Autazes AM
+Barreirinha AM
+Benjamin Constant AM
+Beruri AM
+Boa Vista Ddo Ramos AM
+Boca do Acre AM
+Borba AM
+Caapiranga AM
+Canutama AM
+Carauari AM
+Careiro da Várzea AM
+Codajás AM
+=== tabela
+MUNICÍPIO|UF
+Brasiléia|AC
+Epitaciolândia|AC
+Feijó|AC
+Jordão|AC
+Rio Branco|AC
+Tarauacá|AC
+Xapuri|AC
+Barra de São Miguel|AL
+Branquinha|AL
+Cajueiro|AL
+Campestre|AL
+Colônia Leopoldina|AL
+Coruripe|AL
+Feliz Deserto|AL
+Joaquim Gomes|AL
+Limoeiro de Anadia|AL
+Maceió|AL
+Maragogi|AL
+Marechal Deodoro|AL
+Matriz de Camaragibe|AL
+Murici|AL
+Paripueira|AL
+Paulo Jacinto|AL
+Quebrangulo|AL
+Santana do Mundaú|AL
+São José da Laje|AL
+São Luís do Quitunde|AL
+São Miguel dos Campos|AL
+Satuba|AL
+União dos Palmares|AL
+Viçosa|AL
+Alvarães|AM
+Amaturá|AM
+Anamã|AM
+Anori|AM
+Apuí|AM
+Atalaia do Norte|AM
+Autazes|AM
+Barreirinha|AM
+Benjamin Constant|AM
+Beruri|AM
+Boa Vista Ddo Ramos|AM
+Boca do Acre|AM
+Borba|AM
+Caapiranga|AM
+Canutama|AM
+Carauari|AM
+Careiro da Várzea|AM
+Codajás|AM
+=== página 2
+Eirunepé AM
+Envira AM
+Fonte Boa AM
+Guajará AM
+Humaitá AM
+Ipixuna AM
+Iranduba AM
+Itacoatiara AM
+Itapiranga AM
+Japurá AM
+Juruá AM
+Jutaí AM
+Lábrea AM
+Manacapuru AM
+Manaus AM
+Manicoré AM
+Maués AM
+Nhamundá AM
+Nova Olinda do Norte AM
+Novo Aripuanã AM
+Parintins AM
+Pauini AM
+Presidente Figueiredo AM
+Rio Preto da Eva AM
+Santo Antônio do Içá AM
+São Gabriel da Cachoeira AM
+São Paulo de Olivença AM
+São Sebastião do Uatumã AM
+Silves AM
+Tabatinga AM
+Tapauá AM
+Tefé AM
+Tonantins AM
+Uarini AM
+Urucará AM
+Urucurituba AM
+Macapá AP
+Santana AP
+Amélia Rodrigues BA
+América Dourada BA
+Barra do Rocha BA
+Belmonte BA
+Bom Jesus da Lapa BA
+Cachoeira BA
+Camacan BA
+Camamu BA
+Candeias BA
+Caravelas BA
+Gandu BA
+Guaratinga BA
+=== tabela
+Eirunepé|AM
+Envira|AM
+Fonte Boa|AM
+Guajará|AM
+Humaitá|AM
+Ipixuna|AM
+Iranduba|AM
+Itacoatiara|AM
+Itapiranga|AM
+Japurá|AM
+Juruá|AM
+Jutaí|AM
+Lábrea|AM
+Manacapuru|AM
+Manaus|AM
+Manicoré|AM
+Maués|AM
+Nhamundá|AM
+Nova Olinda do Norte|AM
+Novo Aripuanã|AM
+Parintins|AM
+Pauini|AM
+Presidente Figueiredo|AM
+Rio Preto da Eva|AM
+Santo Antônio do Içá|AM
+São Gabriel da Cachoeira|AM
+São Paulo de Olivença|AM
+São Sebastião do Uatumã|AM
+Silves|AM
+Tabatinga|AM
+Tapauá|AM
+Tefé|AM
+Tonantins|AM
+Uarini|AM
+Urucará|AM
+Urucurituba|AM
+Macapá|AP
+Santana|AP
+Amélia Rodrigues|BA
+América Dourada|BA
+Barra do Rocha|BA
+Belmonte|BA
+Bom Jesus da Lapa|BA
+Cachoeira|BA
+Camacan|BA
+Camamu|BA
+Candeias|BA
+Caravelas|BA
+Gandu|BA
+Guaratinga|BA
+=== página 3
+Igrapiúna BA
+Ilhéus BA
+Itabuna BA
+Itacaré BA
+Itagimirim BA
+Itamaraju BA
+Itapetinga BA
+Itororó BA
+Ituberá BA
+Jacobina BA
+Jaguaquara BA
+Juazeiro BA
+Lajedinho BA
+Lapão BA
+Lauro de Freitas BA
+Malhada BA
+Maragogipe BA
+Medeiros Neto BA
+Morpará BA
+Mutuípe BA
+Nazaré BA
+Nova Viçosa BA
+Pau Brasil BA
+Porto Seguro BA
+Prado BA
+Salvador BA
+Santa Cruz Cabrália BA
+Santa Luzia BA
+Santo Amaro BA
+São Félix BA
+Senhor do Bonfim BA
+Simões Filho BA
+Taperoá BA
+Valença BA
+Vitória da Conquista BA
+Acaraú CE
+Amontada CE
+Aurora CE
+Baturité CE
+Bela Cruz CE
+Canindé CE
+Caridade CE
+Caucaia CE
+Chaval CE
+Coreaú CE
+Crateús CE
+Crato CE
+Fortaleza CE
+Granja CE
+Icó CE
+=== tabela
+Igrapiúna|BA
+Ilhéus|BA
+Itabuna|BA
+Itacaré|BA
+Itagimirim|BA
+Itamaraju|BA
+Itapetinga|BA
+Itororó|BA
+Ituberá|BA
+Jacobina|BA
+Jaguaquara|BA
+Juazeiro|BA
+Lajedinho|BA
+Lapão|BA
+Lauro de Freitas|BA
+Malhada|BA
+Maragogipe|BA
+Medeiros Neto|BA
+Morpará|BA
+Mutuípe|BA
+Nazaré|BA
+Nova Viçosa|BA
+Pau Brasil|BA
+Porto Seguro|BA
+Prado|BA
+Salvador|BA
+Santa Cruz Cabrália|BA
+Santa Luzia|BA
+Santo Amaro|BA
+São Félix|BA
+Senhor do Bonfim|BA
+Simões Filho|BA
+Taperoá|BA
+Valença|BA
+Vitória da Conquista|BA
+Acaraú|CE
+Amontada|CE
+Aurora|CE
+Baturité|CE
+Bela Cruz|CE
+Canindé|CE
+Caridade|CE
+Caucaia|CE
+Chaval|CE
+Coreaú|CE
+Crateús|CE
+Crato|CE
+Fortaleza|CE
+Granja|CE
+Icó|CE
+=== página 4
+Iguatu CE
+Irauçuba CE
+Itaiçaba CE
+Jaguaruana CE
+Juazeiro do Norte CE
+Lavras da Mangabeira CE
+Limoeiro do Norte CE
+Madalena CE
+Maracanaú CE
+Maranguape CE
+Marco CE
+Mauriti CE
+Meruoca CE
+Missão Velha CE
+Morada Nova CE
+Moraújo CE
+Morrinhos CE
+Pacoti CE
+Pacujá CE
+Quixeramobim CE
+Quixeré CE
+Russas CE
+Santana do Acaraú CE
+Sobral CE
+Tabuleiro do Norte CE
+Viçosa do Ceará CE
+Afonso Cláudio ES
+Água Doce do Norte ES
+Alegre ES
+Alfredo Chaves ES
+Anchieta ES
+Apiacá ES
+Aracruz ES
+Atilio Vivacqua ES
+Baixo Guandu ES
+Barra de São Francisco ES
+Boa Esperança ES
+Bom Jesus do Norte ES
+Brejetuba ES
+Cachoeiro de Itapemirim ES
+Cariacica ES
+Castelo ES
+Colatina ES
+Conceição da Barra ES
+Conceição do Castelo ES
+Domingos Martins ES
+Ecoporanga ES
+Fundão ES
+Governador Lindenberg ES
+Guaçuí ES
+=== tabela
+Iguatu|CE
+Irauçuba|CE
+Itaiçaba|CE
+Jaguaruana|CE
+Juazeiro do Norte|CE
+Lavras da Mangabeira|CE
+Limoeiro do Norte|CE
+Madalena|CE
+Maracanaú|CE
+Maranguape|CE
+Marco|CE
+Mauriti|CE
+Meruoca|CE
+Missão Velha|CE
+Morada Nova|CE
+Moraújo|CE
+Morrinhos|CE
+Pacoti|CE
+Pacujá|CE
+Quixeramobim|CE
+Quixeré|CE
+Russas|CE
+Santana do Acaraú|CE
+Sobral|CE
+Tabuleiro do Norte|CE
+Viçosa do Ceará|CE
+Afonso Cláudio|ES
+Água Doce do Norte|ES
+Alegre|ES
+Alfredo Chaves|ES
+Anchieta|ES
+Apiacá|ES
+Aracruz|ES
+Atilio Vivacqua|ES
+Baixo Guandu|ES
+Barra de São Francisco|ES
+Boa Esperança|ES
+Bom Jesus do Norte|ES
+Brejetuba|ES
+Cachoeiro de Itapemirim|ES
+Cariacica|ES
+Castelo|ES
+Colatina|ES
+Conceição da Barra|ES
+Conceição do Castelo|ES
+Domingos Martins|ES
+Ecoporanga|ES
+Fundão|ES
+Governador Lindenberg|ES
+Guaçuí|ES
+=== página 5
+Guarapari ES
+Ibatiba ES
+Ibiraçu ES
+Ibitirama ES
+Itaguaçu ES
+Itapemirim ES
+Itarana ES
+Iúna ES
+Jerônimo Monteiro ES
+João Neiva ES
+Laranja da Terra ES
+Linhares ES
+Mantenópolis ES
+Marechal Floriano ES
+Marilândia ES
+Mimoso do Sul ES
+Montanha ES
+Mucurici ES
+Muniz Freire ES
+Muqui ES
+Nova Venécia ES
+Pancas ES
+Pedro Canário ES
+Pinheiros ES
+Piúma ES
+Ponto Belo ES
+Presidente Kennedy ES
+Rio Bananal ES
+Rio Novo do Sul ES
+Santa Leopoldina ES
+Santa Maria do Jetibá ES
+Santa Teresa ES
+São Domingos do Norte ES
+São Gabriel da Palha ES
+São José do Calçado ES
+São Mateus ES
+São Roque do Canaã ES
+Serra ES
+Vargem Alta ES
+Viana ES
+Vila Pavão ES
+Vila Velha ES
+Vitória ES
+Alexânia GO
+Anápolis GO
+Baliza GO
+Ceres GO
+Formosa GO
+Goiás GO
+Itumbiara GO
+=== tabela
+Guarapari|ES
+Ibatiba|ES
+Ibiraçu|ES
+Ibitirama|ES
+Itaguaçu|ES
+Itapemirim|ES
+Itarana|ES
+Iúna|ES
+Jerônimo Monteiro|ES
+João Neiva|ES
+Laranja da Terra|ES
+Linhares|ES
+Mantenópolis|ES
+Marechal Floriano|ES
+Marilândia|ES
+Mimoso do Sul|ES
+Montanha|ES
+Mucurici|ES
+Muniz Freire|ES
+Muqui|ES
+Nova Venécia|ES
+Pancas|ES
+Pedro Canário|ES
+Pinheiros|ES
+Piúma|ES
+Ponto Belo|ES
+Presidente Kennedy|ES
+Rio Bananal|ES
+Rio Novo do Sul|ES
+Santa Leopoldina|ES
+Santa Maria do Jetibá|ES
+Santa Teresa|ES
+São Domingos do Norte|ES
+São Gabriel da Palha|ES
+São José do Calçado|ES
+São Mateus|ES
+São Roque do Canaã|ES
+Serra|ES
+Vargem Alta|ES
+Viana|ES
+Vila Pavão|ES
+Vila Velha|ES
+Vitória|ES
+Alexânia|GO
+Anápolis|GO
+Baliza|GO
+Ceres|GO
+Formosa|GO
+Goiás|GO
+Itumbiara|GO
+=== página 6
+Novo Gama GO
+Uruaçu GO
+Alto Alegre do Maranhão MA
+Alto Alegre do Pindaré MA
+Alto Parnaíba MA
+Apicum-Açu MA
+Araioses MA
+Arame MA
+Arari MA
+Bacabal MA
+Bacuri MA
+Balsas MA
+Bela Vista do Maranhão MA
+Benedito Leite MA
+Boa Vista do Gurupi MA
+Brejo MA
+Buriti MA
+Buriticupu MA
+Cajari MA
+Cantanhede MA
+Caxias MA
+Centro do Guilherme MA
+Chapadinha MA
+Codó MA
+Coelho Neto MA
+Colinas MA
+Conceição do Lago-Açu MA
+Coroatá MA
+Dom Pedro MA
+Duque Bacelar MA
+Esperantinópolis MA
+Fortaleza dos Nogueiras MA
+Fortuna MA
+Grajaú MA
+Icatu MA
+Igarapé do Meio MA
+Imperatriz MA
+Itapecuru Mirim MA
+Jatobá MA
+Lago da Pedra MA
+Lago do Junco MA
+Lago dos Rodrigues MA
+Lago Verde MA
+Lagoa Grande do Maranhão MA
+Magalhães de Almeida MA
+Marajá do Sena MA
+Matões MA
+Matões do Norte MA
+Miranda do Norte MA
+Mirinzal MA
+=== tabela
+Novo Gama|GO
+Uruaçu|GO
+Alto Alegre do Maranhão|MA
+Alto Alegre do Pindaré|MA
+Alto Parnaíba|MA
+Apicum-Açu|MA
+Araioses|MA
+Arame|MA
+Arari|MA
+Bacabal|MA
+Bacuri|MA
+Balsas|MA
+Bela Vista do Maranhão|MA
+Benedito Leite|MA
+Boa Vista do Gurupi|MA
+Brejo|MA
+Buriti|MA
+Buriticupu|MA
+Cajari|MA
+Cantanhede|MA
+Caxias|MA
+Centro do Guilherme|MA
+Chapadinha|MA
+Codó|MA
+Coelho Neto|MA
+Colinas|MA
+Conceição do Lago-Açu|MA
+Coroatá|MA
+Dom Pedro|MA
+Duque Bacelar|MA
+Esperantinópolis|MA
+Fortaleza dos Nogueiras|MA
+Fortuna|MA
+Grajaú|MA
+Icatu|MA
+Igarapé do Meio|MA
+Imperatriz|MA
+Itapecuru Mirim|MA
+Jatobá|MA
+Lago da Pedra|MA
+Lago do Junco|MA
+Lago dos Rodrigues|MA
+Lago Verde|MA
+Lagoa Grande do Maranhão|MA
+Magalhães de Almeida|MA
+Marajá do Sena|MA
+Matões|MA
+Matões do Norte|MA
+Miranda do Norte|MA
+Mirinzal|MA
+=== página 7
+Monção MA
+Nina Rodrigues MA
+Olinda Nova do Maranhão MA
+Paço do Lumiar MA
+Palmeirândia MA
+Parnarama MA
+Pedreiras MA
+Penalva MA
+Peritoró MA
+Pindaré-Mirim MA
+Pio XII MA
+Pirapemas MA
+Poção de Pedras MA
+Presidente Dutra MA
+Presidente Vargas MA
+Rosário MA
+Santa Filomena do Maranhão MA
+Santa Helena MA
+Santa Luzia MA
+Santa Quitéria do Maranhão MA
+Santo Amaro do Maranhão MA
+São Bernardo MA
+São Félix de Balsas MA
+São Luís MA
+São Luiz Gonzaga do Maranhão MA
+São Mateus do Maranhão MA
+São Pedro da Água Branca MA
+Satubinha MA
+Timbiras MA
+Timon MA
+Trizidela do Vale MA
+Tufilândia MA
+Turilândia MA
+Vargem Grande MA
+Viana MA
+Vitória do Mearim MA
+Água Boa MG
+Aimorés MG
+Além Paraíba MG
+Alto Jequitibá MG
+Alvinópolis MG
+Astolfo Dutra MG
+Barbacena MG
+Barra Longa MG
+Belo Horizonte MG
+Belo Oriente MG
+Belo Vale MG
+Betim MG
+Boa Esperança MG
+Brumadinho MG
+=== tabela
+Monção|MA
+Nina Rodrigues|MA
+Olinda Nova do Maranhão|MA
+Paço do Lumiar|MA
+Palmeirândia|MA
+Parnarama|MA
+Pedreiras|MA
+Penalva|MA
+Peritoró|MA
+Pindaré-Mirim|MA
+Pio XII|MA
+Pirapemas|MA
+Poção de Pedras|MA
+Presidente Dutra|MA
+Presidente Vargas|MA
+Rosário|MA
+Santa Filomena do Maranhão|MA
+Santa Helena|MA
+Santa Luzia|MA
+Santa Quitéria do Maranhão|MA
+Santo Amaro do Maranhão|MA
+São Bernardo|MA
+São Félix de Balsas|MA
+São Luís|MA
+São Luiz Gonzaga do Maranhão|MA
+São Mateus do Maranhão|MA
+São Pedro da Água Branca|MA
+Satubinha|MA
+Timbiras|MA
+Timon|MA
+Trizidela do Vale|MA
+Tufilândia|MA
+Turilândia|MA
+Vargem Grande|MA
+Viana|MA
+Vitória do Mearim|MA
+Água Boa|MG
+Aimorés|MG
+Além Paraíba|MG
+Alto Jequitibá|MG
+Alvinópolis|MG
+Astolfo Dutra|MG
+Barbacena|MG
+Barra Longa|MG
+Belo Horizonte|MG
+Belo Oriente|MG
+Belo Vale|MG
+Betim|MG
+Boa Esperança|MG
+Brumadinho|MG
+=== página 8
+Buritizeiro MG
+Caeté MG
+Campanário MG
+Cantagalo MG
+Capelinha MG
+Caputira MG
+Caraí MG
+Carandaí MG
+Carangola MG
+Caratinga MG
+Careaçu MG
+Carlos Chagas MG
+Carmo de Minas MG
+Carmópolis de Minas MG
+Cataguases MG
+Chácara MG
+Chalé MG
+Chapada do Norte MG
+Conceição do Mato Dentro MG
+Congonhas MG
+Conselheiro Lafaiete MG
+Contagem MG
+Coroaci MG
+Coronel Fabriciano MG
+Delfim Moreira MG
+Diogo de Vasconcelos MG
+Divinésia MG
+Dom Cavati MG
+Dom Joaquim MG
+Dona Eusébia MG
+Engenheiro Caldas MG
+Ervália MG
+Espera Feliz MG
+Ewbank da Câmara MG
+Fernandes Tourinho MG
+Francisco Sá MG
+Frei Inocêncio MG
+Governador Valadares MG
+Guaraciaba MG
+Guidoval MG
+Guiricema MG
+Iapu MG
+Ibirité MG
+Inhapim MG
+Ipatinga MG
+Itabira MG
+Itacarambi MG
+Itajubá MG
+Itambacuri MG
+Itamonte MG
+=== tabela
+Buritizeiro|MG
+Caeté|MG
+Campanário|MG
+Cantagalo|MG
+Capelinha|MG
+Caputira|MG
+Caraí|MG
+Carandaí|MG
+Carangola|MG
+Caratinga|MG
+Careaçu|MG
+Carlos Chagas|MG
+Carmo de Minas|MG
+Carmópolis de Minas|MG
+Cataguases|MG
+Chácara|MG
+Chalé|MG
+Chapada do Norte|MG
+Conceição do Mato Dentro|MG
+Congonhas|MG
+Conselheiro Lafaiete|MG
+Contagem|MG
+Coroaci|MG
+Coronel Fabriciano|MG
+Delfim Moreira|MG
+Diogo de Vasconcelos|MG
+Divinésia|MG
+Dom Cavati|MG
+Dom Joaquim|MG
+Dona Eusébia|MG
+Engenheiro Caldas|MG
+Ervália|MG
+Espera Feliz|MG
+Ewbank da Câmara|MG
+Fernandes Tourinho|MG
+Francisco Sá|MG
+Frei Inocêncio|MG
+Governador Valadares|MG
+Guaraciaba|MG
+Guidoval|MG
+Guiricema|MG
+Iapu|MG
+Ibirité|MG
+Inhapim|MG
+Ipatinga|MG
+Itabira|MG
+Itacarambi|MG
+Itajubá|MG
+Itambacuri|MG
+Itamonte|MG
+=== página 9
+Itanhomi MG
+Itapecerica MG
+Jampruca MG
+Januária MG
+Jeceaba MG
+João Monlevade MG
+Juiz de Fora MG
+Ladainha MG
+Lagoa Grande MG
+Lajinha MG
+Lambari MG
+Malacacheta MG
+Manhuaçu MG
+Manhumirim MG
+Mantena MG
+Mariana MG
+Marmelópolis MG
+Materlândia MG
+Matias Barbosa MG
+Matias Cardoso MG
+Miraí MG
+Monte Formoso MG
+Montes Claros MG
+Morro do Pilar MG
+Muriaé MG
+Mutum MG
+Nanuque MG
+Naque MG
+Nova Belém MG
+Nova Lima MG
+Novo Cruzeiro MG
+Ouro Preto MG
+Padre Paraíso MG
+Passa-Vinte MG
+Patrocínio do Muriaé MG
+Perdões MG
+Periquito MG
+Piau MG
+Piranga MG
+Pirapetinga MG
+Pirapora MG
+Ponte Nova MG
+Pouso Alegre MG
+Presidente Olegário MG
+Raposos MG
+Raul Soares MG
+Reduto MG
+Resplendor MG
+Ribeirão das Neves MG
+Rio Acima MG
+=== tabela
+Itanhomi|MG
+Itapecerica|MG
+Jampruca|MG
+Januária|MG
+Jeceaba|MG
+João Monlevade|MG
+Juiz de Fora|MG
+Ladainha|MG
+Lagoa Grande|MG
+Lajinha|MG
+Lambari|MG
+Malacacheta|MG
+Manhuaçu|MG
+Manhumirim|MG
+Mantena|MG
+Mariana|MG
+Marmelópolis|MG
+Materlândia|MG
+Matias Barbosa|MG
+Matias Cardoso|MG
+Miraí|MG
+Monte Formoso|MG
+Montes Claros|MG
+Morro do Pilar|MG
+Muriaé|MG
+Mutum|MG
+Nanuque|MG
+Naque|MG
+Nova Belém|MG
+Nova Lima|MG
+Novo Cruzeiro|MG
+Ouro Preto|MG
+Padre Paraíso|MG
+Passa-Vinte|MG
+Patrocínio do Muriaé|MG
+Perdões|MG
+Periquito|MG
+Piau|MG
+Piranga|MG
+Pirapetinga|MG
+Pirapora|MG
+Ponte Nova|MG
+Pouso Alegre|MG
+Presidente Olegário|MG
+Raposos|MG
+Raul Soares|MG
+Reduto|MG
+Resplendor|MG
+Ribeirão das Neves|MG
+Rio Acima|MG
+=== página 10
+Rio Casca MG
+Rio Piracicaba MG
+Rochedo de Minas MG
+Sabará MG
+Sabinópolis MG
+Santa Luzia MG
+Santa Rita do Sapucaí MG
+Santo Antônio do Itambé MG
+Santos Dumont MG
+São Francisco MG
+São João da Mata MG
+São João del Rei MG
+São João Nepomuceno MG
+São Pedro do Suaçuí MG
+São Pedro dos Ferros MG
+Sardoá MG
+Senhora de Oliveira MG
+Simão Pereira MG
+Teófilo Otoni MG
+Timóteo MG
+Três Corações MG
+Três Marias MG
+Ubá MG
+Unaí MG
+Vazante MG
+Vespasiano MG
+Viçosa MG
+Virgolândia MG
+Visconde do Rio Branco MG
+Bataguassu MS
+Campo Grande MS
+Corumbá MS
+Itaquiraí MS
+Ivinhema MS
+Mundo Novo MS
+Três Lagoas MS
+Água Boa MT
+Colniza MT
+Comodoro MT
+Confresa MT
+Cuiabá MT
+Feliz Natal MT
+Nova Bandeirantes MT
+Nova Canaã do Norte MT
+Nova Olímpia MT
+Paranatinga MT
+Peixoto de Azevedo MT
+Santa Terezinha MT
+Santo Antônio do Leverger MT
+São José do Rio Claro MT
+=== tabela
+Rio Casca|MG
+Rio Piracicaba|MG
+Rochedo de Minas|MG
+Sabará|MG
+Sabinópolis|MG
+Santa Luzia|MG
+Santa Rita do Sapucaí|MG
+Santo Antônio do Itambé|MG
+Santos Dumont|MG
+São Francisco|MG
+São João da Mata|MG
+São João del Rei|MG
+São João Nepomuceno|MG
+São Pedro do Suaçuí|MG
+São Pedro dos Ferros|MG
+Sardoá|MG
+Senhora de Oliveira|MG
+Simão Pereira|MG
+Teófilo Otoni|MG
+Timóteo|MG
+Três Corações|MG
+Três Marias|MG
+Ubá|MG
+Unaí|MG
+Vazante|MG
+Vespasiano|MG
+Viçosa|MG
+Virgolândia|MG
+Visconde do Rio Branco|MG
+Bataguassu|MS
+Campo Grande|MS
+Corumbá|MS
+Itaquiraí|MS
+Ivinhema|MS
+Mundo Novo|MS
+Três Lagoas|MS
+Água Boa|MT
+Colniza|MT
+Comodoro|MT
+Confresa|MT
+Cuiabá|MT
+Feliz Natal|MT
+Nova Bandeirantes|MT
+Nova Canaã do Norte|MT
+Nova Olímpia|MT
+Paranatinga|MT
+Peixoto de Azevedo|MT
+Santa Terezinha|MT
+Santo Antônio do Leverger|MT
+São José do Rio Claro|MT
+=== página 11
+Vila Rica MT
+Abaetetuba PA
+Alenquer PA
+Almeirim PA
+Altamira PA
+Anapu PA
+Aveiro PA
+Baião PA
+Belém PA
+Bragança PA
+Cametá PA
+Canaã dos Carajás PA
+Eldorado dos Carajás PA
+Gurupá PA
+Irituia PA
+Itaituba PA
+Jacundá PA
+Juruti PA
+Marabá PA
+Monte Alegre PA
+Nova Ipixuna PA
+Novo Progresso PA
+Óbidos PA
+Oriximiná PA
+Ourém PA
+Parauapebas PA
+Porto de Moz PA
+Prainha PA
+Rio Maria PA
+Rondon do Pará PA
+Rurópolis PA
+Santana do Araguaia PA
+Santarém PA
+São Geraldo do Araguaia PA
+São João do Araguaia PA
+Senador José Porfírio PA
+Terra Santa PA
+Trairão PA
+Tucuruí PA
+Vitória do Xingu PA
+Alagoa Grande PB
+Alagoinha PB
+Bayeux PB
+Caaporã PB
+Cabedelo PB
+Campina Grande PB
+Coremas PB
+João Pessoa PB
+Mataraca PB
+Mulungu PB
+=== tabela
+Vila Rica|MT
+Abaetetuba|PA
+Alenquer|PA
+Almeirim|PA
+Altamira|PA
+Anapu|PA
+Aveiro|PA
+Baião|PA
+Belém|PA
+Bragança|PA
+Cametá|PA
+Canaã dos Carajás|PA
+Eldorado dos Carajás|PA
+Gurupá|PA
+Irituia|PA
+Itaituba|PA
+Jacundá|PA
+Juruti|PA
+Marabá|PA
+Monte Alegre|PA
+Nova Ipixuna|PA
+Novo Progresso|PA
+Óbidos|PA
+Oriximiná|PA
+Ourém|PA
+Parauapebas|PA
+Porto de Moz|PA
+Prainha|PA
+Rio Maria|PA
+Rondon do Pará|PA
+Rurópolis|PA
+Santana do Araguaia|PA
+Santarém|PA
+São Geraldo do Araguaia|PA
+São João do Araguaia|PA
+Senador José Porfírio|PA
+Terra Santa|PA
+Trairão|PA
+Tucuruí|PA
+Vitória do Xingu|PA
+Alagoa Grande|PB
+Alagoinha|PB
+Bayeux|PB
+Caaporã|PB
+Cabedelo|PB
+Campina Grande|PB
+Coremas|PB
+João Pessoa|PB
+Mataraca|PB
+Mulungu|PB
+=== página 12
+Patos PB
+Pitimbu PB
+São Bento PB
+Sapé PB
+Sousa PB
+Abreu e Lima PE
+Água Preta PE
+Águas Belas PE
+Altinho PE
+Amaraji PE
+Barra de Guabiraba PE
+Barreiros PE
+Belém de Maria PE
+Belo Jardim PE
+Bezerros PE
+Cabo de Santo Agostinho PE
+Cabrobó PE
+Cachoeirinha PE
+Camaragibe PE
+Caruaru PE
+Catende PE
+Chã Grande PE
+Correntes PE
+Cortês PE
+Escada PE
+Floresta PE
+Gameleira PE
+Garanhuns PE
+Goiana PE
+Ibimirim PE
+Igarassu PE
+Ilha de Itamaracá PE
+Ipojuca PE
+Ipubi PE
+Itapissuma PE
+Jaboatão dos Guararapes PE
+Jaqueira PE
+Joaquim Nabuco PE
+Jurema PE
+Lagoa Grande PE
+Lajedo PE
+Macaparana PE
+Maraial PE
+Moreno PE
+Nazaré da Mata PE
+Olinda PE
+Orocó PE
+Palmares PE
+Paulista PE
+Pesqueira PE
+=== tabela
+Patos|PB
+Pitimbu|PB
+São Bento|PB
+Sapé|PB
+Sousa|PB
+Abreu e Lima|PE
+Água Preta|PE
+Águas Belas|PE
+Altinho|PE
+Amaraji|PE
+Barra de Guabiraba|PE
+Barreiros|PE
+Belém de Maria|PE
+Belo Jardim|PE
+Bezerros|PE
+Cabo de Santo Agostinho|PE
+Cabrobó|PE
+Cachoeirinha|PE
+Camaragibe|PE
+Caruaru|PE
+Catende|PE
+Chã Grande|PE
+Correntes|PE
+Cortês|PE
+Escada|PE
+Floresta|PE
+Gameleira|PE
+Garanhuns|PE
+Goiana|PE
+Ibimirim|PE
+Igarassu|PE
+Ilha de Itamaracá|PE
+Ipojuca|PE
+Ipubi|PE
+Itapissuma|PE
+Jaboatão dos Guararapes|PE
+Jaqueira|PE
+Joaquim Nabuco|PE
+Jurema|PE
+Lagoa Grande|PE
+Lajedo|PE
+Macaparana|PE
+Maraial|PE
+Moreno|PE
+Nazaré da Mata|PE
+Olinda|PE
+Orocó|PE
+Palmares|PE
+Paulista|PE
+Pesqueira|PE
+=== página 13
+Petrolina PE
+Poção PE
+Pombos PE
+Primavera PE
+Quipapá PE
+Recife PE
+Ribeirão PE
+Rio Formoso PE
+Sairé PE
+Sanharó PE
+São Benedito do Sul PE
+São Joaquim do Monte PE
+São Lourenço da Mata PE
+São Vicente Ferrer PE
+Serra Talhada PE
+Sertânia PE
+Sirinhaém PE
+Tacaimbó PE
+Vicência PE
+Vitória de Santo Antão PE
+Xexéu PE
+Alto Longá PI
+Barras PI
+Batalha PI
+Boqueirão do Piauí PI
+Buriti dos Lopes PI
+Cajueiro da Praia PI
+Campo Maior PI
+Castelo do Piauí PI
+Caxingó PI
+Cocal PI
+Esperantina PI
+Floriano PI
+Ilha Grande PI
+Luzilândia PI
+Matias Olímpio PI
+Miguel Alves PI
+Palmeirais PI
+Parnaíba PI
+Piracuruca PI
+Porto PI
+Santa Cruz dos Milagres PI
+São José do Divino PI
+Teresina PI
+União PI
+Uruçuí PI
+Almirante Tamandaré PR
+Antonina PR
+Apucarana PR
+Borrazópolis PR
+=== tabela
+Petrolina|PE
+Poção|PE
+Pombos|PE
+Primavera|PE
+Quipapá|PE
+Recife|PE
+Ribeirão|PE
+Rio Formoso|PE
+Sairé|PE
+Sanharó|PE
+São Benedito do Sul|PE
+São Joaquim do Monte|PE
+São Lourenço da Mata|PE
+São Vicente Ferrer|PE
+Serra Talhada|PE
+Sertânia|PE
+Sirinhaém|PE
+Tacaimbó|PE
+Vicência|PE
+Vitória de Santo Antão|PE
+Xexéu|PE
+Alto Longá|PI
+Barras|PI
+Batalha|PI
+Boqueirão do Piauí|PI
+Buriti dos Lopes|PI
+Cajueiro da Praia|PI
+Campo Maior|PI
+Castelo do Piauí|PI
+Caxingó|PI
+Cocal|PI
+Esperantina|PI
+Floriano|PI
+Ilha Grande|PI
+Luzilândia|PI
+Matias Olímpio|PI
+Miguel Alves|PI
+Palmeirais|PI
+Parnaíba|PI
+Piracuruca|PI
+Porto|PI
+Santa Cruz dos Milagres|PI
+São José do Divino|PI
+Teresina|PI
+União|PI
+Uruçuí|PI
+Almirante Tamandaré|PR
+Antonina|PR
+Apucarana|PR
+Borrazópolis|PR
+=== página 14
+Cambará PR
+Campina Grande do Sul PR
+Campo Largo PR
+Campo Magro PR
+Cantagalo PR
+Capitão Leônidas Marques PR
+Cerro Azul PR
+Colombo PR
+Curitiba PR
+Fazenda Rio Grande PR
+Foz do Iguaçu PR
+Francisco Beltrão PR
+General Carneiro PR
+Guaraniaçu PR
+Itaperuçu PR
+Ivaté PR
+Jaguapitã PR
+Jaguariaíva PR
+Morretes PR
+Paranaguá PR
+Pato Branco PR
+Pinhais PR
+Piraquara PR
+Querência do Norte PR
+Rio Branco do Sul PR
+Rio Negro PR
+São José dos Pinhais PR
+São Mateus do Sul PR
+São Miguel do Iguaçu PR
+Tuneiras do Oeste PR
+Umuarama PR
+União da Vitória PR
+Angra dos Reis RJ
+Aperibé RJ
+Araruama RJ
+Areal RJ
+Barra do Piraí RJ
+Barra Mansa RJ
+Belford Roxo RJ
+Bom Jardim RJ
+Bom Jesus do Itabapoana RJ
+Cachoeiras de Macacu RJ
+Cambuci RJ
+Campos dos Goytacazes RJ
+Cantagalo RJ
+Cardoso Moreira RJ
+Cordeiro RJ
+Duque de Caxias RJ
+Engenheiro Paulo de Frontin RJ
+Guapimirim RJ
+=== tabela
+Cambará|PR
+Campina Grande do Sul|PR
+Campo Largo|PR
+Campo Magro|PR
+Cantagalo|PR
+Capitão Leônidas Marques|PR
+Cerro Azul|PR
+Colombo|PR
+Curitiba|PR
+Fazenda Rio Grande|PR
+Foz do Iguaçu|PR
+Francisco Beltrão|PR
+General Carneiro|PR
+Guaraniaçu|PR
+Itaperuçu|PR
+Ivaté|PR
+Jaguapitã|PR
+Jaguariaíva|PR
+Morretes|PR
+Paranaguá|PR
+Pato Branco|PR
+Pinhais|PR
+Piraquara|PR
+Querência do Norte|PR
+Rio Branco do Sul|PR
+Rio Negro|PR
+São José dos Pinhais|PR
+São Mateus do Sul|PR
+São Miguel do Iguaçu|PR
+Tuneiras do Oeste|PR
+Umuarama|PR
+União da Vitória|PR
+Angra dos Reis|RJ
+Aperibé|RJ
+Araruama|RJ
+Areal|RJ
+Barra do Piraí|RJ
+Barra Mansa|RJ
+Belford Roxo|RJ
+Bom Jardim|RJ
+Bom Jesus do Itabapoana|RJ
+Cachoeiras de Macacu|RJ
+Cambuci|RJ
+Campos dos Goytacazes|RJ
+Cantagalo|RJ
+Cardoso Moreira|RJ
+Cordeiro|RJ
+Duque de Caxias|RJ
+Engenheiro Paulo de Frontin|RJ
+Guapimirim|RJ
+=== página 15
+Itaboraí RJ
+Italva RJ
+Itaocara RJ
+Itaperuna RJ
+Japeri RJ
+Laje do Muriaé RJ
+Macaé RJ
+Macuco RJ
+Magé RJ
+Mangaratiba RJ
+Maricá RJ
+Mendes RJ
+Mesquita RJ
+Miracema RJ
+Natividade RJ
+Nilópolis RJ
+Niterói RJ
+Nova Friburgo RJ
+Nova Iguaçu RJ
+Paraíba do Sul RJ
+Paraty RJ
+Paty do Alferes RJ
+Petrópolis RJ
+Piraí RJ
+Porciúncula RJ
+Queimados RJ
+Resende RJ
+Rio Bonito RJ
+Rio Claro RJ
+Rio de Janeiro RJ
+Santa Maria Madalena RJ
+Santo Antônio de Pádua RJ
+São Fidélis RJ
+São Francisco de Itabapoana RJ
+São Gonçalo RJ
+São João de Meriti RJ
+São José do Vale do Rio Preto RJ
+Sapucaia RJ
+Saquarema RJ
+Seropédica RJ
+Silva Jardim RJ
+Sumidouro RJ
+Tanguá RJ
+Teresópolis RJ
+Trajano de Moraes RJ
+Três Rios RJ
+Valença RJ
+Volta Redonda RJ
+Açu RN
+Alto do Rodrigues RN
+=== tabela
+Itaboraí|RJ
+Italva|RJ
+Itaocara|RJ
+Itaperuna|RJ
+Japeri|RJ
+Laje do Muriaé|RJ
+Macaé|RJ
+Macuco|RJ
+Magé|RJ
+Mangaratiba|RJ
+Maricá|RJ
+Mendes|RJ
+Mesquita|RJ
+Miracema|RJ
+Natividade|RJ
+Nilópolis|RJ
+Niterói|RJ
+Nova Friburgo|RJ
+Nova Iguaçu|RJ
+Paraíba do Sul|RJ
+Paraty|RJ
+Paty do Alferes|RJ
+Petrópolis|RJ
+Piraí|RJ
+Porciúncula|RJ
+Queimados|RJ
+Resende|RJ
+Rio Bonito|RJ
+Rio Claro|RJ
+Rio de Janeiro|RJ
+Santa Maria Madalena|RJ
+Santo Antônio de Pádua|RJ
+São Fidélis|RJ
+São Francisco de Itabapoana|RJ
+São Gonçalo|RJ
+São João de Meriti|RJ
+São José do Vale do Rio Preto|RJ
+Sapucaia|RJ
+Saquarema|RJ
+Seropédica|RJ
+Silva Jardim|RJ
+Sumidouro|RJ
+Tanguá|RJ
+Teresópolis|RJ
+Trajano de Moraes|RJ
+Três Rios|RJ
+Valença|RJ
+Volta Redonda|RJ
+Açu|RN
+Alto do Rodrigues|RN
+=== página 16
+Apodi RN
+Baía Formosa RN
+Caicó RN
+Canguaretama RN
+Carnaubais RN
+Ceará Mirim RN
+Extremoz RN
+Goianinha RN
+Guamaré RN
+Ipanguaçu RN
+Itajá RN
+Jardim de Piranhas RN
+João Câmara RN
+Jucurutu RN
+Macau RN
+Maxaranguape RN
+Mossoró RN
+Natal RN
+Patu RN
+Pendências RN
+Porto do Mangue RN
+São José de Mipibu RN
+São Rafael RN
+Touros RN
+Upanema RN
+Várzea RN
+Pimenta Bueno RO
+Porto Velho RO
+Amajari RR
+Boa Vista RR
+Uiramutã RR
+Alegrete RS
+Alto Feliz RS
+Arroio Grande RS
+Cachoeira do Sul RS
+Candelária RS
+Capão do Leão RS
+Caxias do Sul RS
+Cruzeiro do Sul RS
+Dom Pedrito RS
+Eldorado do Sul RS
+Encantado RS
+Estrela RS
+Fontoura Xavier RS
+Horizontina RS
+Igrejinha RS
+Itaqui RS
+Itati RS
+Jaguarão RS
+Lajeado RS
+=== tabela
+Apodi|RN
+Baía Formosa|RN
+Caicó|RN
+Canguaretama|RN
+Carnaubais|RN
+Ceará Mirim|RN
+Extremoz|RN
+Goianinha|RN
+Guamaré|RN
+Ipanguaçu|RN
+Itajá|RN
+Jardim de Piranhas|RN
+João Câmara|RN
+Jucurutu|RN
+Macau|RN
+Maxaranguape|RN
+Mossoró|RN
+Natal|RN
+Patu|RN
+Pendências|RN
+Porto do Mangue|RN
+São José de Mipibu|RN
+São Rafael|RN
+Touros|RN
+Upanema|RN
+Várzea|RN
+Pimenta Bueno|RO
+Porto Velho|RO
+Amajari|RR
+Boa Vista|RR
+Uiramutã|RR
+Alegrete|RS
+Alto Feliz|RS
+Arroio Grande|RS
+Cachoeira do Sul|RS
+Candelária|RS
+Capão do Leão|RS
+Caxias do Sul|RS
+Cruzeiro do Sul|RS
+Dom Pedrito|RS
+Eldorado do Sul|RS
+Encantado|RS
+Estrela|RS
+Fontoura Xavier|RS
+Horizontina|RS
+Igrejinha|RS
+Itaqui|RS
+Itati|RS
+Jaguarão|RS
+Lajeado|RS
+=== página 17
+Novo Hamburgo RS
+Parobé RS
+Pedro Osório RS
+Pelotas RS
+Porto Alegre RS
+Quaraí RS
+Rolante RS
+Rosário do Sul RS
+Santa Maria RS
+Sâo Jerônimo RS
+São Lourenço do Sul RS
+São Sebastião do Caí RS
+Sapucaia do Sul RS
+Soledade RS
+Taquari RS
+Teutônia RS
+Torres RS
+Três Coroas RS
+Uruguaiana RS
+Venâncio Aires RS
+Águas Mornas SC
+Alfredo Wagner SC
+Anitápolis SC
+Antônio Carlos SC
+Araranguá SC
+Balneário Camboriú SC
+Balneário Piçarras SC
+Barra Velha SC
+Benedito Novo SC
+Blumenau SC
+Bombinhas SC
+Botuverá SC
+Braço do Norte SC
+Brusque SC
+Caçador SC
+Camboriú SC
+Canelinha SC
+Correia Pinto SC
+Corupá SC
+Criciúma SC
+Florianópolis SC
+Forquilhinha SC
+Garopaba SC
+Garuva SC
+Gaspar SC
+Governador Celso Ramos SC
+Herval d'Oeste SC
+Ilhota SC
+Imbituba SC
+Itajaí SC
+=== tabela
+Novo Hamburgo|RS
+Parobé|RS
+Pedro Osório|RS
+Pelotas|RS
+Porto Alegre|RS
+Quaraí|RS
+Rolante|RS
+Rosário do Sul|RS
+Santa Maria|RS
+Sâo Jerônimo|RS
+São Lourenço do Sul|RS
+São Sebastião do Caí|RS
+Sapucaia do Sul|RS
+Soledade|RS
+Taquari|RS
+Teutônia|RS
+Torres|RS
+Três Coroas|RS
+Uruguaiana|RS
+Venâncio Aires|RS
+Águas Mornas|SC
+Alfredo Wagner|SC
+Anitápolis|SC
+Antônio Carlos|SC
+Araranguá|SC
+Balneário Camboriú|SC
+Balneário Piçarras|SC
+Barra Velha|SC
+Benedito Novo|SC
+Blumenau|SC
+Bombinhas|SC
+Botuverá|SC
+Braço do Norte|SC
+Brusque|SC
+Caçador|SC
+Camboriú|SC
+Canelinha|SC
+Correia Pinto|SC
+Corupá|SC
+Criciúma|SC
+Florianópolis|SC
+Forquilhinha|SC
+Garopaba|SC
+Garuva|SC
+Gaspar|SC
+Governador Celso Ramos|SC
+Herval d'Oeste|SC
+Ilhota|SC
+Imbituba|SC
+Itajaí|SC
+=== página 18
+Itapema SC
+Itapiranga SC
+Itapoá SC
+Ituporanga SC
+Jacinto Machado SC
+Jaraguá do Sul SC
+Joaçaba SC
+Joinville SC
+José Boiteux SC
+Lages SC
+Luiz Alves SC
+Mafra SC
+Maracajá SC
+Meleiro SC
+Mirim Doce SC
+Morro da Fumaça SC
+Navegantes SC
+Nova Trento SC
+Nova Veneza SC
+Palhoça SC
+Palmitos SC
+Penha SC
+Pomerode SC
+Ponte Alta SC
+Ponte Alta do Norte SC
+Porto Belo SC
+Porto União SC
+Presidente Getúlio SC
+Rancho Queimado SC
+Rio do Campo SC
+Rio do Sul SC
+Rio Fortuna SC
+Rio Negrinho SC
+Rodeio SC
+Santo Amaro da Imperatriz SC
+São Bento do Sul SC
+São João Batista SC
+São José SC
+Schroeder SC
+Taió SC
+Tijucas SC
+Timbé do Sul SC
+Timbó SC
+Três Barras SC
+Tubarão SC
+Turvo SC
+Urubici SC
+Vidal Ramos SC
+Xanxerê SC
+Aracaju SE
+=== tabela
+Itapema|SC
+Itapiranga|SC
+Itapoá|SC
+Ituporanga|SC
+Jacinto Machado|SC
+Jaraguá do Sul|SC
+Joaçaba|SC
+Joinville|SC
+José Boiteux|SC
+Lages|SC
+Luiz Alves|SC
+Mafra|SC
+Maracajá|SC
+Meleiro|SC
+Mirim Doce|SC
+Morro da Fumaça|SC
+Navegantes|SC
+Nova Trento|SC
+Nova Veneza|SC
+Palhoça|SC
+Palmitos|SC
+Penha|SC
+Pomerode|SC
+Ponte Alta|SC
+Ponte Alta do Norte|SC
+Porto Belo|SC
+Porto União|SC
+Presidente Getúlio|SC
+Rancho Queimado|SC
+Rio do Campo|SC
+Rio do Sul|SC
+Rio Fortuna|SC
+Rio Negrinho|SC
+Rodeio|SC
+Santo Amaro da Imperatriz|SC
+São Bento do Sul|SC
+São João Batista|SC
+São José|SC
+Schroeder|SC
+Taió|SC
+Tijucas|SC
+Timbé do Sul|SC
+Timbó|SC
+Três Barras|SC
+Tubarão|SC
+Turvo|SC
+Urubici|SC
+Vidal Ramos|SC
+Xanxerê|SC
+Aracaju|SE
+=== página 19
+Maruim SE
+Poço Redondo SE
+Águas de Lindóia SP
+Águas de São Pedro SP
+Alumínio SP
+Amparo SP
+Analândia SP
+Aparecida SP
+Apiaí SP
+Areias SP
+Artur Nogueira SP
+Atibaia SP
+Avaré SP
+Barra do Chapéu SP
+Barra do Turvo SP
+Bauru SP
+Bragança Paulista SP
+Cabreúva SP
+Cafelândia SP
+Caieiras SP
+Cajati SP
+Campinas SP
+Campo Limpo Paulista SP
+Campos do Jordão SP
+Cananéia SP
+Capivari SP
+Caraguatatuba SP
+Carapicuíba SP
+Cerquilho SP
+Cesário Lange SP
+Charqueada SP
+Conchas SP
+Corumbataí SP
+Cotia SP
+Cubatão SP
+Cunha SP
+Diadema SP
+Dracena SP
+Eldorado SP
+Embu das Artes SP
+Embu-Guaçu SP
+Espírito Santo do Pinhal SP
+Estiva Gerbi SP
+Fernandópolis SP
+Ferraz de Vasconcelos SP
+Francisco Morato SP
+Franco da Rocha SP
+Guararema SP
+Guaratinguetá SP
+Guarujá SP
+=== tabela
+Maruim|SE
+Poço Redondo|SE
+Águas de Lindóia|SP
+Águas de São Pedro|SP
+Alumínio|SP
+Amparo|SP
+Analândia|SP
+Aparecida|SP
+Apiaí|SP
+Areias|SP
+Artur Nogueira|SP
+Atibaia|SP
+Avaré|SP
+Barra do Chapéu|SP
+Barra do Turvo|SP
+Bauru|SP
+Bragança Paulista|SP
+Cabreúva|SP
+Cafelândia|SP
+Caieiras|SP
+Cajati|SP
+Campinas|SP
+Campo Limpo Paulista|SP
+Campos do Jordão|SP
+Cananéia|SP
+Capivari|SP
+Caraguatatuba|SP
+Carapicuíba|SP
+Cerquilho|SP
+Cesário Lange|SP
+Charqueada|SP
+Conchas|SP
+Corumbataí|SP
+Cotia|SP
+Cubatão|SP
+Cunha|SP
+Diadema|SP
+Dracena|SP
+Eldorado|SP
+Embu das Artes|SP
+Embu-Guaçu|SP
+Espírito Santo do Pinhal|SP
+Estiva Gerbi|SP
+Fernandópolis|SP
+Ferraz de Vasconcelos|SP
+Francisco Morato|SP
+Franco da Rocha|SP
+Guararema|SP
+Guaratinguetá|SP
+Guarujá|SP
+=== página 20
+Guarulhos SP
+Iguape SP
+Ilha Comprida SP
+Ilhabela SP
+Iperó SP
+Iporanga SP
+Itanhaém SP
+Itaóca SP
+Itapecerica da Serra SP
+Itapetininga SP
+Itapevi SP
+Itapirapuã Paulista SP
+Itaquaquecetuba SP
+Itariri SP
+Itu SP
+Itupeva SP
+Jacupiranga SP
+Jandira SP
+Jaú SP
+Joanópolis SP
+Jundiaí SP
+Juquiá SP
+Juquitiba SP
+Limeira SP
+Lindóia SP
+Mairinque SP
+Mairiporã SP
+Marília SP
+Mauá SP
+Miracatu SP
+Mogi das Cruzes SP
+Mombuca SP
+Monte Mor SP
+Morungaba SP
+Osasco SP
+Pacaembu SP
+Paraibuna SP
+Parapuã SP
+Pariquera-Açu SP
+Pedra Bela SP
+Pedreira SP
+Pedro de Toledo SP
+Pereiras SP
+Peruíbe SP
+Pinhalzinho SP
+Poá SP
+Porangaba SP
+Praia Grande SP
+Queluz SP
+Registro SP
+=== tabela
+Guarulhos|SP
+Iguape|SP
+Ilha Comprida|SP
+Ilhabela|SP
+Iperó|SP
+Iporanga|SP
+Itanhaém|SP
+Itaóca|SP
+Itapecerica da Serra|SP
+Itapetininga|SP
+Itapevi|SP
+Itapirapuã Paulista|SP
+Itaquaquecetuba|SP
+Itariri|SP
+Itu|SP
+Itupeva|SP
+Jacupiranga|SP
+Jandira|SP
+Jaú|SP
+Joanópolis|SP
+Jundiaí|SP
+Juquiá|SP
+Juquitiba|SP
+Limeira|SP
+Lindóia|SP
+Mairinque|SP
+Mairiporã|SP
+Marília|SP
+Mauá|SP
+Miracatu|SP
+Mogi das Cruzes|SP
+Mombuca|SP
+Monte Mor|SP
+Morungaba|SP
+Osasco|SP
+Pacaembu|SP
+Paraibuna|SP
+Parapuã|SP
+Pariquera-Açu|SP
+Pedra Bela|SP
+Pedreira|SP
+Pedro de Toledo|SP
+Pereiras|SP
+Peruíbe|SP
+Pinhalzinho|SP
+Poá|SP
+Porangaba|SP
+Praia Grande|SP
+Queluz|SP
+Registro|SP
+=== página 21
+Ribeira SP
+Ribeirão Grande SP
+Ribeirão Pires SP
+Ribeirão Preto SP
+Rio Claro SP
+Rio das Pedras SP
+Rio Grande da Serra SP
+Saltinho SP
+Santana de Parnaíba SP
+Santo André SP
+Santos SP
+São Bernardo do Campo SP
+São Caetano do Sul SP
+São José dos Campos SP
+São Lourenço da Serra SP
+São Luís do Paraitinga SP
+São Paulo SP
+São Pedro SP
+São Sebastião SP
+São Vicente SP
+Sete Barras SP
+Sorocaba SP
+Sumaré SP
+Taboão da Serra SP
+Tapiraí SP
+Ubatuba SP
+Vargem Grande do Sul SP
+Várzea Paulista SP
+Votorantim SP
+Araguaína TO
+Araguanã TO
+Araguatins TO
+Formoso do Araguaia TO
+Goiatins TO
+Porto Nacional TO
+Santa Fé do Araguaia TO
+São Miguel do Tocantins TO
+São Sebastião do Tocantins TO
+Xambioá TO
+=== tabela
+Ribeira|SP
+Ribeirão Grande|SP
+Ribeirão Pires|SP
+Ribeirão Preto|SP
+Rio Claro|SP
+Rio das Pedras|SP
+Rio Grande da Serra|SP
+Saltinho|SP
+Santana de Parnaíba|SP
+Santo André|SP
+Santos|SP
+São Bernardo do Campo|SP
+São Caetano do Sul|SP
+São José dos Campos|SP
+São Lourenço da Serra|SP
+São Luís do Paraitinga|SP
+São Paulo|SP
+São Pedro|SP
+São Sebastião|SP
+São Vicente|SP
+Sete Barras|SP
+Sorocaba|SP
+Sumaré|SP
+Taboão da Serra|SP
+Tapiraí|SP
+Ubatuba|SP
+Vargem Grande do Sul|SP
+Várzea Paulista|SP
+Votorantim|SP
+Araguaína|TO
+Araguanã|TO
+Araguatins|TO
+Formoso do Araguaia|TO
+Goiatins|TO
+Porto Nacional|TO
+Santa Fé do Araguaia|TO
+São Miguel do Tocantins|TO
+São Sebastião do Tocantins|TO
+Xambioá|TO

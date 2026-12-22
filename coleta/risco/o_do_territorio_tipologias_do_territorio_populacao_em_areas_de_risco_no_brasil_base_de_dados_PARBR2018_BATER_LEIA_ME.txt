@@ -1,0 +1,19 @@
+Descrição dos campos na tabela de aributos de “PARBR2018_BATER.shp”
+
+GEO_UF: geocódigo da unidade da federação (estado), de acordo com o sistema de geocodificação do IBGE;
+
+GEO_MUN: geocódigo do município, de acordo com o sistema de geocodificação do IBGE;
+
+MUNICIPIO: nome do município;
+
+GEO_BATER: geocódigo do polígono da BATER, que segue o sistema de geocodificação do IBGE -ver relatório metodológico sobre como é feita a geocodificação para polígonos da BATER;
+ORIGEM: origem da feição censitária que fornece as estatísticas censitárias no polígono da BATER (setor ou face de quadra);
+
+NUM: número de polígonos de áreas de risco incluídas no polígono da BATER em questão;
+
+ACURACIA: Refere-se à coincidência da área de risco em relação à área efetivamente ocupada da feição censitária. A acurácia foi estimada através da interpretação de imagens de satélite de alta resolução. A acurácia pode ser classificada em:
+Ótima: quando  maior parte (mais de 90% a 100%) dos domicílios na face de quadra ou no setor censitário estiverem concentrados dentro dos polígonos das áreas de risco;
+Boa: quando mais de 60% a 90% dos domicílios localizados nas face de quadra ou nos setores censitários estiverem englobados nos polígonos das áreas de risco;
+Regular: quando 60% ou menos dos domicílios localizados nas face de quadra ou nos setores censitários estiverem englobados nos polígonos das áreas de risco;
+
+OBS: Observações consideradas relevantes em relação à delimitação das áreas.
