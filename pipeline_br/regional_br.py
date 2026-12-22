@@ -32,7 +32,9 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "pipeline_br"))
 from pipeline.core.hexgrid import HexGrid  # noqa: E402
+import comum  # noqa: E402
 
 RR, WEB = ROOT / "raw_regional2", ROOT / "web" / "data"
 SERIE = ROOT / "analysis" / "data" / "pib_municipios_2002_2023.parquet"
@@ -142,29 +144,7 @@ def add_lens(id_, name, emoji, icon, unit, fmt_, ramp, higher, source, desc, val
 # =================================================================================================================
 # CNAE 2.0: seções (IBGE/CONCLA) e as divisões (2 dígitos) que formam cada uma
 # =================================================================================================================
-SECOES = {
-    "A": ("Agropecuária, produção florestal, pesca e aquicultura", "Agropecuária", range(1, 4), "#7fbf3f"),
-    "B": ("Indústrias extrativas", "Extrativa (mineração, petróleo)", range(5, 10), "#8c6d4f"),
-    "C": ("Indústrias de transformação", "Indústria de transformação", range(10, 34), "#d9823b"),
-    "D": ("Eletricidade e gás", "Eletricidade e gás", range(35, 36), "#f2c14e"),
-    "E": ("Água, esgoto, atividades de gestão de resíduos e descontaminação", "Água, esgoto e resíduos", range(36, 40), "#5fb7b0"),
-    "F": ("Construção", "Construção", range(41, 44), "#c0573e"),
-    "G": ("Comércio; reparação de veículos automotores e motocicletas", "Comércio", range(45, 48), "#4fa3e0"),
-    "H": ("Transporte, armazenagem e correio", "Transporte e logística", range(49, 54), "#3d6fb6"),
-    "I": ("Alojamento e alimentação", "Alojamento e alimentação", range(55, 57), "#e07bb0"),
-    "J": ("Informação e comunicação", "Informação e comunicação", range(58, 64), "#9a7fe0"),
-    "K": ("Atividades financeiras, de seguros e serviços relacionados", "Finanças e seguros", range(64, 67), "#2e9e6a"),
-    "L": ("Atividades imobiliárias", "Imobiliário", range(68, 69), "#a3a3a3"),
-    "M": ("Atividades profissionais, científicas e técnicas", "Serviços profissionais e técnicos", range(69, 76), "#6c8ebf"),
-    "N": ("Atividades administrativas e serviços complementares", "Serviços administrativos", range(77, 83), "#b3a36b"),
-    "O": ("Administração pública, defesa e seguridade social", "Administração pública", range(84, 85), "#b07ce0"),
-    "P": ("Educação", "Educação", range(85, 86), "#e8a33d"),
-    "Q": ("Saúde humana e serviços sociais", "Saúde e assistência social", range(86, 89), "#d84f5f"),
-    "R": ("Artes, cultura, esporte e recreação", "Artes, cultura e lazer", range(90, 94), "#c27ad6"),
-    "S": ("Outras atividades de serviços", "Outros serviços", range(94, 97), "#8fa6bd"),
-    "T": ("Serviços domésticos", "Serviços domésticos", range(97, 98), "#6b6b6b"),
-    "U": ("Organismos internacionais e outras instituições extraterritoriais", "Organismos internacionais", range(99, 100), "#555555"),
-}
+SECOES = {s: v[:4] for s, v in comum.SECOES_CNAE.items()}
 SEC_OF = {f"{d:02d}": s for s, (_, _, rg, _) in SECOES.items() for d in rg}
 SECS = list(SECOES)
 NOME = {s: v[0] for s, v in SECOES.items()}
@@ -318,9 +298,6 @@ if E25 is not None:
                  "2 = o dobro; 0 = nenhum vínculo formal no setor.",
                  by_major({g: float(Q25.at[g, s]) for g in E25.index if emp25[g] > 0}, 2), domain=[0.0, 4.0],
                  note="Cálculo do brasilciv sobre a RAIS 2025.")
-    add_col("emprego_rais_2025_microdados", "Vínculos ativos 31/12/2025 (microdados RAIS)", "int", "vínculos", "mte_rais_microdados",
-            "Vínculos formais ativos em 31/12/2025 por município do estabelecimento, somados dos microdados da RAIS 2025 (dado oficial).",
-            {g: int(v) for g, v in emp25.items()})
     add_col("especializacao_principal_2025", "Especialização principal (QL 2025)", "text", None, "mte_rais_microdados",
             f"Seção CNAE de maior QL com QL > 1 e ≥ {MIN_EMP} vínculos (sem adm. pública), RAIS 2025.",
             {g: f"{CURTO[s]} (QL {fmt(qlmax[g])})" for g, s in esp.items()})

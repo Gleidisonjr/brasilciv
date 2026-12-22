@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "pipeline_br"))
 from pipeline.core.hexgrid import HexGrid  # noqa: E402
 from world_br import UF  # noqa: E402
+import comum  # noqa: E402
 
 RS, WEB = ROOT / "raw_social", ROOT / "web" / "data"
 W = pickle.load(open(ROOT / "pipeline_br" / "_cache" / "world.pkl", "rb"))
@@ -132,6 +133,10 @@ if (RS / "sim_obitos.csv").exists() and (RS / "sinasc_nascidos.csv").exists():
     s, n = so[so.ano == A], sn[sn.ano == A]
     ob, inf, hom, tra = (fill0(by6(s.cod6, s[k])) for k in ("obitos", "obitos_infantis", "homicidios", "transito"))
     nv = fill0(by6(n.cod6, n.nascidos))
+    # sem linha no SIM = nenhum óbito no ano; mas o município novo não aparece no SIM (e só em parte no SINASC) porque
+    # o registro ainda usa os municípios de origem: fica vazio, não zero
+    for d in (ob, inf, hom, tra, nv):
+        d.pop(comum.MUNICIPIO_NOVO, None)
     print(f"SIM {A}: {sum(ob.values()):,.0f} óbitos, {sum(inf.values()):,.0f} infantis, {sum(hom.values()):,.0f} homicídios; "
           f"SINASC {A}: {sum(nv.values()):,.0f} nascidos; TMI {sum(inf.values())/sum(nv.values())*1000:.1f}")
     add_col(f"obitos_{A}", f"Óbitos ({A})", "int", "óbitos", "sim_obitos", f"Óbitos de residentes em {A} (SIM/DATASUS).", ob)

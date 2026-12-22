@@ -62,7 +62,7 @@ for r in cdoc["rows"]:  # municípios pequenos demais para a treliça: hex da se
         share[r[ci["geoid"]]] = [(r[ci["cell"]], 1.0)]
 pop_mun = {r[ci["geoid"]]: r[ci["population"]] for r in cdoc["rows"] if r[ci["population"]]}
 uf_mun = {r[ci["geoid"]]: r[ci["state"]] for r in cdoc["rows"]}
-GEOS = set(uf_mun)  # inclui Boa Esperança do Norte (MT, instalado em 2025), que ainda não tem população no mapa
+GEOS = set(uf_mun)  # inclui Boa Esperança do Norte (MT, instalado em 2025)
 geo6 = {g[:6]: g for g in GEOS}
 
 

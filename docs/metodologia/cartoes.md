@@ -9,7 +9,7 @@ Módulo `web/js/ext/cartoes/` (botão **Cartões** no topo, botão **Cartão** n
 
 ## Cálculos
 - **Posição no ranking** (igual à ficha do painel Dados): posição = 1 + nº de municípios com valor estritamente maior, entre os que têm dado (empates dividem a mesma posição). 1º = maior valor, inclusive em indicadores em que "maior" é ruim (desocupação, mortalidade). A barra mostra o percentil p = (nº de valores ≤ x − 1)/(n − 1).
-- **PIB per capita da UF** = PIB 2023 (IBGE) ÷ população estimada de 2026 (IBGE), marcado com * no cartão como cálculo do projeto (mesmo critério da lente PIB per capita). Mistura de anos: o PIB de 2026 ainda não existe.
+- **PIB per capita da UF** = campo `gdp_per_capita`: PIB 2023 ÷ população do Censo 2022, como faz o IBGE, marcado com * no cartão como cálculo do projeto (mesmo critério da lente PIB per capita). Mistura de anos: o PIB de 2026 ainda não existe.
 - **Destaques da lente**: só aparecem quando há em `counties.json` uma coluna de mesmo id que mede a mesma grandeza (mesmo formato; uma contagem não serve para uma taxa "por 100 mil hab."; ex.: `homicidios_2025` é taxa na lente e contagem na tabela, então não há ranking e o cartão diz isso). Valores por hex não viram ranking de municípios.
 
 ## Fontes

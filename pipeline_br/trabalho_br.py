@@ -28,6 +28,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "pipeline_br"))
 from pipeline.core.hexgrid import HexGrid  # noqa: E402
 from world_br import UF  # noqa: E402
+import comum  # noqa: E402
 
 RT, WEB = ROOT / "raw_trabalho2", ROOT / "web" / "data"
 W = pickle.load(open(ROOT / "pipeline_br" / "_cache" / "world.pkl", "rb"))
@@ -196,7 +197,7 @@ if MUNF:
               mediana_b=MEDBR.get("raca_1"), mediana_n=MEDBR.get("raca_2"))
     conf = []
     for k, v in OFIC.items():
-        ours = ativos_tot if k == "vinculos" else br.get(k)
+        ours = sum(sum(v.values()) for v in comum.rais_oficial_2025().values()) if k == "vinculos" else br.get(k)
         dev = None if ours is None else ours / v - 1
         conf.append({"indicador": k, "oficial": v, "calculado": ours, "desvio": r2(dev, 5)})
         print(f"  conferência {k}: oficial {v:,.2f} | calculado {ours if ours is None else f'{ours:,.2f}'} | "
@@ -319,6 +320,22 @@ if MUNF:
         "setor": tabela("setor", SETOR),
         "escolaridade": tabela("esc", ESC),
     }
+    # Totais de vínculos: o oficial do MTE (sem abandonados), igual à barra do topo e ao painel Regional. Os recortes por
+    # sexo, cor/raça, setor IBGE e escolaridade só existem na base com abandonados (raw_trabalho2/ já veio somado) e não
+    # dá para refazê-los: ficam nessa base, com o rótulo em "base". Médias e medianas não mudam (batem com o oficial).
+    of25 = comum.rais_oficial_2025()
+    ofg = {geo: sum(of25[geo[:6]].values()) for geo in GEOS if geo[:6] in of25}
+    ofuf = defaultdict(int)
+    for geo, n in ofg.items():
+        ofuf[SIGLA[int(geo[:2])]] += n
+    for alvo, n in [(OUTJ["rais"]["brasil"], sum(ofg.values())), *((OUTJ["rais"]["uf"][u], n) for u, n in ofuf.items())]:
+        alvo["vinculos_base"], alvo["vinculos"] = alvo["vinculos"], n
+    OUTJ["rais"]["base"] = {
+        "vinculos_oficial": sum(ofg.values()), "vinculos_base": br["vinculos_base"],
+        "abandonados": br["vinculos_base"] - sum(ofg.values()),
+        "texto": "O total de vínculos é o oficial do MTE, que não conta os vínculos marcados como abandonados. As divisões por "
+                 "sexo, cor ou raça, setor e escolaridade usam os microdados completos, que incluem esses vínculos (1,2% a mais): "
+                 "por isso a soma delas passa do total. Médias e medianas batem com as oficiais."}
     ign = st[st.setor == 0].n.sum()
     print(f"  setor ignorado: {ign:,} vínculos; brasil média {br['media']}, razão M/H {br['razao_mh']}, N/B {br['razao_nb']}, "
           f"part. fem. {br['part_fem']}")

@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "pipeline_br"))
 from pipeline.core.hexgrid import HexGrid  # noqa: E402
 from world_br import UF  # noqa: E402
+import comum  # noqa: E402
 
 RAW, RM, WEB = ROOT / "raw", ROOT / "raw_coleta", ROOT / "web" / "data"
 W = pickle.load(open(ROOT / "pipeline_br" / "_cache" / "world.pkl", "rb"))
@@ -203,6 +204,8 @@ for k, a, u in zip(lt["CO_IBGE"], lt["LEITOS_EXISTENTES"], lt["UTI_TOTAL_EXIST"]
     leitos[g] = leitos.get(g, 0) + float(a)
     uti[g] = uti.get(g, 0) + float(u)
 for g in pop_mun:
+    if g == comum.MUNICIPIO_NOVO:
+        continue  # não está no CNES da coleta: vazio, não zero
     leitos.setdefault(g, 0.0)
     uti.setdefault(g, 0.0)
 LTL = f"{LTC[4:]}/{LTC[:4]}"

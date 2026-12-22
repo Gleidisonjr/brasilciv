@@ -113,6 +113,7 @@ defl = pd.read_csv(lib.DATA / "ipca_anual.csv", index_col=0)["fator_para_2025"]
 timeseries = {
     "version": 1, "years": years, "price_year": lib.PRICE_YEAR, "last_sectors": lib.LAST_SECTORS,
     "sources": ["ibge_pib_serie", "ibge_ipca"],
+    "names": {"pibpc": f"PIB per capita real, em R$ de {lib.PRICE_YEAR}", "pib": f"PIB real, em R$ de {lib.PRICE_YEAR}", "pop": "População usada pelo IBGE no PIB per capita"},
     "units": {"pib": "milhões de reais de 2025", "pop": "habitantes", "pibpc": "reais de 2025 por habitante"},
     "deflator": {str(y): round(float(defl[y]), 4) for y in years},
     "note": (f"PIB dos Municípios do IBGE, {lib.FIRST}–{lib.LAST}, em reais médios de {lib.PRICE_YEAR}: cada ano é multiplicado pela "
@@ -179,11 +180,7 @@ def lens(id_, name, icon, emoji, unit, fmt_, scale, values, desc, ramp=None, cat
     new.append(L)
 
 
-lens("pibpc_2023", f"PIB per capita {lib.LAST}", "l-income", "💵", f"R$ de {lib.PRICE_YEAR} por habitante", "usd", "log",
-     [None if not math.isfinite(v) else round(v) for v in cell_pc[:, -1]],
-     f"PIB de {lib.LAST} (o ano mais recente do PIB dos Municípios do IBGE) dividido pela população do Censo 2022, em reais de {lib.PRICE_YEAR} "
-     f"(IPCA). Use a Linha do tempo no topo para ver cada ano desde {lib.FIRST}.", ramp=US_RAMPS["income"], higher="good",
-     note="PIB por habitante não é renda: mede onde a produção acontece.")
+# O PIB per capita de 2023 em reais correntes é a lente "income" (econ_br.py); aqui só a série em reais constantes.
 lens("growth_pibpc", f"Crescimento real {lib.FIRST}–{lib.LAST}", "l-income", "📈", "ao ano", "pct", "linear",
      [None if not (owner[i] >= 0 and math.isfinite(growth_cells[i]) and growth_cells[i] > -1) else r((1 + growth_cells[i]) ** (1 / (lib.LAST - lib.FIRST)) - 1, 4) for i in range(SIZE)],
      f"Crescimento médio anual do PIB per capita real (R$ de {lib.PRICE_YEAR}) entre {lib.FIRST} e {lib.LAST}, somando os municípios do hex.",

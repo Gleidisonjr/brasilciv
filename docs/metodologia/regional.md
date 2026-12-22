@@ -223,7 +223,7 @@ entre os dois períodos.
 | Saída | Conteúdo |
 |---|---|
 | `web/data/lenses.json`, grupo `regional` | `especializacao_ql_2025`, `ql_max_2025`, `ql_agro_2025`, `ql_industria_2025`, `ql_extrativa_2025`, `hhi_emprego_2025`, `entropia_emprego_2025`, `ss_variacao_2015_2025`, `ss_estrutural_2015_2025`, `ss_diferencial_2015_2025` |
-| `web/data/counties.json` | `emprego_rais_2025_microdados`, `emprego_rais_2015`, `especializacao_principal_2025`, `especializacoes_top3_2025`, `especializacao_principal_2015`, `ql_max_2025`, `n_setores_especializados_2025`, `hhi_emprego_2025`, `entropia_emprego_2025`, `ss_variacao`, `ss_nacional`, `ss_estrutural`, `ss_diferencial` |
+| `web/data/counties.json` | `vinculos_rais_2025` (passo `more`), `emprego_rais_2015`, `especializacao_principal_2025`, `especializacoes_top3_2025`, `especializacao_principal_2015`, `ql_max_2025`, `n_setores_especializados_2025`, `hhi_emprego_2025`, `entropia_emprego_2025`, `ss_variacao`, `ss_nacional`, `ss_estrutural`, `ss_diferencial` |
 | `web/data/regional.json` | validação contra o oficial, tabela por setor, shift-share por UF e região, rankings, séries de Gini e Theil e decomposições |
 | `web/data/regional_mun.json` | emprego por seção de cada município em 2015 e 2025 (carregado só quando o painel abre a ficha de um município) |
 

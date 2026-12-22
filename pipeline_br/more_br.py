@@ -29,6 +29,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "pipeline_br"))
 from pipeline.core.hexgrid import HexGrid  # noqa: E402
 from world_br import UF  # noqa: E402
+import comum  # noqa: E402
 
 RAW, RM, WEB = ROOT / "raw", ROOT / "raw_more", ROOT / "web" / "data"
 W = pickle.load(open(ROOT / "pipeline_br" / "_cache" / "world.pkl", "rb"))
@@ -201,9 +202,10 @@ add_lens("idade_frota_2026", "Idade da frota (2026)", "🔧", "t-road", "anos", 
          ratio_lens({k: idade[k] * frota[k] for k in idade}, frota, digits=1))
 
 # --- 4. RAIS 2025 -------------------------------------------------------------------------------------------------
-rais = {m[0]: m[3] for m in json.load(open(RM / "rais_2025_municipios.json", encoding="utf-8"))}
+_r25 = comum.rais_oficial_2025()
+rais = {r[ci["geoid"]]: sum(_r25[r[ci["geoid"]][:6]].values()) for r in cdoc["rows"] if r[ci["geoid"]][:6] in _r25}
 add_col("vinculos_rais_2025", "Empregos formais (RAIS 2025)", "int", "vínculos", "rais_2025",
-        "Vínculos formais ativos em 31/12/2025 nos estabelecimentos do município (RAIS 2025).", rais)
+        "Vínculos formais ativos em 31/12/2025 nos estabelecimentos do município, pela definição oficial do MTE (sem os vínculos abandonados). Brasil: 59.967.880 nos municípios, mais 3.065 sem município informado = 59.970.945.", rais)
 add_lens("empregos_hab_2025", "Empregos formais (2025)", "💼", "i-management", "vínculos por 100 hab.", "float", "income", "good", "rais_2025",
          "Vínculos formais ativos em 31/12/2025 (RAIS 2025) por 100 habitantes, contados onde fica o estabelecimento.",
          ratio_lens(rais, pop_mun, scale=100, digits=1),
@@ -281,7 +283,6 @@ PIN = {
     "ideb": f"{GH}/Clarareis03/app-ideb-2023/44fad4aa84e862932553ffce3b367e2ff66f669c/data/processed/ideb_tratado.parquet",
     "sinisa": f"{GH}/herbarth/a3-saneamento-inteligente/fa7bad0eb6f08823611d731e0386c5ebe37ebb04/data/processed/saneamento_municipios_2024_parcial.csv",
     "frota": "https://github.com/MatheusJulidori/frota-senatran/tree/abf6e988a111587d4d0aa6242da1e4845f887163/data",
-    "rais": f"{GH}/rafapolo/trampos/d781e687cbcf363c23a69b0de02ada31bdea4e5f/dados/municipios.json",
     "tse": f"{GH}/pablonora/transparencia-eleitoral-municipios/00dd1d0f27b48d2ebf1eaec73685e973ab85a5d6/docs/data/brasil.json",
     "pop": f"{GH}/Dev-Cenarios/painel-demografico-brasil/e392982cd149ae4655c127dafa078aa2d1883df7/data/pop_ibge.parquet",
     "sinasc": f"{GH}/Dev-Cenarios/painel-demografico-brasil/e392982cd149ae4655c127dafa078aa2d1883df7/data/nascimentos.parquet",
@@ -302,11 +303,12 @@ NEW = [
      "license": "Dados públicos", "vintage": "outubro de 2026",
      "description": "Arquivo mensal completo (marca, modelo, ano por município), reduzido aqui a total de veículos e idade média por município.",
      "used_for": ["Lentes de veículos e idade da frota"], "files": [fileinfo("frota_out2026.txt.zst", PIN["frota"])]},
-    {"id": "rais_2025", "title": "RAIS 2025: vínculos formais ativos por município", "publisher": "Ministério do Trabalho e Emprego, via rafapolo/trampos (Base dos Dados)",
+    {"id": "rais_2025", "title": "RAIS 2025: vínculos formais ativos por município e setor (total oficial)", "publisher": "Ministério do Trabalho e Emprego (PDET)",
      "homepage": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/rais",
      "license": "Dados públicos", "vintage": "31/12/2025",
-     "description": "Total de vínculos formais ativos em 31/12/2025 em cada município (60,7 milhões no Brasil).",
-     "used_for": ["Lente de empregos formais 2025"], "files": [fileinfo("rais_2025_municipios.json", PIN["rais"])]},
+     "description": "Microdados da RAIS 2025 somados por município e divisão da CNAE no GitHub Actions, sem os 720.825 vínculos marcados como abandonados: 59.970.945, igual ao Sumário Executivo do MTE. Outra cópia pública, com os abandonados, soma 60,69 milhões e não é usada nos totais.",
+     "used_for": ["Barra do topo", "Empregos por setor", "Lente de empregos formais 2025"],
+     "files": [comum.fileinfo(p, "ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/2025/", "2026-12-22") for p in sorted((ROOT / "raw_regional2").glob("rais_2025_*.csv"))]},
     {"id": "tse_eleitorado", "title": "Perfil do eleitorado atual (junho de 2026)", "publisher": "TSE, via pablonora/transparencia-eleitoral-municipios",
      "homepage": "https://dadosabertos.tse.jus.br/dataset/eleitorado-atual", "license": "Dados públicos", "vintage": "junho de 2026",
      "description": "Eleitores registrados por município (só a contagem; nada sobre votos).", "used_for": ["Tabela de municípios"],

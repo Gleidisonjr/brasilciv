@@ -1,7 +1,7 @@
 chave,ano_referencia,minimo,maximo,observacao
 population,2026,0,,Estimativa de população do IBGE (TCU 2026); o rótulo do campo não traz o ano
-gdp,2023,0,,PIB dos Municípios 2023 (econ_br.YEAR); o rótulo do campo em counties.json ainda diz 'PIB 2021'
-income,2023,0,,PIB 2023 dividido pela população estimada de 2026 (cálculo do econ_br); o rótulo não traz o ano
+gdp,2023,0,,PIB dos Municípios 2023 a preços correntes
+income,2023,0,,PIB per capita 2023 publicado pelo IBGE (PIB 2023 dividido pela população do Censo 2022)
 agro_share,2021,-1,2.5,Participação no VAB 2021: o IBGE publica VAB setorial negativo em alguns municípios; então as participações podem sair de [0; 1]
 industry_share,2021,-1,2.5,Participação no VAB 2021: pode passar de 1 quando outro setor tem VAB negativo
 services_share,2021,-1,2.5,Participação no VAB 2021: pode ser negativa (VAB negativo publicado pelo IBGE)

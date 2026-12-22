@@ -51,7 +51,7 @@ def schemas(fontes: set[str], n_hexes: int | None = None, grupos: set[str] | Non
         },
         checks=[
             Check(lambda df: len(df) == N_MUNICIPIOS, error=f"counties.json deve ter {N_MUNICIPIOS} municípios"),
-            Check(lambda df: df["population"].notna().mean() > 0.999, error="mais de 0,1% dos municípios sem população"),
+            Check(lambda df: df["population"].notna().all(), error="município sem população"),
             Check(lambda df: df["geoid"].str[:2].map(lambda c: c in COD_UF).all(), error="código IBGE com UF inexistente"),
         ],
         strict=False,

@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "pipeline_br"))
 from pipeline.core.hexgrid import HexGrid  # noqa: E402
 from world_br import UF  # noqa: E402
+import comum  # noqa: E402
 
 RAW, RM, WEB = ROOT / "raw", ROOT / "raw_economia", ROOT / "web" / "data"
 W = pickle.load(open(ROOT / "pipeline_br" / "_cache" / "world.pkl", "rb"))
@@ -258,6 +259,8 @@ if SCF:
     propria = {c: r["iptu"] + r["iss"] for c, r in rc.items() if r["rec_corr"] > 0}
     transf = {c: r["transf_corr"] for c, r in rc.items() if r["rec_corr"] > 0}
     recb = {c: r["rec_corr"] for c, r in rc.items() if r["rec_corr"] > 0}
+    # por habitante: população do ano da declaração, como nos passos receitas e gasto (não a de 2026)
+    pop_dca = {c: comum.populacao_estimada().get((c, int(r["ano"]))) or pop_mun[c] for c, r in rc.items()}
     dep = {c: transf[c] / recb[c] for c in recb}
     add_col("receita_corrente", f"Receita corrente da prefeitura ({lab})", "money", "R$", "stn_siconfi",
             f"Receitas correntes realizadas, líquidas de deduções (FUNDEB, restituições), {lab} (SICONFI).", rec)
@@ -268,16 +271,16 @@ if SCF:
     add_col("dependencia_transferencias", f"Dependência de transferências ({lab})", "pct", None, "stn_siconfi",
             f"Transferências correntes (União, estado e outras) ÷ receitas correntes brutas, {lab} (SICONFI).", dep, higher="bad")
     add_lens("iptu_iss_pc", f"IPTU + ISS por habitante ({ANO})", "🏛️", "i-public-admin", "R$ por hab.", "float", "income", "good",
-             "stn_siconfi", f"Arrecadação própria de IPTU e ISS por habitante ({lab}, SICONFI): a base tributária da prefeitura.",
-             ratio_lens(propria, pop_mun, digits=1), scale="log",
+             "stn_siconfi", f"Arrecadação própria de IPTU e ISS por habitante ({lab}, SICONFI; população do mesmo ano): a base tributária da prefeitura.",
+             ratio_lens(propria, pop_dca, digits=1), scale="log",
              note=f"{na} municípios usam a DCA de {ANO - 1} por falta da de {ANO}; sem dados onde a prefeitura não declarou." if na else None)
     add_lens("dependencia_transferencias", f"Dependência de transferências ({ANO})", "🔗", "i-public-admin", "da receita corrente", "pct",
              "poverty", "bad", "stn_siconfi",
              f"Parcela das receitas correntes da prefeitura que vem de transferências (FPM, ICMS, FUNDEB, SUS…), {lab} (SICONFI).",
              ratio_lens(transf, recb, digits=3), domain=[0.5, 1.0])
     add_lens("receita_prefeitura_pc", f"Receita da prefeitura por habitante ({ANO})", "💰", "i-public-admin", "R$ por hab.", "float",
-             "income", "neutral", "stn_siconfi", f"Receitas correntes líquidas da prefeitura por habitante ({lab}, SICONFI).",
-             ratio_lens(rec, pop_mun, digits=0), scale="log")
+             "income", "neutral", "stn_siconfi", f"Receitas correntes líquidas da prefeitura por habitante ({lab}, SICONFI; população do mesmo ano).",
+             ratio_lens(rec, pop_dca, digits=0), scale="log")
     print(f"SICONFI {lab}: {len(rc)} municípios ({na} com ano anterior), receita corrente R$ {sum(rec.values()) / 1e9:.0f} bi, "
           f"IPTU+ISS R$ {sum(propria.values()) / 1e9:.0f} bi, dependência mediana {pd.Series(dep).median():.0%}")
     NEW.append({"id": "stn_siconfi", "title": f"Finanças municipais (SICONFI, {lab})", "publisher": "Secretaria do Tesouro Nacional (SICONFI)",
