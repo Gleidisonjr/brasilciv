@@ -9,3 +9,14 @@ government_share,2021,-1,2.5,Participação no VAB 2021: pode ser negativa (VAB 
 cresc_prev_2026,2026,-1,,Crescimento previsto 2023–2026 (estimativa do projeto): pode ser negativo
 caged_saldo_2026,2026,,,Saldo de empregos (admissões menos desligamentos): pode ser negativo
 receita_corrente,2025,,,Receita corrente do DCA 2025 como publicada no SICONFI: há declaração com valor negativo
+ss_estrutural,,,,Componente estrutural do shift-share 2015–2025: pode ser negativo (setores que cresceram menos que o total)
+ss_diferencial,,,,Componente diferencial do shift-share 2015–2025: pode ser negativo
+ss_variacao,,,,Variação do emprego formal 2015–2025 (vínculos): pode ser negativa
+cresc_pop_2010_2022,,-1,,Crescimento anual da população entre os Censos: negativo onde a população caiu
+temp_anomalia_2024,,,,Anomalia de temperatura em relação à normal 1991–2020 (°C): pode ser negativa
+temp_anomalia_2025,,,,Anomalia de temperatura em relação à normal 1991–2020 (°C): pode ser negativa
+temp_anomalia_2026,,,,Anomalia de temperatura em relação à normal 1991–2020 (°C): pode ser negativa
+comex_exp_cresc_pct,,-1,,Variação das exportações jan–nov 2026 sobre 2025: vai de −100% a qualquer alta
+comex_imp_cresc_pct,,-1,,Variação das importações jan–nov 2026 sobre 2025: vai de −100% a qualquer alta
+gd_crescimento,,0,,Razão kW 2026 / kW até 2024 da geração distribuída: pode passar de 1
+receita_fpm_pct,,-0.1,1,Peso do FPM na receita corrente líquida: líquido das deduções do Fundeb pode ficar levemente negativo
