@@ -41,6 +41,8 @@ STEPS: list[Step] = [
          "composição da receita das prefeituras (SICONFI/DCA 2025, Anexo I-C): ISS, cota-parte do ICMS, FPM, SUS, Fundeb…"),
     Step("gasto", "gasto_br.py", ("lenses.json", "counties.json", "sources.json", "gasto.json"),
          "gasto municipal em educação e saúde (SICONFI/DCA I-E) ao lado de IDEB, mortalidade infantil e leitos; medianas e quartis por porte"),
+    Step("clima", "clima_br.py", ("lenses.json", "counties.json", "sources.json", "clima_checks.json"),
+         "clima e desastres via GitHub Actions: Atlas de Desastres 2013–2025, população em áreas de risco, AdaptaBrasil, chuva (CHIRPS) e temperatura (NOAA CPC) vs. normal 1991–2020"),
     Step("series", "../analysis/build_dataset.py", (), "série do PIB municipal 2002–2023 em analysis/data/"),
     Step("analysis", "analysis_br.py", ("lenses.json", "timeseries.json", "sources.json"),
          "lentes de análise (tipos de município, LISA, crescimento) e linha do tempo"),
