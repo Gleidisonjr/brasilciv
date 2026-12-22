@@ -27,7 +27,26 @@ UA = {"User-Agent": "Mozilla/5.0 (brasilciv coleta; +https://github.com/Gleidiso
 S = "https://apidatalake.tesouro.gov.br/ords/siconfi/tt"
 
 # conta do Anexo I-C → nome curto. Códigos conferidos no recon (Anexo I-C da DCA 2025 de capitais e municípios pequenos).
-CONTAS = {}
+CONTAS = {
+    "RO1.0.0.0.00.0.0": "rec_corr",       # receitas correntes (total)
+    "RO1.1.1.2.50.0.0": "iptu",
+    "RO1.1.1.2.53.0.0": "itbi",
+    "RO1.1.1.3.03.0.0": "irrf",           # IR retido na fonte sobre o que a prefeitura paga (art. 158, I, CF)
+    "RO1.1.1.4.51.0.0": "iss",
+    "RO1.1.2.0.00.0.0": "taxas",
+    "RO1.2.4.0.00.0.0": "cosip",          # contribuição de iluminação pública
+    "RO1.7.0.0.00.0.0": "transf_corr",
+    "RO1.7.1.1.51.0.0": "fpm",            # cota mensal + cotas extraordinárias (1% jul/set/dez)
+    "RO1.7.1.1.52.0.0": "itr",
+    "RO1.7.1.2.00.0.0": "royalties_uniao",
+    "RO1.7.1.3.00.0.0": "sus_uniao",
+    "RO1.7.1.5.00.0.0": "fundeb_uniao",   # complementação da União ao FUNDEB
+    "RO1.7.2.1.50.0.0": "icms",
+    "RO1.7.2.1.51.0.0": "ipva",
+    "RO1.7.2.2.00.0.0": "royalties_estado",
+    "RO1.7.2.3.00.0.0": "sus_estado",
+    "RO1.7.5.1.00.0.0": "fundeb",         # retorno do FUNDEB (fundo estadual)
+}
 
 
 def dca(ano, anexo, ente):
