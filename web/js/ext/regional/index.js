@@ -127,7 +127,7 @@ export function install(app) {
     const l = items.map((x) => ({ ...x, d: r[x.s]?.[0] ? x.a - x.b * (r[x.s][1] / r[x.s][0]) : 0 })).sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
     const adm = l.find((x) => x.s === "O"), pesa = adm && Math.abs(adm.d) >= 100 && adm.d * total > 0 && Math.abs(adm.d) >= Math.abs(total) * 0.4;
     return `<h4 class="k-h4">Setores que mais pesam no diferencial</h4>${barras(l.slice(0, 5).filter((x) => Math.abs(x.d) >= 1).map((x) => ({ nome: R.secoes[x.s].curto, sub: `${int(x.b)} → ${int(x.a)} vínculos`, v: x.d, texto: sgn(x.d), cor: x.d < 0 ? "#e76624" : "#338ced" })), { numeradas: false })}
-      ${pesa ? `<p class="k-aviso"><b>Leia com cuidado.</b> ${sgn(adm.d)} dos ${sgn(total)} do diferencial vêm da administração pública, que passou de ${int(adm.b)} para ${int(adm.a)} vínculos entre 2015 e 2025.
+      ${pesa ? `<p class="k-aviso"><b>Leia com cuidado.</b> Dos ${sgn(total)} vínculos do diferencial, ${int(Math.abs(adm.d))} vêm da administração pública, que passou de ${int(adm.b)} para ${int(adm.a)} vínculos entre 2015 e 2025.
         Pode ser mudança no registro desses vínculos na RAIS, e não emprego novo: é uma hipótese, não verificada aqui.</p>` : ""}`;
   }
 

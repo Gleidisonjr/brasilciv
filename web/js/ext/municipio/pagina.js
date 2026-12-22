@@ -304,10 +304,12 @@ export function instalarPagina(app) {
   return {
     get aberta() { return p.aberto; },
     fechar: () => p.fechar(),
-    abrir: async (secaoId = null, { voar = false } = {}) => {
+    abrir: async (secaoId = null, { voar = false, meia = false } = {}) => {
       irPara = secaoId;
       const jaVisto = p.aberto && visto === M.get();
-      await p.abrir();
+      const pronta = p.abrir();
+      p.expandir(!meia);
+      await pronta;
       if (voar && M.get()) M.voar(M.get());
       if (jaVisto && secaoId) { irPara = null; rolar(p.corpo, secaoId); }
       return p;

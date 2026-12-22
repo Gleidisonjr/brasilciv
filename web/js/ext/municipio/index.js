@@ -25,7 +25,7 @@ export function install(app) {
   const ufDoCodigo = new Map(states.map((s) => [String(s.fips), s.abbr]));
   const lista = counties.map((c) => ({ geoid: String(c.geoid), nome: c.name, uf: ufDoCodigo.get(String(c.geoid).slice(0, 2)) || "", n: semAcento(c.name), pop: 0 }));
   const porCodigo = new Map(lista.map((m) => [m.geoid, m]));
-  let atual = null, realce = null, modelo = null, carga = null;
+  let atual = null, realce = null, modelo = null, carga = null, origemDaEscolha = "";
 
   // --- tabela completa (counties.json) -------------------------------------------------------------------------------
   function carregarModelo() {
@@ -94,6 +94,7 @@ export function install(app) {
       return false;
     }
     const mudou = novo !== atual;
+    if (origem !== "pagina") origemDaEscolha = origem;
     atual = novo;
     if (mudou) {
       realcar();
@@ -246,7 +247,8 @@ export function install(app) {
   const pagina = instalarPagina(app);
   function abrirPagina(g = atual?.geoid, secao = null) {
     if (g) set(g, { origem: "pagina" });
-    return pagina.abrir(secao);
+    // Aberta por um toque no mapa, no celular ela sobe só até a metade, para o mapa continuar à vista.
+    return pagina.abrir(secao, { meia: origemDaEscolha === "mapa" });
   }
   app.municipio.pagina = pagina;
 
