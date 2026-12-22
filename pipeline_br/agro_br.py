@@ -246,7 +246,13 @@ else:
 FIN = [("custeio", "Custeio", "VlCusteio", "QtdCusteio"), ("investimento", "Investimento", "VlInvestimento", "QtdInvestimento"),
        ("comercializacao", "Comercialização", "VlComercializacao", "QtdComercializacao"),
        ("industrializacao", "Industrialização", "VlIndustrializacao", "QtdIndustrializacao")]
-SIC = RA / "sicor_CusteioInvestimentoComercialIndustrialSemFiltros.csv.gz"
+SIC_FILES = sorted(RA.glob("sicor_CusteioI_*.csv.gz"))
+SIC = SIC_FILES[0] if SIC_FILES else RA / "sicor_CusteioI_ausente"
+# nomes completos (a API corta em 20 caracteres); códigos do Manual de Crédito Rural
+NOMES_PROG = {"0001": "Pronaf (Programa Nacional de Fortalecimento da Agricultura Familiar)", "0050": "Pronamp (Programa Nacional de Apoio ao Médio Produtor Rural)",
+              "0070": "Funcafé", "0151": "Procap-Agro", "0152": "Proirriga", "0153": "Moderagro", "0154": "Moderfrota", "0155": "Prodecoop",
+              "0162": "Inovagro", "0163": "PCA (armazéns)", "0201": "Programa Nacional de Crédito Fundiário", "0222": "RenovAgro (antigo ABC)",
+              "0999": "Sem programa específico"}
 CRED = {}       # ano → geoid → dict
 CRED_BR = {}    # ano → totais Brasil
 CRED_MESES = {}
@@ -255,14 +261,15 @@ PROG_NOMES = {}
 mb = json.load(open(RN / "mapbiomas_mun_2024.json"))["mun"]
 PASTO = {g: float(v.get("past", 0)) for g, v in mb.items() if g in GSET}
 if SIC.exists():
-    s = pd.read_csv(SIC, dtype={"codMunicIbge": str, "cdEstado": str, "AnoEmissao": str, "cdPrograma": str, "Atividade": str})
-    puf = pd.read_csv(RA / "sicor_ProgramaSubprogramaRegiaoUF.csv.gz", dtype={"cdPrograma": str, "AnoEmissao": str, "cdEstado": str})
+    dt = {"codMunicIbge": str, "AnoEmissao": str, "cdPrograma": str, "Atividade": str, "nomeUF": str}
+    s = pd.concat([pd.read_csv(f, dtype=dt) for f in SIC_FILES], ignore_index=True)
+    puf = pd.concat([pd.read_csv(f, dtype=dt) for f in sorted(RA.glob("sicor_Programa_*.csv.gz"))], ignore_index=True)
     for c, n in puf.groupby("cdPrograma").nomePrograma.first().items():
-        PROG_NOMES[c] = str(n).strip()
-    print("programas:", sorted(PROG_NOMES.items())[:40])
-    PRONAF = {c for c, n in PROG_NOMES.items() if norm(n).startswith("PRONAF") or "AGRICULTURAFAMILIAR" in norm(n)}
-    PRONAMP = {c for c, n in PROG_NOMES.items() if "PRONAMP" in norm(n) or "MEDIOPRODUTOR" in norm(n)}
-    print("Pronaf:", PRONAF, "Pronamp:", PRONAMP)
+        PROG_NOMES[c] = NOMES_PROG.get(c, str(n).strip())
+    # a API corta o nome em 20 caracteres: confere que os códigos 0001 e 0050 são mesmo Pronaf e Pronamp
+    assert puf[puf.cdPrograma == "0001"].nomePrograma.iloc[0].startswith("PRONAF")
+    assert puf[puf.cdPrograma == "0050"].nomePrograma.iloc[0].startswith("PRONAMP")
+    PRONAF, PRONAMP = {"0001"}, {"0050"}
     s["prog"] = s.cdPrograma.map(lambda c: "pronaf" if c in PRONAF else "pronamp" if c in PRONAMP else "demais")
     vl = [f[2] for f in FIN]
     qt = [f[3] for f in FIN]
@@ -565,8 +572,10 @@ if SIC.exists():
                 "description": "Valor e quantidade de contratos de crédito rural por município, finalidade, programa e atividade "
                                "(recurso CusteioInvestimentoComercialIndustrialSemFiltros) e totais por programa e UF (ProgramaSubprogramaRegiaoUF).",
                 "used_for": ["Lentes de crédito rural e Pronaf", "Painel Agro"],
-                "files": [fileinfo(SIC.name, "https://olinda.bcb.gov.br/olinda/servico/SICOR/versao/v2/odata/CusteioInvestimentoComercialIndustrialSemFiltros"),
-                          fileinfo("sicor_ProgramaSubprogramaRegiaoUF.csv.gz", "https://olinda.bcb.gov.br/olinda/servico/SICOR/versao/v2/odata/ProgramaSubprogramaRegiaoUF")]})
+                "files": [fileinfo(f.name, "https://olinda.bcb.gov.br/olinda/servico/SICOR/versao/v2/odata/CusteioInvestimentoComercialIndustrialSemFiltros"
+                                   f"?$filter=AnoEmissao eq '{f.stem.split('_')[2]}' and MesEmissao eq '{f.stem.split('_')[3][:2]}'") for f in SIC_FILES]
+                         + [fileinfo(f.name, "https://olinda.bcb.gov.br/olinda/servico/SICOR/versao/v2/odata/ProgramaSubprogramaRegiaoUF")
+                            for f in sorted(RA.glob("sicor_Programa_*.csv.gz"))]})
 if (RA / "psr_mun.csv").exists():
     NEW.append({"id": "mapa_psr", "title": "Programa de Subvenção ao Prêmio do Seguro Rural (PSR), apólices 2025–2026", "publisher": "MAPA, SISSER (dados abertos)",
                 "homepage": "https://dados.agricultura.gov.br/dataset/sisser3", "license": "Dados abertos (MAPA)", "vintage": "apólices de 2025 e 2026",

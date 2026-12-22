@@ -45,7 +45,14 @@ chave `conferencia`):
 | PPM 2025, aquicultura (R$ mil) | 13.172.457 | 13.172.357 | +0,0008% |
 | PEVS 2025, silvicultura (R$ mil) | 41.030.562 | 41.030.179 | +0,0009% |
 | PEVS 2025, extração vegetal (R$ mil) | 6.899.987 | 6.899.710 | +0,004% |
-<!--SICOR-CONF-->
+| SICOR 2025, crédito rural (R$): soma dos municípios × soma do recurso por programa e UF | 361.710.154.846 | 361.710.154.846 | 0 |
+| SICOR 2026 (jan–nov), idem (R$) | 287.883.606.814 | 287.883.606.814 | 0 |
+
+No SICOR, os dois recursos vêm da mesma base do BCB, então a igualdade confirma que **nenhum contrato se perdeu**
+na coleta mês a mês nem no pareamento com os municípios (todos os 5.487 códigos IBGE com crédito em 2025 existem
+no mapa). Ordem de grandeza: R$ 361,7 bilhões em 2.457.328 contratos em 2025, dos quais Pronaf R$ 66,1 bi (18,3%)
+e Pronamp R$ 56,5 bi (15,6%); custeio R$ 191,5 bi, investimento R$ 93,1 bi, comercialização R$ 48,9 bi e
+industrialização R$ 28,2 bi.
 
 As diferenças minúsculas do IBGE vêm de arredondamento: cada município é arredondado para R$ mil antes da soma.
 
@@ -101,7 +108,17 @@ A classificação usa o nome do programa no recurso `ProgramaSubprogramaRegiaoUF
 >
 > **Crédito por hectare** = crédito rural total do ano ÷ (área de lavouras do PAM + pastagem do MapBiomas)
 
-<!--SICOR-EXEMPLO-->
+Exemplo, **Sorriso (MT), 2025**: R$ 1.585.036.929 em 780 contratos (custeio R$ 851 mi, investimento R$ 534 mi,
+comercialização R$ 150 mi, industrialização R$ 50 mi).
+
+> Crédito por hectare = 1.585.036.929 ÷ (1.090.035 ha de lavouras + 17.530 ha de pastagem) = **R$ 1.431/ha**
+> (mediana de MT e do Brasil aparecem ao lado na ficha; Brasil: R$ 970/ha)
+>
+> % Pronaf = 3.460.750 ÷ 1.585.036.929 × 100 = **0,2%** (mediana do Brasil: 35,5%)
+
+Repare que o crédito rural de Sorriso (R$ 1,6 bi) é bem menor que o valor da produção (R$ 8,3 bi): grandes
+produtores de soja também se financiam fora do crédito rural registrado no SICOR (tradings, revendas de insumos,
+CPR), que não aparece aqui.
 
 O crédito por hectare só é calculado onde a área agropecuária soma ao menos 50 ha (no ranking, 1.000 ha), para não
 gerar razões enormes em municípios urbanos. Limites: (i) a área de pastagem é do MapBiomas 2024 (satélite), a de

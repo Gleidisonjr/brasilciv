@@ -87,7 +87,8 @@ export function install(app) {
     dock.innerHTML = `<p class="ag-lead">Carregando…</p>`;
     if (arg === "ranking" || arg === "precos") tab = arg;
     load().then(() => {
-      if (arg && D.byGeo.has(arg)) pick(arg, { fly: true });
+      // ao abrir pelo link (#agro=<geoid>) o mapa ainda está montando: o voo espera um pouco
+      if (arg && D.byGeo.has(arg)) { pick(arg); setTimeout(() => { if (open && sel === arg) pick(arg, { fly: true }); }, 1800); }
       else render();
     }).catch((e) => { if (dock) dock.innerHTML = `<p class="ag-lead ag-err">Não foi possível carregar os dados (${esc(e.message || e)}).</p>`; });
     app.hash.update();
