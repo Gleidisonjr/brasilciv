@@ -1,0 +1,22 @@
+{
+ "clima": {
+  "status": "ok",
+  "fonte": "NOAA CPC Global Unified Gauge-Based Analysis (precip, tmax, tmin), 0,5°",
+  "urls": [
+   "https://psl.noaa.gov/thredds/dodsC/Datasets/{ds}/{var}.{ano}.nc",
+   "https://downloads.psl.noaa.gov/Datasets/{ds}/{var}.{ano}.nc"
+  ],
+  "anos": [
+   1991,
+   2026
+  ],
+  "ultimo_mes_completo": {
+   "2024": 12,
+   "2025": 12,
+   "2026": 11
+  },
+  "celulas": 4947,
+  "modo": {},
+  "segundos": 261
+ }
+}
