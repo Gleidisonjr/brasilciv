@@ -527,7 +527,7 @@ F = {"geoid": ("Código IBGE", "text", ""), "name": ("Município", "text", ""), 
      "work_income": ("Rendimento do trabalho 2022", "usd", "R$ por mês"), "bachelors": ("Ensino superior 2022", "pct", ""),
      "broadband": ("Internet em casa 2022", "pct", ""), "sewer": ("Esgoto por rede 2022", "pct", ""),
      "formal_jobs": ("Empregos formais 2024", "int", "vínculos")}
-SRC = {"population": "ibge_estimativas_pop", "idhm": "ipea_idhm", "forest": "modis_igbp", "crop": "modis_igbp", "pasture": "modis_igbp",
+SRC = {"population": "ibge_censo2022", "idhm": "ipea_idhm", "forest": "modis_igbp", "crop": "modis_igbp", "pasture": "modis_igbp",
        "developed": "modis_igbp", "cbsa": "ibge_rm", "pop_censo2022": "ibge_censo2022", "unemployment": "ibge_censo2022",
        "work_income": "ibge_censo2022", "bachelors": "ibge_censo2022", "broadband": "ibge_censo2022", "sewer": "ibge_censo2022",
        "formal_jobs": "rais", "land_km2": "ibge_malha", "geoid": "ibge_malha", "name": "ibge_malha", "state": "ibge_malha"}
