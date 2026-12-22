@@ -50,7 +50,7 @@ export function fmtValue(f, v) {
   switch (f.format) {
     case "int": return Math.abs(v) >= 1e6 ? compact(v) : Math.round(v).toLocaleString("pt-BR");
     case "km2": return Math.round(v).toLocaleString("pt-BR") + " km²";
-    case "usd": case "money": case "brl": return "R$ " + (Math.abs(v) >= 1e5 ? compact(v) : Math.round(v).toLocaleString("pt-BR"));
+    case "usd": case "money": case "brl": return "R$\u00a0" + (Math.abs(v) >= 1e5 ? compact(v) : Math.round(v).toLocaleString("pt-BR"));
     case "pct": return dec((v * 100).toFixed(Math.abs(v) < 0.1 ? 1 : Math.abs(v) >= 1 ? 0 : 1)) + "%";
     case "years": return num(v, 1) + " anos";
     case "minutes": return Math.round(v) + " min";

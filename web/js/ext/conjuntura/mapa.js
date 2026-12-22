@@ -3,6 +3,7 @@
 // ou divergente (vermelho ← cinza → azul, zero no meio), em 5 classes de mesmo intervalo; legenda e ranking em tabela.
 import { stateOutline } from "../../world.js";
 import { fmtVal } from "./fmt.js";
+import { legenda as chaves } from "../kit/graficos.js";
 
 // passos da rampa azul (dataviz, modo escuro: valor baixo perto da superfície, alto mais claro)
 const SEQ = ["#0e3d7e", "#1b64be", "#338ced", "#6aabf1", "#b6d5f8"];
@@ -100,6 +101,5 @@ export function legenda(ind, esc) {
   if (!esc.cortes.length) return "";
   const c = esc.cortes;
   const labels = [`< ${f(c[0])}`, `${f(c[0])} a ${f(c[1])}`, `${f(c[1])} a ${f(c[2])}`, `${f(c[2])} a ${f(c[3])}`, `≥ ${f(c[3])}`];
-  return labels.map((l, k) => `<span class="cj-lg"><i style="background:${esc.paleta[k]}"></i>${l}</span>`).join("")
-    + `<span class="cj-lg"><i style="background:${SEM}"></i>sem dado</span>`;
+  return chaves([...labels.map((nome, k) => ({ nome, cor: esc.paleta[k] })), { nome: "sem dado", cor: SEM }]);
 }
