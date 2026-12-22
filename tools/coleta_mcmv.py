@@ -153,11 +153,13 @@ def fgts():
     df, inner = abre(raw, name)
     descreve(df, "fgts")
     c = {norm(x): x for x in df.columns}
-    num = lambda k: pd.to_numeric(df[c[k]].str.replace(",", ".", regex=False), errors="coerce")  # noqa: E731
-    g = pd.DataFrame({"data_referencia": df[c["data_referencia"]], "cod_ibge": df[c["cod_ibge"]], "uf": df[c["mcmv_fgts_txt_uf"]],
-                      "ano": df[c["num_ano"]], "faixa": df[c["txt_compatibilidade_faixa_renda"]].fillna("sem faixa"),
-                      "qtd_uh_financiadas": num("qtd_uh_financiadas"), "vlr_financiamento": num("vlr_financiamento"),
-                      "vlr_subsidio": num("vlr_subsidio")})
+    pick = lambda *ps: next((c[k] for k in c if any(p in k for p in ps)), None)  # noqa: E731
+    num = lambda col: pd.to_numeric(df[col].str.replace(",", ".", regex=False), errors="coerce")  # noqa: E731
+    ano, fx, uf = pick("ano"), pick("faixa"), pick("uf")
+    g = pd.DataFrame({"data_referencia": df[pick("data_referencia")], "cod_ibge": df[pick("cod_ibge")], "uf": df[uf],
+                      "ano": df[ano], "faixa": df[fx].fillna("sem faixa") if fx else "não informada"})
+    for k in ("qtd_uh_financiadas", "vlr_financiamento", "vlr_subsidio"):
+        g[k] = num(pick(k))
     agg = g.groupby(["data_referencia", "cod_ibge", "uf", "ano", "faixa"], dropna=False).sum(numeric_only=True).reset_index()
     log("FGTS total UH", agg.qtd_uh_financiadas.sum(), "por ano", agg.groupby("ano").qtd_uh_financiadas.sum().to_dict())
     log("FGTS por faixa", agg.groupby("faixa").qtd_uh_financiadas.sum().to_dict())
@@ -191,15 +193,23 @@ def analitico():
             descreve(ch.head(20000), "analitico")
         cols = {norm(c): c for c in ch.columns}
         cod = next((cols[c] for c in cols if "ibge" in c), None)
-        ano = next((cols[c] for c in cols if c.startswith("ano") or "data_assinatura" in c or "dt_assinatura" in c), None)
+        ano = next((cols[c] for c in cols if "ano" in c.split("_") or "data_assinatura" in c or "dt_assinatura" in c
+                    or "dt_contrat" in c or "data_contrat" in c), None)
         fx = next((cols[c] for c in cols if "faixa" in c), None)
+        qt = next((cols[c] for c in cols if c.startswith("qtd_uh")), None)
         if cod is None:
             raise RuntimeError(f"sem código IBGE: {list(ch.columns)}")
         g = pd.DataFrame({"cod": ch[cod].str[:7], "ano": ch[ano].str[-4:] if ano and "data" in norm(ano) else (ch[ano] if ano else ""),
                           "faixa": ch[fx] if fx else ""})
-        parts.append(g.value_counts().rename("contratos").reset_index())
+        g["contratos"] = 1
+        g["qtd_uh"] = pd.to_numeric(ch[qt], errors="coerce") if qt else 1
+        if i == 0:
+            log("analítico: cod/ano/faixa/qtd =", cod, ano, fx, qt)
+        parts.append(g.groupby(["cod", "ano", "faixa"], dropna=False)[["contratos", "qtd_uh"]].sum().reset_index())
         total += len(ch)
-    agg = pd.concat(parts).groupby(["cod", "ano", "faixa"], dropna=False).contratos.sum().reset_index()
+    agg = pd.concat(parts).groupby(["cod", "ano", "faixa"], dropna=False)[["contratos", "qtd_uh"]].sum().reset_index()
+    log("analítico por faixa", agg.groupby("faixa")[["contratos", "qtd_uh"]].sum().to_dict())
+    log("analítico por ano", agg.groupby("ano").qtd_uh.sum().to_dict())
     agg.to_csv(OUT / "mcmv_fgts_analitico_agg.csv.gz", index=False, compression="gzip")
     tmp.unlink()
     return url, total, n
@@ -208,7 +218,7 @@ def analitico():
 ALVOS = {"pagina": pagina, "subsidiado": subsidiado, "fgts": fgts, "analitico": analitico}
 
 if __name__ == "__main__":
-    pedidos = [a for a in sys.argv[2:] if a in ALVOS] or ["pagina", "subsidiado", "fgts"]
+    pedidos = [a for a in sys.argv[2:] if a in ALVOS] or ["pagina", "subsidiado", "fgts", "analitico"]
     for nome in pedidos:
         t0 = time.time()
         log(f"==== {nome}")
