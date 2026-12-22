@@ -257,6 +257,7 @@ def desfazer(pastas: list[str], motivo: str) -> tuple[list[str], set[str]]:
 # ---------------------------------------------------------------- relatório
 def limpa(s: str, n=220) -> str:
     s = "".join(c for c in str(s) if unicodedata.category(c)[0] != "C").replace("|", "/")
+    s = re.sub(r"\s*<(!DOCTYPE|html|!--).*", " (página de erro)", s, flags=re.I | re.S)
     s = re.sub(r"https?://\S+", lambda m: m.group(0).split("?")[0], s).replace("@", "@\u200b")
     return s if len(s) <= n else s[:n] + "…"
 

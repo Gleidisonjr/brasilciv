@@ -118,10 +118,14 @@ jobs:
 
       - name: 1. Fontes geográficas (raw/)
         run: |
+          mkdir -p raw && cp tools/fixos/*.txt raw/
           python -m pipeline_br fetch
-          # o espelho do SIGA/ANEEL entrega o CSV bruto; o econ e o warehouse leem o formato reduzido
-          if ! head -c 20 raw/aneel_siga.txt | grep -q '^#'; then
-            python -c "import sys; sys.path.insert(0, 'pipeline_br'); import sources, pathlib; p = pathlib.Path('raw/aneel_siga.txt'); sources.reduce_siga(p.read_bytes(), p)"
+          # usinas (ANEEL): tenta a versão do dia, que vem inteira e é reduzida aqui; se não der, fica a do repositório
+          if python -m pipeline_br fetch aneel_siga --force && python -c "import sys; sys.path.insert(0, 'pipeline_br'); import sources, pathlib; p = pathlib.Path('raw/aneel_siga.txt'); sources.reduce_siga(p.read_bytes(), p)"; then
+            head -2 raw/aneel_siga.txt
+          else
+            echo "::warning title=ANEEL (usinas)::não foi possível baixar a lista do dia; vale a guardada no repositório"
+            cp tools/fixos/aneel_siga.txt raw/
           fi
 
       - name: 2. Insumos guardados (branch insumos)
